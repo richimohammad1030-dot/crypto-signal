@@ -1,24 +1,28 @@
-# Rutinitas harian FX · Sat 28 Nov 2026 07:15 WIB
+# Rutinitas harian FX · Sun 29 Nov 2026 05:36 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (1.2 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (0.9 mnt)
 ```
 Live sejak 20 Nov 2026 · 6 hari bursa selesai · trade live tercatat 4
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
-live 4 trade · replay 3 trade -> BEDA
+live 4 trade · replay 7 trade -> BEDA
   BEDA ('AUDUSD', 'B3', -1, 1795590000) live 0.692 replay None
-  BEDA ('AUDUSD', 'B3', -1, 1795597200) live None replay 0.6894137459632795
   BEDA ('AUDUSD', 'N3', -1, 1795575600) live 1.922 replay None
-  BEDA ('AUDUSD', 'N3', -1, 1795582800) live None replay 1.919218327951121
+  BEDA ('EURUSD', 'B3', -1, 1795503600) live None replay 0.6995511913432392
+  BEDA ('EURUSD', 'N3', -1, 1795496400) live None replay 1.9327349217910204
   BEDA ('EURUSD', 'SUS', -1, 1795784400) live 0.695 replay None
+  BEDA ('GBPUSD', 'B3', -1, 1795521600) live None replay -0.779119838910645
+  BEDA ('GBPUSD', 'SUS', -1, 1795507200) live None replay 2.596633422719558
+  BEDA ('NZDUSD', 'B3', -1, 1795496400) live None replay 0.6449903726586557
+  BEDA ('NZDUSD', 'N3', -1, 1795485600) live None replay 1.8599871635447771
   BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay None
-  BEDA ('NZDUSD', 'N3', -1, 1795748400) live None replay -3.3211926116219352
+  BEDA ('USDCAD', 'SUS', -1, 1795604400) live None replay -0.23678088784714013
 
 ## 2. Penyebab SL 7 hari terakhir
-- Fri 27 Nov 10:00 WIB NZDUSD SELL [UTAMA] MFE +0.79R · 3 jam ke SL · Sempat untung >= 0,5R lalu berbalik
+- Tue 24 Nov 19:00 WIB GBPUSD SELL [LANJUT] MFE +0.34R · 3 jam ke SL · Berbalik perlahan
 
-Ringkas: {'Sempat untung >= 0,5R lalu berbalik': 1}
+Ringkas: {'Berbalik perlahan': 1}
 Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingguan.
 
 ### Kesehatan live vs ekspektasi backtest
@@ -28,8 +32,9 @@ Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingg
 - Total: 4 trade · -0.01R · DD 3.3R (backtest DD maks 36R = batas peringatan)
 
 ## 3. Live vs bayangan (sejak live, hari yang sama)
-- LIVE (juara): 3 trade · -0.71R · WR 67%
-- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 2 trade · -1.40R · WR 50%
-- Dengan Senin: 3 trade · -0.71R · WR 67%
-- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 4 trade · -2.00R · WR 50%
+- LIVE (juara): 7 trade · +6.72R · WR 71%
+- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 3 trade · +3.56R · WR 67%
+- Dengan Senin: 7 trade · +6.72R · WR 71%
+- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 7 trade · +6.72R · WR 71%
+- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 7 trade · +6.72R · WR 71%
 ```
