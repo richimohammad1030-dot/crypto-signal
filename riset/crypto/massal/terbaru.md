@@ -1,4 +1,4 @@
-# Saringan massal CRYPTO · 2026-11-28
+# Saringan massal CRYPTO · 2026-11-29
 Durasi 0.2 mnt. Keluarga baru/kedaluwarsa saja (lihat sudah.json).
 IS ('2020-01-01', '2024-01-01') · OOS ('2024-01-01', None). Varian diuji malam ini: 0. PENANTANG: 0 (unik) (lolos syarat inti.penantang; belum usulan — wajib WF + P_rasio + bayangan).
 
