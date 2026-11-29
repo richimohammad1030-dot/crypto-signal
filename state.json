@@ -594,12 +594,14 @@
    }
   },
   "JST": {
-   "pend": [
+   "pend": null,
+   "pos": [
     1,
     0.14975,
-    0.14559471087795023
+    0.14559471087795023,
+    1795968000,
+    0.004155289122049766
    ],
-   "pos": null,
    "conv": "MEDIUM",
    "feat": {
     "slpct": 2.775,
@@ -819,35 +821,18 @@
    }
   }
  },
- "last_ts": 1795964400,
+ "last_ts": 1795971600,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
  "gold_channel_id": -1004324140827,
  "gold_channel_title": "Market Call XAU",
- "recap_week": "2026-11-16T00:00:00+07:00",
+ "recap_week": "2026-11-23T00:00:00+07:00",
  "day_log": {
-  "date": "2026-11-29",
-  "new": [
-   "NEARUSDT",
-   "RENDERUSDT",
-   "AEROUSDT"
-  ],
+  "date": "2026-11-30",
+  "new": [],
   "upd": {},
-  "cancel": [
-   [
-    "LINKUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "JUPUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "ATOMUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ]
-  ]
+  "cancel": []
  },
  "hist": [
   [
