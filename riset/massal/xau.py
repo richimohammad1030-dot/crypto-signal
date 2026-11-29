@@ -120,4 +120,7 @@ KELUARGA = [X001_komponen, X002_monitor_pf, X003_monitor_ekuitas, X004_bobot_str
 
 
 def juara(M):
-    return "JUARA (live)", ke_inti(M.trades())
+    """Sejak 30 Nov 2026: juara = LIVE v2 (#93v2 + OCO adaptif, riset/xau/eksperimen/mesin_v2.py)."""
+    import mesin_v2 as V2
+    if "v2" not in M._c: M._c["v2"] = ke_inti(V2.trades(M.D, M.A, M.F))
+    return "JUARA (live v2)", M._c["v2"]

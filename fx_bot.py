@@ -46,7 +46,7 @@ CACHE_FILE = os.path.join(HERE, "fx_cache.json")      # candle Dukascopy setelah
 DUKA = "https://datafeed.dukascopy.com/datafeed"
 
 
-def _duka_get(url, coba=5):
+def _duka_get(url, coba=4):
     import urllib.error
     for k in range(coba):
         try:
@@ -108,23 +108,34 @@ def fetch(pair, days=HIST_DAYS, cache=None):
     cache = cache if cache is not None else {}
     for r in cache.get(pair, []): base[r[0]] = r
     akhir = max(base) if base else dari
-    hari_ini = int(now // 86400); d = akhir // 86400
-    while d <= hari_ini:
-        if d < hari_ini:
-            rows = _duka_hari(pair, d)
-            if rows:
-                for r in rows: base[r[0]] = r
-                d += 1; continue
-        # hari berjalan, atau file M1 hari itu belum terbit: per jam
+    hari_ini = int(now // 86400)
+    from concurrent.futures import ThreadPoolExecutor
+    batas = time.time() + float(os.environ.get("FX_UNDUH_MAKS_S", "420"))     # pengaman timeout workflow
+    # 1) hari yang sudah lewat: file M1 harian (paralel)
+    hari = list(range(akhir // 86400, hari_ini))
+    with ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda d: (d, _duka_hari(pair, d) if time.time() < batas else None), hari))
+    perlu_jam = []
+    for d, r in res:                                   # berurutan; berhenti di kegagalan pertama (tanpa lubang data)
+        if r is None: perlu_jam = None; break
+        if not r: perlu_jam.append(d)                  # M1 belum terbit / libur -> coba per jam
+        for x in r: base[x[0]] = x
+    if perlu_jam is None:
+        perlu_jam = []
+    else:
+        perlu_jam.append(hari_ini)
+    # 2) per jam (hari berjalan & hari yang M1-nya belum ada), paralel, tanpa jam pasar tutup
+    akhir = max(base) if base else dari
+    jam = []
+    for d in perlu_jam:
         for h in range(24):
-            k = d * 86400 + h * 3600
+            k = d * 86400 + h * 3600; g = time.gmtime(k)
             if k <= akhir or k + 3600 > now: continue
-            g = time.gmtime(k)
-            if g.tm_wday == 5 or (g.tm_wday == 6 and h < 21) or (g.tm_wday == 4 and h >= 22): continue   # pasar FX tutup
-            rows = _duka_jam(pair, k)
-            if rows is None: break             # gagal jaringan: berhenti di sini, dicoba lagi run berikutnya
-            for r in rows: base[r[0]] = r
-        d += 1
+            if g.tm_wday == 5 or (g.tm_wday == 6 and h < 21) or (g.tm_wday == 4 and h >= 22): continue
+            jam.append(k)
+    with ThreadPoolExecutor(8) as ex: rj = list(ex.map(lambda k: _duka_jam(pair, k) if time.time() < batas else None, jam))
+    for r in rj:
+        if r is None: break                            # gagal: lanjut di run berikutnya (tanpa lubang)
+        for x in r: base[x[0]] = x
     out = [base[k] for k in sorted(base) if k + 3600 <= now and k >= dari]
     cache[pair] = [r for r in out if r[0] > _repo_akhir(pair)][-24 * 40:]
     return out

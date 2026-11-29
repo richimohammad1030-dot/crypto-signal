@@ -28,6 +28,8 @@ jobs:
         run: pip install -q numpy pandas scipy
       - name: Jalankan rutinitas (XAU, crypto, intraday, FX)
         run: python riset/harian.py . /tmp/data xau crypto intraday fx
+      - name: Cek kelayakan automation trade
+        run: python riset/kelayakan.py .
       - name: Kirim peringatan bila ada
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -36,10 +38,13 @@ jobs:
           if [ -f riset/harian/PERINGATAN.txt ]; then
             python -c "import signal_bot as s; s.tg_send(open('riset/harian/PERINGATAN.txt').read()[:3900])"
           fi
+          if [ -f riset/harian/LAYAK.txt ]; then
+            python -c "import signal_bot as s; s.tg_send(open('riset/harian/LAYAK.txt').read()[:3900])"
+          fi
       - name: Simpan hasil
         run: |
           git config user.name "signal-bot"
           git config user.email "signal-bot@users.noreply.github.com"
-          git add -A riset/harian riset/data/xau_dukascopy_h1.json.gz
+          git add -A riset/harian riset/kelayakan.json riset/data/xau_dukascopy_h1.json.gz
           git diff --cached --quiet || git commit -m "rutinitas harian riset $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
