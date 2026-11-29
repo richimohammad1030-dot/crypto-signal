@@ -1,0 +1,94 @@
+{
+ "diperbarui": "2026-11-30 06:48 WIB",
+ "bot": {
+  "xau": {
+   "nama": "XAU (emas)",
+   "layak": false,
+   "syarat": {
+    "milestone T1-T9": false,
+    "uji maju >= 6 mgg & >= 30 trade": false,
+    "uji maju sehat (R >= 0, PF >= 1)": false,
+    "replay IDENTIK": false
+   },
+   "gagal_T": [
+    "T1",
+    "T2",
+    "T5",
+    "T6",
+    "T7",
+    "T9"
+   ],
+   "T10": false,
+   "minggu": 0.0,
+   "trade": 0,
+   "R": 0,
+   "pf": null,
+   "tujuan": "MT5 EA (Exness)",
+   "mulai": "30 Nov 2026"
+  },
+  "fx": {
+   "nama": "FX major",
+   "layak": false,
+   "syarat": {
+    "milestone T1-T9": false,
+    "uji maju >= 6 mgg & >= 30 trade": false,
+    "uji maju sehat (R >= 0, PF >= 1)": false,
+    "replay IDENTIK": false
+   },
+   "gagal_T": [
+    "T1",
+    "T2",
+    "T6",
+    "T7",
+    "T9"
+   ],
+   "T10": false,
+   "minggu": 0.0,
+   "trade": 0,
+   "R": 0,
+   "pf": null,
+   "tujuan": "MT5 EA (Exness)",
+   "mulai": "30 Nov 2026"
+  },
+  "crypto": {
+   "nama": "Crypto swing",
+   "layak": false,
+   "syarat": {
+    "milestone T1-T9": false,
+    "uji maju >= 6 mgg & >= 30 trade": false,
+    "uji maju sehat (R >= 0, PF >= 1)": true,
+    "replay IDENTIK": false
+   },
+   "gagal_T": [
+    "T2",
+    "T7",
+    "T9"
+   ],
+   "T10": false,
+   "minggu": 5.3,
+   "trade": 41,
+   "R": 14.01,
+   "pf": 2.44,
+   "tujuan": "eksekutor Binance",
+   "mulai": "24 Oct 2026"
+  },
+  "intraday": {
+   "nama": "Crypto intraday",
+   "layak": false,
+   "syarat": {
+    "milestone T1-T9": true,
+    "uji maju >= 6 mgg & >= 30 trade": false,
+    "uji maju sehat (R >= 0, PF >= 1)": true,
+    "replay IDENTIK": true
+   },
+   "gagal_T": [],
+   "T10": false,
+   "minggu": 4.4,
+   "trade": 20,
+   "R": 7.16,
+   "pf": 3.21,
+   "tujuan": "eksekutor Binance",
+   "mulai": "30 Oct 2026"
+  }
+ }
+}
