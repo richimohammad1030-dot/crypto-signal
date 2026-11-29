@@ -44,6 +44,7 @@ def fetch_setra(pair, days=HIST_DAYS):
 # ---- Sumber data sejak 29 Nov 2026: DUKASCOPY BID (sama dengan data backtest forex_major/data) ----
 CACHE_FILE = os.path.join(HERE, "fx_cache.json")      # candle Dukascopy setelah akhir file repo (dibuat bot, di-commit workflow)
 DUKA = "https://datafeed.dukascopy.com/datafeed"
+_BATAS = None          # batas waktu unduh Dukascopy untuk SELURUH run (semua pair)
 
 
 def _duka_get(url, coba=4):
@@ -110,7 +111,9 @@ def fetch(pair, days=HIST_DAYS, cache=None):
     akhir = max(base) if base else dari
     hari_ini = int(now // 86400)
     from concurrent.futures import ThreadPoolExecutor
-    batas = time.time() + float(os.environ.get("FX_UNDUH_MAKS_S", "420"))     # pengaman timeout workflow
+    global _BATAS
+    if _BATAS is None: _BATAS = time.time() + float(os.environ.get("FX_UNDUH_MAKS_S", "720"))   # total 1 run (pengaman timeout)
+    batas = _BATAS
     # 1) hari yang sudah lewat: file M1 harian (paralel)
     hari = list(range(akhir // 86400, hari_ini))
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda d: (d, _duka_hari(pair, d) if time.time() < batas else None), hari))
