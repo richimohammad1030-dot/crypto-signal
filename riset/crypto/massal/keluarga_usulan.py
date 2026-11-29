@@ -100,3 +100,19 @@ def CM008_tp_awal_jeda(M):
         yield f"CM008 TP{fr:g}@{tr:g}R", dasar
         for k in (5, 6, 7):
             yield f"CM008 TP{fr:g}@{tr:g}R + jeda {k} kalah", inti.jeda_beruntun(dasar, k)
+
+
+def CM009_ACAK_keluar(M, n=40):
+    """29 Nov 2026: pencarian ACAK tiap malam (benih = tanggal) atas struktur keluar (TP sebagian, impas, kunci untung,
+    stagnan) — celah T7 runtun <= 10 TANPA memangkas untung tahunan seperti kandidat #91 (ditolak pemilik 27 Nov).
+    Replay mesin asli ±10 dtk/varian -> 40 varian/malam."""
+    import random
+    rng = random.Random(getattr(M, "benih", 1))
+    for _ in range(n):
+        ubah = dict(TP1_R=rng.choice((0.4, 0.5, 0.75, 1.0, 1.25)), TP1_FRAC=rng.choice((0.2, 0.25, 0.33, 0.5)),
+                    STAG_DAYS=rng.choice((1.5, 2.0, 3.0, 4.0)), STAG_R=rng.choice((-0.1, -0.2, -0.35)))
+        impas = rng.choice((None, 0.0, 0.1, 0.2))
+        kecil = rng.choice((None, (1.0, 0.1), (1.5, 0.25), (2.0, 0.5), (3.0, 1.0)))
+        nm = (f"CM009 ACAK TP{ubah['TP1_FRAC']:g}@{ubah['TP1_R']:g}R stag{ubah['STAG_DAYS']:g}h<{ubah['STAG_R']:g}"
+              f" impas{'-' if impas is None else f'+{impas:g}'} kunci{'-' if kecil is None else f'{kecil[1]:g}@{kecil[0]:g}'}")
+        yield nm, _jalan(ubah, impas=impas, kecil=kecil)

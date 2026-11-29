@@ -111,6 +111,31 @@ def X010_rezim_gabung(M):
         yield f"X010 SUS{wsus} MR/KOMBO er20>q{q} w{wmr}{' K6 er20>q0.8 w0.5' if k6 else ''}{' + monitorPF strat' if mon else ''}", tr
 
 
+
+# ---------------- 29 Nov 2026: PENCARIAN ACAK di atas LIVE v2 (jalan tiap malam, benih = tanggal) ----------------
+def X011_ACAK_v2(M, n=300):
+    """Mutasi acak parameter v2 (mesin_v2): ambang rezim MR/K6, bobot, monitor PF, ambang & jendela OCO, SL KOMBO, bobot SUS.
+    Celah yang diincar: T1 tahun minus, T7 runtun, T9, P_rasio. Semua ambang tetap walk-forward."""
+    import random, mesin_v2 as V2, xau as B
+    rng = random.Random(getattr(M, "benih", 1)); asli = {k: getattr(V2, k) for k in
+        ("KOMBO_SL", "MR_Q", "K6_Q", "W_REZ", "MON_HARI", "MON_AMB", "MON_W", "MON_N", "OCO_HARI", "OCO_AMB", "OCO_N")}
+    basis = {}; oco = [dict(x, strat="OCO") for x in m.potong(m.replay(M.D, A=M.A))]
+    try:
+        for _ in range(n):
+            p = dict(KOMBO_SL=rng.choice((1.5, 1.75, 2.0, 2.25, 2.5)), MR_Q=rng.choice((0.5, 0.6, 0.7, 0.8)),
+                     K6_Q=rng.choice((0.6, 0.7, 0.8, 0.9)), W_REZ=rng.choice((0.0, 0.25, 0.5, 0.75)),
+                     MON_HARI=rng.choice((180, 270, 365, 540)), MON_AMB=rng.choice((0.9, 1.0, 1.1)), MON_W=rng.choice((0.0, 0.25, 0.5)),
+                     MON_N=rng.choice((15, 20, 30)), OCO_HARI=rng.choice((180, 270, 365, 540)), OCO_AMB=rng.choice((1.1, 1.2, 1.3, 1.5, 9e9)),
+                     OCO_N=rng.choice((8, 12, 20)))
+            for k, v in p.items(): setattr(V2, k, v)
+            if p["KOMBO_SL"] not in basis: basis[p["KOMBO_SL"]] = V2.dasar(M.D, M.A, M.F)
+            base = [dict(x) for x in basis[p["KOMBO_SL"]]]
+            tr = V2.trades(M.D, M.A, M.F, base=base, oco=oco)
+            nm = "X011 ACAK " + " ".join(f"{k.lower()}{v:g}" for k, v in p.items())
+            yield nm, B.ke_inti(tr)
+    finally:
+        for k, v in asli.items(): setattr(V2, k, v)
+
 if __name__ == "__main__":
     import xau as B, inti
     M = B.Mesin(*B.muat(sys.argv[1])); (a, b), (c, d) = B.PERIODE

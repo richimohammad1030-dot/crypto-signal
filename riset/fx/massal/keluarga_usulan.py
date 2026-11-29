@@ -200,6 +200,30 @@ def F015_nilai_relatif(M):
             yield f"F015 juara + RV {nm} n{n} z>{q} {arah} x0.5", sorted(base + [dict(x, r=x["r"] * 0.5, w=0.5) for x in rv], key=lambda x: x["t1"])
 
 
+def F012_ACAK(M, n=250):
+    """29 Nov 2026: pencarian acak tiap malam (benih = tanggal) atas kombinasi rezim (rng5/er20/vol) per bot, bobot SNR,
+    monitor PF per pair/strategi dan jeda beruntun. Celah: 2023 minus (T1), DD (T6), runtun (T7)."""
+    import random, inti
+    rng = random.Random(getattr(M, "benih", 1)); FE = _fitur(M); raw, ZP, T2 = _raw(M)
+    for _ in range(n):
+        wh = rng.choice((0.25, 0.5, 0.75, 1.0)); wb = rng.choice((1.0, 1.25, 1.5))
+        tr = _snr(raw, ZP, T2, M.data, ("SUPDEM",) if rng.random() < 0.7 else ("SUPDEM", "SWING"), wh, wb) if wh < 1 or wb > 1 else M.tiga()
+        aturan = []
+        for _k in range(rng.choice((1, 2))):
+            aturan.append((rng.choice((("SUS",), ("N3",), ("B3",), ("SUS", "N3"))), rng.choice(("rng5", "er20", "er5", "vol", "mom20")),
+                           rng.choice(("atas", "bawah")), rng.choice((0.7, 0.8, 0.85, 0.9)), rng.choice((0.0, 0.5))))
+        nm = f"F012 ACAK snr{wh:g}/{wb:g}"
+        for strats, f, arah, q, w in aturan:
+            qq = q if arah == "atas" else round(1 - q, 2)
+            tr = _wf(tr, FE, strats, f, qq, w, arah); nm += f" {'+'.join(strats)} {f} {arah} q{qq:g} w{w:g}"
+        if rng.random() < 0.5:
+            hari, amb, kun = rng.choice((180, 365, 730)), rng.choice((0.9, 1.0, 1.1)), rng.choice(("pair", "strat"))
+            tr = inti.monitor_pf(tr, hari, amb, rng.choice((0.0, 0.5)), 20, kun); nm += f" monPF {kun} {hari}h<{amb}"
+        if rng.random() < 0.3:
+            k = rng.choice((5, 6, 7, 8)); tr = inti.jeda_beruntun(tr, k); nm += f" jeda{k}"
+        yield nm, tr
+
+
 if __name__ == "__main__":
     import fx as BANK
     M = BANK.Mesin(*BANK.muat(None)); t0 = time.time()

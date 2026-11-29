@@ -43,9 +43,11 @@ nj, tj = B.juara(M); juara = (nj, *nilai3(tj))
 hasil, habis = [], False
 for kel in B.KELUARGA:
     kid = kel.__name__
-    if not semua and kid in sudah and (hari_ini - dt.date.fromisoformat(sudah[kid])).days < 7:
+    acak = "ACAK" in kid          # keluarga pencarian acak (29 Nov 2026): selalu jalan, benih = tanggal -> varian baru tiap malam
+    if not semua and not acak and kid in sudah and (hari_ini - dt.date.fromisoformat(sudah[kid])).days < 7:
         continue
     n0 = len(hasil)
+    if acak: M.benih = int(hari_ini.strftime("%Y%m%d"))
     for nama, tr in kel(M):
         hasil.append((nama, *nilai3(tr)))
         if time.time() - t_mulai > menit * 60: habis = True; break
