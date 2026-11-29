@@ -91,7 +91,8 @@ def fetch_funding_avg(coin, t_end):
         d = http_json("https://api.hyperliquid.xyz/info", json.dumps({"type": "fundingHistory", "coin": name, "startTime": (t_end - 72 * 3600) * 1000}).encode())
     except Exception:
         return None
-    rates = [float(x["fundingRate"]) for x in d if x["time"] // 1000 <= t_end]
+    # jendela (t-72j, t] = 72 nilai, sama dengan semua riset/replay (backtest_crypto, backtest_intraday.funding_avg72; I-45, 29 Nov 2026)
+    rates = [float(x["fundingRate"]) for x in d if t_end - 72 * 3600 < x["time"] // 1000 <= t_end]
     return sum(rates) / len(rates) if len(rates) >= 24 else None
 
 def ema(src, n):
