@@ -255,6 +255,10 @@ def run():
     if stale and w < 5 and 0 <= (time.time() % 86400) // 3600 < 16:
         if state.get("stale") != last:
             tg_send(f"⚠️ Data FX Dukascopy macet: candle terakhir close {wib(last + 3600, '%a %d %b %H:%M')}."); state["stale"] = last
+    if time.time() - (last + 3600) > 3 * 3600 and (time.gmtime().tm_wday < 5 or (time.gmtime().tm_wday == 6 and time.gmtime().tm_hour >= 23)):
+        # data belum mengejar (unduhan Dukascopy belum lengkap): JANGAN kirim sinyal dari data basi; cache tetap tersimpan
+        print(f"Data tertinggal {(time.time() - last - 3600) / 3600:.1f} jam -> tidak ada sinyal run ini")
+        json.dump(dict(state, sent=sent_l[-3000:]), open(STATE_FILE, "w"), indent=1); return
     r = F.day(data, d)
     selesai = last >= d * 86400 + 15 * 3600              # candle 22:00-23:00 WIB sudah close
     Pm = {P.name: P for P in data}
