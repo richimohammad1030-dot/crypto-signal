@@ -20,6 +20,14 @@ for src in sys.argv[2:]:
                or abs(float(b.get("w", 1)) - r["w"]) > 1e-9) + abs(len(bot) - len(ref))
     per = " ".join(f"{k} {sum(1 for r in ref if r['strat'] == k)}" for k in ("KOMBO", "MR", "K6", "SUS", "OCO"))
     print(f"{os.path.basename(src)}: bot {len(bot)} trade vs riset {len(ref)} ({per}) -> {'IDENTIK' if beda == 0 else f'BEDA {beda}'}")
+    if beda:     # diagnosis (29 Nov 2026): trade pertama yang beda + kualitas data
+        import time as _t
+        g = lambda t: _t.strftime('%Y-%m-%d %H:%M', _t.gmtime(int(float(t))))
+        bk = {(int(float(b["t0"])), b["strat"]) for b in bot}; rk = {(int(r["t0"]), r["strat"]) for r in ref}
+        print("  hanya bot  :", [(g(k[0]), k[1]) for k in sorted(bk - rk)[:5]])
+        print("  hanya riset:", [(g(k[0]), k[1]) for k in sorted(rk - bk)[:5]])
+        T = D[0]; dup = len(T) - len(set(T)); tidak_urut = int((np.diff(T) <= 0).sum())
+        print(f"  data: {len(T)} candle {g(T[0])} s.d. {g(T[-1])} · duplikat {dup} · tidak urut {tidak_urut} · candle datar {int(((D[1] == D[2]) & (D[2] == D[3]) & (D[3] == D[4])).sum())}")
     ok &= beda == 0
 print("KESIMPULAN:", "mesin bot = riset baseline" if ok else "BEDA - jangan pasang")
 sys.exit(0 if ok else 1)
