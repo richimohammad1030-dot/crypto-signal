@@ -136,6 +136,109 @@ def X011_ACAK_v2(M, n=300):
     finally:
         for k, v in asli.items(): setattr(V2, k, v)
 
+
+# ---------------- 30 Nov 2026: MITIGASI SL (ATURAN G) + SUMBER EDGE BARU, keduanya di atas LIVE v2 ----------------
+def _v2raw(M):
+    import mesin_v2 as V2
+    if "v2raw" not in M._c: M._c["v2raw"] = V2.trades(M.D, M.A, M.F)
+    return M._c["v2raw"]
+
+
+def _ema(x, n):
+    a = 2 / (n + 1); o = np.empty(len(x)); o[0] = x[0]
+    for i in range(1, len(x)): o[i] = a * x[i] + (1 - a) * o[i - 1]
+    return o
+
+
+def X012_mitigasi_mr_lawan_tren(M):
+    """Mitigasi SL #90 (CELAH berulang live: MR BUY lawan tren H1 = close < EMA200 H1, SL 3 dari 4 sejak 29 Okt; MR rugi 4 minggu
+    berturut sejak 2 Nov). ATR rel = ATR H1 candle keputusan / rata ATR 480 candle sebelumnya (tanpa masa depan).
+    Varian: band ATR rel x sisi (BUY saja / dua arah cermin) x aksi (lewati / 0,5x). Hari OCO v2 tidak disentuh."""
+    import xau as B
+    T, O, H, L, C = M.D; A = M.A; E = _ema(C, 200); RAW = _v2raw(M)
+    cA = np.cumsum(np.insert(A, 0, 0.0))
+    def arel(i): return A[i] / ((cA[i] - cA[i - 480]) / 480) if i >= 480 else np.nan
+    for (lo, hi), sisi, w in itertools.product(((1.0, 1.3), (1.0, 9.0), (1.1, 9.0), (0.9, 1.3), (1.2, 9.0)), ("BUY", "2ARAH"), (0.0, 0.5)):
+        out = []
+        for x in RAW:
+            if x["strat"] == "MR" and x.get("ip") is not None:
+                i = x["ip"]; lawan = (C[i] < E[i]) if x["d"] == 1 else (C[i] > E[i])
+                kena = lawan and (sisi == "2ARAH" or x["d"] == 1) and lo <= arel(i) < hi
+                if kena:
+                    if w == 0: continue
+                    x = dict(x, w=x["w"] * w)
+            out.append(x)
+        yield f"X012 MR lawan-tren H1 ATRrel {lo}-{hi} {sisi} w{w}", B.ke_inti(out)
+
+
+def X013_sesi_fix(M):
+    """SUMBER EDGE BARU (bukan tambalan juara): pola jam sesi emas di sekitar LBMA PM fix/auction (15:00 London = 21:00/22:00 WIB).
+    [lit] Caminschi & Heaney (2014) 'Fixing a leaky fixing: short-term market reactions to the London PM gold price fixing',
+    Journal of Futures Markets 34(11). Hanya mengisi hari TANPA trade v2 (maks 1 posisi/hari tetap), masuk market di open jam
+    h WIB, arah tetap BUY/SELL atau searah EMA200 H1, SL k ATR, tutup 23:00 WIB (aturan tetap)."""
+    import xau as B, strat_mesin as sm
+    T, O, H, L, C = M.D; A = M.A; N = len(T); E = _ema(C, 200); RAW = _v2raw(M)
+    HR = ((T // 3600) % 24).astype(int); hari_ada = {int(x["t0"] // 86400) for x in RAW}
+    for hw, arah, k in itertools.product((14, 15, 19, 20, 21, 22), ("BUY", "SELL", "TREN"), (1.0, 1.5)):
+        hu = hw - 7; extra = []
+        for q in np.flatnonzero(HR == hu):
+            if q < 250 or int(T[q] // 86400) in hari_ada or T[q] - T[q - 1] != 3600: continue
+            d = 1 if arah == "BUY" else -1 if arah == "SELL" else (1 if C[q - 1] > E[q - 1] else -1)
+            dist = k * A[q - 1]
+            if dist <= 0.5: continue
+            e = O[q]; ex, t1, why = sm._kelola(M.D, q, d, e, e - d * dist, None)
+            extra.append(dict(d=d, e=e, ex=ex, r0=dist, t0=T[q], t1=t1, why=why, w=1.0, i0=q, ip=q - 1,
+                              R=(ex - e) * d / dist, strat="FIX"))
+        yield f"X013 FIX isi-kosong {hw}WIB {arah} sl{k}", B.ke_inti(sorted(RAW + extra, key=lambda x: x["t0"]))
+
+
+def X014_snr_lokasi(M):
+    """SKILL SNR tahap 2 definisi baru (setelah putaran 3/3 30 Nov, skill_snr_t2c.py): zona SWING sebagai SYARAT LOKASI trade
+    mean reversion v2 (MR/KOMBO). Di lokasi = zona aktif (tanpa masa depan) yang menahan di belakang entry dalam j ATR H1.
+    Putaran 3: 'lewati di luar lokasi SWD j1.0' memberi 2/16 tahun minus, DD 22R, beruntun 10 tetapi R/thn turun, 3,5/mg,
+    P 0,57; '1,5x di lokasi' P 0,72 (tetap) / 0,28 (WF). Keluarga ini: GABUNGAN bobot di lokasi (1; 1,25; 1,5) x di luar
+    (0; 0,5; 1; ke K6) x jenis (SWD, SW) x j (0,75; 1; 1,5) x komponen (MR+KOMBO, MR) = 132 varian (T1/T6/T7 + frekuensi T8)."""
+    import xau as B, skill_snr as sk, multi_mesin as mm, mesin_v2 as V2
+    D, A = M.D, M.A; T = D[0]; RAW = _v2raw(M)
+    if "snrz" not in M._c:
+        Z, _ = sk.bangun(D)
+        arr = lambda zs: {k: np.array([z[k] for z in zs]) for k in ("tav", "exp", "lo", "hi")}
+        M._c["snrz"] = dict(SW=arr([z for z in Z if z["jenis"].startswith("SWING")]),
+                            SWD=arr([z for z in Z if z["jenis"].startswith("SWING") and z["tf"] == "D1"]))
+    ZZ = M._c["snrz"]
+    def ada(S, t, e, d, jr):
+        ak = (S["tav"] <= t) & (S["exp"] > t)
+        k = ak & ((S["lo"] <= e) & (S["hi"] >= e - jr) if d == 1 else (S["hi"] >= e) & (S["lo"] <= e + jr))
+        return bool(k.any())
+    K6ALL = {int(x["t0"] // 86400): x for x in mm.trades_k6(D, A, M.F)}
+    ER = V2.er20_harian(D); TAB = V2.ambang_tabel(D, A, M.F)
+    def k6(x):
+        k = K6ALL.get(int(x["t0"] // 86400))
+        if k is None: return None
+        thr = TAB.get(m.wib(k["t0"]).year, (None, None))[1]; er = ER.get(int(T[x["ip"]] + 3600) // 86400)
+        return dict(k, strat="K6", w=V2.W_REZ if (thr is not None and er is not None and er > thr) else 1.0)
+    LOK = {}
+    for idx, x in enumerate(RAW):
+        if x["strat"] in ("MR", "KOMBO"):
+            a = A[x["i0"] - 1]
+            for jn in ("SW", "SWD"):
+                for j in (0.75, 1.0, 1.5): LOK[(idx, jn, j)] = ada(ZZ[jn], x["t0"], x["e"], x["d"], j * a)
+    for jn, j, komp, wi, wo in itertools.product(("SWD", "SW"), (0.75, 1.0, 1.5), (("MR", "KOMBO"), ("MR",)),
+                                                 (1.0, 1.25, 1.5), (0.0, 0.5, 1.0, "K6")):
+        if wi == 1.0 and wo == 1.0: continue
+        out = []
+        for idx, x in enumerate(RAW):
+            if x["strat"] in komp:
+                if LOK[(idx, jn, j)]: x = dict(x, w=x["w"] * wi)
+                elif wo == "K6":
+                    k = k6(x)
+                    if k is not None: out.append(k)
+                    continue
+                elif wo == 0.0: continue
+                else: x = dict(x, w=x["w"] * wo)
+            out.append(x)
+        yield f"X014 SNR-lokasi {jn} j{j} {'+'.join(komp)} di{wi} luar{wo}", B.ke_inti(out)
+
 if __name__ == "__main__":
     import xau as B, inti
     M = B.Mesin(*B.muat(sys.argv[1])); (a, b), (c, d) = B.PERIODE

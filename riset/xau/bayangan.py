@@ -13,6 +13,7 @@ mulai = kesehatan.LIVE_START["xau"]
 sig30 = mm.sinyal_mr(D, mr_buy=38.49, mr_sell=74.72)   # kuantil 30%/70% 2015-2021 (multi_setel.py)
 import mesin_v2 as V2
 _tab = {int(k): v for k, v in json.load(open(os.path.join(REPO, "gold_v2.json")))["tabel"].items()}
+_E200 = np.array(__import__("gold_bot").ema(list(D[4]), 200))   # #90 (30 Nov 2026): EMA200 H1
 MENU = {
     "LIVE v2 (sejak 30 Nov 2026)": V2.trades(D, A, F, tabel=_tab),
     "Mesin dasar (KOMBO SL 2,0, tanpa lapisan v2)": mm.baseline(D, A, F),
@@ -30,6 +31,9 @@ MENU = {
     "KANDIDAT X010 + OCO adaptif (27 Nov)": __import__("kandidat_x010").trades_oco(D, A, F),
     "KANDIDAT #93v2 tanpa OCO (P 0,93)": __import__("kandidat_x010").trades_v2(D, A, F, oco=False),
     "KANDIDAT #93v2 + OCO adaptif": __import__("kandidat_x010").trades_v2(D, A, F, oco=True),
+    "PERLU-DATA #90 v2 tanpa MR BUY lawan tren ATRrel 1-1,3 (30 Nov)": (lambda tr: [x for x in tr if not (
+        x["strat"] == "MR" and x["d"] == 1 and x.get("ip") is not None and D[4][x["ip"]] < _E200[x["ip"]]
+        and x["ip"] >= 480 and 1.0 <= A[x["ip"]] / A[x["ip"] - 480:x["ip"]].mean() < 1.3)])(V2.trades(D, A, F, tabel=_tab)),
     "PENANTANG": mm.baseline(D, A, F, sig=sig30, mr=mm.trades_mr(D, A, sig30, sl=2.5, tp=2), k6=mm.trades_k6(D, A, F, sl=1.25, tp=None)),
 }
 print(f"Sejak {m.wib(mulai):%d %b %Y} (biaya 0,40 USD/trade):")

@@ -673,3 +673,24 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Lanjutan (arahan pemilik: adaptif per strategi, OCO = strategi ke-5): grid 240 lapisan adaptif (matikan strategi PF bergulir < ambang, aktifkan OCO bila PF ≥ ambang) → DD 52→32-41R, minus 6→4-5, tetapi frek 2,4/mg bila strategi dimatikan; WF P 0,35. Gabungan X010 + OCO adaptif 365h ≥ 1,2 (ide #93): +13,4 R/thn, DD 28R, P 0,83, sejak 2 Nov +9,8R → USULAN ke pemilik. Aturan bersama H ditambahkan (audit kinerja mingguan wajib beraksi).
 - Optimasi P (#94): pengecilan KOMBO saat tren = penyebab untung 2015-21 turun; rezim hanya pada MR + SL KOMBO 2,0 → P 0,93 tanpa OCO, 0,87 dengan OCO; WF P 0,73-0,75. Dua versi masuk bayangan.
 - **DIPASANG v2 (opsi 1 pemilik, 27 Nov 2026 11:33 WIB; berlaku sinyal Senin 30 Nov):** gold_bot.GoldV2 = mesin dasar (KOMBO SL 2,0) + bobot rezim MR/K6 + monitor PF strategi + OCO adaptif PF 365h ≥ 1,2. Acuan riset/xau/eksperimen/mesin_v2.py; replay IDENTIK Setra 484/484, Dukascopy 2015-26 2.858/2.858 (data 2004-26: 5.513/5.515, selisih lama libur tahun baru 2012/13 juga ada di bot lama). gold_v2.json = tabel ambang ER20 per tahun + bibit bayangan 450 hari. Migrasi state diuji kering (posisi SUS berjalan dilanjutkan, OCO bayangan hari ini tersimulasi). Target pemilik: v2 memenuhi T1-T10 per 31 Des.
+
+## 30 Nov 2026 — Sesi riset Senin (REVIEW BULANAN; sesi XAU berikutnya Kamis 3 Des = Desember)
+- **DATA (temuan utama):** harian 29 Nov menulis replay GAGAL (Setra BEDA 186). Dijalankan ulang: unduhan Setra sesi ini 8.170 candle
+  (28 Nov 11.453) → BEDA 330. API Setra (unduhan riset DAN endpoint live tanpa start) tidak memuat sebagian besar candle Senin & Selasa
+  di seluruh riwayat (23 Nov: 12,13,20-23 UTC; 24 Nov: 0-6, 21-23 UTC). Dukascopy 2015-26 IDENTIK 2.878/2.878 (harian 29 Nov), Setra
+  lengkap 28 Nov IDENTIK 482/482 → mesin bot = riset; BEDA = lubang data. Dukascopy Nov tidak terjangkau dari sesi (connection reset)
+  → eksperimen memakai bibit Dukascopy s.d. 31 Okt. Ide #97 (usulan teknis, blocker B-XAU-DATA).
+- sebab_sl.py: acuan replay per versi (mesin lama KOMBO SL 1,5 sebelum 29 Nov 23:00 UTC, mesin_v2 sesudahnya). Dengan data bolong
+  4/4 SL tercatat DATA; dengan data lengkap 28 Nov: 3 DATA (lubang Senin) + 1 CELAH (24 Nov MR BUY lawan tren, ATR rel 1,33 = pola #90).
+- KINERJA (aturan H): live sejak 2 Nov 17 trade +0,98R kotor; minggu 23-27 Nov -3,92R (dalam ±2 sd). MR -4,91R/10 trade, rugi 4 minggu
+  berturut → aksi: v2 (OCO adaptif aktif, MR 0,5× saat ER20 tinggi) mulai hari ini; #90 diuji (perlu-data) dan masuk bayangan.
+  Bayangan data lengkap 28 Nov: v2 +16,6R (20) vs mesin dasar +4,4R vs live +1,0R. Bayangan sesi ini (data bolong) TIDAK dipakai.
+- SKILL SNR tahap 2 putaran 3/3 (skill_snr_t2c.py, 108 varian di atas v2): BELUM LULUS. WF lewati di luar zona SWD j1,0 → 2/16 minus,
+  DD 22R, runtun 10, P 0,57, 3,5/mg; 1,5× di lokasi P 0,72 tetap / 0,28 WF. KOMBO di zona swing jauh lebih baik, MR tidak.
+  SNR tidak ditutup (T10) → X014 di bank massal.
+- Keluarga baru (keluarga_usulan.py): X012 (#90 mitigasi MR, 20 varian; tetap P 0,83, WF 0,66 → perlu-data), X013 (#95 sesi London/fix
+  sumber edge baru, 36 varian; WF P 0,34, FIX 2022-26 -0,31R/trade → gagal), X014 (#96 SNR-lokasi 132 varian, lokal 0 penantang; malam ini).
+- Review bulanan v2 (review_1130.py, s.d. Okt 2026): 2005-26 4,6/mg, WR 46%, PF 1,21, +17,3 R/thn (+8,6%/thn @0,5%), DD 13,3%, runtun 15,
+  minus 2005/06/13/14/18/21. 2025+: OCO = 84% trade (PF 1,19); MR PF 0,76, SUS 0,62; kuartal terburuk 2025 K3 -0,07 R/trade.
+  Portofolio 3 bot tidak dijalankan (butuh unduhan crypto/Dukascopy; terakhir 20 Nov).
+- Total ide XAU diuji: 70.

@@ -3,14 +3,14 @@
  "risiko": 0.5,
  "t2": false,
  "t9": null,
- "keyakinan": 40,
- "fokus": "LIVE v2 sejak 30 Nov (#93v2 + OCO adaptif). Target pemilik: v2 lolos T1-T10 per 31 Des. Celah: tahun minus (6), runtun 15, T5 via risiko ±0,7% (B2), Setra P, SNR.",
+ "keyakinan": 35,
+ "fokus": "Data Setra berlubang (Senin/Selasa hilang) → replay BEDA; usulan #97 isi lubang dengan Dukascopy. v2 live sejak 30 Nov (OCO adaptif aktif). Celah: T1 tahun minus (6), T7 runtun 15, T5, T10 SNR (X014 malam ini).",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
-  "putaran": "2/3",
-  "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1 & 2 gagal (SL zona P 0,35; filter/TP zona gugur).",
-  "berikutnya": "Senin 30 Nov: putaran 3 = MR/KOMBO hanya di lokasi pantul (zona support di belakang); gagal → skill ditutup",
+  "putaran": "3/3 (definisi baru X014)",
+  "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-3 gagal; putaran 3 (SNR sebagai syarat lokasi, 108 varian WF): lewati di luar zona SWD = 2/16 minus, DD 22R, runtun 10, tetapi P 0,57 & 3,5/mg; 1,5× di lokasi P 0,72 tetap / 0,28 WF.",
+  "berikutnya": "Kamis 3 Des: nilai hasil saringan malam X014 (bobot lokasi × di luar × jenis × j) → 1-2 teratas WF + P; SNR tidak ditutup sebelum 31 Des (T10)",
   "batas": "2026-12-31"
  },
  "item": [
@@ -36,7 +36,7 @@
   },
   {
    "minggu": "2026-11-30",
-   "teks": "Pantau v2 live harian: replay IDENTIK, OCO aktif/tidak, bobot per trade; audit kinerja mingguan (aturan H)",
+   "teks": "Pantau v2 live harian: replay IDENTIK, OCO aktif/tidak, bobot per trade; audit kinerja mingguan (aturan H) — 30 Nov: Setra berlubang → replay BEDA, usulan #97",
    "status": "jalan"
   },
   {
@@ -58,6 +58,16 @@
    "minggu": "2026-12-15",
    "teks": "T9 Setra & T2 WF ≥ 0,90 untuk v2; SNR tahap 2 di atas v2 (T10)",
    "status": "belum"
+  },
+  {
+   "minggu": "2026-11-30",
+   "teks": "Perbaikan data #97: isi lubang Setra (Senin/Selasa) dengan Dukascopy di bot & harian.py (butuh persetujuan pemilik)",
+   "status": "belum"
+  },
+  {
+   "minggu": "2026-11-30",
+   "teks": "Keluarga X012 (#90 mitigasi MR), X013 (sesi London, gagal), X014 (SNR-lokasi) di bank massal",
+   "status": "jalan"
   }
  ],
  "blocker": [
@@ -76,11 +86,44 @@
    "detail": "Disetujui 26 Nov. Bank massal kini otomatis memuat riset/<bot>/massal/keluarga_usulan.py tiap malam (semua bot) — sesi tidak perlu minta salin lagi. X008 TOM sudah diuji: 60 varian, belum lolos gerbang penantang.",
    "sejak": "2026-11-26",
    "status": "selesai"
+  },
+  {
+   "id": "B-XAU-DATA",
+   "bot": "xau",
+   "judul": "Data Setra kehilangan candle Senin & Selasa (seluruh riwayat)",
+   "detail": "Sejak unduhan 29 Nov API Setra (juga endpoint live bot) tidak memuat sebagian besar candle Senin & Selasa (28 Nov: 11.453 candle → 30 Nov: 8.170). Replay Setra BEDA 330, Dukascopy IDENTIK 2.878/2.878. Indikator bot (EMA200, Alligator, MACD, ER20, PF OCO) dihitung dari data bolong di luar jendela 48 jam Dukascopy. Usulan #97: bot & riset/harian.py mengisi semua candle hari bursa yang hilang dengan Dukascopy + peringatan. Butuh persetujuan pemilik (file bot).",
+   "sejak": "2026-11-30",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-11-26",
+ "sesi_terakhir": "2026-11-30",
  "_catatan": "Status xau untuk dashboard. Diperbarui sesi riset xau (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
- "mitigasi_sl": [],
+ "mitigasi_sl": [
+  {
+   "penyebab": "CELAH MR BUY lawan tren H1 (close < EMA200) saat ATR rel 1,0-1,3",
+   "jumlah": "5 sejak 29 Okt (live); MR rugi 4 minggu berturut",
+   "analisis": "Pola berulang di atas porsi SL historis 30%; 2005-26 bucket negatif di 3 periode (pasca-lihat). Rezim emas turun tajam (ER20 tinggi) memperburuk MR.",
+   "mitigasi": "#90/X012: lewati (atau 0,5×) MR BUY lawan tren di band ATR rel; v2 sudah mengecilkan MR saat ER20 > q60 dan memakai OCO saat PF OCO kuat",
+   "uji": "uji_1130.py: tetap 1,0-1,3 w0 P 0,83 (2025+ 0,82), R/thn +16,7 vs +16,1, DD 27 vs 28R; WF P 0,66 (2 jendela lebih buruk)",
+   "status": "diuji"
+  },
+  {
+   "penyebab": "DATA: lubang candle Setra (Senin/Selasa)",
+   "jumlah": "3-4 SL minggu ini tercatat DATA",
+   "analisis": "Bukan salah eksekusi: replay dengan data lengkap 28 Nov IDENTIK; data unduhan 29-30 Nov bolong sehingga replay tidak menemukan trade yang sama",
+   "mitigasi": "#97 isi lubang Setra dengan Dukascopy di bot & harian.py; sebab_sl.py kini memakai acuan per versi (mesin lama s.d. 29 Nov, mesin_v2 sesudahnya)",
+   "uji": "cek API langsung 30 Nov: candle Senin 23 & Selasa 24 Nov hilang juga di endpoint live",
+   "status": "dianalisis"
+  },
+  {
+   "penyebab": "SL MR/KOMBO di luar zona swing (SNR)",
+   "jumlah": "2005-26: trade MR/KOMBO di luar zona SWD j1,0 = 1.461 trade, 462 SL, 691 menang",
+   "analisis": "KOMBO di zona swing +0,158/+0,212 R/trade vs -0,059/+0,019 di luar; MR tidak terpengaruh. Membuang trade di luar zona ikut membuang pemenang (+52R bersih)",
+   "mitigasi": "X014 SNR-lokasi (bobot di lokasi/di luar, ke K6)",
+   "uji": "skill_snr_t2c.py WF: lewati SWD j1,0 → 2/16 minus, DD 22R, runtun 10, P 0,57, 3,5/mg",
+   "status": "diuji"
+  }
+ ],
  "kurikulum": [
   {
    "no": 1,
@@ -91,7 +134,7 @@
    "t1": "2026-11-23",
    "t2": null,
    "t3": null,
-   "catatan": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1 & 2 gagal (SL zona P 0,35; filter/TP zona gugur)."
+   "catatan": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-3 gagal (SL zona P 0,35; lokasi P 0,57/0,72). Definisi baru X014 di saringan malam; batas T10 31 Des."
   },
   {
    "no": 2,

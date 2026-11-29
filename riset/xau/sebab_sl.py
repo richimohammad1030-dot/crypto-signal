@@ -9,6 +9,8 @@ Pemakaian: python riset/xau/sebab_sl.py <repo> <xau_setra.json> [hari=7] [xau_20
 import sys, os, json, datetime as dt
 import numpy as np
 VERSI_SEJAK = "2026-11-10T23:00"   # waktu (UTC) aturan bot terakhir berubah; cek DATA hanya untuk trade sesudahnya (perbarui tiap ganti aturan)
+V2_SEJAK = "2026-11-29T23:00"      # 30 Nov 2026 (sesi riset): v2 live mulai sinyal 30 Nov 07:00 WIB -> trade sesudahnya dibandingkan dengan mesin_v2;
+                                   # sebelumnya dengan mesin lama (KOMBO SL 1,5). Tanpa ini trade Nov tercatat DATA palsu (v2 = hari OCO).
 REPO, SETRA = sys.argv[1:3]; HARI = int(sys.argv[3]) if len(sys.argv) > 3 else 7
 PANJANG = sys.argv[4] if len(sys.argv) > 4 else None
 sys.path.insert(0, REPO); sys.path.insert(0, os.path.join(REPO, "riset", "xau", "eksperimen"))
@@ -24,7 +26,16 @@ if not sl: sys.exit(0)
 # replay data final
 D = m.muat(SETRA); T, O, H, L, C = D
 A = np.array(m.atr(list(H), list(L), list(C), 14)); F = m.fitur(D, A)
-rep = {int(x["t0"]): x for x in mm.baseline(D, A, F)}
+_v2s = dt.datetime.fromisoformat(V2_SEJAK).replace(tzinfo=dt.timezone.utc).timestamp()
+_ko = gb.KOMBO_SL_ATR; gb.KOMBO_SL_ATR = 1.5
+rep = {int(x["t0"]): x for x in mm.baseline(D, A, F) if x["t0"] < _v2s}           # mesin lama (live s.d. 27 Nov 2026)
+gb.KOMBO_SL_ATR = _ko
+try:
+    import mesin_v2 as V2
+    _tab = {int(k): v for k, v in json.load(open(os.path.join(REPO, "gold_v2.json")))["tabel"].items()}
+    rep.update({int(x["t0"]): x for x in V2.trades(D, A, F, tabel=_tab) if x["t0"] >= _v2s})
+except Exception as e:
+    print("replay v2 gagal:", e)
 E = np.array(gb.ema(list(C), 200)); idx = {int(t): i for i, t in enumerate(T)}
 try:
     news = [e for e in http_json(NEWS_URL, tries=2) if e.get("country") == "USD" and e.get("impact") == "High"]
