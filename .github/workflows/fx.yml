@@ -39,6 +39,6 @@ jobs:
         run: |
           git config user.name "signal-bot"
           git config user.email "signal-bot@users.noreply.github.com"
-          git add fx_state.json
+          git add fx_state.json fx_cache.json 2>/dev/null || git add fx_state.json
           git diff --cached --quiet || git commit -m "fx state $(date -u +%Y-%m-%dT%H:%M)"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + 3)); done

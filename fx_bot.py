@@ -27,8 +27,8 @@ TAG = "🌐 <b>[FX MAJOR]</b>"
 HIST_DAYS = 420          # riwayat H1 yang diunduh (>= 210 hari bursa: EMA200 D1 untuk label conviction)
 
 
-def fetch(pair, days=HIST_DAYS):
-    """Candle H1 Setra yang SUDAH close, [open_s, o, h, l, c]."""
+def fetch_setra(pair, days=HIST_DAYS):
+    """(LAMA, tidak dipakai sejak 29 Nov 2026) Candle H1 Setra: feed FX Setra tertinggal 12-20 jam & bolong (±12 candle/hari)."""
     sym = f"{pair[:3]}%2F{pair[3:]}"; rows = {}; now = time.time()
     start = int((now - days * 86400) * 1000)
     for _ in range(20):
@@ -39,6 +39,103 @@ def fetch(pair, days=HIST_DAYS):
         if nxt <= start or len(d) < 2: break
         start = nxt
     return [rows[k] for k in sorted(rows) if k + 3600 <= now]
+
+
+# ---- Sumber data sejak 29 Nov 2026: DUKASCOPY BID (sama dengan data backtest forex_major/data) ----
+CACHE_FILE = os.path.join(HERE, "fx_cache.json")      # candle Dukascopy setelah akhir file repo (dibuat bot, di-commit workflow)
+DUKA = "https://datafeed.dukascopy.com/datafeed"
+
+
+def _duka_get(url, coba=5):
+    import urllib.error
+    for k in range(coba):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return b""
+            time.sleep(2 * (k + 1))
+        except Exception:
+            time.sleep(2 * (k + 1))
+    return None
+
+
+def _duka_hari(pair, day):
+    """Candle H1 satu hari UTC dari file M1 harian Dukascopy (None = gagal, [] = belum terbit/libur)."""
+    import lzma, struct
+    div = 1000 if pair.endswith("JPY") else 100000
+    t0 = int(day) * 86400; g = time.gmtime(t0)
+    b = _duka_get(f"{DUKA}/{pair}/{g.tm_year}/{g.tm_mon - 1:02d}/{g.tm_mday:02d}/BID_candles_min_1.bi5")
+    if b is None: return None
+    if not b: return []
+    raw = lzma.decompress(b); bars = {}
+    for i in range(len(raw) // 24):
+        t, o, c, l, h, v = struct.unpack(">5if", raw[i * 24:(i + 1) * 24])
+        if v <= 0 and o == c == l == h: continue
+        k = (t0 + t) // 3600 * 3600
+        if k not in bars: bars[k] = [k, o / div, h / div, l / div, c / div]
+        else: x = bars[k]; x[2] = max(x[2], h / div); x[3] = min(x[3], l / div); x[4] = c / div
+    return [bars[k] for k in sorted(bars)]
+
+
+def _duka_jam(pair, k):
+    """Candle H1 dari file tick per jam Dukascopy (BID). None = gagal, [] = kosong."""
+    import lzma, struct
+    div = 1000 if pair.endswith("JPY") else 100000; g = time.gmtime(k)
+    b = _duka_get(f"{DUKA}/{pair}/{g.tm_year}/{g.tm_mon - 1:02d}/{g.tm_mday:02d}/{g.tm_hour:02d}h_ticks.bi5")
+    if b is None: return None
+    if not b: return []
+    raw = lzma.decompress(b)
+    bid = [struct.unpack(">3i2f", raw[i * 20:(i + 1) * 20])[2] / div for i in range(len(raw) // 20)]
+    return [[k, bid[0], max(bid), min(bid), bid[-1]]] if bid else []
+
+
+def _repo_rows(pair, dari):
+    import glob, gzip
+    rows = []
+    for f in sorted(glob.glob(os.path.join(HERE, "forex_major", "data", f"{pair}_h1_*.json.gz"))):
+        y = int(f.rsplit("_", 1)[1][:4])
+        if y < time.gmtime(dari).tm_year: continue
+        rows += json.load(gzip.open(f, "rt"))
+    return [r for r in rows if r[0] >= dari]
+
+
+def fetch(pair, days=HIST_DAYS, cache=None):
+    """Candle H1 Dukascopy BID yang SUDAH close, [open_s, o, h, l, c]: file repo (forex_major/data, sama dengan backtest)
+    + cache bot + unduhan baru (M1 harian untuk hari yang sudah lewat, tick per jam untuk hari berjalan / M1 belum terbit)."""
+    now = time.time(); dari = int(now - days * 86400)
+    base = {r[0]: r for r in _repo_rows(pair, dari)}
+    cache = cache if cache is not None else {}
+    for r in cache.get(pair, []): base[r[0]] = r
+    akhir = max(base) if base else dari
+    hari_ini = int(now // 86400); d = akhir // 86400
+    while d <= hari_ini:
+        if d < hari_ini:
+            rows = _duka_hari(pair, d)
+            if rows:
+                for r in rows: base[r[0]] = r
+                d += 1; continue
+        # hari berjalan, atau file M1 hari itu belum terbit: per jam
+        for h in range(24):
+            k = d * 86400 + h * 3600
+            if k <= akhir or k + 3600 > now: continue
+            g = time.gmtime(k)
+            if g.tm_wday == 5 or (g.tm_wday == 6 and h < 21) or (g.tm_wday == 4 and h >= 22): continue   # pasar FX tutup
+            rows = _duka_jam(pair, k)
+            if rows is None: break             # gagal jaringan: berhenti di sini, dicoba lagi run berikutnya
+            for r in rows: base[r[0]] = r
+        d += 1
+    out = [base[k] for k in sorted(base) if k + 3600 <= now and k >= dari]
+    cache[pair] = [r for r in out if r[0] > _repo_akhir(pair)][-24 * 40:]
+    return out
+
+
+def _repo_akhir(pair):
+    import glob, gzip
+    fs = sorted(glob.glob(os.path.join(HERE, "forex_major", "data", f"{pair}_h1_*.json.gz")))
+    if not fs: return 0
+    rows = json.load(gzip.open(fs[-1], "rt"))
+    return rows[-1][0] if rows else 0
 
 
 def digits(pair):
@@ -92,6 +189,23 @@ def msg_signal(judul, orders, d, catatan):
     return "\n".join(L)
 
 
+def cek_data():
+    """python fx_bot.py --cek-data : unduh data Dukascopy, bandingkan dengan Setra, TANPA kirim pesan/ubah state."""
+    import numpy as np
+    for p in F.PAIRS:
+        c = {}; t0 = time.time(); r = fetch(p, cache=c); dt_ = time.time() - t0
+        akhir = r[-1][0] if r else 0
+        S = {x[0]: x for x in fetch_setra(p, 30)}; D = {x[0]: x for x in r}
+        hasil = []
+        for L in (0, 12, 15, 18):
+            ts = [t for t in S if t - L * 3600 in D]
+            if len(ts) > 30:
+                a = [np.log(S[t][4] / S[t][1]) for t in ts]; b = [np.log(D[t - L * 3600][4] / D[t - L * 3600][1]) for t in ts]
+                hasil.append(f"lag{L} {np.corrcoef(a, b)[0, 1]:.2f}")
+        print(f"{p}: {len(r)} candle, terakhir {wib(akhir + 3600, '%a %d %b %H:%M')} WIB, cache {len(c.get(p, []))}, {dt_:.0f} dtk"
+              f" · Setra 30 hari {len(S)} candle · korelasi Setra vs Dukascopy: {' '.join(hasil)}")
+
+
 def run():
     try: sys.stdout.reconfigure(encoding="utf-8")
     except Exception: pass
@@ -107,16 +221,18 @@ def run():
         if not diam: tg_send(text, chat=target)
 
     data, gagal = [], []
+    cache = json.load(open(CACHE_FILE)) if os.path.exists(CACHE_FILE) else {}
     for p in F.PAIRS:
         try:
-            rows = fetch(p)
+            rows = fetch(p, cache=cache)
             if len(rows) < 2000: raise RuntimeError(f"data kurang ({len(rows)} candle)")
             data.append(B.Pair(p, rows))
         except Exception as e:
             gagal.append(f"{p}: {e}")
+    json.dump(cache, open(CACHE_FILE, "w"))
     if gagal:
         tag = "|".join(gagal)
-        if state.get("warn") != tag: tg_send("⚠️ Bot FX MAJOR gagal mengambil data Setra:\n" + "\n".join(gagal)); state["warn"] = tag
+        if state.get("warn") != tag: tg_send("⚠️ Bot FX MAJOR gagal mengambil data Dukascopy:\n" + "\n".join(gagal)); state["warn"] = tag
         if len(data) < len(F.PAIRS):
             json.dump(dict(state, sent=sent_l[-3000:]), open(STATE_FILE, "w"), indent=1); sys.exit(1)
     else:
@@ -127,7 +243,7 @@ def run():
     stale = time.time() - (last + 3600) > 2 * 3600
     if stale and w < 5 and 0 <= (time.time() % 86400) // 3600 < 16:
         if state.get("stale") != last:
-            tg_send(f"⚠️ Data FX Setra macet: candle terakhir close {wib(last + 3600, '%a %d %b %H:%M')}."); state["stale"] = last
+            tg_send(f"⚠️ Data FX Dukascopy macet: candle terakhir close {wib(last + 3600, '%a %d %b %H:%M')}."); state["stale"] = last
     r = F.day(data, d)
     selesai = last >= d * 86400 + 15 * 3600              # candle 22:00-23:00 WIB sudah close
     Pm = {P.name: P for P in data}
@@ -212,5 +328,7 @@ def run():
     print(*out, sep="\n\n")
 
 
+if __name__ == "__main__" and "--cek-data" in sys.argv:
+    cek_data(); sys.exit(0)
 if __name__ == "__main__":
     run()
