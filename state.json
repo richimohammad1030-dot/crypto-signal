@@ -816,7 +816,7 @@
    }
   }
  },
- "last_ts": 1796050800,
+ "last_ts": 1796058000,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -824,32 +824,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-11-23T00:00:00+07:00",
  "day_log": {
-  "date": "2026-11-30",
-  "new": [
-   "BTCUSDT",
-   "LINKUSDT",
-   "BCHUSDT"
-  ],
-  "upd": {
-   "BCHUSDT": [
-    239.0,
-    219.03609326736304
-   ]
-  },
-  "cancel": [
-   [
-    "APTUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ],
-   [
-    "ZECUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "LINKUSDT",
-    "trend sudah tidak searah (EMA)"
-   ]
-  ]
+  "date": "2026-12-01",
+  "new": [],
+  "upd": {},
+  "cancel": []
  },
  "hist": [
   [
@@ -1316,5 +1294,5 @@
   "1795613400|Core PCE Price Index m/m",
   "1795613400|Prelim GDP q/q"
  ],
- "recap_month": "2026-10-01T00:00:00+07:00"
+ "recap_month": "2026-11-01T00:00:00+07:00"
 }
