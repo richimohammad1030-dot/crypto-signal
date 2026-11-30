@@ -6,11 +6,11 @@
  "keyakinan": 90,
  "fokus": "Juara v3 + monitor T2 live; konfirmasi 2018-19: T2 = asuransi (biaya standar -5R, stres DD 33,7 -> 23,1R). Skill: STRUKTUR tahap 1 putaran 2 + SNR cara pakai baru (T10)",
  "skill": {
-  "nama": "Struktur pasar (skill 2) + SNR (T10, paralel)",
-  "tahap": 1,
+  "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
+  "tahap": 2,
   "putaran": "1/3",
-  "status": "STRUKTUR tahap 1 putaran 1 BELUM LULUS (BOS/CHoCH H1 tidak beda konsisten dari pembanding di 2020-22 dan 2023-26); tahap 2 filter WF P_rasio 0,17. SNR dibuka lagi (T10: tidak ditutup sebelum 31 Des): bobot risiko dekat level WF P_rasio 0,33 (pasca-hoc 0,93).",
-  "berikutnya": "Rabu 2 Des: STRUKTUR putaran 2 (struktur D1/H4 atau fraktal n=5) + baca hasil massal IM007/IM008",
+  "status": "30 Nov (pemilik): SNR belum dikuasai → STRUKTUR DIJEDA sampai SNR lulus tahap 2. Penutupan SNR 25 Nov dibatalkan (aturan KURIKULUM 4 diganti). Terakhir: bobot risiko dekat level WF P_rasio 0,33.",
+  "berikutnya": "Rabu 2 Des: SNR tahap 2 cara pakai baru (SNR pada modul A/B, SL/TP di zona, konfluensi ≥ 3) + optimasi strategi di sekitar SNR",
   "batas": "2026-12-31"
  },
  "item": [
@@ -96,18 +96,18 @@
    "t1": "2026-11-11",
    "t2": null,
    "t3": null,
-   "catatan": "T10 (26 Nov): SNR TIDAK ditutup sebelum 31 Des. Tahap 2 cara pakai baru 28 Nov: bobot risiko 0,5 order B dekat level PERIODE (I-43) WF P_rasio 0,33, pasca-hoc 0,93; I-35/I-36 di bayangan; massal IM008."
+   "catatan": "Satu-satunya skill aktif (pemilik 30 Nov). T10 (26 Nov): SNR TIDAK ditutup sebelum 31 Des. Tahap 2 cara pakai baru 28 Nov: bobot risiko 0,5 order B dekat level PERIODE (I-43) WF P_rasio 0,33, pasca-hoc 0,93; I-35/I-36 di bayangan; massal IM008."
   },
   {
    "no": 2,
    "kode": "STRUKTUR",
-   "status": "belajar",
+   "status": "jeda",
    "tahap": 0,
    "mulai": "2026-11-25",
    "t1": null,
    "t2": null,
    "t3": null,
-   "catatan": "Tahap 0 definisi 25 Nov. Tahap 1 putaran 1/3 (28 Nov) belum lulus: BOS/CHoCH H1 n=3 tidak beda konsisten dari pembanding. Tahap 2 filter dicoba: P_rasio 0,17. Target t1 = 29 Nov (lewat) -> putaran 2 Rabu 2 Des."
+   "catatan": "DIJEDA 30 Nov (pemilik): dilanjutkan setelah SNR lulus tahap 2. Hasil tahap 1 putaran 1 (28 Nov) disimpan."
   },
   {
    "no": 3,

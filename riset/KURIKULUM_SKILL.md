@@ -30,9 +30,11 @@ Tujuan: skill cepat dikuasai lalu dipakai di bot live, agar banyak skill berikut
 3. **Tahap 2 lewat saringan cepat**: semua cara pakai (filter, SL/TP di level, prioritas, strategi mandiri) × varian disaring
    di periode pilih (ATURAN_BERSAMA E.2), 2 teratas ke walk-forward penuh. P ≥ 0,90 → LULUS; P 0,50-0,70 arah konsisten →
    `kandidat` dan **langsung masuk MENU bayangan** (dipantau rutinitas harian tiap hari).
-4. **Batas waktu: 3 sesi per tahap** (± 1,5 minggu). Gagal 3 sesi → sekali definisi baru terbaik; bila tetap gagal → skill
-   DITUTUP dengan status `📕 DIPELAJARI: tidak berguna untuk bot ini` (itu juga pengetahuan) dan **otomatis pindah ke skill
-   berikutnya tanpa menunggu pemilik** (pemilik boleh membatalkan lewat chat).
+4. **[DIGANTI 30 Nov 2026 oleh pemilik]** ~~Gagal 3 sesi → skill ditutup & otomatis pindah ke skill berikutnya.~~
+   ATURAN BARU (semua bot, semua skill): **skill TIDAK BOLEH ditutup dan skill berikutnya TIDAK BOLEH dimulai sebelum skill
+   yang aktif LULUS tahap 2 (BISA MEMAKAI)**. Gagal 3 sesi → definisi/cara pakai baru dan optimasi strategi DI SEKITAR skill
+   (prinsip pemilik 23 Nov: skill = pengetahuan permanen, tidak tergantikan edge tunggal). Penutupan skill hanya dengan
+   persetujuan pemilik di chat project. Kecepatan tetap dikejar: banyak tahap/varian per sesi + saringan malam.
 5. **Tahap 3 LIVE**: lulus tahap 2 → masuk bayangan hari itu juga → setelah ≥ 4 minggu bayangan + replay IDENTIK, usulan pasang
    dikirim di ringkasan Telegram (pemilik boleh memutuskan lebih cepat setelah membaca bukti). Skill yang sedang di bayangan
    tidak menghalangi skill berikutnya dimulai.
