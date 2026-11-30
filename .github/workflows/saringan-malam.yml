@@ -60,7 +60,14 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -c "import signal_bot as s; t=open('/tmp/ringkas.txt').read().strip(); t and s.tg_send(t[:3900])"
+        run: |
+          python - <<'PY'
+          import html, re, signal_bot as s
+          t = open('/tmp/ringkas.txt').read().strip()
+          # nama varian memuat '<' (mis. 180h<1.0) -> wajib di-escape untuk mode HTML Telegram; satu pesan per bot (30 Nov 2026)
+          for blok in [b for b in re.split(r'(?=🔬)', t) if b.strip()]:
+              s.tg_send(html.escape(blok.strip(), quote=False)[:3900])
+          PY
       - name: Simpan hasil
         run: |
           git config user.name "signal-bot"

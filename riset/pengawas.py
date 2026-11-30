@@ -11,7 +11,7 @@ Pemeriksaan:
   D. Mesin malam: saringan 0 varian = MENGANGGUR; penantang P >= 0,90 (signifikansi.json) = SIAP diproses.
   E. Sesi riset terlambat: laporan terakhir > 5 hari (jadwal 2x/minggu per bot).
 Pemakaian: python riset/pengawas.py <repo> [data_dir]"""
-import datetime as dt, glob, gzip, json, os, re, sys, time
+import datetime as dt, glob, gzip, html, json, os, re, sys, time
 import numpy as np
 REPO = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 DATA = sys.argv[2] if len(sys.argv) > 2 else "/tmp/data"
@@ -144,10 +144,10 @@ def main():
         json.dump({"tanggal": dt.date.today().isoformat(), "alarm": alarm[b], "info": info[b]},
                   open(os.path.join(REPO, "riset", b, "alarm.json"), "w"), indent=1, ensure_ascii=False)
         tanda = "✅" if not alarm[b] else "🟠"
-        L.append(f"\n{tanda} <b>{NAMA[b]}</b> · " + " · ".join(info[b]))
+        L.append(f"\n{tanda} <b>{NAMA[b]}</b> · " + html.escape(" · ".join(info[b]), quote=False))
         for a in alarm[b]:
             k = f"{b}|{re.sub(r'[-+]?[0-9.,]+', '#', a)[:90]}"
-            L.append(("🔴 BARU " if k not in dikirim else "• ") + a)
+            L.append(("🔴 BARU " if k not in dikirim else "• ") + html.escape(a, quote=False))
     kl = jl(os.path.join(REPO, "riset", "kelayakan.json"), {}) or {}
     layak = [v["nama"] for v in (kl.get("bot") or {}).values() if v.get("layak")]
     L.append("\n🚀 Layak automation: " + (", ".join(layak) if layak else "belum ada"))
