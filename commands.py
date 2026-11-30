@@ -263,14 +263,14 @@ def build_recap(state, kind="minggu", previous=False, risk_pct=1.0, now=None, fm
               f"📉 Drawdown: {dd:.2f}R · kalah beruntun maks {mstreak}",
               f"📈 Kurva: <code>{_spark(curve)}</code>"]
         # bot XAU multi-strategi: rincian per strategi (label di h[7])
-        nama = {"KOMBO": "Kombinasi", "MR": "Mean reversion", "K6": "Breakout tren", "SUS": "Susulan"}
+        nama = {"KOMBO": "Kombinasi", "MR": "Mean reversion", "K6": "Breakout tren", "SUS": "Susulan", "OCO": "OCO", "REV": "Revenge"}
         per = {}
         for h in tr:
             if len(h) > 7 and h[7] in nama:
                 per.setdefault(h[7], []).append(h[6])
         if per:
             L.append("🧩 <b>Per strategi</b>")
-            for k in ("KOMBO", "MR", "K6", "SUS"):
+            for k in ("KOMBO", "MR", "K6", "SUS", "OCO", "REV"):
                 if k in per:
                     r = per[k]
                     L.append(f"   {nama[k]}: {len(r)} trade · {r and sum(x >= 0.15 for x in r) / len(r) * 100:.0f}% win · {sum(r):+.2f}R")
@@ -359,12 +359,12 @@ def handle(state, text, last_price, fmt, exit_label, wib):
             p, o = g.get("pos"), g.get("pend")
             if p:
                 tp_ = f"{p['tp']:,.2f}" if p.get("tp") is not None else "- (tutup 23:00)"
-                return (f"🥇 XAU posisi {'BUY' if p['d']==1 else 'SELL'} ({ {'MR': 'mean reversion', 'SUS': 'susulan', 'KOMBO': 'kombinasi'}.get(p.get('strat'), 'breakout') }) "
+                return (f"🥇 XAU posisi {'BUY' if p['d']==1 else 'SELL'} ({ {'MR': 'mean reversion', 'SUS': 'susulan', 'KOMBO': 'kombinasi', 'REV': 'revenge', 'OCO': 'OCO'}.get(p.get('strat'), 'breakout') }) "
                         f"entry {p['e']:,.2f} · SL {p['sl']:,.2f} · TP {tp_}")
-            if o and o.get("mode") in ("MR", "SUS", "KOMBO"):
+            if o and o.get("mode") in ("MR", "SUS", "KOMBO", "REV"):
                 return (f"🥇 XAU sinyal {'BUY' if o['d']==1 else 'SELL'} market "
-                        f"({ {'SUS': 'susulan', 'KOMBO': 'kombinasi'}.get(o['mode'], 'mean reversion') }) · SL {o['dist']:,.2f} USD dari entry"
-                        + (" · TP 1R" if o["mode"] == "SUS" else ""))
+                        f"({ {'SUS': 'susulan', 'KOMBO': 'kombinasi', 'REV': 'revenge'}.get(o['mode'], 'mean reversion') }) · SL {o['dist']:,.2f} USD dari entry"
+                        + (" · TP 1R" if o["mode"] == "SUS" else " · TP 3R" if o["mode"] == "REV" else ""))
             if o and o.get("main"):
                 u, bb = (o["buy"], o["sell"]) if o["main"] == 1 else (o["sell"], o["buy"])
                 return (f"🥇 XAU order aktif: {'BUY' if o['main'] == 1 else 'SELL'} STOP {u[0]:,.2f} · SL {u[1]:,.2f} · TP {u[2]:,.2f} · "

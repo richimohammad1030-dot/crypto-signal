@@ -87,10 +87,11 @@ def signal_bubble(ev, t, risk_pct, live_px=None, now=None):
     if not ev["order"] and not ev["expire"] and not ev.get("late"):
         return None
     L = [f"🥇 <b>SINYAL {SYM}</b> · XAU Intraday", f"🕐 {_wib(t)}", BAR]
-    if ev.get("late") and ev["late"].get("strat") == "SUS":
-        L += ["⏰ <b>SINYAL SUSULAN TERLAMBAT</b>",
+    if ev.get("late") and ev["late"].get("strat") in ("SUS", "REV"):
+        nm = "SUSULAN" if ev["late"]["strat"] == "SUS" else "REVENGE"
+        L += [f"⏰ <b>SINYAL {nm} TERLAMBAT</b>",
               f"Data harga jam {_jam(ev['late']['t'] + 3600)} baru tersedia {_jam(now) if now else 'lebih dari 1 jam kemudian'}.",
-              "Sinyal susulan hari ini <b>tidak dikirim dan tidak dicatat</b>.",
+              f"Sinyal {nm.lower()} hari ini <b>tidak dikirim dan tidak dicatat</b>.",
               BAR]
     elif ev.get("late"):
         L += ["⏰ <b>SINYAL 07:00 TERLAMBAT</b>",
@@ -153,6 +154,23 @@ def signal_bubble(ev, t, risk_pct, live_px=None, now=None):
         L += [BAR,
               "ℹ️ Order utama hari ini sudah dibatalkan; ini satu-satunya sinyal pengganti hari ini.",
               f"👉 Masuk <b>{arah}</b> di harga pasar, pasang SL & TP <b>{fmt(p['dist'])} USD</b> dari harga entry Anda",
+              "⏰ Ditutup paling lambat <b>23:00 WIB</b>",
+              _risiko(risk_pct, p)]
+    elif ev["order"] and ev["order"]["pend"].get("mode") == "REV":
+        p = ev["order"]["pend"]; d = p["d"]; arah = "BUY" if d == 1 else "SELL"; jam = _jam(p["t"] + 3600)
+        L.append(f"🔄 <b>SINYAL REVENGE · {arah} SEKARANG</b> (berbalik setelah SL)")
+        L.append(_pre([
+            f"Posisi sebelumnya kena SL → arah dibalik",
+            f"Harga {jam[:5]}     : {fmt(p['px'])}",
+            "",
+            f"{arah} MARKET",
+            f"  Entry : ±{fmt(p['px'])} (harga saat ini)",
+            f"  SL    : {fmt(p['px'] - d * p['dist'])}  ({'-' if d == 1 else '+'}{fmt(p['dist'])} dari entry, 4 ATR)",
+            f"  TP    : {fmt(p['px'] + 3 * d * p['dist'])}  ({'+' if d == 1 else '-'}{fmt(3 * p['dist'])} dari entry, 3R)",
+        ]))
+        L += [BAR,
+              "ℹ️ Posisi kedua hari ini (maks 2). SL lebar, jadi lot lebih kecil untuk risiko yang sama.",
+              f"👉 Masuk <b>{arah}</b> di harga pasar, pasang SL <b>{fmt(p['dist'])} USD</b> & TP <b>{fmt(3 * p['dist'])} USD</b> dari harga entry Anda",
               "⏰ Ditutup paling lambat <b>23:00 WIB</b>",
               _risiko(risk_pct, p)]
     elif ev["order"] and ev["order"]["pend"].get("main"):
@@ -239,9 +257,9 @@ def news_bubble(news, pos, pend, px, now):
         L.append(f"📂 <b>POSISI {SYM} · {'BUY' if pos['d'] == 1 else 'SELL'}</b> · {R:+.2f}R")
         L.append(_pre([f"Entry : {fmt(pos['e'])}"] + ([f"Kini  : {fmt(px)}"] if px else []) +
                       [f"SL    : {fmt(pos['sl'])}", f"TP    : {fmt(pos['tp']) if pos.get('tp') is not None else '- (tutup 23:00)'}"]))
-    elif pend and pend.get("mode") in ("MR", "SUS", "KOMBO"):
+    elif pend and pend.get("mode") in ("MR", "SUS", "KOMBO", "REV"):
         L.append(f"⏳ <b>SINYAL {'BUY' if pend['d'] == 1 else 'SELL'} MARKET</b> "
-                 f"({ {'SUS': 'susulan', 'KOMBO': 'kombinasi'}.get(pend['mode'], 'mean reversion') }) baru dikirim")
+                 f"({ {'SUS': 'susulan', 'KOMBO': 'kombinasi', 'REV': 'revenge'}.get(pend['mode'], 'mean reversion') }) baru dikirim")
     elif pend and pend.get("main"):
         d = pend["main"]
         L.append(f"⏳ <b>ORDER AKTIF</b> · bisa terisi saat news")
@@ -279,8 +297,8 @@ def update_bubble(ev, pos, px, t):
         sep()
         arah = "BUY" if k["d"] == 1 else "SELL"
         lawan = "SELL STOP" if k["d"] == 1 else "BUY STOP"
-        mr = k.get("strat") in ("MR", "SUS", "KOMBO")
-        L.append(f"✅ <b>TERISI · {arah}</b>" + {"SUS": " (susulan)", "KOMBO": " (kombinasi)", "MR": " (mean reversion)"}.get(k.get("strat"), ""))
+        mr = k.get("strat") in ("MR", "SUS", "KOMBO", "REV")
+        L.append(f"✅ <b>TERISI · {arah}</b>" + {"SUS": " (susulan)", "REV": " (revenge)", "KOMBO": " (kombinasi)", "MR": " (mean reversion)"}.get(k.get("strat"), ""))
         L.append(_pre([f"Entry : {fmt(k['entry'])}  ({_jam(k['t'])})",
                        f"SL    : {fmt(k['sl'])}",
                        f"TP    : {fmt(k['tp']) if k.get('tp') is not None else '- (tutup 23:00)'}"]))

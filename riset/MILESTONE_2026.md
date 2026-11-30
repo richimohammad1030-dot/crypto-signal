@@ -16,6 +16,7 @@ dengan menambah satu baris di `riset/<bot>/RAPOR.md` (file di folder bot ikut te
 | T8 | Frekuensi | XAU ≥ 3 trade/mgg · FX ≥ 3/mgg · crypto & intraday sesuai aturan bot |
 | T9 | Lolos data baru | Hasil OOS & Setra tidak jauh di bawah backtest (P_rasio, ATURAN_BERSAMA) |
 | T10 | Skill SNR bisa dipakai | SNR lulus tahap 2 (BISA MEMAKAI, gerbang biasa P ≥ 0,90) di tiap bot paling lambat 31 Des 2026 → tahap 3 (live) di 2027 (pemilik, 26 Nov) |
+| T11 | Revenge dan/atau susulan | Tiap mesin yang diuji milestone (juara & penantang) WAJIB punya revenge (posisi ke-2 setelah SL) dan/atau susulan (pengganti saat utama tidak terisi/dilewati), dioptimasi & termasuk dalam angka T1-T9 (pemilik, 30 Nov) |
 
 "Mencapai milestone" pada 31 Des = tiap bot punya versi (juara atau penantang) yang lolos T1-T10 di backtest + walk-forward
 dan sudah berjalan di bayangan. Pemasangan live tetap lewat persetujuan pemilik (uji maju 6 minggu boleh dipersingkat oleh

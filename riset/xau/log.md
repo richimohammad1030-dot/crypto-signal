@@ -694,3 +694,13 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   minus 2005/06/13/14/18/21. 2025+: OCO = 84% trade (PF 1,19); MR PF 0,76, SUS 0,62; kuartal terburuk 2025 K3 -0,07 R/trade.
   Portofolio 3 bot tidak dijalankan (butuh unduhan crypto/Dukascopy; terakhir 20 Nov).
 - Total ide XAU diuji: 70.
+
+## 30 Nov 2026 — Ide #38c REVENGE di atas mesin v2 (semua mesin termasuk OCO) → DIPASANG LIVE (pemilik)
+- Pemilik: revenge/susulan = aturan baku bot XAU apa pun mesinnya (OCO hari itu kena SL 08:00 tanpa tindak lanjut); boleh 2 posisi/hari.
+- Data: Dukascopy 2015-Okt 2026 + Setra Nov 2026 (H1), biaya 0,40 USD, SL dicek sebelum TP. 951 SL nyata bisa di-revenge (jam ≤ 21:00).
+- 24 varian lama (arah sama/balik × RSI2 × SL 1,5/3 × TP): semua menurunkan total 12 thn (baseline v2 +230,1R PF 1,21 DD 23,3 LS 10).
+- Arah per strategi asal (pilih 2015-21): overfit (uji 2022-26 lebih buruk). Arah tren EMA200/EMA50/RSI2/kecepatan SL: lebih buruk.
+- TERPILIH: berbalik, SL 4 ATR, TP 3R, keputusan di candle keputusan pertama yang close ≤ 15:00 WIB, bobot = trade asal:
+  gabung 12 thn +231,8R PF 1,20 DD 22,7 LS 10, tahun minus hanya 2021 (baseline: 2018 & 2021); 2015-21 +71,7 / 2022-26 +160,1.
+  Tetangga stabil (SL 5 ATR, TP 2-4R sama baiknya). Revenge sendiri: n 450, PF 1,02 (edge tipis) → WAJIB dioptimasi terus (ATURAN J).
+- Replay bot = mesin_v2 (revenge) IDENTIK (12 thn + 3 potongan data). Hari ini (30 Nov) revenge seharusnya SELL 09:00 @3672,74.

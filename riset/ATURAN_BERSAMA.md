@@ -173,3 +173,15 @@ Latar: MR XAU gagal ±2 minggu (−4,9R/12 trade sejak 2 Nov, celah #90 berulang
    dicatat di laporan sesi (bagian tetap "🛰 ALARM").
 3. Saringan massal jalan 2×/hari (01:17 & 12:23 WIB). Keluarga ACAK berbenih per jam; satu keluarga gagal tidak menghentikan
    saringan (dicatat & dilaporkan). 5 penantang teratas tiap putaran diuji signifikansi otomatis (`massal/signifikansi.json`).
+
+## J. REVENGE / SUSULAN WAJIB DI SEMUA MESIN (pemilik, 30 Nov 2026) — berlaku SEMUA bot, mengalahkan aturan lama yang bertentangan
+1. Revenge (posisi berikutnya setelah posisi nyata kena SL) dan/atau susulan (pengganti bila sinyal utama tidak terisi /
+   dilewati) adalah **aturan baku yang melekat pada bot**, apa pun mesin/strategi yang aktif (juara, penantang, mesin adaptif
+   seperti OCO XAU). Mesin tanpa keduanya TIDAK boleh diusulkan, tidak dihitung lolos milestone (T11), dan tidak boleh live.
+2. Setiap penantang / saringan massal diuji SUDAH TERMASUK revenge/susulan-nya; angka T1-T9 dihitung dari gabungan.
+3. Revenge/susulan wajib DIOPTIMASI terus (arah, syarat, SL/TP, jam batas, bobot) dengan aturan anti-optimis (G) dan seleksi
+   periode lama → uji periode baru; jangan pilih per strategi asal bila tidak lolos uji (30 Nov XAU: overfit).
+4. Status 30 Nov 2026: XAU = revenge LIVE (berbalik, SL 4 ATR, TP 3R, keputusan ≤ 15:00 WIB, risiko penuh) + susulan dasar;
+   FX major = susulan 15:00 (belum ada revenge setelah SL → riset); crypto swing & crypto intraday = BELUM ADA → prioritas
+   riset sesi berikutnya bot itu, usulan langsung ke pemilik.
+5. Batas posisi per hari tiap bot boleh naik untuk menampung revenge (XAU: maks 2/hari, pemilik 30 Nov).

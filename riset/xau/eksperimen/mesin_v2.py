@@ -8,19 +8,45 @@ Lapisan di atas mesin dasar multi-strategi (KOMBO/MR/K6/SUS, multi_mesin.baselin
      hari sebelum jam sinyal < 1,0 (min 20 trade). Dihitung dari trade BAYANGAN mesin dasar (semua hari, termasuk hari OCO).
   4. OCO adaptif: hari d memakai OCO 2 sisi (risiko 1×) bila PF bersih trade OCO bayangan yang sudah tutup dalam 365 hari sebelum
      jam sinyal 07:00 >= 1,2 (min 8 trade); hari itu mesin dasar tidak dipakai (termasuk susulan). Selain itu mesin dasar.
+  5. REVENGE (pemilik 30 Nov 2026, aturan baku semua mesin): trade NYATA (mesin aktif, termasuk OCO & susulan) yang kena SL
+     sebelum candle 23:00 -> keputusan di candle keputusan pertama (close 09/11/13/15/17/19/21 WIB) pada/setelah candle SL;
+     bila candle itu close <= 15:00 WIB -> market BERBALIK arah di open berikutnya, SL 4 ATR, TP 3R, bobot = bobot trade asal,
+     tutup 23:00. Maks 1 revenge/hari (revenge tidak memicu revenge). Riset: /riset/xau/log.md 30 Nov 2026.
   Jam sinyal t_sig = close candle keputusan (07:00 WIB; susulan = close candle keputusannya).
 Pemakaian modul: trades(D, A, F, tabel=None) -> trade nyata (w = bobot risiko); ambang_tabel(D, A, F) -> {tahun: (mr, k6)}."""
 import bisect, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import audit_mesin as m, multi_mesin as mm
+import audit_mesin as m, multi_mesin as mm, strat_mesin as sm
 
 KOMBO_SL = 2.0
 BIAYA = 0.40
 MR_Q, K6_Q, W_REZ = 0.6, 0.8, 0.5
 MON_HARI, MON_AMB, MON_W, MON_N = 365, 1.0, 0.5, 20
 OCO_HARI, OCO_AMB, OCO_N = 365, 1.2, 8
+REV_SL, REV_TP, REV_JAM_MAKS = 4.0, 3.0, 7      # revenge: SL ATR, TP R, jam BUKA candle keputusan terakhir (UTC; close 15:00 WIB)
+
+
+def revenge(D, A, nyata):
+    """Trade REV dari trade nyata yang kena SL (lihat docstring modul poin 5)."""
+    T, O, H, L, C = D
+    HR = ((np.asarray(T) // 3600) % 24).astype(int); kep = set(m.gb.SUS_JAM_UTC)
+    idx = {int(t): i for i, t in enumerate(T)}; out = []
+    for x in nyata:
+        if x.get("why") != "SL" or x["strat"] == "REV": continue
+        j = idx[int(x["t1"])]
+        if HR[j] == sm.CLOSE: continue
+        q = j
+        while q < len(T) and HR[q] not in kep and HR[q] != sm.CLOSE: q += 1
+        if q >= len(T) - 1 or HR[q] not in kep or HR[q] > REV_JAM_MAKS: continue
+        dist = REV_SL * A[q]
+        if dist <= 0.5: continue
+        d = -x["d"]; k = q + 1; e = O[k]
+        ex, t1, why = sm._kelola(D, k, d, e, e - d * dist, e + d * REV_TP * dist)
+        if why == "TUTUP" and (int(t1) // 3600) % 24 != sm.CLOSE: continue     # masih terbuka di ujung data (bot live: belum selesai)
+        out.append(dict(d=d, e=e, ex=ex, r0=dist, t0=T[k], t1=t1, why=why, w=x["w"], ip=q, i0=k, R=(ex - e) * d / dist, strat="REV"))
+    return out
 
 
 def tsig(x, T):
@@ -67,7 +93,7 @@ def _pf_jendela(t1s, pos, neg, t, hari, nmin):
     return p / q if q > 0 else float("inf")
 
 
-def trades(D, A, F, tabel=None, base=None, oco=None, rinci=False):
+def trades(D, A, F, tabel=None, base=None, oco=None, rinci=False, rev=True):
     T = D[0]; ER = er20_harian(D)
     base = base if base is not None else dasar(D, A, F)
     tabel = tabel if tabel is not None else ambang_tabel(D, A, F, base)
@@ -100,5 +126,6 @@ def trades(D, A, F, tabel=None, base=None, oco=None, rinci=False):
     for t in jam07:
         pf = _pf_jendela(*ot, t + 3600, OCO_HARI, OCO_N); aktif[t // 86400] = pf is not None and pf >= OCO_AMB
     out = [x for x in base if not aktif.get(hari(x), False)] + [dict(x, w=1.0) for x in oco if aktif.get(hari(x), False)]
+    if rev: out = out + revenge(D, A, out)
     out.sort(key=lambda x: x["t0"])
     return (out, base, oco, aktif) if rinci else out

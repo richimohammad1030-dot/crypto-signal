@@ -53,6 +53,11 @@
    "id": "T10",
    "nama": "Skill SNR bisa dipakai",
    "ukuran": "SNR lulus tahap 2 (BISA MEMAKAI) di tiap bot paling lambat 31 Des; tahap 3 (live) target 2027"
+  },
+  {
+   "id": "T11",
+   "nama": "Revenge dan/atau susulan",
+   "ukuran": "Wajib di tiap mesin yang diuji milestone, sudah dioptimasi & termasuk dalam angka T1-T9 (pemilik, 30 Nov)"
   }
  ],
  "bot": {

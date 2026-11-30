@@ -2,7 +2,7 @@
 Bot sinyal "Gold Daily Straddle" (XAUUSD) -> channel Telegram khusus XAU.
 
 Aturan (versi MULTI-STRATEGI, live mulai 2 Nov 2026; chart H1; riset/xau/STRATEGI.md). Jam sinyal 07:00 & tutup 23:00 WIB
-= aturan tetap pemilik. Maksimal 1 posisi per hari, dipilih jam 07:00:
+= aturan tetap pemilik. Posisi utama maks 1 per hari (dipilih jam 07:00) + revenge (R) setelah SL -> maks 2 posisi/hari:
 A) MEAN REVERSION (prioritas): RSI(2) H1 close 07:00 <= MR_BUY (43,76) -> BUY market; >= MR_SELL (85) -> SELL market (masuk di open candle
    berikutnya). SL = 3 x ATR(14) H1, tanpa TP, ditutup 23:00 WIB.
 B) BREAKOUT SEARAH TREN (K6), bila RSI(2) tidak ekstrem:
@@ -24,6 +24,10 @@ C) SUSULAN (ide #37, live mulai 6 Nov 2026), hanya pada hari K6 dilewati (batas 
 0) KOMBINASI (ide #58, live mulai 11 Nov 2026, PRIORITAS UTAMA): pada candle 07:00, bila Alligator (SMMA 13/8/5 tergeser 8/5/3),
    histogram MACD 12/26/9, dan RSI(2) (<= 30 BUY / >= 70 SELL) sepakat arah -> market, SL 1,5 x ATR(14), tanpa TP, tutup 23:00.
    Hari kombinasi: MR & K6 tidak dipasang.
+R) REVENGE (pemilik 30 Nov 2026, aturan baku SEMUA mesin XAU termasuk OCO): posisi nyata (bukan revenge) kena SL sebelum candle
+   23:00 -> di candle keputusan pertama (close 09/11/.../21 WIB) pada/setelah candle SL; bila candle itu close <= 15:00 WIB ->
+   market BERBALIK arah di open berikutnya, SL 4 x ATR(14), TP 3R, bobot risiko = bobot posisi asal, tutup 23:00.
+   Maks 2 posisi/hari (posisi utama + revenge). Acuan riset/xau/eksperimen/mesin_v2.revenge.
 Bot hanya membaca data publik & mengirim pesan; tidak punya akses ke akun broker.
 """
 import bisect, json, os, sys, time, urllib.request, datetime as dt
@@ -45,6 +49,7 @@ LATE_S = 3 * 3600      # sinyal 07:00 dianggap TERLAMBAT bila baru diproses >= 1
 SUS_BUY, SUS_SELL, SUS_SL_ATR, SUS_TP_R = 25.41, 77.10, 3.0, 1.0   # susulan: kuantil 35%/65% RSI(2) jam keputusan 2015-2021
 SUS_JAM_UTC = (1, 3, 5, 7, 9, 11, 13)   # jam BUKA candle H1 (UTC) yang close 09:00, 11:00, ..., 21:00 WIB
 SUS_LATE_S = 3600      # keputusan susulan TERLAMBAT bila diproses >= 1 jam setelah candle keputusan close
+REV_SL_ATR, REV_TP_R, REV_JAM_MAKS = 4.0, 3.0, 7   # revenge: SL ATR, TP R, jam BUKA candle keputusan terakhir (UTC, close 15:00 WIB)
 PLACE_HOUR_UTC = 23     # jam BUKA candle H1 (UTC) yang close 07:00 WIB
 # ---- v2 (#93v2 + OCO adaptif, dipasang pemilik 27 Nov 2026; acuan riset/xau/eksperimen/mesin_v2.py) ----
 V2_FILE = os.path.join(HERE, "gold_v2.json")   # tabel ambang ER20 per tahun + bibit trade bayangan (dibuat riset)
@@ -265,7 +270,11 @@ class GoldEngine:
     def record(self, d, e, ex, r0, t0, t1, why, strat="K6", w=1.0, w_rez=1.0):
         R = (ex - e) * d / r0 if r0 else 0.0
         self.trades.append((t0, t1, d, e, ex, r0, strat))
-        if self.s.get("v2"):     # sub-state v2: trade BAYANGAN (dipakai monitor PF / aktivasi OCO)
+        if strat != "REV" and why.startswith("kena SL") and (t1 // 3600) % 24 != CLOSE_HOUR_UTC:
+            self.s["rev_wait"] = {"d": -d, "w": w, "w_rez": w_rez}      # R) revenge: tunggu jam keputusan berikutnya
+        if self.s.get("v2") and strat == "REV":
+            pass                 # revenge tidak masuk trade bayangan (monitor PF/aktivasi OCO = mesin tanpa revenge, sama dengan riset)
+        elif self.s.get("v2"):   # sub-state v2: trade BAYANGAN (dipakai monitor PF / aktivasi OCO)
             self.s.setdefault("sh", []).append([int(t0), int(t1), strat, R, r0, w_rez])
         else:
             self.s.setdefault("hist", []).append(["XAU", d, t0, t1, e, ex, round(R, 3), strat])
@@ -276,9 +285,9 @@ class GoldEngine:
         t, hr = T[i], (T[i] // 3600) % 24
         pend, pos = s.get("pend"), s.get("pos")
         # 1a) mean reversion / susulan: masuk market di open candle pertama setelah sinyal
-        if pos is None and pend and pend.get("mode") in ("MR", "SUS", "KOMBO"):
+        if pos is None and pend and pend.get("mode") in ("MR", "SUS", "KOMBO", "REV"):
             d, st = pend["d"], pend["mode"]; fill = O[i]; slp = fill - d * pend["dist"]
-            tpp = fill + d * SUS_TP_R * pend["dist"] if st == "SUS" else None
+            tpp = fill + d * {"SUS": SUS_TP_R, "REV": REV_TP_R}[st] * pend["dist"] if st in ("SUS", "REV") else None
             s["pend"] = None
             w, wr = pend.get("w", 1.0), pend.get("w_rez", 1.0)
             s["pos"] = {"d": d, "e": fill, "sl": slp, "tp": tpp, "r0": pend["dist"], "t0": t, "strat": st, "w": w, "w_rez": wr}
@@ -320,7 +329,7 @@ class GoldEngine:
                 s["pos"] = None; self.record(d, pos["e"], pos["tp"], pos["r0"], pos["t0"], t, "kena TP", st, w, wr)
         # 3) jam tutup 23:00 WIB
         if hr == CLOSE_HOUR_UTC:
-            s.pop("sus_wait", None)
+            s.pop("sus_wait", None); s.pop("rev_wait", None)
             if s.get("pend"):
                 s["pend"] = None
                 self.notify("expire")
@@ -384,6 +393,19 @@ class GoldEngine:
                                  "px": C[i], "a": a, "tren": 1 if C[i] > self.E[i] else -1, "w": w, "w_rez": wr}
                     self.notify("order", pend=s["pend"], t=t, price=C[i])
 
+        # 6) revenge: satu kali keputusan di jam keputusan pertama pada/setelah candle SL (close <= 15:00 WIB)
+        rw = s.get("rev_wait")
+        if rw and hr in SUS_JAM_UTC and s.get("pos") is None and s.get("pend") is None:
+            s.pop("rev_wait", None)
+            a = A[i]
+            if hr <= REV_JAM_MAKS and REV_SL_ATR * a > 0.5:
+                if self.now is not None and self.now - (t + 3600) >= SUS_LATE_S:
+                    self.notify("late", t=t, strat="REV")
+                else:
+                    s["pend"] = {"mode": "REV", "d": rw["d"], "dist": REV_SL_ATR * a, "t": t, "rsi": round(self.R2[i], 1),
+                                 "px": C[i], "a": a, "tren": 1 if C[i] > self.E[i] else -1, "w": rw["w"], "w_rez": rw["w_rez"]}
+                    self.notify("order", pend=s["pend"], t=t, price=C[i])
+
     def kombo(self, i):
         """Arah kombinasi #58 bila Alligator, MACD, dan RSI(2) 30/70 sepakat; selain itu 0."""
         if i < 8:
@@ -440,7 +462,7 @@ class GoldV2:
         self.tabel = {int(k): v for k, v in (cfg.get("tabel") or {}).items()}
         rep = bool(state.get("replay"))
         if "v2_dasar" not in state:                       # migrasi dari mesin lama: lanjutkan order/posisi hari berjalan
-            sd = {k: state[k] for k in ("pend", "pos", "sus_wait", "c07") if state.get(k) is not None}
+            sd = {k: state[k] for k in ("pend", "pos", "sus_wait", "rev_wait", "c07") if state.get(k) is not None}
             if sd.get("pos") is not None:
                 sd["pos"].setdefault("strat", "K6")
             state["v2_dasar"] = dict(sd, v2=True, sh=[]); state["v2_oco"] = {"v2": True, "sh": [], "migrasi": True}
@@ -492,8 +514,8 @@ class GoldV2:
             h = self.s.get("hari") or {"aktif": "dasar", "telat": False}
             if h.get("aktif") != jenis or h.get("telat"):
                 return
-            if kind == "order" and k["pend"].get("mode") == "SUS" and self.now is not None and self.now - (k["t"] + 3600) >= SUS_LATE_S:
-                h["telat"] = True; self.real("late", t=k["t"], strat="SUS"); return
+            if kind == "order" and k["pend"].get("mode") in ("SUS", "REV") and self.now is not None and self.now - (k["t"] + 3600) >= SUS_LATE_S:
+                h["telat"] = True; self.real("late", t=k["t"], strat=k["pend"]["mode"]); return
             if kind == "exit":
                 w = k.get("w", 1.0)
                 self.s.setdefault("hist", []).append(["XAU", k["d"], k["t0"], k["t"], k["entry"], k["exit"], round(k["R"] * w, 3),
@@ -627,7 +649,7 @@ def main():
     def notify(kind, **k):
         if kind == "order":   # faktor saat order dipasang (dipakai riset)
             p = k["pend"]
-            if p.get("mode") in ("MR", "SUS", "KOMBO"):
+            if p.get("mode") in ("MR", "SUS", "KOMBO", "REV"):
                 state["feat"] = dict(strat=p["mode"], rsi=p["rsi"], atr=round(p["a"], 3),
                                      hari=dt.datetime.fromtimestamp(p["t"], commands.WIB).strftime("%a"))
             else:

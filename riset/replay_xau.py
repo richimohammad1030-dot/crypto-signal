@@ -18,7 +18,7 @@ for src in sys.argv[2:]:
     beda = sum(1 for b, r in zip(bot, ref) if int(float(b["t0"])) != int(r["t0"]) or int(b["d"]) != r["d"]
                or abs(float(b["R"]) - r["R"]) > 1e-9 or b.get("strat", r["strat"]) != r["strat"]
                or abs(float(b.get("w", 1)) - r["w"]) > 1e-9) + abs(len(bot) - len(ref))
-    per = " ".join(f"{k} {sum(1 for r in ref if r['strat'] == k)}" for k in ("KOMBO", "MR", "K6", "SUS", "OCO"))
+    per = " ".join(f"{k} {sum(1 for r in ref if r['strat'] == k)}" for k in ("KOMBO", "MR", "K6", "SUS", "OCO", "REV"))
     print(f"{os.path.basename(src)}: bot {len(bot)} trade vs riset {len(ref)} ({per}) -> {'IDENTIK' if beda == 0 else f'BEDA {beda}'}")
     if beda:     # diagnosis (29 Nov 2026): trade pertama yang beda + kualitas data
         import time as _t
