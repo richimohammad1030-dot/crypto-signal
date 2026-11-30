@@ -53,6 +53,24 @@ def xau():
         if rows: json.dump(rows, open(f"{DATA}/xau_panjang.json", "w"))
     else:
         perbarui_bibit()
+    # #97 (30 Nov 2026): riwayat API Setra RUSAK (>21 hari: 78% jam beda >$1, korelasi vs Dukascopy 0,2) dan bolong Senin/Selasa.
+    # xau.json = Dukascopy (xau_panjang) sejak Des 2024 s.d. 21 hari lalu + Setra 21 hari terakhir + jam hilang di hari bursa
+    # bolong (< 20 candle) dari Dukascopy. Susunan sama dengan gold_bot.isi_lubang.
+    try:
+        st_ = json.load(open(f"{DATA}/xau.json")); dk = json.load(open(f"{DATA}/xau_panjang.json"))
+        potong = int((time.time() - 21 * 86400) // 86400) * 86400; awal = 1733011200       # 1 Des 2024
+        setra = [x for x in st_ if x[0] >= potong]
+        n_ = {}
+        for x in setra: n_[x[0] // 86400] = n_.get(x[0] // 86400, 0) + 1
+        ada = {x[0] for x in setra}; hari_ini_ = int(time.time() // 86400)
+        bolong = {d for d in range(potong // 86400, hari_ini_) if time.gmtime(d * 86400).tm_wday < 5 and n_.get(d, 0) < 20}
+        lama = [x for x in dk if awal <= x[0] < potong and not (x[1] == x[2] == x[3] == x[4])]
+        tambah = [x for x in dk if x[0] // 86400 in bolong and x[0] not in ada and not (x[1] == x[2] == x[3] == x[4])]
+        json.dump(sorted(lama + setra + tambah, key=lambda x: x[0]), open(f"{DATA}/xau.json", "w"))
+        bag.append(f"### Susun data XAU (#97) OK\nDukascopy {len(lama)} candle (s.d. {dt.datetime.fromtimestamp(potong, dt.timezone.utc):%d %b}) + Setra "
+                   f"{len(setra)} candle 21 hari terakhir + {len(tambah)} candle pengisi {len(bolong)} hari bolong\n")
+    except Exception as e:
+        bag.append(f"### Susun data XAU (#97) GAGAL: {e}\n"); peringatan.append("XAU: susun data #97 gagal")
     # data sambung (Dukascopy < Feb 2025 + Setra) dan 2004-skrg
     sys.path.insert(0, os.path.join(REPO, "riset", "xau", "eksperimen"))
     try:

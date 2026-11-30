@@ -130,6 +130,73 @@ def _duka_get(url, timeout=60, coba=6):
     return None
 
 
+# ---- #97 (29-30 Nov 2026): API Setra kehilangan banyak candle Senin & Selasa di riwayat -> isi dari Dukascopy (BID, M1 harian) ----
+ISI_FILE = os.path.join(HERE, "gold_cache.json")   # {hari_utc: [[open_s, o, h, l, c], ...]} candle Dukascopy pengisi lubang
+ISI_MIN = 20                                       # hari bursa UTC (Senin-Jumat) dengan < 20 candle Setra = bolong
+# (definisi SETRA_HARI / JENDELA_HARI di bawah)
+
+
+def _duka_hari_xau(day):
+    """Candle H1 satu hari UTC dari file M1 harian Dukascopy XAUUSD. None = gagal jaringan, [] = belum terbit/kosong."""
+    import lzma, struct
+    t0 = int(day) * 86400; g = time.gmtime(t0)
+    b = _duka_get(f"https://datafeed.dukascopy.com/datafeed/XAUUSD/{g.tm_year}/{g.tm_mon - 1:02d}/{g.tm_mday:02d}/BID_candles_min_1.bi5",
+                  timeout=40, coba=3)
+    if b is None: return None
+    if not b: return []
+    raw = lzma.decompress(b); bars = {}
+    for i in range(len(raw) // 24):
+        t, o, c, l, h, v = struct.unpack(">5if", raw[i * 24:(i + 1) * 24])
+        if v <= 0 and o == c == l == h: continue
+        k = (t0 + t) // 3600 * 3600
+        if k not in bars: bars[k] = [k, o / 1000, h / 1000, l / 1000, c / 1000]
+        else: x = bars[k]; x[2] = max(x[2], h / 1000); x[3] = min(x[3], l / 1000); x[4] = c / 1000
+    return [bars[k] for k in sorted(bars) if not (bars[k][1] == bars[k][2] == bars[k][3] == bars[k][4])]
+
+
+SETRA_HARI = 21        # riwayat Setra lebih tua dari ini RUSAK (30 Nov 2026: 78% jam beda >$1 vs unduhan 27 Nov) -> Dukascopy
+JENDELA_HARI = 70      # panjang riwayat H1 yang dipakai bot (indikator: EMA200 H1, Alligator, MACD, ER20)
+
+
+def _repo_duka():
+    import gzip
+    p = os.path.join(HERE, "riset", "data", "xau_dukascopy_h1.json.gz")
+    return json.load(gzip.open(p, "rt")) if os.path.exists(p) else []
+
+
+def isi_lubang(rows, maks_s=240, now=None):
+    """#97 (30 Nov 2026): data H1 bot = Dukascopy BID untuk semua hari yang lebih tua dari SETRA_HARI dan untuk hari bursa
+    bolong (< ISI_MIN candle) + Setra untuk SETRA_HARI terakhir. Sumber Dukascopy: file repo riset/data (diperbarui rutinitas
+    harian tiap bulan), lalu cache gold_cache.json, lalu unduh M1 harian. Return (rows_baru, hari_diisi, hari_gagal)."""
+    now = now or time.time()
+    potong = int((now - SETRA_HARI * 86400) // 86400) * 86400
+    mulai = int((now - JENDELA_HARI * 86400) // 86400)
+    setra = [r for r in rows if r[0] >= potong]
+    cache = json.load(open(ISI_FILE)) if os.path.exists(ISI_FILE) else {}
+    repo = {}
+    for r in _repo_duka():
+        if r[0] >= mulai * 86400 and not (r[1] == r[2] == r[3] == r[4]): repo.setdefault(r[0] // 86400, []).append(r)
+    hitung = {}
+    for r in setra: hitung[r[0] // 86400] = hitung.get(r[0] // 86400, 0) + 1
+    ada = {r[0] for r in setra}; tambah, diisi, gagal = [], [], []; batas = time.time() + maks_s
+    d1 = int(now // 86400)
+    for d in range(mulai, d1):
+        if time.gmtime(d * 86400).tm_wday > 4 and d * 86400 >= potong: continue      # akhir pekan bagian Setra: apa adanya
+        if d * 86400 >= potong and hitung.get(d, 0) >= ISI_MIN: continue
+        isi = repo.get(d) or cache.get(str(d))
+        if isi is None and time.gmtime(d * 86400).tm_wday == 5: continue             # Sabtu: pasar tutup
+        if isi is None:
+            isi = _duka_hari_xau(d) if time.time() < batas else None
+            if isi is None: gagal.append(d); continue
+            if isi: cache[str(d)] = isi                 # [] (belum terbit/libur) tidak disimpan -> dicoba lagi
+        baru = [c for c in isi if c[0] not in ada]
+        if baru:
+            tambah += baru
+            if d * 86400 >= potong: diisi.append(d)
+    cache = {k: v for k, v in cache.items() if int(k) >= mulai - 3}
+    json.dump(cache, open(ISI_FILE, "w"))
+    return sorted(setra + tambah, key=lambda r: r[0]), diisi, gagal
+
 def _pasar_buka(k):
     """Jam (open candle k) di mana emas diperdagangkan (waktu New York, otomatis ikut pergantian musim)."""
     return not _jam_tutup(k)
@@ -530,6 +597,19 @@ def main():
         state.pop("stale_warn", None)
     if not (hari_bursa and now_ - last_ok > STALE_S):
         state.pop("cad_aktif", None)
+    # #97: isi hari bursa yang bolong di riwayat Setra dengan Dukascopy (BID) + peringatan ke pemilik
+    try:
+        rows, diisi, gagal_isi = isi_lubang(rows)
+        tag = f"{len(diisi)}|{len(gagal_isi)}|{diisi[-1] if diisi else 0}"
+        if (diisi or gagal_isi) and state.get("isi_warn") != tag:
+            hari = lambda ds: ", ".join(time.strftime("%d %b", time.gmtime(d * 86400)) for d in ds[-8:])
+            tg_send("ℹ️ <b>Data XAU Setra bolong</b> (#97): " +
+                    (f"{len(diisi)} hari bursa diisi candle Dukascopy ({hari(diisi)}). " if diisi else "") +
+                    (f"{len(gagal_isi)} hari belum terisi (dicoba lagi run berikutnya): {hari(gagal_isi)}." if gagal_isi else ""))
+            state["isi_warn"] = tag
+        state["isi_log"] = {"diisi": diisi[-30:], "gagal": gagal_isi[-30:]}
+    except Exception as e:
+        print("Isi lubang gagal:", e)
     if len(rows) < 100:
         tg_send("⚠️ Bot XAU: data harga tidak cukup."); sys.exit(1)
     first = state.get("last_ts", 0) == 0

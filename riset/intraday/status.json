@@ -53,9 +53,9 @@
    "id": "B5",
    "bot": "intraday",
    "judul": "Samakan jendela funding 72 jam live vs replay (I-45)",
-   "detail": "Live (signal_bot.fetch_funding_avg) memakai [t-72j, t] = 73 nilai HL, replay (backtest_intraday.funding_avg72) (t-72j, t] = 72 nilai. Bila funding ~0 tandanya bisa beda: ATOM B-short 26 Nov ada di replay (+0,65R), tidak di live. Perbaikan teknis kecil; pemilik memilih sisi mana yang diubah (fetch_funding_avg dipakai juga bot swing). Jawab 'pasang' / 'tidak'.",
+   "detail": "Selesai 29 Nov (pemilik: 'atasi'): signal_bot.fetch_funding_avg memakai (t-72j, t] = 72 nilai, sama dengan semua riset (swing & intraday). Selisih ATOM 26 Nov ditandai 'diketahui' di riset/kelayakan.py.",
    "sejak": "2026-11-28",
-   "status": "menunggu"
+   "status": "selesai"
   }
  ],
  "sesi_terakhir": "2026-11-28",

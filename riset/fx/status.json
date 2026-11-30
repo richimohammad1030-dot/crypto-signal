@@ -40,9 +40,9 @@
    "id": "fx-setra-lag",
    "bot": "fx",
    "judul": "Feed Setra FX tertinggal 12-20 jam dari harga nyata",
-   "detail": "Harga candle Setra FX berstempel jam t = harga Dukascopy jam t-12..20 jam (korelasi return H1 0,99-1,00; per pair: EURUSD/USDCHF/NZDUSD 15j, USDCAD 15→17j, GBPUSD 12→20j sejak Okt, USDJPY/AUDUSD 18j). Jangkar independen kurs acuan ECB EURUSD 2026: Dukascopy selisih median 2,8 pip, Setra 16,0 pip di jam sama dan 3,2 pip bila digeser +15 jam. Senin Setra hanya 5-12 candle. Akibat: sinyal/level/ATR/pelacakan TP-SL bot live FX memakai harga basi; replay BEDA; trade live -3,32R NZDUSD tidak nyata; validasi 'Setra 2025-26 lolos' (T9) batal. XAU Setra juga cocok dengan Dukascopy hanya pada lag 18 jam (cek oleh sesi XAU). Usulan: ganti sumber data fx_bot.py (mis. harga MT5/Exness atau Dukascopy/feed real-time lain) lalu replay ulang; sampai itu sinyal FX dianggap tidak andal.",
+   "detail": "Selesai 29 Nov: fx_bot.py memakai Dukascopy BID (file repo forex_major/data + fx_cache.json + M1 harian / tick per jam), sumber sama dengan backtest. Korelasi Setra vs Dukascopy ≈ 0 di semua lag → trade FX live sebelum 30 Nov tidak andal; uji maju & T9 dihitung ulang sejak 30 Nov. Pengaman: tidak kirim sinyal bila data tertinggal > 3 jam.",
    "sejak": "2026-11-29",
-   "status": "menunggu"
+   "status": "selesai"
   }
  ],
  "sesi_terakhir": "2026-11-29",

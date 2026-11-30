@@ -91,9 +91,9 @@
    "id": "B-XAU-DATA",
    "bot": "xau",
    "judul": "Data Setra kehilangan candle Senin & Selasa (seluruh riwayat)",
-   "detail": "Sejak unduhan 29 Nov API Setra (juga endpoint live bot) tidak memuat sebagian besar candle Senin & Selasa (28 Nov: 11.453 candle → 30 Nov: 8.170). Replay Setra BEDA 330, Dukascopy IDENTIK 2.878/2.878. Indikator bot (EMA200, Alligator, MACD, ER20, PF OCO) dihitung dari data bolong di luar jendela 48 jam Dukascopy. Usulan #97: bot & riset/harian.py mengisi semua candle hari bursa yang hilang dengan Dukascopy + peringatan. Butuh persetujuan pemilik (file bot).",
+   "detail": "Selesai 30 Nov (persetujuan pemilik 'atasi'): riwayat Setra >21 hari ternyata RUSAK (78% jam beda >$1 vs unduhan 27 Nov, korelasi vs Dukascopy 0,2), bukan hanya bolong. Bot & riset/harian.py kini: Dukascopy untuk data >21 hari + hari bursa bolong (repo riset/data, cache gold_cache.json, M1 harian), Setra hanya 21 hari terakhir (konsisten, Nov 0/439 jam beda). Replay data baru IDENTIK 489/489. Sinyal live 30 Nov tidak terdampak (data terbaru & bibit OCO dari data 27 Nov yang utuh).",
    "sejak": "2026-11-30",
-   "status": "menunggu"
+   "status": "selesai"
   }
  ],
  "sesi_terakhir": "2026-11-30",
