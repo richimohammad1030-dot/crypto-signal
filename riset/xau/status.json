@@ -269,6 +269,6 @@
    "catatan": ""
   }
  ],
- "t11": true,
- "t11_catatan": "revenge live 30 Nov (berbalik, SL 4 ATR, TP 3R, <=15:00 WIB) + susulan dasar"
+ "revenge_susulan": true,
+ "revenge_susulan_catatan": "revenge live 30 Nov (berbalik, SL 4 ATR, TP 3R, <=15:00 WIB) + susulan dasar"
 }

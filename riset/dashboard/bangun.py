@@ -87,10 +87,10 @@ for b in BOTS:
         l = dict(s.get("lolos") or {})
         l["T2"] = bool(st.get("t2")); l["T9"] = bool(st.get("t9"))
         l["T10"] = (st.get("skill") or {}).get("tahap", 0) >= 3        # SNR lulus tahap 2 = sedang di tahap 3
-        l["T11"] = bool(st.get("t11"))                                  # revenge dan/atau susulan ada (pemilik 30 Nov)
-        return {k: bool(l.get(k)) for k in [f"T{i}" for i in range(1, 12)]}
+        l["T8"] = bool(l.get("T8")) and bool(st.get("revenge_susulan"))   # T8 mencakup revenge dan/atau susulan (pemilik 30 Nov)
+        return {k: bool(l.get(k)) for k in [f"T{i}" for i in range(1, 11)]}
     lj, lt = lolos((ring or {}).get("juara")), lolos(terbaik)
-    p = round(100 * sum(lt.values()) / 11, 1); persen.append(p)
+    p = round(100 * sum(lt.values()) / 10, 1); persen.append(p)
     data["bot"][b] = dict(status=st, rapor=rapor(b), massal=ring, riwayat=riw, n_varian_total=nv, n_penantang=len(pen),
                           penantang_nama=list(pen)[-10:], harian=harian(b), laporan=laporan(b), lolos_juara=lj, lolos_terbaik=lt,
                           terbaik_nama=(terbaik or {}).get("nama"), persen=p)

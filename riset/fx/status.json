@@ -226,6 +226,6 @@
    "catatan": ""
   }
  ],
- "t11": true,
- "t11_catatan": "susulan 15:00 WIB; revenge setelah SL belum ada (riset)"
+ "revenge_susulan": true,
+ "revenge_susulan_catatan": "susulan 15:00 WIB; revenge setelah SL belum ada (riset)"
 }

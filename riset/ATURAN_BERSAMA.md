@@ -177,7 +177,7 @@ Latar: MR XAU gagal ±2 minggu (−4,9R/12 trade sejak 2 Nov, celah #90 berulang
 ## J. REVENGE / SUSULAN WAJIB DI SEMUA MESIN (pemilik, 30 Nov 2026) — berlaku SEMUA bot, mengalahkan aturan lama yang bertentangan
 1. Revenge (posisi berikutnya setelah posisi nyata kena SL) dan/atau susulan (pengganti bila sinyal utama tidak terisi /
    dilewati) adalah **aturan baku yang melekat pada bot**, apa pun mesin/strategi yang aktif (juara, penantang, mesin adaptif
-   seperti OCO XAU). Mesin tanpa keduanya TIDAK boleh diusulkan, tidak dihitung lolos milestone (T11), dan tidak boleh live.
+   seperti OCO XAU). Mesin tanpa keduanya TIDAK boleh diusulkan, tidak dihitung lolos milestone (bagian dari T8 Frekuensi + tindak lanjut; BUKAN target baru), dan tidak boleh live.
 2. Setiap penantang / saringan massal diuji SUDAH TERMASUK revenge/susulan-nya; angka T1-T9 dihitung dari gabungan.
 3. Revenge/susulan wajib DIOPTIMASI terus (arah, syarat, SL/TP, jam batas, bobot) dengan aturan anti-optimis (G) dan seleksi
    periode lama → uji periode baru; jangan pilih per strategi asal bila tidak lolos uji (30 Nov XAU: overfit).
