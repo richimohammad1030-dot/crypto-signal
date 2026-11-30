@@ -243,3 +243,39 @@ Skrip: `eksperimen/runtun_sl.py`, `sesi_2026_11_27_t7.py` (keluarga CM005-CM008)
 - Review bulanan: label HIGH > MEDIUM > LOW masih benar seluruh periode, tetapi 2025-26 MEDIUM +0,03R < LOW +0,06R (urutan rusak di
   rezim baru). ML WF: label 4 faktor tetap terbaik (selisih HIGH-LOW 0,33R vs model 0,05-0,17). Bias koin selamat: sesuai masanya
   2020-26 +457R vs daftar tetap +582R (-21%), DD 24,2 vs 17,5R. Tanpa usulan pasang.
+
+## 2026-12-01 · RISET (Selasa) · ATURAN J revenge · SKILL SNR tahap 2 putaran 3 · T7 struktural
+- Mode: riset biasa (sesi crypto berikutnya Jumat 4 Des masih Desember). Alarm: `riset/crypto/alarm.json` BELUM ADA (pengawas belum menulis
+  untuk crypto) → dicatat, tidak ada alarm untuk ditangani. Kesehatan/SL/bayangan DIBACA dari riset/harian/crypto.md (Sen 30 Nov 05:54 WIB,
+  ±21 jam, semua OK). Bayangan dijalankan ulang hanya untuk memasang K2 (data s.d. 30 Nov): BASELINE 43 trade +12,91R bersih, LIVE 42 trade +14,08R kotor.
+- KINERJA (aturan H, jurnal live): minggu ini (24 Nov-1 Des) 4 trade -2,17R (SL ZEC SELL & JST BUY, stagnan ZRO -0,25 & NIGHT +0,08; keempatnya
+  label LOW) · minggu lalu 13 trade +17,33R · sejak live 24 Okt 42 trade +14,08R, runtun live maks 8. Ekspektasi 4 trade × ±0,26R = +1R, ±2 sd ±6R
+  → dalam rentang. Tidak ada rugi ≥ 2 minggu / SL sama ≥ 3 kali → tidak wajib aksi. SL 7 hari 2 CELAH (BUY LOW BTC lawan P 0,02, 1 kejadian; bukan berulang).
+- Data: unduh_crypto 50 koin, unduh_pit 86 bulan + 177 koin tambahan, unduh_lama — tanpa gagal. Sistem dasar `_wf.py`: 2.991 trade +627,6R, DD 24,2R
+  (2026 +50R).
+- Mekanik baru `eksperimen/revenge.py` (menambal sementara Engine.close/step_fill_exit/step_check; berlaku di daftar tetap & _wf): REVENGE setelah SL
+  penuh (R ≤ -0,9; opsi + stagnan) selama W hari, STOP di level PD/PW (SNR) atau high/low 72 candle (non-SNR), SL k ATR, pengelolaan juara, slot biasa,
+  tanpa berantai; harga yang sudah lewat level = tidak ada order (G.4). Juga batas posisi searah dan jeda per koin.
+- Saringan `sesi_2026_12_01.py` (10 varian, daftar tetap, periode pilih 2020-21):
+  | varian | rev n / R | 20-21 R/thn | DD | IS PF / %thn / runtun | OOS PF / %thn / runtun |
+  |---|---|---|---|---|---|
+  | juara | - | 116,4 | 9,7 | 2,07 / 96 / 25 | 1,63 / 67 / 19 |
+  | R1 balik PD k8 W3 | 58 / -5,0 | 114,5 | 9,7 | 2,02 / 94 / 25 | 1,56 / 61 / 19 |
+  | R2 balik PW k8 W3 | 14 / +0,8 | 114,6 | 9,4 | 2,05 / 95 / 23 | 1,60 / 64 / 19 |
+  | R3 balik 72 k8 W3 | 68 / -10,2 | 114,6 | 10,1 | 2,00 / 93 / 23 | 1,55 / 61 / 19 |
+  | R4 balik PD k4 W3 | 59 / -7,6 | 113,4 | 9,7 | 1,99 / 93 / 26 | 1,56 / 62 / 19 |
+  | R5 balik PD tanpa funding | 63 / -7,4 | 114,5 | 9,7 | 2,01 / 94 / 25 | 1,55 / 60 / 19 |
+  | R6 searah PD k8 W3 | 78 / +14,1 | 115,6 | 8,7 | 2,01 / 94 / 23 | 1,59 / 64 / 19 |
+  | R7 balik PD +stagnan | 268 / -0,5 | 122,7 | 9,0 | 2,02 / 97 / 25 | 1,48 / 55 / 15 |
+  | S1 searah maks 6 | - | 88,7 | 8,7 | 2,03 / 70 / 18 | 1,39 / 34 / 22 |
+  | J1 jeda koin 3h | - | 111,3 | 9,7 | 2,03 / 93 / 25 | 1,52 / 57 / 21 |
+- Tahap B `sesi_2026_12_01_wf.py` (WF sesuai masanya, 11 varian revenge SEARAH + juara, ±23 dtk/replay): keluarga SNR PD/PW → pilihan PW W5 ×3,
+  PW W2 → R/thn 66,3 vs 66,1, DD 24,6 vs 24,2, **P_rasio 0,47 → #99 GAGAL (SNR putaran 3 BELUM)**. Keluarga non-SNR 72 → W5 ×3, W3 → R/thn 68,0,
+  DD 25,7, P_R 0,83, **P_rasio 0,67 → #100 KANDIDAT** (2022 29,2 vs 33,5 = arah tidak konsisten penuh; dicatat). Tetap 72 W3 (info, dipilih
+  saringan): R/thn 71,2, DD 23,9, P_rasio 0,89, revenge 30 trade +22,5R WR 57%, stres +0,03R PF 1,56. Semua aturan pilih: runtun 18 = juara
+  (revenge tidak mengobati T7). P(tahun minus) 2025 14,1% vs 20,5% juara (72 W3).
+- T7: batas searah (#101) & jeda koin (#102) disaring. Kesimpulan jujur: belum ada jalan selain TP cepat yang menurunkan runtun; sisa arah di status.json.
+- Keluarga malam baru `massal/keluarga_usulan.py`: CM010 revenge (42 varian, searah PD/PW/72 × W × k × stagnan + balik PW), CM011 T7 struktural (9),
+  CM012 SNR bobot risiko konfluensi (30, putaran 4).
+- MENU bayangan: K2 revenge searah 72 W3 (sejak 1 Des). Blocker B3 (keputusan pemilik soal revenge, ATURAN J). Total ide crypto diuji: ±33
+  (+ #98-#102); varian dinilai sesi ini 10 (saringan) + 11 (WF). Strategi bot: tidak ada perubahan.

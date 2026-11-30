@@ -116,3 +116,72 @@ def CM009_ACAK_keluar(M, n=40):
         nm = (f"CM009 ACAK TP{ubah['TP1_FRAC']:g}@{ubah['TP1_R']:g}R stag{ubah['STAG_DAYS']:g}h<{ubah['STAG_R']:g}"
               f" impas{'-' if impas is None else f'+{impas:g}'} kunci{'-' if kecil is None else f'{kecil[1]:g}@{kecil[0]:g}'}")
         yield nm, _jalan(ubah, impas=impas, kecil=kecil)
+
+
+def _jalan_cfg(cfg):
+    """1 Des 2026: replay juara dengan REVENGE / aturan struktural T7 (eksperimen/revenge.py) — tanpa ubah konstanta."""
+    t0 = _siap(); sb = t0.rp.sb
+    import revenge as rv
+    rv.pasang(sb, cfg)
+    try:
+        df, _ = t0.run_replay()
+        df = t0.add_costs(df)
+    finally:
+        rv.lepas()
+    return [dict(t0=int(r.t_fill), t1=int(r.t_exit), r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin)
+            for r in df.itertuples()]
+
+
+def CM010_revenge_snr(M):
+    """1 Des 2026 · ATURAN J (revenge wajib, crypto belum punya) + SKILL SNR tahap 2 putaran 3 (definisi baru: level PERIODE sebagai
+    pemicu revenge). Setelah posisi utama kena SL penuh (opsi: juga cut-loss stagnan), selama W hari pasang STOP di level
+    PD (high/low hari UTC lalu) / PW (minggu lalu) / 72 (high/low 72 candle = pembanding non-SNR), SL k ATR, pengelolaan juara.
+    Saringan sesi 1 Des (daftar tetap): searah PD W3 → revenge 78 trade +0,18R/trade, 2025 +34 vs +26R; berbalik rugi (WR 22-29%).
+    Sumber edge = masuk lagi setelah tersapu (shakeout) di level yang terbukti lebih sering DITEMBUS (tahap 1)."""
+    for lvl, W, k, stg in itertools.product(("PD", "PW", "72"), (2, 3, 5), (4, 8), (False, True)):
+        yield (f"CM010 revenge searah {lvl} W{W} k{k}{' +stag' if stg else ''}",
+               _jalan_cfg(dict(rev=dict(arah="searah", lvl=lvl, k=k, W=W, stag=stg))))
+    for W, stg in itertools.product((2, 3, 5), (False, True)):
+        yield (f"CM010 revenge balik PW W{W} k8{' +stag' if stg else ''}",
+               _jalan_cfg(dict(rev=dict(arah="balik", lvl="PW", k=8, W=W, stag=stg))))
+
+
+def CM011_t7_struktural(M):
+    """1 Des 2026 · T7 'jalan lain' (pemilik B2): batas posisi searah bersamaan & jeda per koin setelah SL, sendiri dan dengan
+    revenge searah PD W3. Saringan sesi: searah maks 6 → runtun IS 25→18 tetapi OOS 19→22 & %/thn -50%; jeda 3h memperburuk."""
+    for n in (4, 5, 7, 8):
+        yield f"CM011 searah maks {n}", _jalan_cfg(dict(searah_maks=n))
+    for h in (1, 2, 5):
+        yield f"CM011 jeda koin {h}h setelah SL", _jalan_cfg(dict(jeda_koin=h))
+    for n in (7, 8):
+        yield f"CM011 searah maks {n} + revenge searah PD W3", _jalan_cfg(dict(searah_maks=n, rev=dict(arah="searah", lvl="PD", k=8, W=3)))
+
+
+def CM012_snr_bobot_risiko(M):
+    """1 Des 2026 · SKILL SNR tahap 2 putaran 4 (definisi baru, T10: 'jarak ke level sebagai bobot risiko'): ukuran posisi
+    (bukan filter, slot tidak berubah → pasca-proses sah) dinaikkan bila breakout juga menembus level PERIODE yang dekat
+    (konfluensi: PWH/PDH untuk BUY, PWL/PDL untuk SELL, dalam x ATR di bawah/atas entry) dan diturunkan selain itu.
+    Level = high/low hari/minggu UTC SEBELUMNYA pada candle fill (diketahui sebelum fill). Bobot dinilai pada %/thn @DD20
+    (inti persen20) agar kenaikan risiko saja tidak terhitung perbaikan. Putaran 3 (revenge di level PD/PW) kalah dari level
+    non-SNR 72 candle (WF P_rasio 0,47 vs 0,67)."""
+    import bisect
+    import numpy as np
+    t0 = _siap(); rp = t0.rp
+    import revenge as rv
+    df, _ = t0.run_replay(); df = t0.add_costs(df)
+    feat = {}
+    for jen in ("PD", "PW"):
+        jar = []
+        for r in df.itertuples():
+            D = rp.DATA[r.coin]; i = rp.IDX[r.coin].get(int(r.t_fill))
+            if i is None: i = bisect.bisect_right(D["T"], int(r.t_fill)) - 1
+            lv = rv.level(r.coin, D, i, r.d, jen); A = D["A"][i]
+            jar.append(np.nan if (lv is None or A <= 0) else (r.e - lv) * r.d / A)   # >= 0: level sudah ditembus di belakang entry
+        feat[jen] = np.asarray(jar)
+    base = [dict(t0=int(r.t_fill), t1=int(r.t_exit), r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin)
+            for r in df.itertuples()]
+    for jen, x, (wk, wl) in itertools.product(("PD", "PW"), (0.25, 0.5, 1.0),
+                                               ((1.25, 1.0), (1.0, 0.75), (1.25, 0.75), (1.5, 0.75), (1.0, 0.5))):
+        kon = (feat[jen] >= 0) & (feat[jen] <= x)
+        tr = [dict(b, r=b["r"] * (wk if k else wl), w=(wk if k else wl)) for b, k in zip(base, kon)]
+        yield f"CM012 SNR bobot konfluensi {jen} <= {x:g}ATR kon x{wk:g} lain x{wl:g}", tr

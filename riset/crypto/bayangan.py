@@ -32,7 +32,20 @@ MENU = {"BASELINE (v2 live)": base,
         "#19 SELL 0,5%": skala(base, np.where(base.d == -1, 0.5, 1.0))}
 b2 = base[base.t_exit >= mulai].copy()
 # KANDIDAT (ATURAN_BERSAMA E.3, maks 3): dinilai HANYA pada trade yang dibuka sejak tanggal masuk
-KANDIDAT = {"K1 T7 TP67%@0,4R": ("2026-11-27", jalan(TP1_R=0.4, TP1_FRAC=0.67))}   # 27 Nov: WF P_rasio 0,64, runtun 9, 7/7 target
+import revenge as _rv
+
+
+def jalan_rev(cfg):
+    _rv.pasang(sb, cfg)
+    try:
+        return jalan()
+    finally:
+        _rv.lepas()
+
+
+KANDIDAT = {"K1 T7 TP67%@0,4R": ("2026-11-27", jalan(TP1_R=0.4, TP1_FRAC=0.67)),   # 27 Nov: WF P_rasio 0,64, runtun 9, 7/7 target
+            # 1 Des: REVENGE searah (ATURAN J) setelah SL penuh, 3 hari, STOP di high/low 72 candle, SL 8 ATR; WF P_rasio 0,67
+            "K2 revenge searah 72 W3": ("2026-12-01", jalan_rev(dict(rev=dict(arah="searah", lvl="72", k=8, W=3))))}
 MENU["LOW risiko 1/2"] = skala(base, np.where([lab(r) == "LOW" if r.t_exit >= mulai else False for r in base.itertuples()], 0.5, 1.0))
 live = []
 for f in sorted(glob.glob(os.path.join(REPO, "jurnal", "crypto-*.json"))): live += json.load(open(f))

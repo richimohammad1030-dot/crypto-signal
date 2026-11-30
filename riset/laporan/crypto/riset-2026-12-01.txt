@@ -1,0 +1,80 @@
+<b>RISET CRYPTO</b>
+Selasa, 1 Des 2026 · revenge + T7
+────────────────────
+
+<b>Alarm</b>
+────────────────────
+alarm.json crypto belum ada (pengawas
+belum menulis) -&gt; tidak ada alarm.
+
+<b>Kinerja</b>
+────────────────────
+<pre>minggu ini   4 trade  -2,2R
+minggu lalu 13 trade +17,3R
+sejak live  42 trade +14,1R
+ekspektasi   ±+1R (±6R)</pre>
+Dalam rentang. Keempat trade minggu
+ini label LOW. Tidak wajib aksi.
+
+<b>Kesehatan &amp; penyebab SL</b>
+────────────────────
+Harian 30 Nov: semua OK. SL 7 hari 2
+(ZEC SELL LOW, JST BUY LOW), CELAH
+tunggal, bukan berulang.
+
+<b>Live vs bayangan</b>
+────────────────────
+<pre>v2 live      +12,9R bersih
+tanpa TP25%  +14,8R
+LOW 1/2      +12,3R
+K1 #91       1 trade +0,18R</pre>
+
+<b>Riset · revenge (aturan J)</b>
+────────────────────
+Revenge = order lagi setelah SL penuh,
+3 hari. Saringan 10 varian:
+<pre>berbalik     WR 22-29%, rugi
+searah PD    +0,18R/trade
+searah maks6 runtun IS 18, untung -50%
+jeda koin 3h lebih buruk</pre>
+Walk-forward sesuai masanya 2020-26:
+<pre>revenge     R/thn  DD  P_rasio
+juara        66,1 24,2   -
+searah PD/PW 66,3 24,6  0,47
+searah 72c   68,0 25,7  0,67
+72c W3 tetap 71,2 23,9  0,89*</pre>
+*parameter dipilih saringan (info).
+72c = high/low 72 candle. Revenge W3:
+30 trade, WR 57%, +22,5R. Runtun
+tetap 18 -&gt; bukan obat T7.
+#100 KANDIDAT -&gt; bayangan K2.
+
+<b>Skill</b>
+────────────────────
+SKILL SNR tahap 2 putaran 3: BELUM.
+Level PD/PW sebagai pemicu revenge
+kalah dari level non-SNR 72 candle
+(P_rasio 0,47 vs 0,67). Putaran 4:
+bobot risiko konfluensi level (CM012,
+saringan malam), dinilai Jumat 4 Des.
+
+<b>Mesin malam</b>
+────────────────────
+Keluarga baru: CM010 revenge (42),
+CM011 T7 struktural (9), CM012 SNR
+bobot risiko (30).
+
+<b>Milestone</b>
+────────────────────
+<pre>juara  T1+ T3+ T4- T5+ T6- T7- T8-
+K2     T1+ T3+ T4- T5+ T6- T7- T8+
+T2 -, T9 belum</pre>
+T7 belum ada jalan selain TP cepat.
+
+<b>Usulan / keputusan</b>
+────────────────────
+Bot tidak berubah. Blocker B3:
+revenge searah 72 candle (aturan J),
+P_rasio 0,67 &lt; 0,90. Pilih: (a)
+bayangan 4 minggu dulu [usulan riset],
+(b) pasang sekarang, (c) cari lain.

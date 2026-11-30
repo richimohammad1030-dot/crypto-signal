@@ -6,3 +6,5 @@ Satu baris per sesi riset. ✅ lolos · ❌ gagal · – belum diukur.
 | 24 Nov | juara v2 | ✅ | ❌ | ✅ 1,85 | ✅ 40,8% | ✅ | ✅ 17,5% | ❌ 25 | ✅ | – | awal |
 | 27 Nov | juara v2 (WF sesuai masanya 2020-26) | ✅ | ❌ | ✅ 1,65 | ❌ 39% | ✅ +66%/thn | ❌ 21,9% | ❌ 18 | ✅ | – | review bulanan; T7: analisis runtun (±55% stagnan, tersebar) |
 | 27 Nov | kandidat #91 TP 67%@0,4R (WF) | ✅ (stres: 2025 ❌) | ❌ | ✅ 1,54 | ✅ 62% | ✅ +38,7%/thn | ✅ 13,8% | ✅ 9 | ✅ | – | 7/7 di WF, P_rasio 0,64 → bayangan K1; R/thn -42% → keputusan pemilik (B2) |
+| 1 Des | juara v2 (WF sesuai masanya 2020-26) | ✅ | ❌ | ✅ 1,65 | ❌ 39% | ✅ +66%/thn | ❌ 21,9% | ❌ 18 | ❌ revenge belum ada (ATURAN J) | – | revenge (ATURAN J) + T7 struktural: tidak ada yang menurunkan runtun; K2 revenge searah 72 W3 → bayangan (P_rasio 0,67) |
+| 1 Des | kandidat K2 revenge searah 72 W3 (WF) | ✅ | ❌ | ✅ 1,67 | ❌ 39% | ✅ +68%/thn | ❌ 23,1% | ❌ 18 | ✅ revenge | – | WF P_rasio 0,67; stres PF 1,53 |

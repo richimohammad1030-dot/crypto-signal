@@ -4,13 +4,13 @@
  "t2": false,
  "t9": null,
  "keyakinan": 40,
- "fokus": "T7 kalah beruntun ≤ 10 TANPA mengorbankan untung (pemilik 27 Nov: pilih jalan lain, bukan TP cepat #91). Arah struktural yang belum diuji: batas posisi searah bersamaan / per klaster korelasi, jeda per koin setelah SL, batas rugi harian portofolio, filter rezim BTC untuk sisi berlawanan, diversifikasi waktu entry (entry bertahap), ukuran risiko turun saat runtun berjalan (bukan martingale).",
+ "fokus": "T7 kalah beruntun ≤ 10 TANPA mengorbankan untung (pemilik 27 Nov: bukan TP cepat #91) + ATURAN J revenge/susulan. 1 Des: revenge, batas posisi searah, jeda koin TIDAK menurunkan runtun (tetap 18 di WF). Sisa arah T7 belum diuji: batas rugi harian portofolio, filter rezim BTC untuk sisi berlawanan, entry bertahap, ukuran risiko turun saat runtun.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
-  "putaran": "2/3",
-  "status": "Tahap 2 putaran 2 gagal (trailing/TP di level, tembus PW mandiri). Putaran 3 = definisi baru: SNR pada kandidat T7.",
-  "berikutnya": "Selasa 1 Des: TP sebagian di level lawan terdekat (0,25-0,6R) pada kandidat #91; konfluensi >= 2 jenis",
+  "putaran": "4",
+  "status": "Tahap 2 putaran 3 gagal 1 Des (revenge searah di level PD/PW: WF P_rasio 0,47; kalah dari level non-SNR 72 candle P 0,67). Putaran 4 = definisi baru: jarak/konfluensi level PERIODE sebagai bobot risiko (CM012, saringan malam).",
+  "berikutnya": "Jumat 4 Des: nilai CM012 (bobot risiko konfluensi PD/PW) dari saringan malam; teratas → WF sesuai masanya",
   "batas": "2026-12-31"
  },
  "item": [
@@ -33,6 +33,11 @@
    "minggu": "2026-11-24",
    "teks": "T7 crypto: jalan lain selain TP cepat (#91 ditolak pemilik)",
    "status": "jalan"
+  },
+  {
+   "minggu": "2026-12-08",
+   "teks": "Revenge/susulan crypto (ATURAN J): K2 revenge searah 72 W3 di bayangan + keputusan pemilik",
+   "status": "jalan"
   }
  ],
  "blocker": [
@@ -51,9 +56,17 @@
    "detail": "Pemilik 27 Nov memilih (c): cari jalan lain. #91 TIDAK diusulkan ke live (untung turun 66%→39%/thn, P_rasio 0,64); boleh tetap dipantau di bayangan sebagai pembanding saja. T7 ≤ 10 tetap berlaku.",
    "sejak": "2026-11-27",
    "status": "selesai"
+  },
+  {
+   "id": "B3",
+   "bot": "crypto",
+   "judul": "Revenge crypto swing (ATURAN J)",
+   "detail": "Revenge terbaik 1 Des: setelah SL penuh, STOP searah di high/low 72 candle selama 3 hari, SL 8 ATR (K2). WF P_rasio 0,67 (< 0,90), R/thn +2, DD +6%, runtun tetap 18. Pilihan: (a) bayangan 4 minggu dulu lalu pasang, (b) pasang sekarang demi ATURAN J, (c) cari definisi lain. Usulan riset: (a).",
+   "sejak": "2026-12-01",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-11-27",
+ "sesi_terakhir": "2026-12-01",
  "_catatan": "Status crypto untuk dashboard. Diperbarui sesi riset crypto (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -74,11 +87,19 @@
   },
   {
    "penyebab": "SL penuh",
-   "jumlah": "171 trade · -172R; 7 hari: 0 (26 Nov: ZEC SELL, JST BUY)",
-   "analisis": "7% trade/thn stabil 2020-26; tidak ada CELAH berulang (P binomial >= 0,11)",
-   "mitigasi": "- (porsi normal)",
-   "uji": "sebab_sl harian",
-   "status": "dianalisis"
+   "jumlah": "171 trade · -172R (2020-skrg); 7 hari: 2 (26 Nov ZEC SELL LOW, JST BUY LOW; tidak berulang, P binomial kelompok 0,02-0,26)",
+   "analisis": "7% trade/thn stabil; setelah SL penuh harga sering kembali menembus high/low 72 candle searah (revenge searah 30 trade WR 57%); revenge berbalik WR 22-29% (tanpa edge)",
+   "mitigasi": "Revenge searah 72 candle W3 (K2, ATURAN J) — pemulihan setelah SL, bukan pencegahan",
+   "uji": "WF sesuai masanya 1 Des: P_rasio 0,67, R/thn 68,0 vs 66,1, DD 25,7 vs 24,2",
+   "status": "lolos"
+  },
+  {
+   "penyebab": "Runtun kalah (T7) — struktural",
+   "jumlah": "runtun WF 18 (2020-26)",
+   "analisis": "Batas posisi searah N=6 menurunkan runtun IS 25→18 tetapi OOS 19→22 dan %/thn -50%; jeda koin 3h tidak mengubah runtun",
+   "mitigasi": "#101 searah maks · #102 jeda koin (CM011 malam: N 4-8, jeda 1-5h)",
+   "uji": "saringan daftar tetap 1 Des",
+   "status": "ditolak"
   }
  ],
  "kurikulum": [
@@ -91,7 +112,7 @@
    "t1": "2026-11-13",
    "t2": null,
    "t3": null,
-   "catatan": "Tahap 1 lulus 13 Nov. Tahap 2 putaran 1-2 gagal (SL/filter/prioritas/trailing/TP di level). Putaran 3 1 Des: definisi baru (SNR pada kandidat T7)."
+   "catatan": "Tahap 1 lulus 13 Nov. Tahap 2 putaran 1-3 gagal (SL/filter/prioritas/trailing/TP di level/revenge di level PD-PW 1 Des: P_rasio 0,47, kalah dari non-SNR). Putaran 4: bobot risiko konfluensi (CM012)."
   },
   {
    "no": 2,
@@ -227,5 +248,5 @@
   }
  ],
  "revenge_susulan": false,
- "revenge_susulan_catatan": "belum ada revenge/susulan (prioritas riset)"
+ "revenge_susulan_catatan": "Belum live. 1 Des: revenge searah 72 candle W3 (K2) di bayangan, WF P_rasio 0,67; revenge berbalik gagal. Susulan bawaan mesin: order dipasang ulang tiap cek 4 jam bila slot kosong & tren masih searah. Keputusan pemilik: B3."
 }
