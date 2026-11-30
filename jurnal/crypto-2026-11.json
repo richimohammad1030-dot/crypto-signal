@@ -880,5 +880,30 @@
   "btc": 1,
   "skor": -2,
   "fund": 6.5246027397260276e-06
+ },
+ {
+  "waktu_tutup_wib": "2026-11-30 22:00",
+  "sym": "NIGHTUSDT",
+  "d": 1,
+  "t0": 1795856400,
+  "t1": 1796050800,
+  "entry": 0.05216,
+  "exit": 0.05071,
+  "R": 0.075,
+  "alasan": "cut-loss stagnan",
+  "label": "LOW",
+  "mfe": 1.04,
+  "mae": -0.364,
+  "tp_sebagian": 0.25,
+  "R_tp_sebagian": 1.0,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 11.91,
+  "ext": 3.688,
+  "trend": 1.237,
+  "dist": 2.048,
+  "mom20": 26.583,
+  "rank": 49,
+  "btc": -1,
+  "skor": -1
  }
 ]
