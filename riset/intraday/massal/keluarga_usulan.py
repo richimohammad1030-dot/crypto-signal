@@ -103,3 +103,30 @@ def IM008_snr_bobot(M):
         for x in (0.1, 0.25, 0.5, 0.75):
             for w in (0.0, 0.25, 0.5, 0.75):
                 yield f"IM008 snr-bobot {mod} x{x} w{w}", _ke_inti(tr, lambda o, x=x, w=w, cocok=cocok: w if (cocok(o) and J[id(o)] <= x) else 1.0)
+
+
+def IM009_ACAK_snr(M, n=200):
+    """30 Nov 2026 (pemilik: tidak ada malam menganggur; fokus SNR = T10): pencarian ACAK tiap malam (benih = tanggal) atas cara pakai
+    SNR sebagai bobot risiko: jenis level (hari / minggu / keduanya), modul (A, B, B-long, B-short), jarak x ATR, bobot w,
+    arah (dekat level = kecilkan ATAU perbesar), digabung opsional dengan monitor PF per modul."""
+    import random, inti
+    rng = random.Random(getattr(M, "benih", 1)); tr = _trade_lengkap(M)
+    if "lv" not in _CACHE:
+        next(IM008_snr_bobot(M))                     # membangun cache level (LV) yang sama dengan IM008
+    LV = _CACHE["lv"]
+    def jarak(o, jenis):
+        (dh, dl), (wh, wl) = LV[o["c"]]; d = o["t"] // 86400; wk = (d + 3) // 7
+        G = M.H1[o["c"]]; k = _bis.bisect_right(G["T"], o["t"] - 3600) - 1; a = float(G["A"][k]); ent = o.get("entry", 0.0)
+        cand = ((dh.get(d - 1), dl.get(d - 1)) if jenis in ("hari", "dua") else ()) + ((wh.get(wk - 1), wl.get(wk - 1)) if jenis in ("minggu", "dua") else ())
+        return min((abs(x - ent) / a for x in cand if x is not None), default=99.0)
+    J = {}
+    for _ in range(n):
+        jenis = rng.choice(("hari", "minggu", "dua")); mod = rng.choice(("A", "B", "B1", "B-1"))
+        x = rng.choice((0.1, 0.2, 0.3, 0.5, 0.75, 1.0)); w = rng.choice((0.0, 0.25, 0.5, 0.75, 1.25, 1.5))
+        if jenis not in J: J[jenis] = {id(o): jarak(o, jenis) for o in tr}
+        cocok = (lambda o, mod=mod: (o["m"] == mod)) if mod in ("A", "B") else (lambda o, mod=mod: o["m"] == "B" and o["d"] == int(mod[1:]))
+        t = _ke_inti(tr, lambda o, x=x, w=w, cocok=cocok, jj=J[jenis]: w if (cocok(o) and jj[id(o)] <= x) else 1.0)
+        nm = f"IM009 ACAK snr {jenis} {mod} x{x:g} w{w:g}"
+        if rng.random() < 0.4:
+            hari, amb = rng.choice((180, 365)), rng.choice((0.9, 1.0)); t = inti.monitor_pf(t, hari, amb, 0.5, 20, "strat"); nm += f" monPF {hari}h<{amb}"
+        yield nm, t

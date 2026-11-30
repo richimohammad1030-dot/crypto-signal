@@ -6,6 +6,7 @@ name: Saringan Massal Malam
 on:
   schedule:
     - cron: "17 18 * * *"      # tiap hari 01:17 WIB (setelah rutinitas harian 23:47)
+    - cron: "23 5 * * *"       # putaran SIANG 12:23 WIB (30 Nov 2026: tanpa waktu nganggur; keluarga ACAK benih per jam)
   workflow_dispatch:
     inputs:
       semua:

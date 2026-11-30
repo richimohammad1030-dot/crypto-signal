@@ -163,3 +163,13 @@ Latar: MR XAU gagal ±2 minggu (−4,9R/12 trade sejak 2 Nov, celah #90 berulang
    strategi hanya dari 22 tahun penuh TIDAK cukup — rezim sekarang ikut dinilai (Setra/periode live), dengan pengaman DD.
 4. Usulan perubahan live tetap lewat persetujuan pemilik, tetapi usulan WAJIB dikirim begitu aksi lolos uji (tidak menunggu
    milestone). Milestone tetap dikerjakan setelah bagian ini.
+
+## I. PENGAWAS & ALARM (pemilik, 30 Nov 2026: "tidak ada yang terlewat, tidak ada waktu nganggur") — berlaku SEMUA bot
+1. Tiap malam `riset/pengawas.py` (workflow Rutinitas Harian) memeriksa data, kinerja live per strategi, blocker, mesin malam,
+   dan keterlambatan sesi, lalu menulis `riset/<bot>/alarm.json` dan mengirim ringkasan ke Telegram pemilik.
+2. **Sesi riset WAJIB membuka `riset/<bot>/alarm.json` PERTAMA KALI** dan menangani SETIAP alarm di sesi itu (sebelum skill &
+   milestone): KINERJA → audit + aksi diuji (aturan H); DATA → perbaiki sumber/replay; PENANTANG SIAP → walk-forward + bayangan;
+   MESIN MALAM → tambah keluarga ide; BLOCKER → tidak menunggu, kerjakan bagian lain sambil menunggu pemilik. Hasil tiap alarm
+   dicatat di laporan sesi (bagian tetap "🛰 ALARM").
+3. Saringan massal jalan 2×/hari (01:17 & 12:23 WIB). Keluarga ACAK berbenih per jam; satu keluarga gagal tidak menghentikan
+   saringan (dicatat & dilaporkan). 5 penantang teratas tiap putaran diuji signifikansi otomatis (`massal/signifikansi.json`).

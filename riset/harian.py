@@ -58,6 +58,7 @@ def xau():
     # bolong (< 20 candle) dari Dukascopy. Susunan sama dengan gold_bot.isi_lubang.
     try:
         st_ = json.load(open(f"{DATA}/xau.json")); dk = json.load(open(f"{DATA}/xau_panjang.json"))
+        json.dump(st_, open(f"{DATA}/xau_setra_mentah.json", "w"))          # untuk pemeriksaan kualitas data (riset/pengawas.py)
         potong = int((time.time() - 21 * 86400) // 86400) * 86400; awal = 1733011200       # 1 Des 2024
         setra = [x for x in st_ if x[0] >= potong]
         n_ = {}

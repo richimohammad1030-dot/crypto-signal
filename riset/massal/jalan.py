@@ -41,21 +41,53 @@ def nilai3(tr):
     return hasil
 nj, tj = B.juara(M); juara = (nj, *nilai3(tj))
 hasil, habis = [], False
+galat = []                     # keluarga yang gagal malam ini -> dicatat di terbaru.md & dilaporkan pengawas
+simpan = {}                    # (t1, r) tiap varian -> uji signifikansi otomatis penantang teratas (29/30 Nov 2026)
 for kel in B.KELUARGA:
     kid = kel.__name__
     acak = "ACAK" in kid          # keluarga pencarian acak (29 Nov 2026): selalu jalan, benih = tanggal -> varian baru tiap malam
     if not semua and not acak and kid in sudah and (hari_ini - dt.date.fromisoformat(sudah[kid])).days < 7:
         continue
     n0 = len(hasil)
-    if acak: M.benih = int(hari_ini.strftime("%Y%m%d"))
-    for nama, tr in kel(M):
-        hasil.append((nama, *nilai3(tr)))
-        if time.time() - t_mulai > menit * 60: habis = True; break
+    if acak: M.benih = int(dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H"))   # 2 putaran/hari -> varian berbeda
+    try:
+        for nama, tr in kel(M):
+            hasil.append((nama, *nilai3(tr)))
+            simpan[nama] = [(int(x["t1"]), float(x["r"])) for x in tr]
+            if time.time() - t_mulai > menit * 60: habis = True; break
+    except Exception as e:         # satu keluarga gagal tidak menghentikan saringan malam (pengawas 30 Nov 2026)
+        import traceback; traceback.print_exc()
+        galat.append(f"{kid}: {type(e).__name__}: {e}"); print(f"⚠️ {kid} GAGAL: {e}")
+        continue
     if habis:
         print(f"Waktu habis di {kid} ({len(hasil) - n0} varian); sisanya malam berikutnya"); break
     sudah[kid] = hari_ini.isoformat(); print(f"{kid}: {len(hasil) - n0} varian")
 json.dump(sudah, open(p_sudah, "w"), indent=1)
 ring, pen = inti.tulis(bot, folder, hasil, juara, B.PERIODE,
                        f"Durasi {(time.time() - t_mulai) / 60:.1f} mnt. Keluarga baru/kedaluwarsa saja (lihat sudah.json).")
+# ---- uji signifikansi OTOMATIS (pengawas 30 Nov 2026): 5 penantang teratas malam ini vs juara (bootstrap blok bulanan) ----
+try:
+    sys.path.insert(0, os.path.join(REPO, "riset")); import signifikansi as SG
+    pj = json.load(open(os.path.join(folder, "penantang.json"))) if os.path.exists(os.path.join(folder, "penantang.json")) else {}
+    calon = [h[0] for h in hasil if h[0] in pj and pj[h[0]].get("sejak") == hari_ini.isoformat() and h[0] in simpan]
+    calon = sorted(calon, key=lambda n: -(pj[n].get("is_") or 0))[:5]
+    jt = [(int(x["t1"]), float(x["r"])) for x in tj]; oos0 = int(dt.datetime.fromisoformat(B.PERIODE[1][0]).replace(tzinfo=dt.timezone.utc).timestamp())
+    sig = {}
+    for n in calon:
+        a = SG.banding(jt, simpan[n], sims=2000); b = SG.banding(jt, simpan[n], mulai=oos0, sims=2000)
+        sig[n] = dict(tanggal=hari_ini.isoformat(), P_semua=round(a["P_rasio_lebih_baik"], 3), P_oos=round(b["P_rasio_lebih_baik"], 3),
+                      siap=a["P_rasio_lebih_baik"] >= 0.9 and b["P_rasio_lebih_baik"] >= 0.7)
+    ps = os.path.join(folder, "signifikansi.json"); lama_s = json.load(open(ps)) if os.path.exists(ps) else {}
+    lama_s.update(sig); json.dump(lama_s, open(ps, "w"), indent=1, ensure_ascii=False)
+    siap = [n for n, v in sig.items() if v["siap"]]
+    if sig:
+        ring += "\n🧪 Uji signifikansi otomatis (P rasio semua / OOS): " + "; ".join(f"{n[:60]} {v['P_semua']:.2f}/{v['P_oos']:.2f}" for n, v in sig.items())
+    if siap:
+        ring += f"\n✅ {len(siap)} penantang P ≥ 0,90 → SIAP walk-forward & bayangan di sesi berikutnya"
+except Exception as e:
+    ring += f"\n⚠️ uji signifikansi otomatis gagal: {e}"
+if galat:
+    ring += "\n⚠️ Keluarga GAGAL: " + "; ".join(galat)
+    with open(os.path.join(folder, "terbaru.md"), "a", encoding="utf-8") as f: f.write("\n\nKeluarga GAGAL malam ini: " + "; ".join(galat) + "\n")
 open(f"/tmp/saringan_{bot}.txt", "w").write(ring)
 print(ring)
