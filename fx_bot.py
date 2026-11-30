@@ -252,8 +252,13 @@ def run():
     else:
         state.pop("warn", None)
     last = max(int(P.t[-1]) for P in data)                 # open candle H1 terakhir yang sudah close
-    d = last // 86400
+    # hari keputusan = hari UTC tempat candle BERIKUTNYA dibuka (07:05 WIB: candle terakhir close = Minggu 23:00 UTC -> hari = Senin).
+    # Bug 30 Nov 2026: d = last // 86400 memakai hari Minggu -> sinyal "Minggu" palsu + langsung kadaluarsa.
+    d = (last + 3600) // 86400
     w = (d + 3) % 7                                        # 0 = Senin
+    if w >= 5:                                             # Sabtu/Minggu: pasar FX tutup, tidak ada hari keputusan
+        print("Akhir pekan -> tidak ada sinyal")
+        json.dump(dict(state, sent=sent_l[-3000:]), open(STATE_FILE, "w"), indent=1); return
     stale = time.time() - (last + 3600) > 2 * 3600
     if stale and w < 5 and 0 <= (time.time() % 86400) // 3600 < 16:
         if state.get("stale") != last:
