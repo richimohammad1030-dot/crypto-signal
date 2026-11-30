@@ -66,5 +66,16 @@
   "n_varian": 0,
   "n_penantang": 0,
   "terbaik": null
+ },
+ {
+  "tanggal": "2026-11-30",
+  "n_varian": 40,
+  "n_penantang": 0,
+  "terbaik": {
+   "nama": "CM009 ACAK TP0.2@0.5R stag3h<-0.1 impas+0 kunci-",
+   "minus": 0,
+   "pf": 1.7726439981972355,
+   "rasio": 2.9572403619379988
+  }
  }
 ]

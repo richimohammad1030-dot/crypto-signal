@@ -72,5 +72,16 @@
   "n_varian": 0,
   "n_penantang": 0,
   "terbaik": null
+ },
+ {
+  "tanggal": "2026-11-30",
+  "n_varian": 488,
+  "n_penantang": 154,
+  "terbaik": {
+   "nama": "X013 FIX isi-kosong 15WIB SELL sl1.0",
+   "minus": 2,
+   "pf": 1.205782426270169,
+   "rasio": 0.6957348156738794
+  }
  }
 ]

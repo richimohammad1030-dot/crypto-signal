@@ -83,5 +83,16 @@
   "n_varian": 0,
   "n_penantang": 0,
   "terbaik": null
+ },
+ {
+  "tanggal": "2026-11-30",
+  "n_varian": 250,
+  "n_penantang": 99,
+  "terbaik": {
+   "nama": "F012 ACAK snr0.25/1.5 SUS rng5 bawah q0.2 w0 SUS+N3 rng5 atas q0.8 w0.5 monPF strat 730h<1.0 jeda8",
+   "minus": 1,
+   "pf": 1.393575715516927,
+   "rasio": 0.6957330076062885
+  }
  }
 ]
