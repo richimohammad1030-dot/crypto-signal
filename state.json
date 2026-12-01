@@ -813,7 +813,7 @@
    }
   }
  },
- "last_ts": 1796137200,
+ "last_ts": 1796144400,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -821,69 +821,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-11-23T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-01",
-  "new": [
-   "ETHUSDT",
-   "UNIUSDT",
-   "XRPUSDT",
-   "BCHUSDT",
-   "HBARUSDT",
-   "HYPEUSDT",
-   "DOGEUSDT",
-   "LINKUSDT",
-   "LTCUSDT",
-   "PUMPUSDT",
-   "JUPUSDT",
-   "NIGHTUSDT"
-  ],
-  "upd": {
-   "LTCUSDT": [
-    51.73,
-    48.62106801277585
-   ],
-   "PUMPUSDT": [
-    0.003692,
-    0.0032746086334503855
-   ]
-  },
-  "cancel": [
-   [
-    "BCHUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "NEARUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "UNIUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "BTCUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "ETHUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "XRPUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "HBARUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "POLUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "RENDERUSDT",
-    "trend sudah tidak searah (EMA)"
-   ]
-  ]
+  "date": "2026-12-02",
+  "new": [],
+  "upd": {},
+  "cancel": []
  },
  "hist": [
   [
@@ -1432,6 +1373,6 @@
     "d": 1
    }
   },
-  "t": 1796140978
+  "t": 1796148186
  }
 }
