@@ -9,3 +9,4 @@ riset/data/*
 # data riset FX MAJOR (H1 Dukascopy) ikut di-commit
 !forex_major/data/
 _site/
+owner/dist/

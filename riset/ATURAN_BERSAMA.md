@@ -111,8 +111,11 @@ juara (filter/bobot/TP/SL) yang secara statistik hampir mustahil lolos P_rasio �
 6. **Dashboard** (`docs/` → GitHub Pages, dibangun `riset/dashboard/bangun.py` tiap 30 menit): tiap sesi WAJIB memperbarui
    `riset/<bot>/status.json` — `item` (status selesai/jalan/belum), `skill`, `t2`/`t9` bila terbukti, `keyakinan` (jujur),
    `fokus`, `sesi_terakhir`, dan `blocker`. Keputusan yang butuh pemilik = blocker `menunggu` (+ disebut di ringkasan Telegram);
-   pemilik menjawab di chat project Trading Bot. Rencana global & blocker lintas bot: `riset/milestone.json` (diubah dari chat
-   project, bukan sesi bot).
+   pemilik menjawab di chat project Trading Bot **atau di Ruang Owner** (situs Netlify terpisah, tombol Setujui/Tolak/Catatan,
+   tersimpan di Supabase `owner_keputusan`, `blocker_id` = `<bot>:<id>`). **Awal tiap sesi WAJIB** menjalankan
+   `python riset/keputusan_owner.py` (atau query MCP di docstring-nya), menindaklanjuti jawaban untuk bot sesi itu, lalu
+   `--tandai <id>` dan ubah blocker terkait di status.json. Rencana global & blocker lintas bot: `riset/milestone.json`
+   (diubah dari chat project, bukan sesi bot). Web publik MyTradePro TIDAK boleh memuat nama strategi/riset (pemilik 1 Des).
 7. **Format blocker** di `status.json`: `{"id","bot","judul","detail","sejak","status"}` dengan status `menunggu` /
    `akan_datang` / `disetujui` (disetujui bersyarat, belum dikerjakan) / `selesai`.
 8. **Persetujuan di muka (pemilik, 25 Nov 2026):** (a) monitor edge T2 di semua bot — boleh langsung dipasang sesi bot itu bila

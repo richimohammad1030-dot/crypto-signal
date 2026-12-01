@@ -1,0 +1,6 @@
+# Ruang Owner — situs terpisah dari MyTradePro. Di Netlify: Base directory = owner
+[build]
+  command = "bash build.sh"
+  publish = "dist"
+  # Hanya build bila halaman owner / dashboard riset / gaya berubah (commit state bot diabaikan)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../docs/index.html ../web/style.css"
