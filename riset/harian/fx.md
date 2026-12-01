@@ -1,13 +1,13 @@
-# Rutinitas harian FX · Mon 30 Nov 2026 05:54 WIB
+# Rutinitas harian FX · Tue 01 Dec 2026 14:18 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (13.2 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (15.6 mnt)
 ```
-Live sejak 20 Nov 2026 · 6 hari bursa selesai · trade live tercatat 4
+Live sejak 20 Nov 2026 · 7 hari bursa selesai · trade live tercatat 4
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
 live 4 trade · replay 4 trade -> BEDA
-  BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.2544622411711623
+  BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.2544622411699438
 
 ## 2. Penyebab SL 7 hari terakhir
 - Fri 27 Nov 07:00 WIB NZDUSD SELL [UTAMA] MFE +0.66R · 3 jam ke SL · Sempat untung >= 0,5R lalu berbalik

@@ -1,0 +1,42 @@
+{
+ "diperbarui": "2026-12-01 14:51",
+ "alarm": {
+  "xau": [
+   "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 10 Nov",
+   "KINERJA: MR rugi 2 minggu berturut-turut (-0.41R, -1.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
+  ],
+  "fx": [
+   "PENANTANG SIAP (3, P ≥ 0,90): F012 ACAK snr0.25/1.5 N3 er5 atas q0.7 w0.5 SUS rng5 atas q0.85 w0 → sesi berikutnya WAJIB walk-forward + bayangan"
+  ],
+  "crypto": [],
+  "intraday": []
+ },
+ "info": {
+  "xau": [
+   "data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.17",
+   "live: minggu lalu -3.92R · minggu ini -1.00R",
+   "saringan malam: 300 varian",
+   "sesi riset terakhir 2026-11-30"
+  ],
+  "fx": [
+   "live: minggu lalu -0.01R · minggu ini +0.00R",
+   "saringan malam: 250 varian",
+   "sesi riset terakhir 2026-11-29"
+  ],
+  "crypto": [
+   "live: minggu lalu +12.72R · minggu ini -1.89R",
+   "saringan malam: 151 varian",
+   "sesi riset terakhir 2026-12-01"
+  ],
+  "intraday": [
+   "live: minggu lalu +1.94R · minggu ini +0.00R",
+   "saringan malam: 200 varian",
+   "sesi riset terakhir 2026-11-28"
+  ]
+ },
+ "dikirim": [
+  "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# SUS rng# atas q# w# → sesi beri",
+  "xau|DATA: Setra XAU bolong # hari bursa (diisi Dukascopy oleh ##): # Nov",
+  "xau|KINERJA: MR rugi # minggu berturut-turut (#R# #R) → WAJIB AKSI (audit# kecilkan/ganti# atu"
+ ]
+}
