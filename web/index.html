@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proyek Bot Trading</title>
+<meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body data-hal="beranda">
+<main class="hal">
+
+<section class="hero">
+  <span class="chip"><span class="t" style="color:var(--baik)"></span>4 bot berjalan otomatis</span>
+  <h1 style="margin-top:12px">Satu tempat untuk seluruh proyek bot trading.</h1>
+  <p>Sinyal, chart & analisa, kinerja tiap bot, progres riset, dan catatan setiap pembaruan. Bot berjalan di GitHub Actions dan mengirim sinyal ke dua channel Telegram.</p>
+  <div class="garis-bot"><i class="bot-xau"></i><i class="bot-fx"></i><i class="bot-swing"></i><i class="bot-intraday"></i></div>
+</section>
+<section class="bagian">
+  <div class="judul"><h2>Bot</h2><span class="kecil redup" id="segar"></span></div>
+  <div class="kisi k2" id="bot"></div>
+  <div class="galat" id="galat">Sebagian data belum bisa dimuat.</div>
+</section>
+<section class="bagian kisi k2">
+  <a class="pelat" href="riset.html" style="text-decoration:none">
+    <div class="judul" style="display:flex;justify-content:space-between"><h2>Milestone 2026</h2><span class="chip" id="tenggat">31 Des 2026</span></div>
+    <div class="besar" style="margin-top:12px"><b id="persen">–</b></div>
+    <div class="rel"><i id="relm"></i></div>
+    <p class="kecil redup" id="ms" style="margin:10px 0 0">Progres riset menuju target akhir 2026 untuk semua bot.</p>
+  </a>
+  <a class="pelat" href="changelog.html" style="text-decoration:none">
+    <h2>Pembaruan terakhir</h2>
+    <div id="log" style="margin-top:8px"><div class="kosong">Memuat…</div></div>
+  </a>
+</section>
+<section class="bagian pelat">
+  <h2>Channel Telegram</h2>
+  <div class="kisi k2" style="margin-top:12px">
+    <div><b>Channel XAU &amp; Forex</b><div class="kecil redup">Bot XAU + FX Major. Sinyal pagi 07:00 WIB, susulan, dan update posisi.</div></div>
+    <div><b>Channel Crypto</b><div class="kecil redup">Crypto Swing + Crypto Intraday. Setiap pesan sinyal punya tombol “📊 Chart &amp; analisa”.</div></div>
+  </div>
+</section>
+
+</main>
+<script>
+
+function kartu(b, st, akt) {
+  return '<a class="kartu-bot bot-' + b + '" href="sinyal.html?bot=' + b + '"><div class="kp"><div><h3>' + BOT[b].lengkap + '</h3><div class="kecil redup">' + BOT[b].kanal + '</div></div>' +
+    '<span class="chip">' + (akt == null ? "…" : akt + " sinyal aktif") + '</span></div>' +
+    '<div class="metrik"><div><b class="' + (st && st.tot >= 0 ? "naik" : "turun") + '">' + (st ? fR(st.tot, 1) : "…") + '</b><span>Total sejak live</span></div>' +
+    '<div><b>' + (st ? fPct(st.wr) : "…") + '</b><span>Win rate</span></div><div><b>' + (st ? fPF(st.pf) : "…") + '</b><span>Profit factor</span></div></div>' +
+    '<div class="kecil redup">' + BOT[b].ket + '</div></a>';
+}
+var S = {}, A = {};
+function gambar() { $("bot").innerHTML = URUT.map(function (b) { return kartu(b, S[b], A[b]); }).join(""); }
+gambar();
+URUT.forEach(function (b) {
+  riwayat(b).then(function (t) { S[b] = statistik(t); gambar(); }).catch(function () { $("galat").style.display = "block"; });
+});
+supa("bot_signals?select=bot&status=in.(pending,aktif)").then(function (r) {
+  URUT.forEach(function (b) { A[b] = 0; }); r.forEach(function (x) { A[x.bot] = (A[x.bot] || 0) + 1; }); gambar();
+  $("segar").textContent = "Diperbarui " + waktu(Date.now());
+}).catch(function () { $("galat").style.display = "block"; });
+mentah("docs/data.json").then(function (d) {
+  var p = d.ringkas && d.ringkas.persen; $("persen").textContent = p != null ? p + "%" : "–";
+  setTimeout(function () { $("relm").style.width = (p || 0) + "%"; }, 100);
+  if (d.ringkas) $("ms").textContent = d.ringkas.lolos + " dari " + d.ringkas.lolos_maks + " target terpenuhi · " + (d.ringkas.varian_total || 0).toLocaleString("id-ID") + " varian diuji.";
+}).catch(function () {});
+supa("bot_changelog?select=bot,tanggal,judul&order=tanggal.desc,id.desc&limit=4").then(function (r) {
+  $("log").innerHTML = r.length ? r.map(function (x) {
+    return '<div class="log" style="grid-template-columns:64px 1fr;padding:9px 0"><time>' + new Date(x.tanggal).toLocaleDateString("id-ID", {day: "numeric", month: "short"}) + '</time><div class="bot-' + x.bot + '"><span class="tanda"></span> ' + esc(x.judul) + '</div></div>';
+  }).join("") : '<div class="kosong">Belum ada catatan.</div>';
+}).catch(function () { $("log").innerHTML = '<div class="kosong">Gagal memuat.</div>'; });
+
+</script>
+</body>
+</html>

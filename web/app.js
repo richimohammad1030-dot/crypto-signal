@@ -1,0 +1,104 @@
+/* Web proyek bot trading — kode bersama semua halaman. */
+var SUPA = "https://nhbyarsjourxjxtigmrb.supabase.co";
+var KUNCI = "sb_publishable_aHGGKQv3cCWOJVWjdeIGMQ_NlyjAxLR";
+var RAW = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/";
+
+var BOT = {
+  xau:      {nama: "XAU", lengkap: "XAU · Emas intraday", kanal: "Channel XAU & Forex", file: "gold_state.json", ri: 6, ti: 3, tf: "H1",
+             ket: "Satu sinyal pagi 07:00 WIB + susulan/revenge. Semua posisi ditutup 23:00 WIB."},
+  fx:       {nama: "FX Major", lengkap: "FX Major · 7 pair intraday", kanal: "Channel XAU & Forex", file: "fx_state.json", ri: 6, ti: 3, tf: "H1",
+             ket: "EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD. Utama 07:00, susulan 15:00, tutup 23:00 WIB."},
+  swing:    {nama: "Crypto Swing", lengkap: "Crypto Swing · futures", kanal: "Channel Crypto", file: "state.json", ri: 6, ti: 3, tf: "H1",
+             ket: "Order stop pada koin besar, maks 10 slot. TP 25% di +1R, sisanya mengikuti SL berjalan."},
+  intraday: {nama: "Crypto Intraday", lengkap: "Crypto Intraday · futures", kanal: "Channel Crypto", file: "intraday_state.json", ri: 7, ti: 4, tf: "M15",
+             ket: "Order limit harian (modul A & B) dengan masa berlaku dan batas tahan."}
+};
+var URUT = ["xau", "fx", "swing", "intraday"];
+
+var IKON = {
+  beranda: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',
+  sinyal: '<path d="M3 17l5-6 4 3 6-8 3 4"/><path d="M3 21h18"/>',
+  kinerja: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  riset: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+  changelog: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
+  jurnal: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'
+};
+var HAL = [["index.html", "beranda", "Beranda"], ["sinyal.html", "sinyal", "Sinyal"], ["kinerja.html", "kinerja", "Kinerja"],
+           ["riset.html", "riset", "Riset"], ["changelog.html", "changelog", "Changelog"], ["jurnal.html", "jurnal", "Jurnal"]];
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+function svg(p, k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' + (k ? ' class="' + k + '"' : "") + '>' + p + '</svg>'; }
+
+function tema() {
+  var t = document.documentElement.dataset.theme === "gelap" ? "terang" : "gelap";
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("tema", t); } catch (e) {}
+  document.dispatchEvent(new Event("tema"));
+}
+
+function kerangka() {
+  var aktif = document.body.dataset.hal;
+  var logo = '<span class="logo">' + URUT.map(function (b) { return '<i class="bot-' + b + '" style="background:var(--w)"></i>'; }).join("") + '</span>';
+  var nav = HAL.map(function (h) { return '<a href="' + h[0] + '"' + (h[1] === aktif ? ' aria-current="page"' : "") + '>' + h[2] + '</a>'; }).join("");
+  var bulan = '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>';
+  var matahari = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  var h = document.createElement("header"); h.className = "atas";
+  h.innerHTML = '<div class="isi"><a class="merek" href="index.html">' + logo + '<span>Proyek Bot</span></a><nav class="nav">' + nav +
+    '</nav><button class="tema" aria-label="Ganti tema terang/gelap" onclick="tema()">' + svg(bulan) + '</button></div>';
+  document.body.prepend(h);
+  var b = document.createElement("nav"); b.className = "bawah"; b.setAttribute("aria-label", "Navigasi");
+  b.innerHTML = HAL.map(function (x) { return '<a href="' + x[0] + '"' + (x[1] === aktif ? ' aria-current="page"' : "") + '>' + svg(IKON[x[1]]) + x[2] + '</a>'; }).join("");
+  document.body.append(b);
+  var ganti = function () { h.querySelector(".tema").innerHTML = svg(document.documentElement.dataset.theme === "gelap" ? matahari : bulan); };
+  ganti(); document.addEventListener("tema", ganti);
+}
+
+function supa(path) {
+  return fetch(SUPA + "/rest/v1/" + path, {headers: {apikey: KUNCI, Authorization: "Bearer " + KUNCI}, cache: "no-store"})
+    .then(function (r) { if (!r.ok) throw new Error("db " + r.status); return r.json(); });
+}
+function mentah(file) {
+  return fetch(RAW + file + "?t=" + Math.floor(Date.now() / 60000), {cache: "no-store"})
+    .then(function (r) { if (!r.ok) throw new Error(file); return r.json(); });
+}
+
+/* riwayat trade -> [{t0,t1,R,sym}] */
+function riwayat(bot) {
+  var b = BOT[bot];
+  return mentah(b.file).then(function (s) {
+    return (s.hist || []).map(function (h) { return {sym: h[0], t0: h[b.ti - 1], t1: h[b.ti], R: +h[b.ri]}; })
+      .filter(function (x) { return isFinite(x.R) && x.t1; }).sort(function (a, c) { return a.t1 - c.t1; });
+  });
+}
+function statistik(tr) {
+  var n = tr.length, menang = 0, gp = 0, gl = 0, tot = 0, puncak = 0, dd = 0, run = 0, runMax = 0;
+  tr.forEach(function (x) {
+    tot += x.R; if (x.R > 0) { menang++; gp += x.R; run = 0; } else { gl -= x.R; if (x.R < 0) { run++; runMax = Math.max(runMax, run); } }
+    puncak = Math.max(puncak, tot); dd = Math.max(dd, puncak - tot);
+  });
+  return {n: n, wr: n ? menang / n : null, pf: gl > 0 ? gp / gl : (gp > 0 ? Infinity : null), tot: tot, dd: dd, runtun: runMax, rata: n ? tot / n : null};
+}
+
+function f(v) {
+  if (v == null || !isFinite(v)) return "–";
+  var a = Math.abs(v);
+  return a >= 100 ? v.toFixed(2) : a >= 1 ? v.toFixed(4) : a >= 0.01 ? v.toFixed(5) : v.toPrecision(4);
+}
+function fR(v, d) { return v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : "") + v.toFixed(d == null ? 2 : d) + "R"; }
+function fPF(v) { return v == null ? "–" : v === Infinity ? "∞" : v.toFixed(2); }
+function fPct(v) { return v == null ? "–" : Math.round(v * 100) + "%"; }
+function waktu(t) {
+  var d = new Date(typeof t === "number" ? (t > 1e12 ? t : t * 1000) : t);
+  return d.toLocaleString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) + " WIB";
+}
+function tanggal(t) {
+  var d = new Date(typeof t === "number" ? t * 1000 : t);
+  return d.toLocaleDateString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric"});
+}
+var STATUS = {pending: "Menunggu", aktif: "Berjalan", tp: "Profit", sl: "Loss", be: "Impas", terisi: "Terisi", kadaluarsa: "Kadaluarsa", batal: "Batal", selesai: "Selesai"};
+function chipStatus(s) { return '<span class="chip st-' + esc(s) + '"><span class="t"></span>' + (STATUS[s] || esc(s)) + '</span>'; }
+
+function warna(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+document.addEventListener("DOMContentLoaded", kerangka);
