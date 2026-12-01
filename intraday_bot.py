@@ -356,6 +356,8 @@ def main():
     for t in times: eng.step(t, data)
     s["last_t"] = newest
     prices = {c: float(D["C"][-1]) for c, D in data.items()}
+    import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
+    web.sync(s, "intraday", web.items_intraday(s, data), hist=s.get("hist"), ri=7, ti=4, sym_hist=lambda x: x[:-4])
     for k, o, t, why in ev:            # Lapis 1: jurnal trade selesai
         if k == "exit":
             jurnal.append("intraday", dict(sym=o["c"] + "USDT", modul=o["m"], d=o["d"], t0=o["t_fill"], t1=o["t_exit"], entry=o["fill"],
@@ -376,7 +378,7 @@ def main():
     for msg in build_messages(ev, s, now, sb.fmt, prices):
         if faktor < 1 and "SINYAL BARU" in msg:
             msg += f"\n🛡️ Monitor edge aktif: gunakan {faktor * 100:.0f}% dari risiko biasa."
-        sb.tg_send(msg, chat=target)
+        sb.tg_send(msg, chat=target, markup=web.markup("intraday"))
     # 5 Nov 2026 (permintaan pemilik): ringkasan rutin 2 jam DIHAPUS agar tidak terasa spam.
     # Channel hanya menerima pesan saat ada kejadian (sinyal baru, terisi, tutup, batal) + rekap mingguan/bulanan.
     # build_digest() tetap ada untuk dipakai ulang bila dibutuhkan.

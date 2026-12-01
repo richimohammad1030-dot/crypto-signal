@@ -28,6 +28,8 @@ jobs:
       - name: Jalankan bot
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          BOT_PUSH_TOKEN: ${{ secrets.BOT_PUSH_TOKEN }}
+          WEB_URL: ${{ vars.WEB_URL }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RISK_PCT: ${{ vars.RISK_PCT }}
           MODAL_USDT: ${{ vars.MODAL_USDT }}

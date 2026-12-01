@@ -336,13 +336,16 @@ def prep(rows):
     return dict(T=T, O=O, H=H, L=L, C=C, A=atr(H, L, C), EF=ema(C, EMA_F), ES=ema(C, EMA_S))
 
 # ---------------------------------------------------------------- Telegram
-def tg_send(text, chat=None, pin=False):
-    """Kirim pesan. chat=None -> chat pribadi pemilik. pin=True -> sematkan pesan (butuh izin admin)."""
+def tg_send(text, chat=None, pin=False, markup=None):
+    """Kirim pesan. chat=None -> chat pribadi pemilik. pin=True -> sematkan pesan (butuh izin admin).
+    markup: reply_markup JSON (tombol web 'Chart & analisa', lihat web.py)."""
     tok = os.environ.get("TELEGRAM_TOKEN")
     chat = chat or os.environ.get("TELEGRAM_CHAT_ID")
     if not tok or not chat:
         print("[TELEGRAM belum diatur]\n" + text); return None
-    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
+    q = {"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}
+    if markup: q["reply_markup"] = markup
+    data = urllib.parse.urlencode(q).encode()
     for t in range(3):
         try:
             with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, timeout=30) as r:
@@ -509,6 +512,8 @@ def main():
         last_check = max(t for t in data["BTC"]["T"] if (t // 3600) % 24 in CHECK_HOURS_UTC)
         since = last_check - 1
     eng.run(data, since)
+    import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
+    web.sync(state, "swing", web.items_swing(state, data), hist=state.get("hist"), ri=6, sym_hist=lambda s: s[:-4])
     json.dump(state, open(STATE_FILE, "w"), indent=1)
     head = f"📊 <b>Sinyal Crypto Futures</b> · candle s.d. {wib(newest + 3600)}\nPosisi terbuka: {eng.open_count()} · order pending: {sum(1 for c in state['coins'].values() if c.get('pend'))} (maks {MAX_SLOTS})"
     # Sinyal publik -> channel (jika bot sudah admin channel), jika belum -> chat pribadi pemilik
@@ -572,8 +577,9 @@ def main():
     for b in bubbles:
         if b:
             buf.append(b)
-            for part in tpl.split_message(b):
-                tg_send(part, chat=target)
+            parts = tpl.split_message(b)
+            for k, part in enumerate(parts):
+                tg_send(part, chat=target, markup=web.markup("swing") if k == len(parts) - 1 else None)
     if not buf and os.environ.get("SEND_EMPTY", "0") == "1":
         tg_send(head + "\n\nTidak ada perubahan.", chat=target)
     # Rekap otomatis: mingguan setiap Senin (minggu lalu), bulanan setiap tanggal 1 (bulan lalu)
