@@ -669,6 +669,9 @@ def main():
         base_notify(kind, **k)
     eng = GoldV2(state, notify, now=time.time())
     px = eng.run(rows, since)
+    import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
+    try: web.sync(state, "xau", web.items_xau(state, rows), hist=state.get("hist"), ri=6, sym_hist=lambda s: "XAU")
+    except Exception as e: print("web gagal:", e)
     t_last = rows[-1][0] + 3600
     # Maksimal 2 bubble: (1) SINYAL order/pembatalan, (2) UPDATE terisi/ditutup/posisi berjalan
     buf = []
@@ -692,7 +695,7 @@ def main():
     for b in bub:
         if b:
             buf.append(b)
-            tg_send(b, chat=target)
+            tg_send(b, chat=target, markup=web.markup("xau"))
     # rekap otomatis mingguan: Jumat malam setelah candle tutup 23:00 WIB diproses (hasil Senin-Jumat lengkap).
     # Cadangan: jika rekap Jumat terlewat, dikirim di run pertama hari Senin. Bulanan tetap tanggal 1.
     now_wib = dt.datetime.now(commands.WIB)

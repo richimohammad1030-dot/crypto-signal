@@ -17,6 +17,7 @@ import fx_live as F
 import backtest as B
 from signal_bot import tg_send, http_json
 import commands
+import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
 
 STATE_FILE = os.path.join(HERE, "fx_state.json")
 CRYPTO_STATE = os.path.join(HERE, "state.json")
@@ -232,7 +233,7 @@ def run():
     def send(k, text):
         if k in sent: return
         sent.add(k); sent_l.append(k); out.append(text)
-        if not diam: tg_send(text, chat=target)
+        if not diam: tg_send(text, chat=target, markup=web.markup("fx") if k.split("|")[0] in ("SIG", "FILL", "BE", "EXIT", "RUN") else None)
 
     data, gagal = [], []
     cache = json.load(open(CACHE_FILE)) if os.path.exists(CACHE_FILE) else {}
@@ -345,6 +346,8 @@ def run():
     if now_wib.day <= 3 and state.get("recap_month") != mo.isoformat() and hist:
         tg_send(commands.build_recap(state, "bulan", True, risk, now_wib, lambda x: f"{x:g}").replace("REKAP", "REKAP FX MAJOR"), chat=target)
         state["recap_month"] = mo.isoformat()
+    try: web.sync(state, "fx", web.items_fx(r, Pm, F.NAMA, conv, last, d, selesai), hist=hist, ri=6)
+    except Exception as e: print("web gagal:", e)
     state["sent"] = sent_l[-3000:]; state["last"] = last
     state["live_start"] = state.get("live_start") or int(time.time())
     json.dump(state, open(STATE_FILE, "w"), indent=1)

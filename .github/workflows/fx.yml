@@ -30,6 +30,8 @@ jobs:
       - name: Jalankan bot FX
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          BOT_PUSH_TOKEN: ${{ secrets.BOT_PUSH_TOKEN }}
+          WEB_URL: ${{ vars.WEB_URL }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FX_RISK_PCT: ${{ vars.FX_RISK_PCT }}
           FX_TUJUAN: ${{ vars.FX_TUJUAN || 'kanal' }}

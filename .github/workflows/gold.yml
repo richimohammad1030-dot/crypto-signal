@@ -27,6 +27,8 @@ jobs:
       - name: Jalankan bot XAU
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          BOT_PUSH_TOKEN: ${{ secrets.BOT_PUSH_TOKEN }}
+          WEB_URL: ${{ vars.WEB_URL }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           XAU_RISK_PCT: ${{ vars.XAU_RISK_PCT }}
         run: python gold_bot.py
