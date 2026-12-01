@@ -146,6 +146,7 @@ for b in BOTS:
     data["bot"][b]["kurikulum_ringkas"] = dict(lulus=len([e for e in kur if e.get("t2")]), total=len(kur), rata_hari=rata,
                                                proyeksi=proy.isoformat(), dasar="rata-rata aktual" if rata else "target 14 hari/skill",
                                                live=len([e for e in kur if e.get("t3")]))
+data["publik"] = baca_json(os.path.join(REPO, "riset", "publik.json"), {})   # konten web publik MyTradePro (pemilik 1 Des)
 os.makedirs(OUT, exist_ok=True)
 json.dump(data, open(os.path.join(OUT, "data.json"), "w"), ensure_ascii=False, default=str)
 for f in glob.glob(os.path.join(REPO, "docs", "*")):

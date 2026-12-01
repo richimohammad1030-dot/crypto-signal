@@ -116,6 +116,12 @@ juara (filter/bobot/TP/SL) yang secara statistik hampir mustahil lolos P_rasio �
    `python riset/keputusan_owner.py` (atau query MCP di docstring-nya), menindaklanjuti jawaban untuk bot sesi itu, lalu
    `--tandai <id>` dan ubah blocker terkait di status.json. Rencana global & blocker lintas bot: `riset/milestone.json`
    (diubah dari chat project, bukan sesi bot). Web publik MyTradePro TIDAK boleh memuat nama strategi/riset (pemilik 1 Des).
+   **Integrasi web publik (pemilik 1 Des 2026), WAJIB:** (a) setiap kali MEMASANG perubahan ke bot live, tambahkan entri
+   Changelog lewat `python riset/changelog.py --bot <xau|fx|swing|intraday|semua> --judul ... --isi ...` (bahasa profesional,
+   1 kalimat, tanpa nama strategi/indikator/parameter); (b) bila status rilis sistem berubah (live / uji_maju / bayangan / jeda),
+   ubah `riset/publik.json` → `rilis`; (c) bila milestone, standar, tenggat, atau linimasa berubah (dari chat project), ubah
+   `riset/publik.json` → `standar` (id harus sama dengan T-id di lolos), `tenggat`, `judul`, `linimasa`. Web membaca file ini
+   lewat docs/data.json (dibangun ulang tiap 30 menit), jadi tidak perlu mengubah kode web.
 7. **Format blocker** di `status.json`: `{"id","bot","judul","detail","sejak","status"}` dengan status `menunggu` /
    `akan_datang` / `disetujui` (disetujui bersyarat, belum dikerjakan) / `selesai`.
 8. **Persetujuan di muka (pemilik, 25 Nov 2026):** (a) monitor edge T2 di semua bot — boleh langsung dipasang sesi bot itu bila

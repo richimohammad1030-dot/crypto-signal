@@ -31,7 +31,7 @@
 
 <a class="bagian pelat" href="riset.html" style="display:block;text-decoration:none">
   <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap">
-    <h2>Pengembangan 2026</h2><span class="chip">Tenggat 31 Desember 2026</span>
+    <h2 id="judul-pg">Pengembangan 2026</h2><span class="chip" id="tenggat-pg">Tenggat 31 Desember 2026</span>
   </div>
   <p class="redup" style="margin:8px 0 0;max-width:72ch">Setiap sistem terus dikembangkan dan diuji ulang menuju standar kualitas akhir 2026, sebagai fondasi peningkatan pada 2027.</p>
   <div style="display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap">
@@ -78,8 +78,11 @@ supa("bot_signals?select=bot&status=in.(pending,aktif)").then(function (r) {
   $("segar").textContent = "Diperbarui " + waktu(Date.now());
 }).catch(function () { $("galat").style.display = "block"; });
 mentah("docs/data.json").then(function (d) {
-  var n = 0; URUT.forEach(function (b) { var k = b === "swing" ? "crypto" : b, L = (d.bot && d.bot[k] && d.bot[k].lolos_terbaik) || {}; Object.keys(L).forEach(function (t) { if (L[t]) n++; }); });
-  var p = Math.round(n / 40 * 100);
+  var P = d.publik || {}, ids = (P.standar || []).map(function (x) { return x[0]; }); if (!ids.length) ids = ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10"];
+  var n = 0; URUT.forEach(function (b) { var k = b === "swing" ? "crypto" : b, L = (d.bot && d.bot[k] && d.bot[k].lolos_terbaik) || {}; ids.forEach(function (t) { if (L[t]) n++; }); });
+  var p = Math.round(n / (ids.length * 4) * 100);
+  if (P.judul) $("judul-pg").textContent = P.judul;
+  if (P.tenggat) $("tenggat-pg").textContent = "Tenggat " + new Date(P.tenggat + "T00:00:00").toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric"});
   $("persen").textContent = p + "%"; $("ms").textContent = "Progres standar kualitas seluruh sistem";
   setTimeout(function () { $("relm").style.width = p + "%"; }, 100);
 }).catch(function () {});

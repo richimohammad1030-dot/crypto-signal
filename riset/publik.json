@@ -1,0 +1,24 @@
+{
+  "_catatan": "Sumber konten PUBLIK untuk web MyTradePro (halaman Riset & Beranda). Bahasa profesional, TANPA nama strategi/metode/ide riset. rilis per sistem: live | uji_maju | bayangan | jeda. Diubah oleh sesi riset saat status rilis berubah, dan dari chat project saat milestone/standar/linimasa berubah. Kunci bot web: xau, fx, swing, intraday.",
+  "judul": "Pengembangan 2026",
+  "tenggat": "2026-12-31",
+  "rilis": {"xau": "live", "fx": "uji_maju", "swing": "live", "intraday": "live"},
+  "standar": [
+    ["T1", "Konsisten setiap tahun", "Tidak ada tahun kalender yang merugi setelah biaya."],
+    ["T2", "Adaptif terhadap kondisi pasar", "Tetap layak ketika karakter pasar berubah, dengan pengaman risiko otomatis."],
+    ["T3", "Profit factor di atas 1,1", "Total profit minimal 1,1 kali total kerugian."],
+    ["T4", "Win rate minimal 40%", "Proporsi trade yang berakhir profit."],
+    ["T5", "Pertumbuhan minimal 10% per tahun", "Dihitung pada tingkat risiko yang digunakan live."],
+    ["T6", "Drawdown maksimal 20%", "Penurunan ekuitas terdalam dari puncak."],
+    ["T7", "Maksimal 10 kekalahan beruntun", "Menjaga ketahanan modal dan psikologis."],
+    ["T8", "Frekuensi peluang memadai", "Jumlah peluang per minggu sesuai standar tiap sistem."],
+    ["T9", "Teruji pada data baru", "Kinerja di luar periode pengembangan sejalan dengan hasil historis."],
+    ["T10", "Analisa teknikal lanjutan", "Tahap awal pengembangan, sebagai persiapan peningkatan pada 2027."]
+  ],
+  "linimasa": [
+    ["24 Nov 2026", "Program pengembangan dimulai", "Seluruh sistem diukur terhadap 10 standar kualitas."],
+    ["Desember 2026", "Pengujian & penyempurnaan berkelanjutan", "Versi kandidat diuji setiap hari; hanya yang lolos standar yang dirilis."],
+    ["31 Des 2026", "Evaluasi akhir tahun", "Penilaian akhir pencapaian standar setiap sistem."],
+    ["2027", "Peningkatan tahap berikutnya", "Penerapan analisa teknikal lanjutan secara bertahap pada sistem live."]
+  ]
+}

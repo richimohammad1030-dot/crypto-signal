@@ -21,18 +21,13 @@
     <div class="kisi k2" id="sistem" style="margin-top:14px"></div>
   </section>
   <section class="bagian pelat">
-    <h2>10 standar kualitas</h2>
+    <h2 id="judul-standar">Standar kualitas</h2>
     <p class="redup" style="margin:6px 0 0;max-width:72ch">Setiap sistem diukur dengan standar yang sama. Sebuah standar dihitung terpenuhi hanya bila lolos pada data historis jangka panjang maupun data terbaru.</p>
     <div class="kisi k2" id="standar" style="margin-top:14px;gap:10px 24px"></div>
   </section>
   <section class="bagian pelat">
     <h2>Linimasa</h2>
-    <div class="linimasa" style="margin-top:6px">
-      <div class="log"><time>24 Nov 2026</time><div><h3>Program pengembangan dimulai</h3><p>Seluruh sistem diukur terhadap 10 standar kualitas.</p></div></div>
-      <div class="log"><time>Desember 2026</time><div><h3>Pengujian &amp; penyempurnaan berkelanjutan</h3><p>Versi kandidat diuji setiap hari; hanya yang lolos standar yang dirilis.</p></div></div>
-      <div class="log"><time>31 Des 2026</time><div><h3>Evaluasi akhir tahun</h3><p>Penilaian akhir pencapaian standar setiap sistem.</p></div></div>
-      <div class="log"><time>2027</time><div><h3>Peningkatan tahap berikutnya</h3><p>Penerapan analisa teknikal lanjutan secara bertahap pada sistem live.</p></div></div>
-    </div>
+    <div class="linimasa" id="linimasa" style="margin-top:6px"></div>
   </section>
   <section class="bagian pelat">
     <h2>Proses pengembangan</h2>
@@ -46,36 +41,34 @@
 </main>
 <script>
 var KUNCI_RISET = {xau: "xau", fx: "fx", swing: "crypto", intraday: "intraday"};
-var STATUS_RILIS = {xau: ["Live", "baik"], fx: ["Uji maju · risiko konservatif", "waspada"], swing: ["Live", "baik"], intraday: ["Live", "baik"]};
-var STANDAR = [
-  ["Konsisten setiap tahun", "Tidak ada tahun kalender yang merugi setelah biaya."],
-  ["Adaptif terhadap kondisi pasar", "Tetap layak ketika karakter pasar berubah, dengan pengaman risiko otomatis."],
-  ["Profit factor di atas 1,1", "Total profit minimal 1,1 kali total kerugian."],
-  ["Win rate minimal 40%", "Proporsi trade yang berakhir profit."],
-  ["Pertumbuhan minimal 10% per tahun", "Dihitung pada tingkat risiko yang digunakan live."],
-  ["Drawdown maksimal 20%", "Penurunan ekuitas terdalam dari puncak."],
-  ["Maksimal 10 kekalahan beruntun", "Menjaga ketahanan modal dan psikologis."],
-  ["Frekuensi peluang memadai", "Jumlah peluang per minggu sesuai standar tiap sistem."],
-  ["Teruji pada data baru", "Kinerja di luar periode pengembangan sejalan dengan hasil historis."],
-  ["Analisa teknikal lanjutan", "Tahap awal pengembangan, sebagai persiapan peningkatan pada 2027."]
-];
-$("standar").innerHTML = STANDAR.map(function (x, i) {
-  return '<div style="display:grid;grid-template-columns:30px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--garis)"><span class="chip" style="justify-content:center;padding:3px 0">' + (i + 1) + '</span><div><b style="font-size:14.5px">' + x[0] + '</b><div class="kecil redup">' + x[1] + '</div></div></div>';
-}).join("");
+var LABEL_RILIS = {live: ["Live", "baik"], uji_maju: ["Uji maju · risiko konservatif", "waspada"], bayangan: ["Uji bayangan", "waspada"], jeda: ["Dijeda", "redup"]};
+var STANDAR = [];
+var CADANGAN = {"judul": "Pengembangan 2026", "tenggat": "2026-12-31", "rilis": {"xau": "live", "fx": "uji_maju", "swing": "live", "intraday": "live"}, "standar": [["T1", "Konsisten setiap tahun", "Tidak ada tahun kalender yang merugi setelah biaya."], ["T2", "Adaptif terhadap kondisi pasar", "Tetap layak ketika karakter pasar berubah, dengan pengaman risiko otomatis."], ["T3", "Profit factor di atas 1,1", "Total profit minimal 1,1 kali total kerugian."], ["T4", "Win rate minimal 40%", "Proporsi trade yang berakhir profit."], ["T5", "Pertumbuhan minimal 10% per tahun", "Dihitung pada tingkat risiko yang digunakan live."], ["T6", "Drawdown maksimal 20%", "Penurunan ekuitas terdalam dari puncak."], ["T7", "Maksimal 10 kekalahan beruntun", "Menjaga ketahanan modal dan psikologis."], ["T8", "Frekuensi peluang memadai", "Jumlah peluang per minggu sesuai standar tiap sistem."], ["T9", "Teruji pada data baru", "Kinerja di luar periode pengembangan sejalan dengan hasil historis."], ["T10", "Analisa teknikal lanjutan", "Tahap awal pengembangan, sebagai persiapan peningkatan pada 2027."]], "linimasa": [["24 Nov 2026", "Program pengembangan dimulai", "Seluruh sistem diukur terhadap 10 standar kualitas."], ["Desember 2026", "Pengujian & penyempurnaan berkelanjutan", "Versi kandidat diuji setiap hari; hanya yang lolos standar yang dirilis."], ["31 Des 2026", "Evaluasi akhir tahun", "Penilaian akhir pencapaian standar setiap sistem."], ["2027", "Peningkatan tahap berikutnya", "Penerapan analisa teknikal lanjutan secara bertahap pada sistem live."]]};   // dipakai bila data.json belum memuat "publik"
+function gambarPublik(P) {
+  STANDAR = P.standar || [];
+  $("judul-standar").textContent = STANDAR.length + " standar kualitas";
+  $("standar").innerHTML = STANDAR.map(function (x, i) {
+    return '<div style="display:grid;grid-template-columns:30px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--garis)"><span class="chip" style="justify-content:center;padding:3px 0">' + (i + 1) + '</span><div><b style="font-size:14.5px">' + esc(x[1]) + '</b><div class="kecil redup">' + esc(x[2]) + '</div></div></div>';
+  }).join("");
+  $("linimasa").innerHTML = (P.linimasa || []).map(function (x) {
+    return '<div class="log"><time>' + esc(x[0]) + '</time><div><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p></div></div>';
+  }).join("");
+}
 var LOG = [];
 function kotak(j, v, k) { return '<div class="pelat"><div class="kecil redup">' + j + '</div><div class="besar" style="margin-top:6px"><b>' + v + '</b></div>' + (k ? '<div class="kecil redup" style="margin-top:4px">' + k + '</div>' : "") + '</div>'; }
 mentah("docs/data.json").then(function (d) {
-  var tot = 0, n = {};
-  URUT.forEach(function (b) { var L = (d.bot[KUNCI_RISET[b]] || {}).lolos_terbaik || {}; n[b] = Object.keys(L).filter(function (k) { return L[k]; }).length; tot += n[b]; });
-  var w = d.waktu || {}, ku = d.bot.xau && d.bot.xau.kurikulum_ringkas || {};
-  $("ringkas").innerHTML = kotak("Standar terpenuhi", tot + "/40", Math.round(tot / 40 * 100) + "% dari target 2026") +
-    kotak("Sisa waktu", (w.sisa != null ? w.sisa : "–") + " hari", "Tenggat 31 Desember 2026") +
+  var P = (d.publik && d.publik.standar) ? d.publik : CADANGAN; gambarPublik(P);
+  var ids = STANDAR.map(function (x) { return x[0]; }), maks = ids.length, tot = 0, n = {};
+  URUT.forEach(function (b) { var L = (d.bot[KUNCI_RISET[b]] || {}).lolos_terbaik || {}; n[b] = ids.filter(function (k) { return L[k]; }).length; tot += n[b]; });
+  var w = d.waktu || {}, tg = new Date((P.tenggat || "2026-12-31") + "T00:00:00"), th = tg.getFullYear();
+  var tgTeks = tg.toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric"});
+  $("ringkas").innerHTML = kotak("Standar terpenuhi", tot + "/" + (maks * 4), Math.round(tot / (maks * 4) * 100) + "% dari target " + th) +
+    kotak("Sisa waktu", (w.sisa != null ? w.sisa : "–") + " hari", "Tenggat " + tgTeks) +
     kotak("Skenario diuji", ((d.ringkas && d.ringkas.varian_total) || 0).toLocaleString("id-ID"), "Pengujian kumulatif seluruh sistem") +
     '<div class="pelat" id="rilis"><div class="kecil redup">Rilis terakhir</div><div style="margin-top:8px;font:700 18px/1.25 var(--f-tampil)">…</div></div>';
-  rilis();
   $("sistem").innerHTML = URUT.map(function (b) {
-    var p = n[b] * 10, st = STATUS_RILIS[b];
-    return '<div class="kartu-bot bot-' + b + '" style="cursor:default"><div class="kp"><div><h3>' + BOT[b].lengkap + '</h3><div class="kecil redup">' + n[b] + ' dari 10 standar terpenuhi</div></div><span class="chip">' + p + '%</span></div>' +
+    var p = Math.round(n[b] / maks * 100), st = LABEL_RILIS[(P.rilis || {})[b]] || LABEL_RILIS.live;
+    return '<div class="kartu-bot bot-' + b + '" style="cursor:default"><div class="kp"><div><h3>' + BOT[b].lengkap + '</h3><div class="kecil redup">' + n[b] + ' dari ' + maks + ' standar terpenuhi</div></div><span class="chip">' + p + '%</span></div>' +
       '<div class="rel" style="margin-top:0"><i style="width:' + p + '%;background:var(--w)"></i></div>' +
       '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip" style="color:var(--' + st[1] + ')"><span class="t"></span>' + st[0] + '</span>' +
       '<span class="kecil redup" id="rilis-' + b + '"></span></div></div>';
