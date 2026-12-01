@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sinyal · Proyek Bot</title>
+<title>Sinyal · MyTradePro</title>
 <meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,18 +13,18 @@
 </head>
 <body data-hal="sinyal">
 <main class="hal">
-  <h1>Chart &amp; analisa sinyal</h1>
-  <p class="redup" style="margin:6px 0 16px">Sinyal yang sedang berjalan dan yang selesai dalam 14 hari terakhir. Data diperbarui setiap kali bot berjalan.</p>
+  <h1>Sinyal &amp; analisa</h1>
+  <p class="redup" style="margin:6px 0 16px">Pantau sinyal yang sedang berjalan lengkap dengan chart, level harga, dan analisa. Sinyal yang telah selesai tetap tersedia selama 14 hari.</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
     <div class="tab" role="tablist" id="tab"></div>
     <span id="gabung"></span>
   </div>
-  <div class="galat" id="galat">Data belum bisa dimuat. Coba muat ulang halaman sebentar lagi.</div>
+  <div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman beberapa saat lagi.</div>
   <div class="tata-sinyal">
     <div class="daftar" id="daftar"><div class="kosong">Memuat…</div></div>
     <section class="detail" id="detail" aria-live="polite"><div class="kosong">Pilih sinyal di daftar.</div></section>
   </div>
-  <p class="catatan">Bukan ajakan membeli/menjual. Selalu cocokkan harga dengan chart broker Anda dan gunakan manajemen risiko.</p>
+  <p class="catatan">Harga pada chart dapat sedikit berbeda dari broker Anda. Selalu konfirmasi level harga di platform trading sebelum mengeksekusi order.</p>
 </main>
 <script>
 var q = new URLSearchParams(location.search);
@@ -61,8 +61,8 @@ function daftar() {
       '<div class="b1"><span class="sisi ' + (d > 0 ? "naik" : "turun") + '">' + esc(r.side || "") + '</span><span class="kecil redup angka">' + f(+r.entry) + '</span></div>' +
       '<div class="kecil redup">' + waktu(r.created_at) + (r.meta && r.meta.R != null ? ' · <b class="' + (r.meta.R >= 0 ? "naik" : "turun") + '">' + fR(r.meta.R) + '</b>' : "") + '</div></button>';
   };
-  $("daftar").innerHTML = (a.length ? '<div class="grup">Berjalan (' + a.length + ')</div>' + a.map(kartu).join("") : '<div class="grup">Berjalan</div><div class="kosong">Tidak ada sinyal berjalan.</div>') +
-    (s.length ? '<div class="grup">Selesai · 14 hari</div>' + s.map(kartu).join("") : "");
+  $("daftar").innerHTML = (a.length ? '<div class="grup">Berjalan (' + a.length + ')</div>' + a.map(kartu).join("") : '<div class="grup">Berjalan</div><div class="kosong">Saat ini tidak ada sinyal yang berjalan.</div>') +
+    (s.length ? '<div class="grup">Selesai · 14 hari terakhir</div>' + s.map(kartu).join("") : "");
   if (!pilih || !DATA.some(function (r) { return r.id === pilih; })) pilih = (a[0] || s[0]).id;
   var r = DATA.filter(function (x) { return x.id === pilih; })[0];
   if (r.updated_at !== tampil) buka(pilih); else tandai();
@@ -77,15 +77,15 @@ function buka(id) {
   var d = arah(r), tpl = (r.meta && r.meta.tp_label) || "TP";
   $("detail").innerHTML = '<div class="kp bot-' + bot + '"><div><h2>' + esc(r.symbol) + ' <span class="' + (d > 0 ? "naik" : "turun") + '">' + esc(r.side || "") + '</span></h2>' +
     '<div class="kecil redup">' + BOT[bot].lengkap + ' · ' + esc(r.tf || "") + (r.meta && r.meta.strategi ? ' · ' + esc(r.meta.strategi) : "") + ' · dibuat ' + waktu(r.created_at) + '</div></div>' +
-    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (r.conviction ? '<span class="chip">Conviction ' + esc(r.conviction) + '</span>' : "") + chipStatus(r.status) + '</div></div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (r.conviction ? '<span class="chip">Kualitas setup: ' + esc(KUALITAS[r.conviction] || r.conviction) + '</span>' : "") + chipStatus(r.status) + '</div></div>' +
     '<div class="level"><div style="--c:var(--b-fx)"><span>Entry</span><b>' + f(+r.entry) + '</b></div><div style="--c:var(--turun)"><span>Stop loss</span><b>' + f(+r.sl) + '</b></div>' +
     '<div style="--c:var(--naik)"><span>' + esc(tpl) + '</span><b>' + (r.tp != null ? f(+r.tp) : "Tutup 23:00") + '</b></div></div>' +
     '<div class="grafik" id="grafik"><div class="kosong">Memuat chart…</div></div>' +
     '<div class="analisa"><h3>Analisa</h3><ul id="analisa"><li>Memuat…</li></ul></div>' +
-    '<p class="catatan">Diperbarui ' + waktu(r.updated_at) + (r.closed_at ? ' · selesai ' + waktu(r.closed_at) + ' · data ini dihapus otomatis 14 hari setelah selesai' : "") + '</p>';
+    '<p class="catatan">Diperbarui ' + waktu(r.updated_at) + (r.closed_at ? ' · selesai ' + waktu(r.closed_at) + ' · diarsipkan 14 hari setelah selesai' : "") + '</p>';
   supa("bot_signals?id=eq." + encodeURIComponent(id) + "&select=candles,analisa").then(function (x) {
     x = x[0] || {};
-    $("analisa").innerHTML = (x.analisa || "Analisa belum tersedia.").split("\n").map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
+    $("analisa").innerHTML = (x.analisa || "Analisa belum tersedia untuk sinyal ini.").split("\n").map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
     grafik(r, x.candles || []);
   }).catch(function () { $("grafik").innerHTML = '<div class="kosong">Chart gagal dimuat.</div>'; });
 }

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Riset · MyTradePro</title>
+<meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+<style>.panel{width:100%;border:0;display:block;min-height:70vh;margin-top:6px;background:transparent}</style>
+</head>
+<body data-hal="riset">
+<main class="hal">
+  <h1>Riset &amp; pengembangan</h1>
+  <p class="redup" style="margin:6px 0 10px;max-width:72ch">Log teknis pengembangan setiap sistem menuju target kinerja 2026: status sepuluh standar kualitas, progres penguasaan analisa teknikal, hasil pengujian, dan rencana kerja. Diperbarui otomatis setiap 30 menit.</p>
+  <iframe class="panel" id="panel" src="riset-panel.html" title="Panel riset"></iframe>
+</main>
+<script>
+var fr = $("panel");
+function samakan() {
+  try {
+    var d = fr.contentDocument; if (!d || !d.documentElement) return;
+    d.documentElement.dataset.theme = document.documentElement.dataset.theme;
+    var h = d.documentElement.scrollHeight; if (Math.abs(fr.offsetHeight - h) > 4) fr.style.height = h + "px";
+  } catch (e) {}
+}
+fr.addEventListener("load", samakan); setInterval(samakan, 800);
+document.addEventListener("tema", samakan);
+</script>
+</body>
+</html>

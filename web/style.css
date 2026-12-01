@@ -130,4 +130,16 @@ h2{font-size:19px;font-weight:700}
 .langkah li{counter-increment:l;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;color:var(--tinta2)}
 .langkah li::before{content:counter(l);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--lantai2);font:700 14px/1 var(--f-tampil);color:var(--tinta)}
 .mock{background:var(--lantai2);border-radius:var(--r-kecil);padding:14px;filter:blur(.4px)}
+.kaki{margin-top:40px;padding-top:18px;border-top:1px solid var(--garis);display:grid;gap:8px;font-size:12.5px;color:var(--redup);max-width:80ch}
+.kaki b{color:var(--tinta2)}
+.target{display:grid;gap:0;margin-top:14px}
+.target .bar{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,44px);gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--garis)}
+.target .bar:last-child{border-bottom:0}
+.target .bar.kepala{padding-top:0;font:600 11.5px/1 var(--f-tampil);color:var(--redup)}
+.target .bar.kepala span{text-align:center}
+.target b{font-size:14.5px;display:block}
+.target small{color:var(--redup);font-size:12.5px;display:block;line-height:1.4;margin-top:2px}
+.titik{width:20px;height:20px;border-radius:50%;justify-self:center;background:var(--sumur);display:grid;place-items:center}
+.titik.ya{background:var(--w)}
+.titik.ya::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kinerja · Proyek Bot</title>
+<title>Kinerja · MyTradePro</title>
 <meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,14 +14,14 @@
 <body data-hal="kinerja">
 <main class="hal">
 
-<h1>Kinerja bot</h1>
-<p class="redup" style="margin:6px 0 16px">Jurnal publik hasil sinyal keempat bot sejak live, dalam satuan R (1R = risiko per trade). Tanpa akun, dihitung langsung dari catatan bot.</p>
+<h1>Rekam jejak kinerja</h1>
+<p class="redup" style="margin:6px 0 16px">Hasil seluruh sinyal sejak setiap sistem berjalan live, dinyatakan dalam satuan R (1R = besar risiko per trade). Angka dihitung otomatis dari catatan transaksi setiap sistem dan dapat diakses tanpa akun.</p>
 <div class="tab" role="tablist" id="tab"></div>
-<div class="galat" id="galat">Data belum bisa dimuat.</div>
+<div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman.</div>
 <section class="bagian kisi k4" id="ringkas" style="margin-top:14px"></section>
 <section class="bagian pelat"><div class="judul" style="display:flex;justify-content:space-between"><h2>Kurva ekuitas (R kumulatif)</h2><span class="kecil redup" id="n"></span></div><div class="kurva" id="kurva"></div></section>
 <section class="bagian pelat"><h2>Per bulan</h2><div class="gulir" style="margin-top:10px"><table class="tabel" id="bulan"></table></div></section>
-<section class="bagian pelat"><h2>Trade terakhir</h2><div class="gulir" style="margin-top:10px"><table class="tabel" id="trade"></table></div></section>
+<section class="bagian pelat"><h2>Transaksi terakhir</h2><div class="gulir" style="margin-top:10px"><table class="tabel" id="trade"></table></div></section>
 
 </main>
 <script>
@@ -29,7 +29,7 @@
 var q = new URLSearchParams(location.search), bot = BOT[q.get("bot")] ? q.get("bot") : "semua", chart = null, TR = [];
 function gambarTab() {
   $("tab").innerHTML = ["semua"].concat(URUT).map(function (b) {
-    return '<button role="tab" class="bot-' + b + '" aria-selected="' + (b === bot) + '" onclick="ganti(\'' + b + '\')">' + (b === "semua" ? "Semua bot" : '<span class="tanda"></span>' + BOT[b].nama) + '</button>';
+    return '<button role="tab" class="bot-' + b + '" aria-selected="' + (b === bot) + '" onclick="ganti(\'' + b + '\')">' + (b === "semua" ? "Semua sistem" : '<span class="tanda"></span>' + BOT[b].nama) + '</button>';
   }).join("");
 }
 function ganti(b) { bot = b; history.replaceState(null, "", "?bot=" + b); gambarTab(); gambar(); }
@@ -37,8 +37,8 @@ function kotak(j, v, k) { return '<div class="pelat"><div class="kecil redup">' 
 function gambar() {
   var t = bot === "semua" ? TR : TR.filter(function (x) { return x.bot === bot; });
   var s = statistik(t);
-  $("ringkas").innerHTML = kotak("Total", fR(s.tot, 1), s.tot >= 0 ? "naik" : "turun") + kotak("Win rate", fPct(s.wr)) + kotak("Profit factor", fPF(s.pf)) + kotak("Drawdown maks", s.dd ? "-" + s.dd.toFixed(1) + "R" : "0R", "turun");
-  $("n").textContent = s.n + " trade · runtun kalah terpanjang " + s.runtun + " · rata-rata " + fR(s.rata);
+  $("ringkas").innerHTML = kotak("Hasil total", fR(s.tot, 1), s.tot >= 0 ? "naik" : "turun") + kotak("Win rate", fPct(s.wr)) + kotak("Profit factor", fPF(s.pf)) + kotak("Drawdown maks", s.dd ? "-" + s.dd.toFixed(1) + "R" : "0R", "turun");
+  $("n").textContent = s.n + " trade · kekalahan beruntun terpanjang " + s.runtun + " · rata-rata " + fR(s.rata) + " per trade";
   // kurva
   if (chart) { chart.remove(); chart = null; }
   if (window.LightweightCharts && t.length) {
@@ -49,7 +49,7 @@ function gambar() {
     var tot = 0, last = 0, d = [];
     t.forEach(function (x) { tot += x.R; var tm = Math.max(x.t1, last + 1); last = tm; d.push({time: tm, value: +tot.toFixed(3)}); });
     ser.setData(d); chart.timeScale().fitContent();
-  } else $("kurva").innerHTML = '<div class="kosong">Belum ada trade.</div>';
+  } else $("kurva").innerHTML = '<div class="kosong">Belum ada transaksi.</div>';
   // per bulan
   var B = {};
   t.forEach(function (x) { var k = new Date(x.t1 * 1000 + 7 * 3600e3).toISOString().slice(0, 7); (B[k] = B[k] || []).push(x); });
@@ -58,7 +58,7 @@ function gambar() {
     var s = statistik(B[k]); var nm = new Date(k + "-01T00:00:00").toLocaleDateString("id-ID", {month: "long", year: "numeric"});
     return '<tr><td>' + nm + '</td><td>' + s.n + '</td><td>' + fPct(s.wr) + '</td><td>' + fPF(s.pf) + '</td><td class="' + (s.tot >= 0 ? "naik" : "turun") + '">' + fR(s.tot, 1) + '</td></tr>';
   }).join("") : '<tr><td colspan="5" class="redup">Belum ada data.</td></tr>');
-  $("trade").innerHTML = '<tr><th>Pair/Koin</th><th>Bot</th><th>Selesai</th><th>Hasil</th></tr>' + t.slice(-25).reverse().map(function (x) {
+  $("trade").innerHTML = '<tr><th>Instrumen</th><th>Sistem</th><th>Selesai</th><th>Hasil</th></tr>' + t.slice(-25).reverse().map(function (x) {
     return '<tr><td>' + esc(x.sym) + '</td><td style="text-align:right;font-family:var(--f-teks)">' + BOT[x.bot].nama + '</td><td>' + waktu(x.t1) + '</td><td class="' + (x.R >= 0 ? "naik" : "turun") + '">' + fR(x.R) + '</td></tr>';
   }).join("");
 }

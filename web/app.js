@@ -4,14 +4,14 @@ var KUNCI = "sb_publishable_aHGGKQv3cCWOJVWjdeIGMQ_NlyjAxLR";
 var RAW = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/";
 
 var BOT = {
-  xau:      {nama: "XAU", lengkap: "XAU · Emas intraday", kanal: "Channel XAU & Forex", file: "gold_state.json", ri: 6, ti: 3, tf: "H1",
-             ket: "Satu sinyal pagi 07:00 WIB + susulan/revenge. Semua posisi ditutup 23:00 WIB."},
-  fx:       {nama: "FX Major", lengkap: "FX Major · 7 pair intraday", kanal: "Channel XAU & Forex", file: "fx_state.json", ri: 6, ti: 3, tf: "H1",
-             ket: "EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD. Utama 07:00, susulan 15:00, tutup 23:00 WIB."},
-  swing:    {nama: "Crypto Swing", lengkap: "Crypto Swing · futures", kanal: "Channel Crypto", file: "state.json", ri: 6, ti: 3, tf: "H1",
-             ket: "Order stop pada koin besar, maks 10 slot. TP 25% di +1R, sisanya mengikuti SL berjalan."},
-  intraday: {nama: "Crypto Intraday", lengkap: "Crypto Intraday · futures", kanal: "Channel Crypto", file: "intraday_state.json", ri: 7, ti: 4, tf: "M15",
-             ket: "Order limit harian (modul A & B) dengan masa berlaku dan batas tahan."}
+  xau:      {nama: "XAU/USD", lengkap: "XAU/USD · Intraday", kanal: "Channel XAU & Forex", file: "gold_state.json", ri: 6, ti: 3, tf: "H1",
+             ket: "Sinyal intraday emas. Rencana trading dirilis setiap pagi pukul 07.00 WIB dan dilengkapi sinyal lanjutan bila kondisi pasar mendukung. Seluruh posisi diselesaikan di hari yang sama."},
+  fx:       {nama: "Forex Major", lengkap: "Forex Major · Intraday", kanal: "Channel XAU & Forex", file: "fx_state.json", ri: 6, ti: 3, tf: "H1",
+             ket: "Sinyal intraday untuk tujuh pasangan mata uang utama (EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD). Eksposur dibatasi per hari dan seluruh posisi ditutup sebelum 23.00 WIB."},
+  swing:    {nama: "Crypto Swing", lengkap: "Crypto Futures · Swing", kanal: "Channel Crypto", file: "state.json", ri: 6, ti: 3, tf: "H1",
+             ket: "Sinyal swing pada aset kripto berkapitalisasi besar. Posisi dapat bertahan beberapa hari dengan pengambilan profit bertahap dan stop loss yang mengikuti pergerakan harga."},
+  intraday: {nama: "Crypto Intraday", lengkap: "Crypto Futures · Intraday", kanal: "Channel Crypto", file: "intraday_state.json", ri: 7, ti: 4, tf: "M15",
+             ket: "Sinyal harian pada aset kripto likuid. Setiap order memiliki masa berlaku dan durasi posisi yang terbatas, dengan target dan stop loss yang terukur."}
 };
 var URUT = ["xau", "fx", "swing", "intraday"];
 var TG = {xau: "https://t.me/callmyxau", fx: "https://t.me/callmyxau", swing: "https://t.me/callcoinbybot", intraday: "https://t.me/callcoinbybot"};
@@ -47,12 +47,17 @@ function kerangka() {
   var bulan = '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>';
   var matahari = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
   var h = document.createElement("header"); h.className = "atas";
-  h.innerHTML = '<div class="isi"><a class="merek" href="index.html">' + logo + '<span>Proyek Bot</span></a><nav class="nav">' + nav +
+  h.innerHTML = '<div class="isi"><a class="merek" href="index.html">' + logo + '<span>MyTradePro</span></a><nav class="nav">' + nav +
     '</nav><button class="tema" aria-label="Ganti tema terang/gelap" onclick="tema()">' + svg(bulan) + '</button></div>';
   document.body.prepend(h);
   var b = document.createElement("nav"); b.className = "bawah"; b.setAttribute("aria-label", "Navigasi");
   b.innerHTML = HAL.map(function (x) { return '<a href="' + x[0] + '"' + (x[1] === aktif ? ' aria-current="page"' : "") + '>' + svg(IKON[x[1]]) + x[2] + '</a>'; }).join("");
   document.body.append(b);
+  var k = document.createElement("footer"); k.className = "kaki";
+  k.innerHTML = '<div><b>MyTradePro</b> · Sinyal trading sistematis untuk emas, forex, dan kripto.</div>' +
+    '<div>Konten di situs ini bersifat informasi dan edukasi, bukan ajakan untuk membeli atau menjual. Trading mengandung risiko tinggi; kinerja masa lalu tidak menjamin hasil di masa depan. Gunakan manajemen risiko dan keputusan Anda sendiri.</div>' +
+    '<div><a href="' + TG.xau + '" target="_blank" rel="noopener">@callmyxau</a> · <a href="' + TG.swing + '" target="_blank" rel="noopener">@callcoinbybot</a></div>';
+  var m = document.querySelector("main"); if (m) m.append(k);
   var ganti = function () { h.querySelector(".tema").innerHTML = svg(document.documentElement.dataset.theme === "gelap" ? matahari : bulan); };
   ganti(); document.addEventListener("tema", ganti);
 }
@@ -99,6 +104,7 @@ function tanggal(t) {
   var d = new Date(typeof t === "number" ? t * 1000 : t);
   return d.toLocaleDateString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric"});
 }
+var KUALITAS = {HIGH: "Tinggi", MEDIUM: "Sedang", LOW: "Rendah"};
 var STATUS = {pending: "Menunggu", aktif: "Berjalan", tp: "Profit", sl: "Loss", be: "Impas", terisi: "Terisi", kadaluarsa: "Kadaluarsa", batal: "Batal", selesai: "Selesai"};
 function chipStatus(s) { return '<span class="chip st-' + esc(s) + '"><span class="t"></span>' + (STATUS[s] || esc(s)) + '</span>'; }
 

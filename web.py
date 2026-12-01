@@ -83,22 +83,22 @@ def analisa(d, entry, sl, tp, ctx, extra=()):
     if ctx:
         px, e50, e200, a = ctx["px"], ctx["e50"], ctx.get("e200"), ctx["atr"]
         if e200:
-            if px > e50 > e200: tren = "NAIK (harga > EMA50 > EMA200)"
-            elif px < e50 < e200: tren = "TURUN (harga < EMA50 < EMA200)"
-            else: tren = "CAMPURAN / sideways (harga, EMA50, EMA200 tidak searah)"
+            if px > e50 > e200: tren = "naik (harga di atas EMA50 dan EMA200)"
+            elif px < e50 < e200: tren = "turun (harga di bawah EMA50 dan EMA200)"
+            else: tren = "konsolidasi (harga, EMA50, dan EMA200 belum searah)"
         else:
-            tren = "NAIK (di atas EMA50)" if px > e50 else "TURUN (di bawah EMA50)"
+            tren = "naik (harga di atas EMA50)" if px > e50 else "turun (harga di bawah EMA50)"
         searah = (d == 1 and px > e50) or (d == -1 and px < e50)
-        L.append(f"Tren timeframe sinyal: {tren}. Arah sinyal {'searah' if searah else 'berlawanan dengan'} EMA50.")
+        L.append(f"Tren: {tren}. Arah sinyal {'searah dengan' if searah else 'berlawanan dengan'} tren jangka pendek.")
         if a and px:
-            L.append(f"Volatilitas (ATR14): {_f(a)} ≈ {a / px * 100:.2f}% dari harga.")
+            L.append(f"Volatilitas: rata-rata pergerakan per candle (ATR14) sebesar {_f(a)}, atau {a / px * 100:.2f}% dari harga.")
         if entry:
-            L.append(f"Harga terakhir {_f(px)}, jarak ke entry {(entry - px) / px * 100:+.2f}%.")
+            L.append(f"Harga terakhir {_f(px)}; jarak ke level entry {(entry - px) / px * 100:+.2f}%.")
     if entry and sl:
         risk = abs(entry - sl)
-        L.append(f"Risiko (entry→SL): {_f(risk)} ≈ {risk / entry * 100:.2f}%.")
+        L.append(f"Jarak stop loss: {_f(risk)} ({risk / entry * 100:.2f}% dari entry).")
         if tp:
-            L.append(f"Rasio hadiah:risiko ≈ 1:{abs(tp - entry) / risk:.2f}.")
+            L.append(f"Rasio risk:reward 1:{abs(tp - entry) / risk:.2f}.")
     L += [x for x in extra if x]
     return "\n".join(L)
 
@@ -157,9 +157,10 @@ def items_swing(state, data):
             continue
         cand, ctx = bars(D["T"], D["O"], D["H"], D["L"], D["C"])
         f = cs.get("feat") or {}
-        ex = [f"Label kualitas setup: {cs.get('conv') or '-'}" + (f" (skor {f['skor']})" if "skor" in f else ""),
-              f"Momentum 20 candle: {f['mom20']:+.1f}%" if "mom20" in f else None,
-              "Order stop: masuk saat harga menembus level entry. TP 25% di +1R, sisanya mengikuti SL berjalan."]
+        KQ = {"HIGH": "tinggi", "MEDIUM": "sedang", "LOW": "rendah"}
+        ex = [f"Kualitas setup: {KQ.get(cs.get('conv'), cs.get('conv') or '-')}, berdasarkan karakteristik historis setup serupa." if cs.get("conv") else None,
+              f"Momentum 20 candle terakhir: {f['mom20']:+.1f}%." if "mom20" in f else None,
+              "Eksekusi dengan order stop: posisi terbuka saat harga menembus level entry. 25% posisi diamankan di +1R, sisanya mengikuti stop loss berjalan."]
         if cs.get("pos"):
             d, e, sl, t0, r0 = (cs["pos"] + [None])[:5]
             r0 = r0 or abs(e - sl)
@@ -186,9 +187,9 @@ def items_intraday(state, data):
         cand, ctx = bars(D["T"], D["O"], D["H"], D["L"], D["C"])
         d = o["d"]; e = o.get("fill") if o["live"] == "open" else o["lim"]
         sl = e - d * o["r0"]
-        ex = [f"Modul {o['m']}: " + ("pullback limit di tren naik (RSI jenuh jual)" if o["m"] == "A"
-                                     else "limit dari harga buka 07:00 searah tren H1/BTC"),
-              f"Batas tahan: {o['hb'] // 4} jam setelah terisi." if o.get("hb") else None]
+        ex = ["Pola: " + ("pullback di dalam tren naik, entry dengan order limit." if o["m"] == "A"
+                          else "order limit harian searah tren dominan."),
+              f"Posisi ditutup paling lambat {o['hb'] // 4} jam setelah order tereksekusi." if o.get("hb") else None]
         out[f"{o['c']}-{o['m']}-{o['t0']}"] = dict(
             symbol=o["c"] + "USDT", d=d, side=("BUY" if d == 1 else "SELL") + ("" if o["live"] == "open" else " LIMIT"),
             tf="M15", entry=e, sl=sl, tp=o.get("tp"), status="aktif" if o["live"] == "open" else "pending",
@@ -200,38 +201,39 @@ def items_xau(state, rows):
     T, O, H, L, C = zip(*[(r[0], r[1], r[2], r[3], r[4]) for r in rows])
     cand, ctx = bars(T, O, H, L, C)
     out, p, pos = {}, state.get("pend"), state.get("pos")
-    STRAT = {"OCO": "OCO 2 sisi (breakout range pagi)", "K6": "breakout range pagi searah tren EMA",
-             "MR": "mean reversion RSI(2) ekstrem", "KOMBO": "kombinasi Alligator + MACD + RSI(2)",
-             "SUS": "sinyal susulan (RSI(2) di jam keputusan)", "REV": "revenge setelah SL"}
+    STRAT = {"OCO": "Breakout dua arah", "K6": "Breakout searah tren",
+             "MR": "Pembalikan dari kondisi jenuh", "KOMBO": "Konfirmasi multi-indikator",
+             "SUS": "Sinyal lanjutan", "REV": "Sinyal pemulihan"}
     if pos:
         d, st = pos["d"], pos.get("strat")
         out[f"pos-{pos['t0']}"] = dict(symbol="XAUUSD", d=d, side="BUY" if d == 1 else "SELL", tf="H1", entry=pos["e"], sl=pos["sl"],
-                                       tp=pos.get("tp"), status="aktif", candles=cand, t=pos["t0"], meta={"strategi": st},
+                                       tp=pos.get("tp"), status="aktif", candles=cand, t=pos["t0"], meta={"strategi": STRAT.get(st, st)},
                                        analisa=analisa(d, pos["e"], pos["sl"], pos.get("tp"), ctx,
-                                                       [f"Strategi: {STRAT.get(st, st)}", "Semua posisi ditutup 23:00 WIB."]))
+                                                       [f"Pendekatan: {STRAT.get(st, st)}.", "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
     if p:
         st = p.get("mode") or p.get("strat")
         if "buy" in p:
             for d, k in ((1, "buy"), (-1, "sell")):
                 e, sl, tp = p[k]
                 out[f"{p['t']}-{k}"] = dict(symbol="XAUUSD", d=d, side=f"{k.upper()} STOP", tf="H1", entry=e, sl=sl, tp=tp,
-                                            status="pending", candles=cand, t=p["t"], meta={"strategi": st},
-                                            analisa=analisa(d, e, sl, tp, ctx, [f"Strategi: {STRAT.get(st, st)}",
-                                                                              f"Range pagi {_f(p.get('lo'))} – {_f(p.get('hi'))}, RSI(2) {p.get('rsi')}",
-                                                                              "Satu sisi terisi → sisi lain dibatalkan. Tutup 23:00 WIB."]))
+                                            status="pending", candles=cand, t=p["t"], meta={"strategi": STRAT.get(st, st)},
+                                            analisa=analisa(d, e, sl, tp, ctx, [f"Pendekatan: {STRAT.get(st, st)}.",
+                                                                              f"Rentang harga pagi: {_f(p.get('lo'))} – {_f(p.get('hi'))}.",
+                                                                              "Jika satu sisi tereksekusi, order di sisi lain dibatalkan. Seluruh posisi ditutup pukul 23.00 WIB."]))
         else:
             d, e = p["d"], p["px"]
             sl = e - d * p["dist"]
             tpr = {"SUS": 1.0, "REV": 3.0}.get(st)
             tp = e + d * tpr * p["dist"] if tpr else None
             out[f"{p['t']}-{st}"] = dict(symbol="XAUUSD", d=d, side=("BUY" if d == 1 else "SELL") + " MARKET", tf="H1", entry=e, sl=sl,
-                                         tp=tp, status="pending", candles=cand, t=p["t"], meta={"strategi": st},
-                                         analisa=analisa(d, e, sl, tp, ctx, [f"Strategi: {STRAT.get(st, st)}", f"RSI(2) H1: {p.get('rsi')}",
-                                                                           "Tanpa TP: ditutup 23:00 WIB." if not tp else "Tutup paling lambat 23:00 WIB."]))
+                                         tp=tp, status="pending", candles=cand, t=p["t"], meta={"strategi": STRAT.get(st, st)},
+                                         analisa=analisa(d, e, sl, tp, ctx, [f"Pendekatan: {STRAT.get(st, st)}. Eksekusi di harga pasar.",
+                                                                           "Tanpa target tetap; posisi ditutup pukul 23.00 WIB." if not tp else "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
     return out
 
 
 def items_fx(r, Pm, nama, conv, last, d, selesai):
+    nama = {"N3": "Sinyal utama", "SUS": "Sinyal lanjutan", "B3": "Sinyal lanjutan pasca-target"}
     out = {}
     if selesai:
         return out                                          # 23:00 WIB: semua order & posisi hari ini ditutup
@@ -252,7 +254,7 @@ def items_fx(r, Pm, nama, conv, last, d, selesai):
                 out[f"{bot}-{pair}-{d}-{o.get('t_on', '')}"] = dict(
                     symbol=pair, d=d, side=("BUY " if d > 0 else "SELL ") + jenis, tf="H1", entry=o["price"], sl=o["sl"], tp=o["tp"],
                     status="pending", conviction=conv.get((pair, d)), candles=cand, meta={"strategi": nama.get(bot, bot)},
-                    analisa=analisa(d, o["price"], o["sl"], o["tp"], ctx, [f"Bot: {nama.get(bot, bot)}"]))
+                    analisa=analisa(d, o["price"], o["sl"], o["tp"], ctx, [f"Jenis: {nama.get(bot, bot)}.", "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
         for t in r["trades"][bot]:
             if t["why"] != "close":
                 continue                                    # sudah keluar -> slot hilang -> status dari hist
@@ -261,5 +263,5 @@ def items_fx(r, Pm, nama, conv, last, d, selesai):
             out[f"{bot}-{t['pair']}-{d}-pos-{t['t']}"] = dict(
                 symbol=t["pair"], d=d, side="BUY" if d > 0 else "SELL", tf="H1", entry=t["entry"], sl=t["sl"], tp=t.get("tp"),
                 status="aktif", conviction=conv.get((t["pair"], d)), candles=cand, t=t["t"], meta={"strategi": nama.get(bot, bot)},
-                analisa=analisa(d, t["entry"], t["sl"], t.get("tp"), ctx, [f"Bot: {nama.get(bot, bot)}", "Semua posisi ditutup 23:00 WIB."]))
+                analisa=analisa(d, t["entry"], t["sl"], t.get("tp"), ctx, [f"Jenis: {nama.get(bot, bot)}.", "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
     return out

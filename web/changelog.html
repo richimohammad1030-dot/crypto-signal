@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Changelog · Proyek Bot</title>
+<title>Changelog · MyTradePro</title>
 <meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,16 +14,16 @@
 <main class="hal">
 
 <h1>Changelog</h1>
-<p class="redup" style="margin:6px 0 16px">Catatan setiap pembaruan, enhancement, dan perubahan aturan bot.</p>
+<p class="redup" style="margin:6px 0 16px">Catatan resmi setiap peluncuran, peningkatan, dan perubahan aturan pada sistem trading.</p>
 <div class="tab" role="tablist" id="tab"></div>
-<div class="galat" id="galat">Data belum bisa dimuat.</div>
+<div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman.</div>
 <section class="pelat" style="margin-top:14px"><div class="linimasa" id="log"><div class="kosong">Memuat…</div></div></section>
 
 </main>
 <script>
 
 var bot = "semua", L = [];
-var NM = {semua: "Semua"}; URUT.forEach(function (b) { NM[b] = BOT[b].nama; }); NM.web = "Web";
+var NM = {semua: "Semua"}; URUT.forEach(function (b) { NM[b] = BOT[b].nama; }); NM.semua = "Umum";
 function gambarTab() {
   $("tab").innerHTML = ["semua"].concat(URUT).map(function (b) {
     return '<button role="tab" class="bot-' + b + '" aria-selected="' + (b === bot) + '" onclick="bot=\'' + b + '\';gambarTab();gambar()">' + (b === "semua" ? "Semua" : '<span class="tanda"></span>' + NM[b]) + '</button>';
@@ -32,7 +32,7 @@ function gambarTab() {
 function gambar() {
   var x = bot === "semua" ? L : L.filter(function (r) { return r.bot === bot || r.bot === "semua"; });
   $("log").innerHTML = x.length ? x.map(function (r) {
-    return '<article class="log"><time>' + tanggal(r.tanggal) + '</time><div><h3 class="bot-' + r.bot + '">' + (BOT[r.bot] ? '<span class="tanda"></span><span class="chip">' + NM[r.bot] + '</span>' : '<span class="chip">' + (NM[r.bot] || "Semua bot") + '</span>') + esc(r.judul) + '</h3>' + (r.isi ? '<p>' + esc(r.isi) + '</p>' : "") + '</div></article>';
+    return '<article class="log"><time>' + tanggal(r.tanggal) + '</time><div><h3 class="bot-' + r.bot + '">' + (BOT[r.bot] ? '<span class="tanda"></span><span class="chip">' + NM[r.bot] + '</span>' : '<span class="chip">' + (NM[r.bot] || "Umum") + '</span>') + esc(r.judul) + '</h3>' + (r.isi ? '<p>' + esc(r.isi) + '</p>' : "") + '</div></article>';
   }).join("") : '<div class="kosong">Belum ada catatan.</div>';
 }
 gambarTab();
