@@ -38,6 +38,11 @@
    "minggu": "2026-12-08",
    "teks": "Revenge/susulan crypto (ATURAN J): K2 revenge searah 72 W3 di bayangan + keputusan pemilik",
    "status": "jalan"
+  },
+  {
+   "minggu": "2026-12-01",
+   "teks": "Revenge (ATURAN J): K2 bayangan 4 mgg + CM010 ACAK tiap putaran saringan",
+   "status": "jalan"
   }
  ],
  "blocker": [
@@ -61,9 +66,9 @@
    "id": "B3",
    "bot": "crypto",
    "judul": "Revenge crypto swing (ATURAN J)",
-   "detail": "Revenge terbaik 1 Des: setelah SL penuh, STOP searah di high/low 72 candle selama 3 hari, SL 8 ATR (K2). WF P_rasio 0,67 (< 0,90), R/thn +2, DD +6%, runtun tetap 18. Pilihan: (a) bayangan 4 minggu dulu lalu pasang, (b) pasang sekarang demi ATURAN J, (c) cari definisi lain. Usulan riset: (a).",
+   "detail": "Diputuskan 1 Des 2026 (pemilik: 'atasi'): (a) + (c). K2 (revenge searah, STOP high/low 72 candle, W 3 hari, SL 8 ATR) tetap di MENU bayangan sejak 1 Des; dinilai ulang setelah 4 minggu (±29 Des) — dipasang bila bayangan ≥ juara dan WF/P lolos. Bersamaan: definisi lain dicari otomatis tiap putaran saringan (keluarga CM010_ACAK_revenge, 30 varian/putaran, 2x/hari); penantang revenge dengan P ≥ 0,90 langsung diusulkan. Pengecualian ATURAN J untuk crypto swing berlaku sampai revenge lolos.",
    "sejak": "2026-12-01",
-   "status": "menunggu"
+   "status": "selesai"
   }
  ],
  "sesi_terakhir": "2026-12-01",

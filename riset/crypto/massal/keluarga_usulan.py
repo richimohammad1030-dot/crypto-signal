@@ -185,3 +185,29 @@ def CM012_snr_bobot_risiko(M):
         kon = (feat[jen] >= 0) & (feat[jen] <= x)
         tr = [dict(b, r=b["r"] * (wk if k else wl), w=(wk if k else wl)) for b, k in zip(base, kon)]
         yield f"CM012 SNR bobot konfluensi {jen} <= {x:g}ATR kon x{wk:g} lain x{wl:g}", tr
+
+
+def CM010_ACAK_revenge(M, n=30):
+    """1 Des 2026 (pemilik: 'atasi' blocker B3 → (a) K2 bayangan 4 minggu + (c) cari definisi lain TERUS-MENERUS):
+    pencarian ACAK tiap putaran saringan atas definisi REVENGE/T7 (ATURAN J) di mesin asli crypto swing
+    (riset/crypto/eksperimen/revenge.py): arah balik/searah, level PD/PW/72, SL k ATR, jendela W hari, filter funding,
+    pemicu juga dari cut-loss stagnan, + aturan struktural searah_maks / jeda_koin. ±10 dtk/varian."""
+    import random
+    rng = random.Random(getattr(M, "benih", 1))
+    t0 = _siap(); sb = t0.rp.sb
+    eks = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")), "riset", "crypto", "eksperimen")
+    if eks not in sys.path: sys.path.insert(0, eks)
+    import revenge as RV
+    for _ in range(n):
+        rev = dict(arah=rng.choice(("balik", "searah")), lvl=rng.choice(("PD", "PW", "72")), k=rng.choice((3, 4, 6, 8, 10)),
+                   W=rng.choice((1, 2, 3, 5)), fund=rng.random() < 0.7, stag=rng.random() < 0.3)
+        cfg = dict(rev=rev, searah_maks=rng.choice((None, None, 4, 6, 8)), jeda_koin=rng.choice((None, None, 1, 2, 3)))
+        RV.pasang(sb, cfg)
+        try:
+            df, _ = t0.run_replay(); df = t0.add_costs(df)
+        finally:
+            RV.lepas()
+        nm = (f"CM010 ACAK rev {rev['arah']} {rev['lvl']} k{rev['k']} W{rev['W']}{' fund' if rev['fund'] else ''}{' +stag' if rev['stag'] else ''}"
+              f"{'' if cfg['searah_maks'] is None else ' searah<=' + str(cfg['searah_maks'])}{'' if cfg['jeda_koin'] is None else ' jeda' + str(cfg['jeda_koin']) + 'h'}")
+        yield nm, [dict(t0=int(r.t_fill), t1=int(r.t_exit), r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin)
+                   for r in df.itertuples()]

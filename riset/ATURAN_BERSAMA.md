@@ -184,4 +184,6 @@ Latar: MR XAU gagal ±2 minggu (−4,9R/12 trade sejak 2 Nov, celah #90 berulang
 4. Status 30 Nov 2026: XAU = revenge LIVE (berbalik, SL 4 ATR, TP 3R, keputusan ≤ 15:00 WIB, risiko penuh) + susulan dasar;
    FX major = susulan 15:00 (belum ada revenge setelah SL → riset); crypto swing & crypto intraday = BELUM ADA → prioritas
    riset sesi berikutnya bot itu, usulan langsung ke pemilik.
+   1 Des 2026 (pemilik, blocker B3): crypto swing boleh tetap live TANPA revenge sementara kandidat K2 dibayangi 4 minggu
+   (s.d. ±29 Des) dan CM010_ACAK_revenge mencari definisi lain tiap putaran saringan; revenge dipasang begitu ada yang lolos.
 5. Batas posisi per hari tiap bot boleh naik untuk menampung revenge (XAU: maks 2/hari, pemilik 30 Nov).
