@@ -1,0 +1,19 @@
+<b>LAPORAN ANGKA BULANAN</b>
+Periode 2026-11
+────────────────────
+
+<b>CRYPTO</b>
+────────────────────
+Live: 51 trade · +7.07R
+Backtest periode sama: 4 trade · -1.68R
+Backtest total: 2424 trade · +0.27R/trade · DD terburuk 16.3R
+Label conviction: masih valid
+ML: ML belum lebih baik dari label sekarang.
+
+<b>XAU</b>
+────────────────────
+Live: 30 trade · +1.68R
+Backtest periode sama: 29 trade · +13.27R
+Backtest total: 1179 trade · +0.15R/trade · DD terburuk 18.0R
+
+Laporan lengkap: riset/laporan/angka-2026-11.md
