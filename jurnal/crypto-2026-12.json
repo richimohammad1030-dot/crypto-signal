@@ -24,5 +24,31 @@
   "btc": 1,
   "skor": 0,
   "fund": 8.37405890410959e-06
+ },
+ {
+  "waktu_tutup_wib": "2026-12-01 09:00",
+  "sym": "AEROUSDT",
+  "d": -1,
+  "t0": 1795939200,
+  "t1": 1796090400,
+  "entry": 0.3673,
+  "exit": 0.3914,
+  "R": -0.961,
+  "alasan": "kena SL",
+  "label": "MEDIUM",
+  "mfe": 0.08,
+  "mae": -1.189,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 6.826,
+  "ext": 9.055,
+  "trend": 3.763,
+  "dist": 2.234,
+  "mom20": 32.909,
+  "rank": 45,
+  "btc": 1,
+  "skor": 0,
+  "fund": 4.229536986301371e-06
  }
 ]
