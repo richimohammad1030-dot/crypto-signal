@@ -29,21 +29,17 @@
   <div class="galat" id="galat">Sebagian data belum dapat dimuat. Silakan muat ulang halaman.</div>
 </section>
 
-<section class="bagian pelat">
-  <div class="judul" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap">
-    <h2>Target kinerja 2026</h2><span class="chip">Tenggat 31 Desember 2026</span>
+<a class="bagian pelat" href="riset.html" style="display:block;text-decoration:none">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap">
+    <h2>Pengembangan 2026</h2><span class="chip">Tenggat 31 Desember 2026</span>
   </div>
-  <p class="redup" style="margin:8px 0 0;max-width:72ch">Hingga akhir Desember 2026, setiap sistem dikembangkan agar memenuhi sepuluh standar kualitas di bawah ini. Pengujian dilakukan pada data historis jangka panjang sekaligus data terbaru, agar hasilnya tidak hanya bagus di atas kertas. Sistem yang memenuhi standar menjadi fondasi pengembangan tahap berikutnya pada 2027.</p>
-  <div style="margin-top:18px;display:grid;gap:18px">
-    <div style="max-width:520px">
-      <div class="besar"><b id="persen">–</b></div>
-      <div class="kecil redup" id="ms" style="margin-top:4px">Progres keseluruhan</div>
-      <div class="rel"><i id="relm"></i></div>
-      <p class="kecil redup" style="margin:12px 0 0">Progres dihitung dari jumlah standar yang telah dipenuhi oleh keempat sistem. Rincian pengujian tersedia di halaman <a href="riset.html">Riset</a>.</p>
-    </div>
-    <div class="target" id="target"></div>
+  <p class="redup" style="margin:8px 0 0;max-width:72ch">Setiap sistem terus dikembangkan dan diuji ulang menuju standar kualitas akhir 2026, sebagai fondasi peningkatan pada 2027.</p>
+  <div style="display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap">
+    <div class="besar"><b id="persen">–</b></div>
+    <div style="flex:1;min-width:200px"><div class="kecil redup" id="ms">Progres keseluruhan</div><div class="rel"><i id="relm"></i></div></div>
+    <span class="kecil">Lihat detail →</span>
   </div>
-</section>
+</a>
 
 <section class="bagian kisi k2">
   <div class="pelat">
@@ -63,18 +59,7 @@
 </section>
 </main>
 <script>
-var TARGET = [
-  ["T1", "Konsisten setiap tahun", "Tidak ada tahun kalender yang merugi setelah biaya."],
-  ["T2", "Adaptif terhadap kondisi pasar", "Tetap layak ketika karakter pasar berubah, dengan pengaman risiko otomatis."],
-  ["T3", "Profit factor di atas 1,1", "Total profit minimal 1,1 kali total kerugian."],
-  ["T4", "Win rate minimal 40%", "Proporsi trade yang berakhir profit."],
-  ["T5", "Pertumbuhan minimal 10% per tahun", "Dihitung pada tingkat risiko yang digunakan live."],
-  ["T6", "Drawdown maksimal 20%", "Penurunan ekuitas terdalam dari puncak."],
-  ["T7", "Maksimal 10 kekalahan beruntun", "Menjaga ketahanan modal dan psikologis."],
-  ["T8", "Frekuensi peluang memadai", "Jumlah peluang per minggu sesuai standar tiap sistem."],
-  ["T9", "Teruji pada data baru", "Kinerja pada data di luar periode pengembangan sejalan dengan hasil historis."],
-  ["T10", "Analisa teknikal lanjutan", "Tahap awal pengembangan analisa teknikal tambahan, sebagai persiapan peningkatan sistem pada 2027."]
-];
+
 function kartu(b, st, akt) {
   return '<a class="kartu-bot bot-' + b + '" href="sinyal.html?bot=' + b + '"><div class="kp"><div><h3>' + BOT[b].lengkap + '</h3><div class="kecil redup">' + BOT[b].kanal + '</div></div>' +
     '<span class="chip">' + (akt == null ? "…" : akt + " sinyal berjalan") + '</span></div>' +
@@ -84,15 +69,7 @@ function kartu(b, st, akt) {
 }
 var S = {}, A = {};
 function gambar() { $("bot").innerHTML = URUT.map(function (b) { return kartu(b, S[b], A[b]); }).join(""); }
-function gambarTarget(L) {
-  $("target").innerHTML = '<div class="bar kepala"><span style="text-align:left">Standar</span>' + URUT.map(function (b) { return '<span title="' + BOT[b].nama + '">' + ({xau: "XAU", fx: "FX", swing: "Swing", intraday: "Intra"})[b] + '</span>'; }).join("") + '</div>' +
-    TARGET.map(function (t) {
-      return '<div class="bar"><div><b>' + t[1] + '</b><small>' + t[2] + '</small></div>' + URUT.map(function (b) {
-        var ok = L && L[b] && L[b][t[0]]; return '<span class="titik bot-' + b + (ok ? " ya" : "") + '" title="' + BOT[b].nama + (ok ? ": terpenuhi" : ": dalam pengembangan") + '"></span>';
-      }).join("") + '</div>';
-    }).join("");
-}
-gambar(); gambarTarget(null);
+gambar();
 URUT.forEach(function (b) {
   riwayat(b).then(function (t) { S[b] = statistik(t); gambar(); }).catch(function () { $("galat").style.display = "block"; });
 });
@@ -101,11 +78,10 @@ supa("bot_signals?select=bot&status=in.(pending,aktif)").then(function (r) {
   $("segar").textContent = "Diperbarui " + waktu(Date.now());
 }).catch(function () { $("galat").style.display = "block"; });
 mentah("docs/data.json").then(function (d) {
-  var L = {}, n = 0; URUT.forEach(function (b) { var k = b === "swing" ? "crypto" : b; L[b] = (d.bot && d.bot[k] && d.bot[k].lolos_terbaik) || {}; TARGET.forEach(function (t) { if (L[b][t[0]]) n++; }); });
+  var n = 0; URUT.forEach(function (b) { var k = b === "swing" ? "crypto" : b, L = (d.bot && d.bot[k] && d.bot[k].lolos_terbaik) || {}; Object.keys(L).forEach(function (t) { if (L[t]) n++; }); });
   var p = Math.round(n / 40 * 100);
-  $("persen").textContent = p + "%"; $("ms").textContent = n + " dari 40 standar terpenuhi (10 standar × 4 sistem)";
+  $("persen").textContent = p + "%"; $("ms").textContent = "Progres standar kualitas seluruh sistem";
   setTimeout(function () { $("relm").style.width = p + "%"; }, 100);
-  gambarTarget(L);
 }).catch(function () {});
 supa("bot_changelog?select=bot,tanggal,judul&order=tanggal.desc,id.desc&limit=4").then(function (r) {
   $("log").innerHTML = r.length ? r.map(function (x) {
