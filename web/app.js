@@ -14,6 +14,9 @@ var BOT = {
              ket: "Order limit harian (modul A & B) dengan masa berlaku dan batas tahan."}
 };
 var URUT = ["xau", "fx", "swing", "intraday"];
+var TG = {xau: "https://t.me/callmyxau", fx: "https://t.me/callmyxau", swing: "https://t.me/callcoinbybot", intraday: "https://t.me/callcoinbybot"};
+var IKON_TG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.4 3.6 2.9 10.7c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.6 13.4l9.9-6.3c.5-.3.9-.1.5.2l-8.5 7.7-.3 3.6-1.6-5.2z"/></svg>';
+function tombolTG(b, teks) { return '<a class="tombol tg" href="' + TG[b] + '" target="_blank" rel="noopener">' + IKON_TG + (teks || "Gabung channel") + '</a>'; }
 
 var IKON = {
   beranda: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',

@@ -15,7 +15,10 @@
 <main class="hal">
   <h1>Chart &amp; analisa sinyal</h1>
   <p class="redup" style="margin:6px 0 16px">Sinyal yang sedang berjalan dan yang selesai dalam 14 hari terakhir. Data diperbarui setiap kali bot berjalan.</p>
-  <div class="tab" role="tablist" id="tab"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <div class="tab" role="tablist" id="tab"></div>
+    <span id="gabung"></span>
+  </div>
   <div class="galat" id="galat">Data belum bisa dimuat. Coba muat ulang halaman sebentar lagi.</div>
   <div class="tata-sinyal">
     <div class="daftar" id="daftar"><div class="kosong">Memuat…</div></div>
@@ -29,6 +32,7 @@ var bot = BOT[q.get("bot")] ? q.get("bot") : "xau";
 var DATA = [], pilih = q.get("id"), chart = null;
 
 function gambarTab() {
+  $("gabung").innerHTML = tombolTG(bot, "Gabung " + (TG[bot].indexOf("callmyxau") > 0 ? "@callmyxau" : "@callcoinbybot"));
   $("tab").innerHTML = URUT.map(function (b) {
     return '<button role="tab" class="bot-' + b + '" aria-selected="' + (b === bot) + '" onclick="ganti(\'' + b + '\')"><span class="tanda"></span>' + BOT[b].nama + '</button>';
   }).join("");

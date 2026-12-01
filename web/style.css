@@ -55,6 +55,8 @@ h2{font-size:19px;font-weight:700}
 .kosong{padding:28px 16px;text-align:center;color:var(--redup);background:var(--lantai2);border-radius:var(--r-kecil)}
 .galat{display:none;padding:10px 12px;border-radius:var(--r-kecil);background:color-mix(in srgb,var(--kritis) 14%,transparent);color:var(--kritis);font-size:14px;margin-top:12px}
 .tombol{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--garis);background:var(--lantai);font-weight:600;text-decoration:none;cursor:pointer}
+.tombol.tg{background:#2aabee;border-color:#2aabee;color:#fff;font-size:14px;padding:9px 14px}
+.tombol.tg:hover{background:#229ed9}
 .tombol.utama{background:var(--tinta);color:var(--latar);border-color:var(--tinta)}
 
 /* beranda */
