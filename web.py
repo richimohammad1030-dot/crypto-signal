@@ -8,7 +8,7 @@ Retensi data diatur di database (hapus 14 hari setelah sinyal selesai, pengaman 
 
 Env:
   BOT_PUSH_TOKEN  token tulis (GitHub secret). Kosong -> tidak ada yang dikirim.
-  WEB_URL         alamat web, mis. https://xxx.netlify.app. Kosong -> tombol tidak dipasang.
+  WEB_URL         alamat web, mis. https://mytradepro.pages.dev. Kosong -> tombol tidak dipasang.
 """
 import json, os, time, urllib.request
 

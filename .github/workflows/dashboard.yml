@@ -37,7 +37,7 @@ jobs:
           python-version: "3.12"
       - name: Bangun data
         run: python riset/dashboard/bangun.py . _site
-      - name: Simpan data.json ke repo (dibaca halaman Netlify lewat raw.githubusercontent)
+      - name: Simpan data.json ke repo (dibaca halaman Riset MyTradePro lewat raw.githubusercontent)
         run: |
           cp _site/data.json docs/data.json
           git config user.name "signal-bot"
