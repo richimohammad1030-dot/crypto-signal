@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sinyal · Proyek Bot</title>
+<meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="app.js"></script>
+</head>
+<body data-hal="sinyal">
+<main class="hal">
+  <h1>Chart &amp; analisa sinyal</h1>
+  <p class="redup" style="margin:6px 0 16px">Sinyal yang sedang berjalan dan yang selesai dalam 14 hari terakhir. Data diperbarui setiap kali bot berjalan.</p>
+  <div class="tab" role="tablist" id="tab"></div>
+  <div class="galat" id="galat">Data belum bisa dimuat. Coba muat ulang halaman sebentar lagi.</div>
+  <div class="tata-sinyal">
+    <div class="daftar" id="daftar"><div class="kosong">Memuat…</div></div>
+    <section class="detail" id="detail" aria-live="polite"><div class="kosong">Pilih sinyal di daftar.</div></section>
+  </div>
+  <p class="catatan">Bukan ajakan membeli/menjual. Selalu cocokkan harga dengan chart broker Anda dan gunakan manajemen risiko.</p>
+</main>
+<script>
+var q = new URLSearchParams(location.search);
+var bot = BOT[q.get("bot")] ? q.get("bot") : "xau";
+var DATA = [], pilih = q.get("id"), chart = null;
+
+function gambarTab() {
+  $("tab").innerHTML = URUT.map(function (b) {
+    return '<button role="tab" class="bot-' + b + '" aria-selected="' + (b === bot) + '" onclick="ganti(\'' + b + '\')"><span class="tanda"></span>' + BOT[b].nama + '</button>';
+  }).join("");
+}
+function ganti(b) {
+  bot = b; pilih = null; tampil = null; history.replaceState(null, "", "?bot=" + b); q = new URLSearchParams(location.search); gambarTab(); muat();
+}
+function muat() {
+  $("daftar").innerHTML = '<div class="kosong">Memuat…</div>';
+  supa("bot_signals?bot=eq." + bot + "&select=id,symbol,side,tf,entry,sl,tp,status,conviction,meta,created_at,updated_at,closed_at&order=created_at.desc&limit=100")
+    .then(function (rows) { $("galat").style.display = "none"; DATA = rows; daftar(); })
+    .catch(function () { $("galat").style.display = "block"; $("daftar").innerHTML = ""; });
+}
+function aktif(r) { return ["pending", "aktif"].indexOf(r.status) >= 0; }
+function arah(r) { return /^BUY/.test(r.side || "") ? 1 : /^SELL/.test(r.side || "") ? -1 : (r.meta && r.meta.arah) || 0; }
+function daftar() {
+  var a = DATA.filter(aktif), s = DATA.filter(function (r) { return !aktif(r); });
+  if (!DATA.length) {
+    $("daftar").innerHTML = '<div class="kosong">Belum ada sinyal ' + BOT[bot].nama + ' dalam 14 hari terakhir.</div>';
+    $("detail").innerHTML = '<div class="kosong">' + esc(BOT[bot].ket) + '</div>'; return;
+  }
+  var kartu = function (r) {
+    var d = arah(r);
+    return '<button class="item bot-' + bot + '" aria-pressed="' + (r.id === pilih) + '" onclick="buka(\'' + r.id + '\')">' +
+      '<div class="b1"><span class="sym">' + esc(r.symbol) + '</span>' + chipStatus(r.status) + '</div>' +
+      '<div class="b1"><span class="sisi ' + (d > 0 ? "naik" : "turun") + '">' + esc(r.side || "") + '</span><span class="kecil redup angka">' + f(+r.entry) + '</span></div>' +
+      '<div class="kecil redup">' + waktu(r.created_at) + (r.meta && r.meta.R != null ? ' · <b class="' + (r.meta.R >= 0 ? "naik" : "turun") + '">' + fR(r.meta.R) + '</b>' : "") + '</div></button>';
+  };
+  $("daftar").innerHTML = (a.length ? '<div class="grup">Berjalan (' + a.length + ')</div>' + a.map(kartu).join("") : '<div class="grup">Berjalan</div><div class="kosong">Tidak ada sinyal berjalan.</div>') +
+    (s.length ? '<div class="grup">Selesai · 14 hari</div>' + s.map(kartu).join("") : "");
+  if (!pilih || !DATA.some(function (r) { return r.id === pilih; })) pilih = (a[0] || s[0]).id;
+  var r = DATA.filter(function (x) { return x.id === pilih; })[0];
+  if (r.updated_at !== tampil) buka(pilih); else tandai();
+}
+var tampil = null;
+function tandai() { document.querySelectorAll(".item").forEach(function (el) { el.setAttribute("aria-pressed", el.getAttribute("onclick").indexOf("'" + pilih + "'") >= 0); }); }
+function buka(id) {
+  pilih = id; tandai();
+  if (q.get("bot") === bot) history.replaceState(null, "", "?bot=" + bot + "&id=" + encodeURIComponent(id));
+  var r = DATA.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+  tampil = r.updated_at;
+  var d = arah(r), tpl = (r.meta && r.meta.tp_label) || "TP";
+  $("detail").innerHTML = '<div class="kp bot-' + bot + '"><div><h2>' + esc(r.symbol) + ' <span class="' + (d > 0 ? "naik" : "turun") + '">' + esc(r.side || "") + '</span></h2>' +
+    '<div class="kecil redup">' + BOT[bot].lengkap + ' · ' + esc(r.tf || "") + (r.meta && r.meta.strategi ? ' · ' + esc(r.meta.strategi) : "") + ' · dibuat ' + waktu(r.created_at) + '</div></div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (r.conviction ? '<span class="chip">Conviction ' + esc(r.conviction) + '</span>' : "") + chipStatus(r.status) + '</div></div>' +
+    '<div class="level"><div style="--c:var(--b-fx)"><span>Entry</span><b>' + f(+r.entry) + '</b></div><div style="--c:var(--turun)"><span>Stop loss</span><b>' + f(+r.sl) + '</b></div>' +
+    '<div style="--c:var(--naik)"><span>' + esc(tpl) + '</span><b>' + (r.tp != null ? f(+r.tp) : "Tutup 23:00") + '</b></div></div>' +
+    '<div class="grafik" id="grafik"><div class="kosong">Memuat chart…</div></div>' +
+    '<div class="analisa"><h3>Analisa</h3><ul id="analisa"><li>Memuat…</li></ul></div>' +
+    '<p class="catatan">Diperbarui ' + waktu(r.updated_at) + (r.closed_at ? ' · selesai ' + waktu(r.closed_at) + ' · data ini dihapus otomatis 14 hari setelah selesai' : "") + '</p>';
+  supa("bot_signals?id=eq." + encodeURIComponent(id) + "&select=candles,analisa").then(function (x) {
+    x = x[0] || {};
+    $("analisa").innerHTML = (x.analisa || "Analisa belum tersedia.").split("\n").map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
+    grafik(r, x.candles || []);
+  }).catch(function () { $("grafik").innerHTML = '<div class="kosong">Chart gagal dimuat.</div>'; });
+}
+function grafik(r, c) {
+  var el = $("grafik"); el.innerHTML = "";
+  if (chart) { chart.remove(); chart = null; }
+  if (!c.length || !window.LightweightCharts) { el.innerHTML = '<div class="kosong">Data candle belum tersedia.</div>'; return; }
+  var W = LightweightCharts;
+  chart = W.createChart(el, {autoSize: true,
+    layout: {background: {type: "solid", color: "transparent"}, textColor: warna("--redup"), fontFamily: "Figtree, system-ui, sans-serif"},
+    grid: {vertLines: {color: warna("--garis") + "55"}, horzLines: {color: warna("--garis") + "55"}},
+    rightPriceScale: {borderColor: warna("--garis")}, timeScale: {borderColor: warna("--garis"), timeVisible: true, secondsVisible: false},
+    localization: {locale: "id-ID", timeFormatter: function (t) { return waktu(t - 7 * 3600); }}});
+  var s = chart.addCandlestickSeries({upColor: warna("--naik"), downColor: warna("--turun"), borderVisible: false,
+    wickUpColor: warna("--naik"), wickDownColor: warna("--turun"), priceFormat: {type: "price", precision: presisi(+r.entry), minMove: Math.pow(10, -presisi(+r.entry))}});
+  var off = 7 * 3600;  // tampil dalam WIB
+  s.setData(c.map(function (k) { return {time: k[0] + off, open: k[1], high: k[2], low: k[3], close: k[4]}; }));
+  var garis = function (p, w, j, gaya) { if (p != null && isFinite(p)) s.createPriceLine({price: +p, color: w, lineWidth: 2, lineStyle: gaya, axisLabelVisible: true, title: j}); };
+  garis(r.entry, warna("--b-fx"), "Entry", 0); garis(r.sl, warna("--turun"), "SL", 2); garis(r.tp, warna("--naik"), (r.meta && r.meta.tp_label) || "TP", 2);
+  chart.timeScale().fitContent();
+}
+function presisi(v) { var a = Math.abs(v); return a >= 1000 ? 2 : a >= 100 ? 2 : a >= 10 ? 3 : a >= 1 ? 4 : a >= 0.01 ? 5 : 7; }
+document.addEventListener("tema", function () { var r = DATA.filter(function (x) { return x.id === pilih; })[0]; if (r) buka(r.id); });
+gambarTab(); muat();
+setInterval(function () { if (!document.hidden) muat(); }, 120000);
+</script>
+</body>
+</html>

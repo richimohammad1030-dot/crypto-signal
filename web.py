@@ -65,7 +65,7 @@ def _f(v):
     if v is None:
         return "-"
     a = abs(v)
-    return f"{v:,.2f}" if a >= 100 else f"{v:.4f}" if a >= 1 else f"{v:.5f}" if a >= 0.01 else f"{v:.6g}"
+    return f"{v:.2f}" if a >= 100 else f"{v:.4f}" if a >= 1 else f"{v:.5f}" if a >= 0.01 else f"{v:.6g}"
 
 
 def bars(T, O, H, L, C):
