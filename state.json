@@ -813,7 +813,7 @@
    }
   }
  },
- "last_ts": 1796094000,
+ "last_ts": 1796101200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -1359,5 +1359,70 @@
   "1795613400|Core PCE Price Index m/m",
   "1795613400|Prelim GDP q/q"
  ],
- "recap_month": "2026-11-01T00:00:00+07:00"
+ "recap_month": "2026-11-01T00:00:00+07:00",
+ "web": {
+  "ids": {
+   "DOGE": {
+    "id": "swing-DOGE",
+    "t": 1796104985,
+    "sym": "DOGEUSDT",
+    "d": 1
+   },
+   "LINK": {
+    "id": "swing-LINK",
+    "t": 1796104985,
+    "sym": "LINKUSDT",
+    "d": 1
+   },
+   "BCH": {
+    "id": "swing-BCH",
+    "t": 1796104985,
+    "sym": "BCHUSDT",
+    "d": 1
+   },
+   "LTC": {
+    "id": "swing-LTC",
+    "t": 1796104985,
+    "sym": "LTCUSDT",
+    "d": 1
+   },
+   "HYPE": {
+    "id": "swing-HYPE",
+    "t": 1796104985,
+    "sym": "HYPEUSDT",
+    "d": 1
+   },
+   "PUMP": {
+    "id": "swing-PUMP",
+    "t": 1796104985,
+    "sym": "PUMPUSDT",
+    "d": 1
+   },
+   "ASTER": {
+    "id": "swing-ASTER",
+    "t": 1796040000,
+    "sym": "ASTERUSDT",
+    "d": -1
+   },
+   "JST": {
+    "id": "swing-JST",
+    "t": 1795968000,
+    "sym": "JSTUSDT",
+    "d": 1
+   },
+   "JUP": {
+    "id": "swing-JUP",
+    "t": 1796104985,
+    "sym": "JUPUSDT",
+    "d": 1
+   },
+   "NIGHT": {
+    "id": "swing-NIGHT",
+    "t": 1796104985,
+    "sym": "NIGHTUSDT",
+    "d": 1
+   }
+  },
+  "t": 1796104985
+ }
 }
