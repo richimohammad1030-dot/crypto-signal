@@ -3,14 +3,14 @@
  "risiko": 1.0,
  "t2": true,
  "t9": true,
- "keyakinan": 90,
- "fokus": "Juara v3 + monitor T2 live; konfirmasi 2018-19: T2 = asuransi (biaya standar -5R, stres DD 33,7 -> 23,1R). Skill: STRUKTUR tahap 1 putaran 2 + SNR cara pakai baru (T10)",
+ "keyakinan": 85,
+ "fokus": "Juara v3 + monitor T2 live. DATA: celah November di pengunduh riset (I-50, B7). SNR tahap 2 putaran 2 belum lulus (T10, 31 Des). Revenge/susulan (ATURAN J) belum ada yang lolos; massal IM010 mencari",
  "skill": {
   "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
   "tahap": 2,
-  "putaran": "1/3",
-  "status": "30 Nov (pemilik): SNR belum dikuasai → STRUKTUR DIJEDA sampai SNR lulus tahap 2. Penutupan SNR 25 Nov dibatalkan (aturan KURIKULUM 4 diganti). Terakhir: bobot risiko dekat level WF P_rasio 0,33.",
-  "berikutnya": "Rabu 2 Des: SNR tahap 2 cara pakai baru (SNR pada modul A/B, SL/TP di zona, konfluensi ≥ 3) + optimasi strategi di sekitar SNR",
+  "putaran": "2/3",
+  "status": "2 Des: dataran massal IM009 diuji replay penuh PIT WF: filter dekat level P_rasio 0,089, bobot 0,383 → belum lulus. Pasca-hoc bobot w0,5 x0,75-1,0 hari/dua B P 0,91-0,94 (tidak dipakai).",
+  "berikutnya": "Sabtu 5 Des: SNR sebagai TP/keluar (TP B sebelum level lawan) + level SWING-H4/D1 sebagai bobot; laporkan dataran jujur",
   "batas": "2026-12-31"
  },
  "item": [
@@ -36,8 +36,23 @@
   },
   {
    "minggu": "2026-11-30",
-   "teks": "Skill STRUKTUR tahap 1 PAHAM (putaran 2/3) + SNR cara pakai baru dari massal IM008",
+   "teks": "Skill SNR tahap 2 putaran 2: dataran massal IM009 replay penuh PIT (P 0,09 / 0,38)",
+   "status": "selesai"
+  },
+  {
+   "minggu": "2026-11-30",
+   "teks": "Revenge/susulan intraday (ATURAN J): I-48/I-49 diuji, gagal; massal IM010 jalan",
    "status": "jalan"
+  },
+  {
+   "minggu": "2026-11-30",
+   "teks": "DATA: tambal celah November & usulan perbaikan pengunduh (I-50)",
+   "status": "jalan"
+  },
+  {
+   "minggu": "2026-12-07",
+   "teks": "Skill SNR tahap 2 putaran 3: SNR sebagai TP/keluar + swing H4/D1 bobot",
+   "status": "belum"
   }
  ],
  "blocker": [
@@ -56,9 +71,25 @@
    "detail": "Selesai 29 Nov (pemilik: 'atasi'): signal_bot.fetch_funding_avg memakai (t-72j, t] = 72 nilai, sama dengan semua riset (swing & intraday). Selisih ATOM 26 Nov ditandai 'diketahui' di riset/kelayakan.py.",
    "sejak": "2026-11-28",
    "status": "selesai"
+  },
+  {
+   "id": "B6",
+   "bot": "intraday",
+   "judul": "Intraday tetap live tanpa revenge/susulan sementara riset berjalan (ATURAN J)",
+   "detail": "2 Des: revenge 'balik' −0,15..−0,27R/trade, 'lanjut' +0,03..+0,05R/trade tetapi WF P_rasio 0,20 & DD 22,5 vs 15,8R; susulan −0,07R/trade. Belum ada definisi yang lolos. Usul: sama seperti swing (B3) — bot tetap live tanpa revenge, keluarga massal IM010 mencari tiap putaran, dipasang begitu lolos WF + persetujuan.",
+   "sejak": "2026-12-02",
+   "status": "menunggu"
+  },
+  {
+   "id": "B7",
+   "bot": "intraday",
+   "judul": "Perbaiki pengunduh riset di awal bulan (celah data bulan lalu)",
+   "detail": "riset/unduh_crypto.py & riset/unduh_intraday.py: arsip bulanan Nov 2026 belum terbit 1-2 Des (404) → seluruh November hilang dari data riset/harian/saringan malam (replay 1 Des: 1 dari 18 trade). Usul: bila arsip bulanan 404, ambil bulan itu dari API (seperti riset/intraday/eksperimen/isi_celah_bulan.py); unduh_pit.py lewati snapshot CMC bulan berjalan bila belum ada; pengawas alarm bila jumlah trade replay ≪ live. File bersama di luar wilayah sesi intraday → butuh pemilik/chat project. Bot live TIDAK terdampak.",
+   "sejak": "2026-12-02",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-11-28",
+ "sesi_terakhir": "2026-12-02",
  "_catatan": "Status intraday untuk dashboard. Diperbarui sesi riset intraday (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -68,6 +99,22 @@
    "mitigasi": "I-41 filter struktur (S-B/S-AB/C24) dan I-43 bobot risiko dekat level PERIODE; keluarga massal IM007 (struktur sebagai bobot, termasuk mode N = tidak searah) + IM008",
    "uji": "WF replay penuh PIT 2022-26: S-B P_rasio 0,17 (stres 0,18); W-0.25 P_rasio 0,33 (pasca-hoc 0,93)",
    "status": "diuji"
+  },
+  {
+   "penyebab": "SL B-long dekat level PERIODE (skill SNR, backtest PIT 825 SL)",
+   "jumlah": 825,
+   "analisis": "Filter dekat level membuang ±1,8 pemenang per 1 SL yang dicegah (dua-B x1,0: 287 SL dicegah, 508 pemenang hilang; R terbuang +25,3); minggu-B x1,0 R/tr terbuang +0,079 ≈ rata-rata juara → tidak ada informasi",
+   "mitigasi": "I-47 filter / bobot dekat level hari/minggu/dua/konf2 (dataran IM009)",
+   "uji": "WF replay penuh PIT 2022-26: filter P_rasio 0,089 (stres 0,055), bobot 0,383 (stres 0,30)",
+   "status": "ditolak"
+  },
+  {
+   "penyebab": "SL live 7 hari (harian 1 Des, setelah tambal data)",
+   "jumlah": 0,
+   "analisis": "1 trade tutup 7 hari (+0,65R), 0 SL; tidak ada kategori berulang",
+   "mitigasi": "-",
+   "uji": "-",
+   "status": "dianalisis"
   },
   {
    "penyebab": "SL live 7 hari (harian 27 Nov)",
@@ -96,7 +143,7 @@
    "t1": "2026-11-11",
    "t2": null,
    "t3": null,
-   "catatan": "Satu-satunya skill aktif (pemilik 30 Nov). T10 (26 Nov): SNR TIDAK ditutup sebelum 31 Des. Tahap 2 cara pakai baru 28 Nov: bobot risiko 0,5 order B dekat level PERIODE (I-43) WF P_rasio 0,33, pasca-hoc 0,93; I-35/I-36 di bayangan; massal IM008."
+   "catatan": "Satu-satunya skill aktif. T10: tidak ditutup sebelum 31 Des. Tahap 2: I-30/I-35/I-36/I-39/I-43/I-47 belum ≥ 0,90 WF (terbaik I-36 0,825). 2 Des dataran IM009 replay PIT: filter 0,089, bobot 0,383 (pasca-hoc w0,5 0,91-0,94). I-35/I-36 di bayangan."
   },
   {
    "no": 2,
@@ -232,5 +279,5 @@
   }
  ],
  "revenge_susulan": false,
- "revenge_susulan_catatan": "belum ada revenge/susulan (prioritas riset)"
+ "revenge_susulan_catatan": "2 Des: revenge balik/lanjut (I-48) & susulan B tidak terisi (I-49) gagal WF; massal IM010 mencari; blocker B6 (usul live tanpa revenge sementara, seperti swing B3)"
 }

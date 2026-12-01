@@ -339,3 +339,19 @@ Data diunduh ulang s.d. 28 Nov 2026 ±04:00 WIB (koin bot + 177 koin PIT, 227 ko
 - **Saringan massal** (terbaru.md 27 Nov): 0 varian baru, 0 penantang. Keluarga baru di `massal/keluarga_usulan.py`: IM007 struktur bobot (45),
   IM008 SNR bobot (64) — diuji malam ini. Penyebab SL backtest terbesar (B-long) → mitigasi_sl `diuji`.
 - Tidak ada kandidat baru → bayangan.py tidak diubah. Total ide bernomor diuji: 32 (+ 9 varian hari ini). Juara v3 & bot tidak diubah.
+
+## 2026-12-02 · RISET BIASA (Rabu; ATURAN_BERSAMA E/F/G/H/I/J, KURIKULUM T10)
+Data diunduh ulang s.d. 2 Des 2026 ±04:00 WIB (227 koin PIT) + **tambalan celah November** (`eksperimen/isi_celah_bulan.py`). Laporan:
+`riset/laporan/intraday/riset-2026-12-02.md`; keluaran mentah `eksperimen/hasil_2026-12-02.log`. Mode: riset biasa (Sabtu 5 Des masih Desember).
+- **Alarm**: tidak ada. Keputusan owner belum diproses: 0.
+- **DATA (I-50, temuan utama)**: harian 1 Des "replay 1 trade vs live 18" BUKAN bug bot: arsip bulanan Binance Nov 2026 belum terbit (404) → unduh_crypto &
+  unduh_intraday kehilangan seluruh November (celah 31 Okt 23:00 - 1 Des 00:00 UTC). Dibuktikan dengan unduhan baru; setelah ditambal dari API:
+  live 18/18 identik, 3 hanya-replay (ATOM = I-45 sudah diperbaiki 29 Nov; SKY 17 Nov −1,03R & MORPHO 24 Nov +0,65R, belum terjelaskan). unduh_pit juga
+  gagal di awal bulan (snapshot CMC bulan berjalan). Pengawas tidak memberi alarm. Usulan perbaikan file bersama → blocker B7.
+- **Kinerja (H)**: W49 0 trade, W48 3 trade +1,94R, sejak v3 18 trade +5,86R (semua B-short). 0 SL 7 hari → tidak ada pemicu aksi.
+- **Skill SNR tahap 2 (T10) I-47**: dataran massal IM009 diuji replay penuh PIT WF: filter P_rasio 0,089, bobot 0,383 → belum lulus. Pasca-hoc bobot
+  w0.5 x0.75-1.0 hari/dua B P 0,91-0,94 (10/36 varian, tidak dipakai keputusan).
+- **Tindak lanjut (ATURAN J) = sumber edge baru**: I-48 revenge 'balik' −0,15..−0,27R/tr (gagal), 'lanjut' +0,03..+0,05R/tr tetapi WF P_rasio 0,201,
+  DD 22,5 vs 15,8R → gagal; I-49 susulan −0,06..−0,08R/tr → gagal. Keluarga massal baru IM010 (revenge/susulan ACAK 150/putaran) di keluarga_usulan.py.
+- Penantang massal 'IM009 ACAK snr dua B1 x1 w0' (P_semua 0,889 pasca-trade, daftar bot) tidak bertahan di replay PIT → bukan kandidat.
+- Tidak ada kandidat baru → bayangan.py tidak diubah. Total ide bernomor diuji: 35 (+ 81 varian hari ini). Juara v3 & bot tidak diubah.

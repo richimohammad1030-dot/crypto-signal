@@ -130,3 +130,69 @@ def IM009_ACAK_snr(M, n=200):
         if rng.random() < 0.4:
             hari, amb = rng.choice((180, 365)), rng.choice((0.9, 1.0)); t = inti.monitor_pf(t, hari, amb, 0.5, 20, "strat"); nm += f" monPF {hari}h<{amb}"
         yield nm, t
+
+
+# ============================================================== sesi 2 Des 2026 (ATURAN J: revenge/susulan wajib; intraday belum punya)
+def _sim_mkt(D, i0, d, r0, tp_a, hold_bars, P):
+    """Market di open candle i0 (taker termasuk slip). Candle isi: SL dulu, TP hanya bila close lewat TP. Funding nyata."""
+    import backtest_intraday as BI
+    T, O, H, L, C = D["T"], D["O"], D["H"], D["L"], D["C"]; n = len(T)
+    fill = float(O[i0]); sl, tp = fill - d * r0, fill + d * tp_a
+    for j in range(i0, min(i0 + hold_bars, n)):
+        if (d == 1 and L[j] <= sl) or (d == -1 and H[j] >= sl):
+            px = sl if j == i0 else (min(sl, O[j]) if d == 1 else max(sl, O[j])); cx = P["TAKER"]; break
+        if (d == 1 and H[j] >= tp) or (d == -1 and L[j] <= tp):
+            if j == i0 and d * (C[j] - tp) < 0: continue
+            px, cx = tp, P["MAKER"]; break
+    else:
+        j = min(i0 + hold_bars, n) - 1; px, cx = C[j], P["TAKER"]
+    pnl = d * (px - fill) - (P["TAKER"] + cx) / 100 * fill - BI.funding_cost(D, int(T[i0]), int(T[j]), d) * fill
+    return dict(t0=int(T[i0]), t1=int(T[j]) + 900, r=float(pnl / r0), w=1.0)
+
+def _kirim_lengkap(M):
+    if "sent" not in _CACHE:
+        import backtest_intraday as BI, signal_bot as sb
+        P = dict(BI.PARAM); sent, _ = BI.portfolio(BI.orders(M.H1, M.M15, P), sb.COINS, P["CAP"], P["PEND"])
+        _CACHE["sent"] = sent
+    return _CACHE["sent"]
+
+def _slot1(tr):
+    """slot sendiri CAP 1: trade tindak lanjut tidak tumpang tindih satu sama lain (urut waktu masuk)."""
+    out, bebas = [], 0
+    for x in sorted(tr, key=lambda x: x["t0"]):
+        if x["t0"] >= bebas: out.append(x); bebas = x["t1"]
+    return out
+
+def IM010_ACAK_tindaklanjut(M, n=150):
+    """ATURAN J (pemilik 30 Nov): REVENGE setelah SL juara (balik/lanjut, modul A/B/AB, SL x ATR, TP y x SL, hold h jam) dan
+    SUSULAN order B yang tidak terisi 12 jam (market searah saat kedaluwarsa). Slot sendiri CAP 1, digabung dengan juara.
+    Pencarian ACAK berbenih per jam. Short hanya bila koin punya futures saat itu. Uji penuh sesi: eksperimen/sesi_2026-12-02.py."""
+    import random, backtest_intraday as BI
+    rng = random.Random(getattr(M, "benih", 1) + 10); P = dict(BI.PARAM)
+    tr = _trade_lengkap(M); base = _ke_inti(tr, lambda o: 1.0); sent = _kirim_lengkap(M)
+    def fut(c, t):
+        ts_ = M.H1[c]["fb"][0]; return bool(ts_) and ts_[0] < t
+    def atr_o(o):
+        G = M.H1[o["c"]]; k = _bis.bisect_right(G["T"], o["t"] - 3600) - 1; return float(G["A"][k])
+    for _ in range(n):
+        jenis = rng.choice(("rev", "rev", "sus"))
+        slm, tpm, hold = rng.choice((0.75, 1.0, 1.5, 2.0)), rng.choice((0.75, 1.0, 1.5, 2.0, 3.0)), rng.choice((4, 8, 12, 24))
+        ext = []
+        if jenis == "rev":
+            arah, mod = rng.choice(("balik", "lanjut")), rng.choice(("A", "B", "AB"))
+            for o in tr:
+                if o.get("why") != "SL" or o["m"] not in mod: continue
+                D = M.M15[o["c"]]; i = int(np.searchsorted(D["T"], o["t_exit"]))
+                if i >= len(D["T"]) or D["T"][i] != o["t_exit"]: continue
+                d = -o["d"] if arah == "balik" else o["d"]
+                if d == -1 and not fut(o["c"], o["t_exit"]): continue
+                r0 = slm * atr_o(o); x = _sim_mkt(D, i, d, r0, tpm * r0, hold * 4, P); ext.append(dict(x, strat="R", koin=o["c"]))
+            nm = f"IM010 ACAK revenge {arah} {mod} sl{slm:g} tp{tpm:g} h{hold}"
+        else:
+            for o in sent:
+                if o["m"] != "B" or o["filled"]: continue
+                D = M.M15[o["c"]]; i = int(np.searchsorted(D["T"], o["t_exp"]))
+                if i >= len(D["T"]) or D["T"][i] != o["t_exp"]: continue
+                r0 = slm * atr_o(o); x = _sim_mkt(D, i, o["d"], r0, tpm * r0, hold * 4, P); ext.append(dict(x, strat="S", koin=o["c"]))
+            nm = f"IM010 ACAK susulan B sl{slm:g} tp{tpm:g} h{hold}"
+        yield nm, sorted(base + _slot1(ext), key=lambda x: x["t1"])

@@ -1,0 +1,50 @@
+<b>RISET INTRADAY</b>
+Rabu 2 Des 2026
+────────────────────
+<b>🛰 ALARM</b>
+────────────────────
+alarm.json kosong, tetapi ditemukan alarm DATA yang terlewat: replay harian 1 Des hanya 1 dari 18 trade live.
+<pre>Sebab: arsip Binance Nov 2026
+ belum terbit (404) -&gt; pengunduh
+ riset kehilangan seluruh Nov
+Bot live TIDAK terdampak
+Setelah ditambal dari API:
+ live = replay 18/18
+ hanya-replay: ATOM (I-45),
+ SKY 17/11, MORPHO 24/11 (dicek)</pre>
+<b>📊 KINERJA</b>
+────────────────────
+<pre>W49: 0 trade
+W48: 3 trade +1,94R (exp +0,3)
+Sejak v3: 18 tr +5,86R
+  (exp +1,6R, rentang -1,6..+4,8)
+Semua B-short · 0 SL 7 hari
+Tidak ada pemicu aksi</pre>
+<b>Skill SNR (T10)</b>
+────────────────────
+<pre>Tahap 2 putaran 2: BELUM LULUS
+Dataran massal IM009, replay
+penuh, koin sesuai masanya, WF:
+ filter dekat level  P 0,09
+ bobot dekat level   P 0,38
+Pasca-hoc bobot 0,5 (x0,75-1)
+ P 0,91-0,94 (tdk dipakai)
+Berikut: SNR sbg TP/keluar</pre>
+<b>Riset: revenge/susulan</b>
+────────────────────
+<pre>Revenge balik : -0,15R/tr GAGAL
+Revenge lanjut: +0,05R/tr, tapi
+ WF P 0,20, DD 22,5 vs 15,8R
+Susulan B     : -0,06R/tr GAGAL
+Massal baru IM010 (150/putaran)
+Kandidat baru: tidak ada</pre>
+<b>Milestone (v3 + T2)</b>
+────────────────────
+<pre>T1-T7, T9: lolos
+T8: belum ada revenge/susulan
+T10 SNR tahap 2: belum (31 Des)</pre>
+<b>Usulan</b>
+────────────────────
+B7: perbaiki pengunduh riset di awal bulan (ambil bulan lalu dari API bila arsip 404, unduh_pit lewati bulan berjalan, alarm pengawas bila replay jauh di bawah live). Jawab "pasang" / "tidak".
+B6: intraday tetap live tanpa revenge/susulan sementara (seperti swing B3) sambil IM010 mencari. Jawab "setuju" / "tidak".
+Tidak ada perubahan strategi.

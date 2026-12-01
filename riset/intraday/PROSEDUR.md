@@ -115,6 +115,13 @@ struktur, arah candle, dan desil |C-O|/ATR sama; BOS/CHoCH H1 n=3 tidak beda kon
 lanjut). Tahap 2 filter S-B WF P_rasio 0,17. **Putaran 2 (Rabu 2 Des): struktur D1 (dari H1) dan H4, fraktal n=5, dan BOS dengan close ≥ 0,5 ATR
 di atas level** (bukan sekadar lewat); keluarga IM007 (struktur sebagai bobot) dibaca dari massal.
 
+**2 Des 2026 (`eksperimen/sesi_2026-12-02.py`):** STRUKTUR tetap DIJEDA (pemilik 30 Nov). SNR tahap 2 putaran 2 (cara pakai T10): dataran massal IM009
+diuji replay penuh PIT walk-forward — filter dekat level hari/minggu/dua/konf2 (30 varian) P_rasio 0,089; bobot (36 varian) P_rasio 0,383 → BELUM LULUS.
+Pasca-hoc bobot w0,5 x0,75-1,0 ATR level hari/dua pada modul B P 0,91-0,94 (10/36 ≥ 0,90; arah sama dengan I-43 28 Nov) tetapi aturan pilih WF tidak
+memilihnya. **Sabtu 5 Des:** (1) SNR sebagai TP/keluar (TP B dipotong sebelum level lawan, keluar WAKTU dekat level) dan level SWING-H4/D1 sebagai bobot;
+(2) bila tetap gagal: pakai data konfirmasi TIDAK boleh (belum lolos WF) — laporkan dataran apa adanya. Catatan: data riset WAJIB ditambal
+`eksperimen/isi_celah_bulan.py` selama arsip bulanan bulan lalu belum terbit (I-50).
+
 ## PROGRAM UTAMA (pemilik, 6 Nov 2026): OPTIMASI — untung lebih besar tanpa merusak "semua tahun positif"
 **UPDATE 11 Nov 2026:** vonis data 2018-2019 (belum pernah dilihat) → 2019 minus → arah sekarang NAIKKAN EDGE PER TRADE (lihat
 ARAH UTAMA di atas). Jalur 1-5 di bawah tetap menjadi daftar ide, tetapi ukuran suksesnya R/trade & variansi tahunan.
