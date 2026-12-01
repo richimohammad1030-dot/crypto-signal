@@ -9,25 +9,46 @@
 <script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
 <link rel="stylesheet" href="style.css">
 <script src="app.js"></script>
-<style>.panel{width:100%;border:0;display:block;min-height:70vh;margin-top:6px;background:transparent}</style>
 </head>
 <body data-hal="riset">
 <main class="hal">
   <h1>Riset &amp; pengembangan</h1>
-  <p class="redup" style="margin:6px 0 10px;max-width:72ch">Log teknis pengembangan setiap sistem menuju target kinerja 2026: status sepuluh standar kualitas, progres penguasaan analisa teknikal, hasil pengujian, dan rencana kerja. Diperbarui otomatis setiap 30 menit.</p>
-  <iframe class="panel" id="panel" src="riset-panel.html" title="Panel riset"></iframe>
+  <p class="redup" style="margin:6px 0 16px;max-width:72ch">Setiap sistem terus dikembangkan dan diuji ulang secara berkala menuju target kinerja 2026. Halaman ini menampilkan ringkasan progres pengembangan; detail metode dan strategi bersifat internal.</p>
+  <div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman.</div>
+  <section class="kisi k4" id="ringkas"></section>
+  <section class="bagian pelat">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2>Progres per sistem</h2><span class="kecil redup" id="segar"></span></div>
+    <div class="kisi k2" id="sistem" style="margin-top:14px"></div>
+  </section>
+  <section class="bagian pelat">
+    <h2>Proses pengembangan</h2>
+    <ol class="langkah">
+      <li><span><b>Pengujian historis jangka panjang.</b> Setiap perubahan diuji pada data bertahun-tahun, termasuk biaya transaksi yang konservatif.</span></li>
+      <li><span><b>Validasi pada data baru.</b> Hasil wajib bertahan pada periode yang tidak dipakai saat pengembangan, agar tidak hanya bagus di atas kertas.</span></li>
+      <li><span><b>Uji bayangan.</b> Versi kandidat berjalan berdampingan dengan versi live tanpa mengirim sinyal, sampai kinerjanya terbukti.</span></li>
+      <li><span><b>Persetujuan &amp; rilis.</b> Hanya versi yang memenuhi standar yang dirilis ke channel, dan setiap rilis dicatat di <a href="changelog.html">Changelog</a>.</span></li>
+    </ol>
+  </section>
 </main>
 <script>
-var fr = $("panel");
-function samakan() {
-  try {
-    var d = fr.contentDocument; if (!d || !d.documentElement) return;
-    d.documentElement.dataset.theme = document.documentElement.dataset.theme;
-    var h = d.documentElement.scrollHeight; if (Math.abs(fr.offsetHeight - h) > 4) fr.style.height = h + "px";
-  } catch (e) {}
-}
-fr.addEventListener("load", samakan); setInterval(samakan, 800);
-document.addEventListener("tema", samakan);
+var KUNCI_RISET = {xau: "xau", fx: "fx", swing: "crypto", intraday: "intraday"};
+function kotak(j, v, k) { return '<div class="pelat"><div class="kecil redup">' + j + '</div><div class="besar" style="margin-top:6px"><b>' + v + '</b></div>' + (k ? '<div class="kecil redup" style="margin-top:4px">' + k + '</div>' : "") + '</div>'; }
+mentah("docs/data.json").then(function (d) {
+  var tot = 0, n = {};
+  URUT.forEach(function (b) { var L = (d.bot[KUNCI_RISET[b]] || {}).lolos_terbaik || {}; n[b] = Object.keys(L).filter(function (k) { return L[k]; }).length; tot += n[b]; });
+  var w = d.waktu || {}, ku = d.bot.xau && d.bot.xau.kurikulum_ringkas || {};
+  $("ringkas").innerHTML = kotak("Standar terpenuhi", tot + "/40", Math.round(tot / 40 * 100) + "% dari target 2026") +
+    kotak("Sisa waktu", (w.sisa != null ? w.sisa : "–") + " hari", "Tenggat 31 Desember 2026") +
+    kotak("Varian diuji", ((d.ringkas && d.ringkas.varian_total) || 0).toLocaleString("id-ID"), "Seluruh sistem") +
+    kotak("Analisa teknikal lanjutan", (ku.total || 13) + " modul", "Dikembangkan bertahap hingga 2027");
+  $("sistem").innerHTML = URUT.map(function (b) {
+    var k = (d.bot[KUNCI_RISET[b]] || {}).kurikulum_ringkas || {}, p = n[b] * 10;
+    return '<div class="kartu-bot bot-' + b + '" style="cursor:default"><div class="kp"><div><h3>' + BOT[b].lengkap + '</h3><div class="kecil redup">' + n[b] + ' dari 10 standar terpenuhi</div></div><span class="chip">' + p + '%</span></div>' +
+      '<div class="rel" style="margin-top:0"><i style="width:' + p + '%;background:var(--w)"></i></div>' +
+      '<div class="kecil redup">Modul analisa teknikal: ' + (k.lulus || 0) + ' dari ' + (k.total || 13) + ' selesai</div></div>';
+  }).join("");
+  $("segar").textContent = "Diperbarui " + waktu(Date.parse(d.dibangun));
+}).catch(function () { $("galat").style.display = "block"; });
 </script>
 </body>
 </html>

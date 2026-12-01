@@ -76,7 +76,7 @@ function buka(id) {
   tampil = r.updated_at;
   var d = arah(r), tpl = (r.meta && r.meta.tp_label) || "TP";
   $("detail").innerHTML = '<div class="kp bot-' + bot + '"><div><h2>' + esc(r.symbol) + ' <span class="' + (d > 0 ? "naik" : "turun") + '">' + esc(r.side || "") + '</span></h2>' +
-    '<div class="kecil redup">' + BOT[bot].lengkap + ' · ' + esc(r.tf || "") + (r.meta && r.meta.strategi ? ' · ' + esc(r.meta.strategi) : "") + ' · dibuat ' + waktu(r.created_at) + '</div></div>' +
+    '<div class="kecil redup">' + BOT[bot].lengkap + ' · ' + esc(r.tf || "") + "" + ' · dibuat ' + waktu(r.created_at) + '</div></div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (r.conviction ? '<span class="chip">Kualitas setup: ' + esc(KUALITAS[r.conviction] || r.conviction) + '</span>' : "") + chipStatus(r.status) + '</div></div>' +
     '<div class="level"><div style="--c:var(--b-fx)"><span>Entry</span><b>' + f(+r.entry) + '</b></div><div style="--c:var(--turun)"><span>Stop loss</span><b>' + f(+r.sl) + '</b></div>' +
     '<div style="--c:var(--naik)"><span>' + esc(tpl) + '</span><b>' + (r.tp != null ? f(+r.tp) : "Tutup 23:00") + '</b></div></div>' +

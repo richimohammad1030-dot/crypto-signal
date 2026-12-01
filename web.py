@@ -157,21 +157,18 @@ def items_swing(state, data):
             continue
         cand, ctx = bars(D["T"], D["O"], D["H"], D["L"], D["C"])
         f = cs.get("feat") or {}
-        KQ = {"HIGH": "tinggi", "MEDIUM": "sedang", "LOW": "rendah"}
-        ex = [f"Kualitas setup: {KQ.get(cs.get('conv'), cs.get('conv') or '-')}, berdasarkan karakteristik historis setup serupa." if cs.get("conv") else None,
-              f"Momentum 20 candle terakhir: {f['mom20']:+.1f}%." if "mom20" in f else None,
-              "Eksekusi dengan order stop: posisi terbuka saat harga menembus level entry. 25% posisi diamankan di +1R, sisanya mengikuti stop loss berjalan."]
+        ex = []                     # publik: tanpa detail strategi
         if cs.get("pos"):
             d, e, sl, t0, r0 = (cs["pos"] + [None])[:5]
             r0 = r0 or abs(e - sl)
             out[c] = dict(symbol=c + "USDT", d=d, side="BUY" if d == 1 else "SELL", tf="H1", entry=e, sl=sl, tp=e + d * r0,
-                          status="aktif", conviction=cs.get("conv"), candles=cand, t=t0, meta={"tp_label": "TP 25%"},
+                          status="aktif", conviction=cs.get("conv"), candles=cand, t=t0, 
                           analisa=analisa(d, e, sl, e + d * r0, ctx, ex))
         elif cs.get("pend"):
             d, e, sl = cs["pend"][:3]
             tp = e + d * abs(e - sl)
             out[c] = dict(symbol=c + "USDT", d=d, side="BUY STOP" if d == 1 else "SELL STOP", tf="H1", entry=e, sl=sl, tp=tp,
-                          status="pending", conviction=cs.get("conv"), candles=cand, meta={"tp_label": "TP 25%"},
+                          status="pending", conviction=cs.get("conv"), candles=cand, 
                           analisa=analisa(d, e, sl, tp, ctx, ex))
     return out
 
@@ -187,9 +184,7 @@ def items_intraday(state, data):
         cand, ctx = bars(D["T"], D["O"], D["H"], D["L"], D["C"])
         d = o["d"]; e = o.get("fill") if o["live"] == "open" else o["lim"]
         sl = e - d * o["r0"]
-        ex = ["Pola: " + ("pullback di dalam tren naik, entry dengan order limit." if o["m"] == "A"
-                          else "order limit harian searah tren dominan."),
-              f"Posisi ditutup paling lambat {o['hb'] // 4} jam setelah order tereksekusi." if o.get("hb") else None]
+        ex = []                     # publik: tanpa detail strategi
         out[f"{o['c']}-{o['m']}-{o['t0']}"] = dict(
             symbol=o["c"] + "USDT", d=d, side=("BUY" if d == 1 else "SELL") + ("" if o["live"] == "open" else " LIMIT"),
             tf="M15", entry=e, sl=sl, tp=o.get("tp"), status="aktif" if o["live"] == "open" else "pending",
@@ -207,28 +202,25 @@ def items_xau(state, rows):
     if pos:
         d, st = pos["d"], pos.get("strat")
         out[f"pos-{pos['t0']}"] = dict(symbol="XAUUSD", d=d, side="BUY" if d == 1 else "SELL", tf="H1", entry=pos["e"], sl=pos["sl"],
-                                       tp=pos.get("tp"), status="aktif", candles=cand, t=pos["t0"], meta={"strategi": STRAT.get(st, st)},
+                                       tp=pos.get("tp"), status="aktif", candles=cand, t=pos["t0"], 
                                        analisa=analisa(d, pos["e"], pos["sl"], pos.get("tp"), ctx,
-                                                       [f"Pendekatan: {STRAT.get(st, st)}.", "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
+                                                       ["Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
     if p:
         st = p.get("mode") or p.get("strat")
         if "buy" in p:
             for d, k in ((1, "buy"), (-1, "sell")):
                 e, sl, tp = p[k]
                 out[f"{p['t']}-{k}"] = dict(symbol="XAUUSD", d=d, side=f"{k.upper()} STOP", tf="H1", entry=e, sl=sl, tp=tp,
-                                            status="pending", candles=cand, t=p["t"], meta={"strategi": STRAT.get(st, st)},
-                                            analisa=analisa(d, e, sl, tp, ctx, [f"Pendekatan: {STRAT.get(st, st)}.",
-                                                                              f"Rentang harga pagi: {_f(p.get('lo'))} – {_f(p.get('hi'))}.",
-                                                                              "Jika satu sisi tereksekusi, order di sisi lain dibatalkan. Seluruh posisi ditutup pukul 23.00 WIB."]))
+                                            status="pending", candles=cand, t=p["t"], 
+                                            analisa=analisa(d, e, sl, tp, ctx, ["Jika satu sisi tereksekusi, order di sisi lain dibatalkan. Seluruh posisi ditutup pukul 23.00 WIB."]))
         else:
             d, e = p["d"], p["px"]
             sl = e - d * p["dist"]
             tpr = {"SUS": 1.0, "REV": 3.0}.get(st)
             tp = e + d * tpr * p["dist"] if tpr else None
             out[f"{p['t']}-{st}"] = dict(symbol="XAUUSD", d=d, side=("BUY" if d == 1 else "SELL") + " MARKET", tf="H1", entry=e, sl=sl,
-                                         tp=tp, status="pending", candles=cand, t=p["t"], meta={"strategi": STRAT.get(st, st)},
-                                         analisa=analisa(d, e, sl, tp, ctx, [f"Pendekatan: {STRAT.get(st, st)}. Eksekusi di harga pasar.",
-                                                                           "Tanpa target tetap; posisi ditutup pukul 23.00 WIB." if not tp else "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
+                                         tp=tp, status="pending", candles=cand, t=p["t"], 
+                                         analisa=analisa(d, e, sl, tp, ctx, ["Eksekusi di harga pasar.", "Tanpa target tetap; posisi ditutup pukul 23.00 WIB." if not tp else "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
     return out
 
 
@@ -253,8 +245,8 @@ def items_fx(r, Pm, nama, conv, last, d, selesai):
                 d = o["side"]; jenis = {"stop": "STOP", "limit": "LIMIT", "market": "MARKET"}[o["kind"]]
                 out[f"{bot}-{pair}-{d}-{o.get('t_on', '')}"] = dict(
                     symbol=pair, d=d, side=("BUY " if d > 0 else "SELL ") + jenis, tf="H1", entry=o["price"], sl=o["sl"], tp=o["tp"],
-                    status="pending", conviction=conv.get((pair, d)), candles=cand, meta={"strategi": nama.get(bot, bot)},
-                    analisa=analisa(d, o["price"], o["sl"], o["tp"], ctx, [f"Jenis: {nama.get(bot, bot)}.", "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
+                    status="pending", conviction=conv.get((pair, d)), candles=cand, 
+                    analisa=analisa(d, o["price"], o["sl"], o["tp"], ctx, ["Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
         for t in r["trades"][bot]:
             if t["why"] != "close":
                 continue                                    # sudah keluar -> slot hilang -> status dari hist
@@ -262,6 +254,6 @@ def items_fx(r, Pm, nama, conv, last, d, selesai):
             d = t["side"]
             out[f"{bot}-{t['pair']}-{d}-pos-{t['t']}"] = dict(
                 symbol=t["pair"], d=d, side="BUY" if d > 0 else "SELL", tf="H1", entry=t["entry"], sl=t["sl"], tp=t.get("tp"),
-                status="aktif", conviction=conv.get((t["pair"], d)), candles=cand, t=t["t"], meta={"strategi": nama.get(bot, bot)},
-                analisa=analisa(d, t["entry"], t["sl"], t.get("tp"), ctx, [f"Jenis: {nama.get(bot, bot)}.", "Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
+                status="aktif", conviction=conv.get((t["pair"], d)), candles=cand, t=t["t"], 
+                analisa=analisa(d, t["entry"], t["sl"], t.get("tp"), ctx, ["Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
     return out

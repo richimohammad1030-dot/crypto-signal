@@ -5,13 +5,13 @@ var RAW = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal
 
 var BOT = {
   xau:      {nama: "XAU/USD", lengkap: "XAU/USD · Intraday", kanal: "Channel XAU & Forex", file: "gold_state.json", ri: 6, ti: 3, tf: "H1",
-             ket: "Sinyal intraday emas. Rencana trading dirilis setiap pagi pukul 07.00 WIB dan dilengkapi sinyal lanjutan bila kondisi pasar mendukung. Seluruh posisi diselesaikan di hari yang sama."},
+             ket: "Sinyal intraday emas yang dirilis setiap hari bursa, lengkap dengan entry, stop loss, dan target. Seluruh posisi diselesaikan di hari yang sama."},
   fx:       {nama: "Forex Major", lengkap: "Forex Major · Intraday", kanal: "Channel XAU & Forex", file: "fx_state.json", ri: 6, ti: 3, tf: "H1",
-             ket: "Sinyal intraday untuk tujuh pasangan mata uang utama (EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD). Eksposur dibatasi per hari dan seluruh posisi ditutup sebelum 23.00 WIB."},
+             ket: "Sinyal intraday untuk tujuh pasangan mata uang utama (EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD). Eksposur dibatasi per hari dan seluruh posisi diselesaikan di hari yang sama."},
   swing:    {nama: "Crypto Swing", lengkap: "Crypto Futures · Swing", kanal: "Channel Crypto", file: "state.json", ri: 6, ti: 3, tf: "H1",
-             ket: "Sinyal swing pada aset kripto berkapitalisasi besar. Posisi dapat bertahan beberapa hari dengan pengambilan profit bertahap dan stop loss yang mengikuti pergerakan harga."},
+             ket: "Sinyal swing pada aset kripto berkapitalisasi besar. Posisi dapat bertahan beberapa hari dengan manajemen risiko yang terukur."},
   intraday: {nama: "Crypto Intraday", lengkap: "Crypto Futures · Intraday", kanal: "Channel Crypto", file: "intraday_state.json", ri: 7, ti: 4, tf: "M15",
-             ket: "Sinyal harian pada aset kripto likuid. Setiap order memiliki masa berlaku dan durasi posisi yang terbatas, dengan target dan stop loss yang terukur."}
+             ket: "Sinyal harian pada aset kripto likuid dengan target dan stop loss yang terukur serta durasi posisi yang terbatas."}
 };
 var URUT = ["xau", "fx", "swing", "intraday"];
 var TG = {xau: "https://t.me/callmyxau", fx: "https://t.me/callmyxau", swing: "https://t.me/callcoinbybot", intraday: "https://t.me/callcoinbybot"};
