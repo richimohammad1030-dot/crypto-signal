@@ -148,5 +148,35 @@
   "P_semua": 0.509,
   "P_oos": 0.605,
   "siap": false
+ },
+ "X011 ACAK kombo_sl2 mr_q0.5 k6_q0.7 w_rez0.5 mon_hari270 mon_amb1.1 mon_w0.25 mon_n20 oco_hari540 oco_amb9e+09 oco_n12": {
+  "tanggal": "2026-12-02",
+  "P_semua": 0.477,
+  "P_oos": 0.649,
+  "siap": false
+ },
+ "X011 ACAK kombo_sl2 mr_q0.7 k6_q0.9 w_rez0 mon_hari365 mon_amb1 mon_w0.25 mon_n20 oco_hari540 oco_amb1.2 oco_n20": {
+  "tanggal": "2026-12-02",
+  "P_semua": 0.834,
+  "P_oos": 0.685,
+  "siap": false
+ },
+ "X011 ACAK kombo_sl2.25 mr_q0.8 k6_q0.6 w_rez0 mon_hari180 mon_amb1.1 mon_w0.25 mon_n20 oco_hari540 oco_amb1.2 oco_n12": {
+  "tanggal": "2026-12-02",
+  "P_semua": 0.432,
+  "P_oos": 0.531,
+  "siap": false
+ },
+ "X011 ACAK kombo_sl2 mr_q0.7 k6_q0.9 w_rez0.25 mon_hari270 mon_amb1 mon_w0 mon_n15 oco_hari180 oco_amb1.5 oco_n8": {
+  "tanggal": "2026-12-02",
+  "P_semua": 0.408,
+  "P_oos": 0.722,
+  "siap": false
+ },
+ "X011 ACAK kombo_sl2.25 mr_q0.7 k6_q0.8 w_rez0.25 mon_hari365 mon_amb1.1 mon_w0 mon_n30 oco_hari270 oco_amb1.5 oco_n12": {
+  "tanggal": "2026-12-02",
+  "P_semua": 0.399,
+  "P_oos": 0.413,
+  "siap": false
  }
 }

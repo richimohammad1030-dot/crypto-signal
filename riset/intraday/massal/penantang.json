@@ -40,5 +40,61 @@
   "oos": 2.271628713935085,
   "minus": [],
   "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut AB sl2 tp0.75 h4": {
+  "sejak": "2026-12-02",
+  "is_": 5.260390210391797,
+  "oos": 2.0821452604932236,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut AB sl2 tp3 h4": {
+  "sejak": "2026-12-02",
+  "is_": 4.760459836569215,
+  "oos": 1.918775238174083,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut AB sl2 tp2 h4": {
+  "sejak": "2026-12-02",
+  "is_": 4.752355255368741,
+  "oos": 1.896342907407757,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp1.5 h12": {
+  "sejak": "2026-12-02",
+  "is_": 4.719220344753755,
+  "oos": 1.9725953863347039,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp3 h8": {
+  "sejak": "2026-12-02",
+  "is_": 4.717128026633265,
+  "oos": 2.0403380117215923,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp2 h8": {
+  "sejak": "2026-12-02",
+  "is_": 4.7008773821929335,
+  "oos": 2.0403380117215923,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl0.75 tp1 h12": {
+  "sejak": "2026-12-02",
+  "is_": 4.697591285079343,
+  "oos": 2.271628713935085,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp1 h8": {
+  "sejak": "2026-12-02",
+  "is_": 4.6672263104135014,
+  "oos": 2.0208187226353633,
+  "minus": [],
+  "status": "penantang"
  }
 }
