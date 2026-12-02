@@ -239,6 +239,91 @@ def X014_snr_lokasi(M):
             out.append(x)
         yield f"X014 SNR-lokasi {jn} j{j} {'+'.join(komp)} di{wi} luar{wo}", B.ke_inti(out)
 
+# ---------------- 3 Des 2026 (uji_1203.py / uji_1203b.py): edge baru gap pekan, SNR pada OCO, optimasi revenge (ATURAN J) --------
+def _nr(M):
+    """Trade nyata v2 TANPA revenge (revenge dihitung ulang dari trade yang tersisa per varian)."""
+    import mesin_v2 as V2
+    if "v2nr" not in M._c:
+        oco = [dict(x, strat="OCO") for x in m.potong(m.replay(M.D, A=M.A))]
+        M._c["v2nr"] = V2.trades(M.D, M.A, M.F, oco=oco, rev=False); M._c["oco_all"] = oco
+    return M._c["v2nr"]
+
+
+def X015_gap_pekan(M):
+    """SUMBER EDGE BARU #105: gap akhir pekan Senin 07:00 WIB (close Jumat vs close candle sebelum 07:00 Senin), fade ke close Jumat
+    (TP) atau ikut, SL k ATR, tutup 23:00. [lit] French (1980) weekend effect. Sesi 3 Des: mandiri 2005-26 R/trade -0,01..-0,15
+    (fade) dan -0,10..-0,16 (ikut); isi-kosong hanya ±1 trade/thn -> GAGAL sebagai edge. Di bank untuk konfirmasi data baru."""
+    import xau as B, mesin_v2 as V2
+    T, O, H, L, C = M.D; A = M.A; NR = _nr(M); HR = ((T // 3600) % 24).astype(int); hv = {int(x["t0"] // 86400) for x in NR}
+    SEN = []
+    for f in np.flatnonzero(np.diff(T) > 40 * 3600) + 1:
+        for q in range(f, min(f + 6, len(T) - 1)):
+            if HR[q] == 0: SEN.append((q, C[f - 1])); break
+    for g, k, arah, mode in itertools.product((0.25, 0.5, 1.0), (1.0, 1.5, 2.0), ("fade", "ikut"), ("isi", "prior")):
+        tr = []
+        for q, cf in SEN:
+            if q < 500: continue
+            a = A[q - 1]; gp = C[q - 1] - cf
+            if a <= 0 or abs(gp) < g * a: continue
+            d = (-1 if gp > 0 else 1) if arah == "fade" else (1 if gp > 0 else -1); e = O[q]; dist = k * a
+            tp = cf if arah == "fade" else None
+            if arah == "fade" and (tp - e) * d <= 0.1 * a: continue
+            ex, t1, why = sm._kelola(M.D, q, d, e, e - d * dist, tp)
+            tr.append(dict(d=d, e=e, ex=ex, r0=dist, t0=T[q], t1=t1, why=why, w=1.0, i0=q, ip=q - 1, R=(ex - e) * d / dist, strat="GAP"))
+        if mode == "isi": nyata = NR + [x for x in tr if int(x["t0"] // 86400) not in hv]
+        else:
+            hg = {int(x["t0"] // 86400) for x in tr}; nyata = [x for x in NR if int(x["t0"] // 86400) not in hg] + tr
+        nyata.sort(key=lambda x: x["t0"])
+        yield f"X015 GAP-pekan {mode} g{g} sl{k} {arah}", B.ke_inti(sorted(nyata + V2.revenge(M.D, M.A, nyata), key=lambda x: x["t0"]))
+
+
+def X016_snr_oco(M):
+    """SKILL SNR tahap 2 cara pakai baru #104: zona SWING pada OCO (komponen aktif hampir setiap hari di v2 sejak 2025).
+    Penghalang = zona swing lawan di depan entry dalam j ATR -> bobot wh; tembus = zona di belakang entry dalam j ATR -> wt.
+    Sesi 3 Des: OCO semua hari 2004-21 penghalang SW j0,5 -0,13 R/trade lebih buruk (konsisten 2 periode), 2022-26 tidak;
+    integrasi v2 WF P 0,30 -> gagal. Di bank untuk konfirmasi."""
+    import xau as B, mesin_v2 as V2, skill_snr as sk
+    T = M.D[0]; NR = _nr(M)
+    if "snrz" not in M._c:
+        Z, _ = sk.bangun(M.D)
+        arr = lambda zs: {k: np.array([z[k] for z in zs]) for k in ("tav", "exp", "lo", "hi")}
+        M._c["snrz"] = dict(SW=arr([z for z in Z if z["jenis"].startswith("SWING")]),
+                            SWD=arr([z for z in Z if z["jenis"].startswith("SWING") and z["tf"] == "D1"]))
+    ZZ = M._c["snrz"]
+    def kelas(x, jn, j):
+        S = ZZ[jn]; t = T[x["ip"]] + 3600; e, d, jr = x["e"], x["d"], j * x["a"]; ak = (S["tav"] <= t) & (S["exp"] > t)
+        if d == 1: return bool((ak & (S["lo"] > e) & (S["lo"] <= e + jr)).any()), bool((ak & (S["hi"] <= e) & (S["hi"] >= e - jr)).any())
+        return bool((ak & (S["hi"] < e) & (S["hi"] >= e - jr)).any()), bool((ak & (S["lo"] >= e) & (S["lo"] <= e + jr)).any())
+    for jn, j, wh, wt in itertools.product(("SW", "SWD"), (0.5, 1.0, 1.5), (0.0, 0.5, 1.0), (1.0, 1.5)):
+        if wh == 1.0 and wt == 1.0: continue
+        out = []
+        for x in NR:
+            if x["strat"] == "OCO":
+                h, tm = kelas(x, jn, j)
+                if h:
+                    if wh == 0.0: continue
+                    x = dict(x, w=x["w"] * wh)
+                elif tm: x = dict(x, w=x["w"] * wt)
+            out.append(x)
+        yield f"X016 SNR-OCO {jn} j{j} hal{wh} tem{wt}", B.ke_inti(sorted(out + V2.revenge(M.D, M.A, out), key=lambda x: x["t0"]))
+
+
+def X017_revenge_v2(M):
+    """#106 ATURAN J (revenge wajib dioptimasi): REV live 90 hari PF 0,68 (-2,6R/24), 365 hari PF 1,14; edge historis +0,026 R/trade.
+    Grid SL ATR x TP R x jam keputusan maks (UTC) x bobot, di atas trade nyata v2 (OCO adaptif). Seleksi WAJIB WF (bukan per
+    strategi asal, overfit 30 Nov)."""
+    import xau as B, mesin_v2 as V2
+    NR = _nr(M); asli = (V2.REV_SL, V2.REV_TP, V2.REV_JAM_MAKS)
+    try:
+        for sl, tp, jm, w in itertools.product((3.0, 4.0, 5.0), (2.0, 3.0, 4.0), (4, 7, 10), (0.5, 1.0)):
+            if (sl, tp, jm, w) == (4.0, 3.0, 7, 1.0): continue
+            V2.REV_SL, V2.REV_TP, V2.REV_JAM_MAKS = sl, tp, jm
+            rv = [dict(x, w=x["w"] * w) for x in V2.revenge(M.D, M.A, NR)]
+            yield f"X017 REV sl{sl} tp{tp} jam{jm} w{w}", B.ke_inti(sorted(NR + rv, key=lambda x: x["t0"]))
+    finally:
+        V2.REV_SL, V2.REV_TP, V2.REV_JAM_MAKS = asli
+
+
 if __name__ == "__main__":
     import xau as B, inti
     M = B.Mesin(*B.muat(sys.argv[1])); (a, b), (c, d) = B.PERIODE

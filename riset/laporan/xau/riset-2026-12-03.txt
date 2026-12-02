@@ -1,0 +1,63 @@
+<b>RISET XAU</b>
+Kamis 3 Des 2026 · riset biasa · live = v2 + revenge
+────────────────────
+<b>ALARM</b>
+────────────────────
+<pre>DATA 11 Nov  diisi Dukascopy (#97)
+MR rugi 2mg  mesin lama; di v2
+             MR tidak aktif (OCO
+             aktif tiap hari)
+OCO 3 SL     normal: p 21%,
+             runtun hist. 8</pre>
+
+<b>📊 KINERJA</b>
+────────────────────
+<pre>Minggu lalu   -3,92R
+Minggu ini    -3,56R (±2 sd ok)
+v2 90 hari: 64 trade, semua OCO
+OCO PF 365h 1,24 (ambang 1,2)
+REV 90h PF 0,68 (-2,6R/24)</pre>
+
+<b>Kesehatan</b>
+────────────────────
+<pre>Replay Setra  IDENTIK 647/647
+Replay Duka   IDENTIK 3331/3331</pre>
+
+<b>Penyebab SL</b>
+────────────────────
+4 SL 7 hari, semua CELAH searah tren (1 SUS, 3 OCO). Porsi SL OCO historis kondisi sama 53% dengan R/trade +0,23 → bukan celah baru. Mitigasi SNR-OCO diuji, gagal.
+
+<b>Live vs bayangan</b>
+────────────────────
+<pre>Sejak 2 Nov       trd      R
+v2 (mesin)         30 +11,93
+Mesin dasar        20  +2,11
+MR saja            15  -3,23
+Live catatan bot   21  -2,58</pre>
+
+<b>Skill</b>
+────────────────────
+📕 SKILL SNR tahap 2 putaran 4: BELUM LULUS. X014 lokasi WF P 0,26 (DD 38R). SNR pada OCO: zona lawan di depan menurunkan OCO 2004-21 (-0,13R/trd) tapi hilang 2022-26, WF P 0,30. Berikutnya: zona × rezim.
+
+<b>Riset</b>
+────────────────────
+<pre>X014 SNR-lokasi    gagal P0,26
+#104 SNR-OCO       gagal P0,30
+#105 gap pekan     gagal P0,12
+     (edge baru; mandiri &lt;0)
+#106 revenge opt   gagal P0,07
+     (parameter live stabil)
+Massal 2 Des: 77 penantang,
+P terbaik 0,83 (tidak siap)
+Bank +X015 X016 X017</pre>
+
+<b>Milestone</b>
+────────────────────
+<pre>T1 6/22 X  T2 ~    T3 1,21 ok
+T4 46% ok  T5 8,5% X T6 14% ok
+T7 15 X    T8 5,3 ok T9 ~
+T10 SNR belum</pre>
+
+<b>Usulan</b>
+────────────────────
+Tidak ada. Tidak ada strategi lolos P ≥ 0,90; risiko 0,8% (B2) belum memenuhi syarat.

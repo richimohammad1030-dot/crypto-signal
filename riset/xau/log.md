@@ -704,3 +704,19 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   gabung 12 thn +231,8R PF 1,20 DD 22,7 LS 10, tahun minus hanya 2021 (baseline: 2018 & 2021); 2015-21 +71,7 / 2022-26 +160,1.
   Tetangga stabil (SL 5 ATR, TP 2-4R sama baiknya). Revenge sendiri: n 450, PF 1,02 (edge tipis) → WAJIB dioptimasi terus (ATURAN J).
 - Replay bot = mesin_v2 (revenge) IDENTIK (12 thn + 3 potongan data). Hari ini (30 Nov) revenge seharusnya SELL 09:00 @3672,74.
+
+## 3 Des 2026 — Sesi riset Kamis (riset biasa; sesi berikutnya Senin 7 Des, bulan sama)
+- ALARM: (1) DATA Setra bolong 11 Nov → sudah diisi Dukascopy oleh #97; susun data sesi ini 11.484 Dukascopy + 360 Setra, 0 hari bolong.
+  (2) KINERJA MR rugi 2 minggu (aturan H) → audit: kerugian dari mesin LAMA (s.d. 27 Nov). Di v2 OCO adaptif aktif SETIAP hari
+  90 hari terakhir (64 trade OCO, 0 MR/KOMBO/K6/SUS) → MR live saat ini sudah 'dimatikan' oleh lapisan adaptif; MR PF 365h 0,76,
+  180h 0,17. Aksi lain yang diuji: X014 (MR/KOMBO lokasi SNR) gagal. (3) SL sama ≥ 3: OCO 3 SL beruntun 30 Nov-2 Des (CELAH searah
+  tren) → audit: OCO v2 WR 41%, peluang 3 SL beruntun 21%, runtun historis terpanjang 8; porsi SL OCO searah tren ATR rel 0,9-1,3
+  historis 53% (R/trade +0,23) → normal, tidak di luar rentang. PF OCO 90h 1,36 / 365h 1,24 (ambang aktif 1,2 → dekat batas).
+  Mitigasi diuji: SNR penghalang pada OCO (#104) → gagal. Tidak ada aksi live baru.
+- Kesehatan (harian 2 Des 21:08): replay IDENTIK Setra 647/647 & Dukascopy 3.331/3.331; live minggu ini −3,56R, minggu lalu −3,92R.
+- SKILL SNR tahap 2: X014 dinilai penuh (uji_1203.py; catatan proses: X014 ditandai 'sudah' 30 Nov sehingga saringan malam melewatinya)
+  → WF P 0,26 GAGAL; cara pakai baru SNR-OCO (#104, uji_1203b.py) → paham terbukti di 2004-21 (zona lawan di depan menurunkan R/trade
+  OCO −0,13) tetapi hilang 2022-26, WF P 0,30 GAGAL. SKILL SNR BELUM LULUS tahap 2 (5 cara pakai gagal). Tidak ditutup; skill 2 tidak dimulai.
+- Edge baru #105 gap akhir pekan (X015): tidak ada edge mandiri → gagal. Revenge #106 (X017): parameter live stabil, WF P 0,07 → tetap.
+- Saringan massal 2 Des: 300 varian X011, 77 penantang, signifikansi terbaik P 0,83 (tidak ada 'siap'). Bank: + X015, X016, X017.
+- Total ide XAU diuji: 74.

@@ -4,13 +4,13 @@
  "t2": false,
  "t9": null,
  "keyakinan": 35,
- "fokus": "Data Setra berlubang (Senin/Selasa hilang) → replay BEDA; usulan #97 isi lubang dengan Dukascopy. v2 live sejak 30 Nov (OCO adaptif aktif). Celah: T1 tahun minus (6), T7 runtun 15, T5, T10 SNR (X014 malam ini).",
+ "fokus": "v2 live: OCO adaptif aktif tiap hari (90h 64 trade OCO, PF 365h 1,24 dekat ambang 1,2). MR alarm = mesin lama. SNR tahap 2 putaran 4 gagal (X014 P 0,26, SNR-OCO P 0,30). Celah: T1 tahun minus 6, T5, T7 runtun 15, T10 SNR.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
-  "putaran": "3/3 (definisi baru X014)",
-  "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-3 gagal; putaran 3 (SNR sebagai syarat lokasi, 108 varian WF): lewati di luar zona SWD = 2/16 minus, DD 22R, runtun 10, tetapi P 0,57 & 3,5/mg; 1,5× di lokasi P 0,72 tetap / 0,28 WF.",
-  "berikutnya": "Kamis 3 Des: nilai hasil saringan malam X014 (bobot lokasi × di luar × jenis × j) → 1-2 teratas WF + P; SNR tidak ditutup sebelum 31 Des (T10)",
+  "putaran": "4 (X014 + SNR-OCO #104)",
+  "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-4 gagal; 3 Des: X014 WF P 0,26 (DD 38R), SNR-OCO WF P 0,30 (efek zona lawan nyata 2004-21, hilang 2022-26).",
+  "berikutnya": "Senin 7 Des: SNR × rezim (zona hanya saat ER20 rendah) + SNR sebagai target revenge; nilai X016 saringan malam",
   "batas": "2026-12-31"
  },
  "item": [
@@ -36,7 +36,7 @@
   },
   {
    "minggu": "2026-11-30",
-   "teks": "Pantau v2 live harian: replay IDENTIK, OCO aktif/tidak, bobot per trade; audit kinerja mingguan (aturan H) — 30 Nov: Setra berlubang → replay BEDA, usulan #97",
+   "teks": "Pantau v2 live harian: replay IDENTIK, OCO aktif/tidak, bobot per trade; audit kinerja mingguan (aturan H) — 30 Nov: Setra berlubang → replay BEDA, usulan #97 — 3 Des: replay IDENTIK 647/647, OCO aktif tiap hari, 3 SL OCO beruntun normal (p 21%)",
    "status": "jalan"
   },
   {
@@ -66,7 +66,12 @@
   },
   {
    "minggu": "2026-11-30",
-   "teks": "Keluarga X012 (#90 mitigasi MR), X013 (sesi London, gagal), X014 (SNR-lokasi) di bank massal",
+   "teks": "Keluarga X012 (#90 mitigasi MR), X013 (sesi London, gagal), X014 (SNR-lokasi) di bank massal — 3 Des: X014 dinilai penuh (gagal); + X015 gap pekan, X016 SNR-OCO, X017 revenge",
+   "status": "jalan"
+  },
+  {
+   "minggu": "2026-12-03",
+   "teks": "Pantau PF OCO 365h (1,24) vs ambang aktif 1,2: bila turun di bawah, v2 kembali ke MR/KOMBO/K6 (MR PF 365h 0,76)",
    "status": "jalan"
   }
  ],
@@ -96,7 +101,7 @@
    "status": "selesai"
   }
  ],
- "sesi_terakhir": "2026-11-30",
+ "sesi_terakhir": "2026-12-03",
  "_catatan": "Status xau untuk dashboard. Diperbarui sesi riset xau (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -122,6 +127,14 @@
    "mitigasi": "X014 SNR-lokasi (bobot di lokasi/di luar, ke K6)",
    "uji": "skill_snr_t2c.py WF: lewati SWD j1,0 → 2/16 minus, DD 22R, runtun 10, P 0,57, 3,5/mg",
    "status": "diuji"
+  },
+  {
+   "penyebab": "CELAH OCO searah tren H1 (ATR rel 1,0-1,2), 3 SL beruntun 30 Nov-2 Des",
+   "jumlah": "3 dalam 3 hari (OCO v2 historis 403 trade)",
+   "analisis": "WR OCO 41% → peluang 3 SL beruntun 21%; runtun terpanjang historis 8; porsi SL OCO searah tren ATR rel 0,9-1,3 = 53% (R/trade +0,23) → dalam rentang normal, bukan celah baru",
+   "mitigasi": "#104 SNR penghalang pada OCO (zona swing lawan di depan entry → lewati/0,5×), X016 di bank",
+   "uji": "uji_1203b.py: 2004-21 penghalang −0,13 R/trade tetapi 2022-26 tidak; WF P 0,30 → gagal; tidak ada aksi live",
+   "status": "diuji"
   }
  ],
  "kurikulum": [
@@ -134,7 +147,7 @@
    "t1": "2026-11-23",
    "t2": null,
    "t3": null,
-   "catatan": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-3 gagal (SL zona P 0,35; lokasi P 0,57/0,72). Definisi baru X014 di saringan malam; batas T10 31 Des."
+   "catatan": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-4 gagal (SL zona P 0,35; lokasi P 0,57/0,72; X014 WF 0,26; SNR-OCO WF 0,30). Berikutnya SNR × rezim. Batas T10 31 Des."
   },
   {
    "no": 2,
