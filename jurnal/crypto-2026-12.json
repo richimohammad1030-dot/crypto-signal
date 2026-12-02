@@ -50,5 +50,31 @@
   "btc": 1,
   "skor": 0,
   "fund": 4.229536986301371e-06
+ },
+ {
+  "waktu_tutup_wib": "2026-12-02 22:00",
+  "sym": "ASTERUSDT",
+  "d": -1,
+  "t0": 1796040000,
+  "t1": 1796223600,
+  "entry": 0.4672,
+  "exit": 0.4781,
+  "R": -0.284,
+  "alasan": "cut-loss stagnan",
+  "label": "MEDIUM",
+  "mfe": 0.156,
+  "mae": -0.633,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 8.216,
+  "ext": 5.363,
+  "trend": 1.489,
+  "dist": 1.98,
+  "mom20": 26.707,
+  "rank": 27,
+  "btc": 1,
+  "skor": 0,
+  "fund": 1.0591625e-05
  }
 ]
