@@ -1,61 +1,61 @@
-# Rutinitas harian CRYPTO · Tue 01 Dec 2026 14:18 WIB
+# Rutinitas harian CRYPTO · Wed 02 Dec 2026 21:08 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Unduh H1 + funding OK (1.2 mnt)
+### Unduh H1 + funding OK (1.1 mnt)
 ```
-BTC     candle  62085 (mulai 2019-10) · funding  7488
-BNB     candle  62085 (mulai 2019-10) · funding  7367
-ETH     candle  62085 (mulai 2019-10) · funding  7488
-XRP     candle  62085 (mulai 2019-10) · funding  7472
-TRX     candle  62085 (mulai 2019-10) · funding  7445
-SOL     candle  54535 (mulai 2020-08) · funding  6793
-HYPE    candle    909 (mulai 2026-09) · funding  3116
-ZEC     candle  62085 (mulai 2019-10) · funding  7385
-DOGE    candle  62085 (mulai 2019-10) · funding  6914
-LINK    candle  62085 (mulai 2019-10) · funding  7439
-NEAR    candle  53000 (mulai 2020-10) · funding  6625
-ADA     candle  62085 (mulai 2019-10) · funding  7432
-XLM     candle  62085 (mulai 2019-10) · funding  7432
-BCH     candle  60687 (mulai 2019-11) · funding  7488
-LTC     candle  62085 (mulai 2019-10) · funding  7463
-UNI     candle  53650 (mulai 2020-09) · funding  6707
-AVAX    candle  53527 (mulai 2020-09) · funding  6691
-SUI     candle  30668 (mulai 2023-05) · funding  3832
-GRAM    candle   2928 (mulai 2026-07) · funding   730
-TAO     candle  22412 (mulai 2024-04) · funding  5599
-HBAR    candle  62085 (mulai 2019-10) · funding  6164
-SHIB    candle  48014 (mulai 2021-05) · funding  6001
-ENA     candle  22632 (mulai 2024-04) · funding  5653
-AAVE    candle  52978 (mulai 2020-10) · funding  6620
-QNT     candle  46099 (mulai 2021-07) · funding  4418
-ONDO    candle  13650 (mulai 2025-04) · funding  6091
-PUMP    candle   9980 (mulai 2025-09) · funding  3278
-ASTER   candle   9380 (mulai 2025-10) · funding  2444
-DOT     candle  54350 (mulai 2020-08) · funding  6791
-WLD     candle  28703 (mulai 2023-07) · funding  3586
-WLFI    candle  10219 (mulai 2025-09) · funding  2606
-SKY     candle   9840 (mulai 2025-09) · funding  2505
-PEPE    candle  30614 (mulai 2023-05) · funding  3826
-ICP     candle  48000 (mulai 2021-05) · funding  4566
-ARB     candle  31648 (mulai 2023-03) · funding  3956
-MORPHO  candle   9449 (mulai 2025-10) · funding  4219
-ETC     candle  62085 (mulai 2019-10) · funding  7442
-JST     candle  54535 (mulai 2020-08) · funding  3308
-ALGO    candle  62085 (mulai 2019-10) · funding  7032
-POL     candle  18694 (mulai 2024-09) · funding  4669
-JUP     candle  24112 (mulai 2024-01) · funding  6022
-RENDER  candle  19872 (mulai 2024-07) · funding  4964
-ATOM    candle  62085 (mulai 2019-10) · funding  7378
-FIL     candle  52964 (mulai 2020-10) · funding  6620
-INJ     candle  52833 (mulai 2020-10) · funding  4612
-AERO    candle   2560 (mulai 2026-07) · funding  4177
-ZRO     candle  20731 (mulai 2024-06) · funding  5179
-CAKE    candle  49933 (mulai 2021-02) · funding  6565
-NIGHT   candle   5633 (mulai 2026-03) · funding  1952
-APT     candle  35382 (mulai 2022-10) · funding  4423
+ETH     candle  62116 (mulai 2019-10) · funding  7578
+BTC     candle  62116 (mulai 2019-10) · funding  7578
+BNB     candle  62116 (mulai 2019-10) · funding  7457
+TRX     candle  62116 (mulai 2019-10) · funding  7535
+XRP     candle  62116 (mulai 2019-10) · funding  7562
+SOL     candle  54566 (mulai 2020-08) · funding  6883
+HYPE    candle    940 (mulai 2026-09) · funding  3296
+ZEC     candle  62116 (mulai 2019-10) · funding  7475
+DOGE    candle  62116 (mulai 2019-10) · funding  7004
+LINK    candle  62116 (mulai 2019-10) · funding  7529
+NEAR    candle  53031 (mulai 2020-10) · funding  6715
+ADA     candle  62116 (mulai 2019-10) · funding  7522
+XLM     candle  62116 (mulai 2019-10) · funding  7522
+BCH     candle  60718 (mulai 2019-11) · funding  7578
+LTC     candle  62116 (mulai 2019-10) · funding  7553
+UNI     candle  53681 (mulai 2020-09) · funding  6797
+SUI     candle  30699 (mulai 2023-05) · funding  3922
+AVAX    candle  53558 (mulai 2020-09) · funding  6781
+GRAM    candle   2959 (mulai 2026-07) · funding   910
+TAO     candle  22443 (mulai 2024-04) · funding  5779
+HBAR    candle  62116 (mulai 2019-10) · funding  6254
+SHIB    candle  48045 (mulai 2021-05) · funding  6091
+ENA     candle  22663 (mulai 2024-04) · funding  5833
+AAVE    candle  53009 (mulai 2020-10) · funding  6710
+QNT     candle  46130 (mulai 2021-07) · funding  4508
+ONDO    candle  13681 (mulai 2025-04) · funding  6271
+PUMP    candle  10011 (mulai 2025-09) · funding  3458
+ASTER   candle   9411 (mulai 2025-10) · funding  2624
+WLD     candle  28734 (mulai 2023-07) · funding  3676
+DOT     candle  54381 (mulai 2020-08) · funding  6881
+WLFI    candle  10250 (mulai 2025-09) · funding  2786
+SKY     candle   9871 (mulai 2025-09) · funding  2685
+PEPE    candle  30645 (mulai 2023-05) · funding  3916
+ICP     candle  48031 (mulai 2021-05) · funding  4656
+ARB     candle  31679 (mulai 2023-03) · funding  4046
+MORPHO  candle   9480 (mulai 2025-10) · funding  4399
+ETC     candle  62116 (mulai 2019-10) · funding  7532
+JST     candle  54566 (mulai 2020-08) · funding  3488
+ALGO    candle  62116 (mulai 2019-10) · funding  7122
+POL     candle  18725 (mulai 2024-09) · funding  4849
+RENDER  candle  19903 (mulai 2024-07) · funding  5144
+JUP     candle  24143 (mulai 2024-01) · funding  6202
+ATOM    candle  62116 (mulai 2019-10) · funding  7468
+FIL     candle  52995 (mulai 2020-10) · funding  6710
+INJ     candle  52864 (mulai 2020-10) · funding  4702
+AERO    candle   2591 (mulai 2026-07) · funding  4357
+ZRO     candle  20762 (mulai 2024-06) · funding  5359
+CAKE    candle  49964 (mulai 2021-02) · funding  6745
+APT     candle  35413 (mulai 2022-10) · funding  4513
+NIGHT   candle   5664 (mulai 2026-03) · funding  2132
 ```
 
-### Penyebab SL 7 hari + kesehatan OK (4.3 mnt)
+### Penyebab SL 7 hari + kesehatan OK (4.5 mnt)
 ```
 KESEHATAN sejak Sat 24 Oct 00:00: live 44 trade +12.12R kotor · replay 8 trade -1.47R kotor (-1.66R bersih) · live tanpa pasangan/beda R: 38
   - ZRO SELL tutup Thu 29 Oct 19:00 R live -0.18 → tidak ada di replay
@@ -106,8 +106,8 @@ PENYEBAB SL 7 hari terakhir: trade 6 (-4.13R) · SL 4 · cut-loss stagnan 2
 Ringkasan: DATA 4
 
 Kelompok 28 hari (arah, label, BTC): SL/trade live vs historis · P binomial (≥ k SL bila normal)
-  SELL MEDIUM BTC searah 2/14 vs    7% · P 0.23
-  SELL HIGH   BTC searah 1/9 vs    8% · P 0.53
+  SELL MEDIUM BTC searah 2/12 vs    7% · P 0.18
+  SELL HIGH   BTC searah 1/6 vs    8% · P 0.40
   BUY MEDIUM BTC lawan  1/1 vs   23% · P 0.23
   SELL LOW    BTC searah 1/7 vs    6% · P 0.35
   BUY LOW    BTC lawan  1/2 vs    2% · P 0.04
@@ -115,7 +115,7 @@ Kelompok 28 hari (arah, label, BTC): SL/trade live vs historis · P binomial (�
 Tindakan: NEWS = aman; LONJAKAN = catat; DATA & CELAH = analisa di laporan; CELAH berulang → ide baru di ide.md.
 ```
 
-### Bayangan OK (4.7 mnt)
+### Bayangan OK (4.5 mnt)
 ```
 Sejak 24 Oct 2026 (data s.d. 30 Oct 2026), R per 1R risiko:
   BASELINE (v2 live)   trade   8 · win  38% · kotor  -1.47R · bersih  -1.66R

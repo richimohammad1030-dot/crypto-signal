@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-01 14:51 WIB",
+ "diperbarui": "2026-12-02 21:44 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -18,9 +18,9 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 0.2,
-   "trade": 1,
-   "R": -1.0,
+   "minggu": 0.4,
+   "trade": 4,
+   "R": -3.56,
    "pf": 0.0,
    "tujuan": "MT5 EA (Exness)",
    "mulai": "30 Nov 2026"
@@ -31,7 +31,7 @@
    "syarat": {
     "milestone T1-T9": false,
     "uji maju >= 6 mgg & >= 30 trade": false,
-    "uji maju sehat (R >= 0, PF >= 1)": false,
+    "uji maju sehat (R >= 0, PF >= 1)": true,
     "replay IDENTIK": false
    },
    "gagal_T": [
@@ -42,10 +42,10 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 0.2,
-   "trade": 0,
-   "R": 0,
-   "pf": null,
+   "minggu": 0.4,
+   "trade": 2,
+   "R": 1.67,
+   "pf": 2.85,
    "tujuan": "MT5 EA (Exness)",
    "mulai": "30 Nov 2026"
   },
@@ -65,7 +65,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 5.5,
+   "minggu": 5.7,
    "trade": 44,
    "R": 12.12,
    "pf": 2.04,
@@ -85,7 +85,7 @@
     "T8"
    ],
    "T10": false,
-   "minggu": 4.6,
+   "minggu": 4.7,
    "trade": 20,
    "R": 7.16,
    "pf": 3.21,
