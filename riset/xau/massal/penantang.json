@@ -1027,5 +1027,82 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.25 mr_q0.5 k6_q0.6 w_rez0.75 mon_hari180 mon_amb1 mon_w0.5 mon_n20 oco_hari270 oco_amb1.2 oco_n12": {
+  "sejak": "2026-12-03",
+  "is_": 0.3125905059735911,
+  "oos": 1.5992613902119648,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X004 bobot KOMBO1.0 MR0.5 K60.5 SUS1.5": {
+  "sejak": "2026-12-03",
+  "is_": 0.23242571400958764,
+  "oos": 1.5719036451086317,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.5 k0.15 mon(365, 0.9, 0.5) kombo1.5": {
+  "sejak": "2026-12-03",
+  "is_": 0.5704988293623137,
+  "oos": 1.8762908469648718,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X007 jeda 4 + monitorPF 365h <1.0": {
+  "sejak": "2026-12-03",
+  "is_": 0.5588737146204735,
+  "oos": 1.9493455347085116,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N8 b0.5 k0.1 monNone kombo1.25": {
+  "sejak": "2026-12-03",
+  "is_": 0.5240493519914177,
+  "oos": 1.942442604172803,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X002 monitorPF 365h <0.9 w0.0 strat n30": {
+  "sejak": "2026-12-03",
+  "is_": 0.5191608464402515,
+  "oos": 1.8219665613902782,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.5 k0.05 monNone kombo1.25": {
+  "sejak": "2026-12-03",
+  "is_": 0.5189193096852174,
+  "oos": 1.9476672707703717,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X002 monitorPF 365h <1.0 w0.0 strat n30": {
+  "sejak": "2026-12-03",
+  "is_": 0.5130274284466632,
+  "oos": 1.689885589617772,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X002 monitorPF 365h <0.9 w0.0 strat n15": {
+  "sejak": "2026-12-03",
+  "is_": 0.5118185743940594,
+  "oos": 1.84841805951722,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }

@@ -178,5 +178,29 @@
   "P_semua": 0.921,
   "P_oos": 0.882,
   "siap": true
+ },
+ "F012 ACAK snr0.25/1 N3 mom20 atas q0.8 w0 jeda8": {
+  "tanggal": "2026-12-03",
+  "P_semua": 0.691,
+  "P_oos": 0.698,
+  "siap": false
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p1.5 f0.33 rng5:lewat biaya:w0.5 mon:modul": {
+  "tanggal": "2026-12-03",
+  "P_semua": 0.795,
+  "P_oos": 0.909,
+  "siap": false
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p1.5 f0.5 rng5:w0.5 biaya:w0.5 mon:modul": {
+  "tanggal": "2026-12-03",
+  "P_semua": 0.677,
+  "P_oos": 0.714,
+  "siap": false
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p2.0 f0.5 rng5:w0.5 biaya:w0.5 mon:pair+modul": {
+  "tanggal": "2026-12-03",
+  "P_semua": 0.466,
+  "P_oos": 0.474,
+  "siap": false
  }
 }

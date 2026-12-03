@@ -892,5 +892,37 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1 N3 mom20 atas q0.8 w0 jeda8": {
+  "sejak": "2026-12-03",
+  "is_": 1.1782937468897512,
+  "oos": 0.5011026847834019,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p1.5 f0.33 rng5:lewat biaya:w0.5 mon:modul": {
+  "sejak": "2026-12-03",
+  "is_": 0.9942090405659367,
+  "oos": 0.8672811254800274,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p1.5 f0.5 rng5:w0.5 biaya:w0.5 mon:modul": {
+  "sejak": "2026-12-03",
+  "is_": 0.9590712730902409,
+  "oos": 0.6770640618017608,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p2.0 f0.5 rng5:w0.5 biaya:w0.5 mon:pair+modul": {
+  "sejak": "2026-12-03",
+  "is_": 0.9320652384936192,
+  "oos": 0.5041564502380014,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
  }
 }

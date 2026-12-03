@@ -58,5 +58,23 @@
   "P_semua": 0.568,
   "P_oos": 0.176,
   "siap": false
+ },
+ "IM010 ACAK revenge lanjut B sl2 tp0.75 h4": {
+  "tanggal": "2026-12-03",
+  "P_semua": 0.856,
+  "P_oos": 0.621,
+  "siap": false
+ },
+ "IM009 ACAK snr dua B1 x1 w0 monPF 180h<0.9": {
+  "tanggal": "2026-12-03",
+  "P_semua": 0.877,
+  "P_oos": 0.934,
+  "siap": false
+ },
+ "IM010 ACAK revenge lanjut A sl0.75 tp2 h4": {
+  "tanggal": "2026-12-03",
+  "P_semua": 0.707,
+  "P_oos": 0.597,
+  "siap": false
  }
 }
