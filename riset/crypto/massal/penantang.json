@@ -33,5 +33,75 @@
   "oos": 3.494710548717861,
   "minus": [],
   "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b1.0 k0.2 p0.5 f0.33 jeda2": {
+  "sejak": "2026-12-04",
+  "is_": 5.945140024216882,
+  "oos": 3.3024494840138923,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.2 p1.5 f0.5 jeda2": {
+  "sejak": "2026-12-04",
+  "is_": 5.827520592217731,
+  "oos": 3.7517724546010327,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.1 p0.5 f0.33 jeda2": {
+  "sejak": "2026-12-04",
+  "is_": 5.090768991176603,
+  "oos": 3.659392013169428,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.05 p1.0 f0.33 jeda2": {
+  "sejak": "2026-12-04",
+  "is_": 4.823868185446148,
+  "oos": 3.556875483841316,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b1.0 k0.3 p0.5 f0.5 jeda2": {
+  "sejak": "2026-12-04",
+  "is_": 4.715268883102114,
+  "oos": 3.8749797603368488,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.2 pNone f0.0 jeda2": {
+  "sejak": "2026-12-04",
+  "is_": 4.261658102257037,
+  "oos": 4.298056665813391,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.05 p0.5 f0.5 jeda2": {
+  "sejak": "2026-12-04",
+  "is_": 3.83339517641853,
+  "oos": 3.6165852517368178,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.05 p1.0 f0.33 jeda4": {
+  "sejak": "2026-12-04",
+  "is_": 3.5988640356967023,
+  "oos": 3.49484494643744,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b1.0 k0.1 p0.75 f0.5 jeda4": {
+  "sejak": "2026-12-04",
+  "is_": 3.451806406391274,
+  "oos": 3.2777632800708383,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.2 pNone f0.0 jeda2": {
+  "sejak": "2026-12-04",
+  "is_": 3.1729314246345672,
+  "oos": 4.916243183001383,
+  "minus": [],
+  "status": "penantang"
  }
 }

@@ -202,5 +202,35 @@
   "P_semua": 0.466,
   "P_oos": 0.474,
   "siap": false
+ },
+ "F012 ACAK snr0.25/1.5 N3 vol atas q0.8 w0 B3 er5 bawah q0.2 w0 monPF strat 730h<1.0 jeda6": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.854,
+  "P_oos": 0.647,
+  "siap": false
+ },
+ "F012 ACAK snr1/1.25 SUS+N3 er20 atas q0.85 w0.5 monPF pair 730h<0.9": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.834,
+  "P_oos": 0.578,
+  "siap": false
+ },
+ "F012 ACAK snr0.75/1 N3 er20 atas q0.8 w0 monPF pair 365h<0.9": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.865,
+  "P_oos": 0.741,
+  "siap": false
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p1.0 f0.5 rng5:lewat biaya:w0.5 mon:modul": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.768,
+  "P_oos": 0.883,
+  "siap": false
+ },
+ "F012 ACAK snr0.75/1.25 N3 rng5 bawah q0.2 w0 monPF pair 730h<0.9": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.603,
+  "P_oos": 0.342,
+  "siap": false
  }
 }
