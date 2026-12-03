@@ -21,7 +21,13 @@ F014 MITIGASI SL: "breakout palsu <= 2 jam" 252/749 (194 SUSULAN, jam isi median
 F015 SUMBER EDGE BARU (nilai relatif, korelasi rendah dengan breakout): spread 2 pair berkorelasi (AUD/NZD, EUR/GBP,
      EUR/CHF) — z-skor return n hari log-rasio (sd dari 250 hari SEBELUMNYA) > q -> 07:00 WIB beli yang tertinggal & jual
      yang memimpin (rev) atau sebaliknya (mom), tutup 23:00 WIB. R = rata-rata 2 kaki dalam satuan 0,5 ATR14 D1, spread
-     asli per kaki. Mandiri dan juara + RV × 0,5. [lit] Gatev, Goetzmann & Rouwenhorst 2006 (pairs trading)."""
+     asli per kaki. Mandiri dan juara + RV × 0,5. [lit] Gatev, Goetzmann & Rouwenhorst 2006 (pairs trading).
+
+Sesi 3 Des 2026 (T7 lewat manajemen keluar, riset/fx/eksperimen/t7_keluar_fx.py):
+F016 ACAK lapisan KELUAR di atas trade juara (sinyal tetap, SUSULAN/LANJUT tetap): KUNCI +b R -> SL +k R (candle berikutnya),
+     PARSIAL f di +p R, biaya spread asli + 0,02R per keluar baru, candle isi & candle keluar diabaikan (konservatif);
+     + SUSULAN rng5 > q80 WF (opsional) + monitor PF per pair 365 h (w0 / w0,5, opsional) + jeda beruntun (opsional).
+     Benih = tanggal -> 60 varian baru tiap malam. Kandidat WF-2: b0,75 k0,4 p1,5 f0,5 + rng5 + monPF w0,5."""
 import os, sys, time, itertools
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -222,6 +228,24 @@ def F012_ACAK(M, n=250):
         if rng.random() < 0.3:
             k = rng.choice((5, 6, 7, 8)); tr = inti.jeda_beruntun(tr, k); nm += f" jeda{k}"
         yield nm, tr
+
+
+def F016_ACAK_t7_keluar(M, n=60):
+    import random, inti, t7_keluar_fx as T7F
+    rng = random.Random(getattr(M, "benih", 1) + 16)
+    if "t7" not in _C: _C["t7"] = (T7F.mentah(M.data), T7F.pembuat_jalur(M.data))
+    base, jalur = _C["t7"]; FE = _fitur(M)
+    keep = {(x["pair"], x["t0"], x["strat"]) for x in _wf(base, FE, ("SUS",), "rng5", 0.8, 0.0, "atas", None)}
+    for _ in range(n):
+        b, k = rng.choice((None, 0.5, 0.75, 1.0, 1.25)), rng.choice((0.05, 0.2, 0.3, 0.4))
+        p, f = rng.choice(((None, 0.0), (0.5, 0.33), (0.75, 0.5), (1.0, 0.33), (1.0, 0.5), (1.25, 0.5), (1.5, 0.5), (1.5, 0.33)))
+        rg, mp, jd = rng.random() < 0.6, rng.choice((None, 0.0, 0.5)), rng.choice((None, None, 4, 5, 6))
+        if b is None and p is None: continue
+        tr = T7F.lapis(base, jalur, b, k, p, f)
+        if rg: tr = [x for x in tr if (x["pair"], x["t0"], x["strat"]) in keep]
+        if mp is not None: tr = inti.monitor_pf(tr, 365, 1.0, mp, 20, "pair")
+        if jd: tr = inti.jeda_beruntun(tr, jd)
+        yield f"F016 ACAK t7-keluar b{b} k{k} p{p} f{f} rng5{int(rg)} monPF{mp} jeda{jd}", tr
 
 
 if __name__ == "__main__":

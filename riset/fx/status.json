@@ -4,7 +4,7 @@
  "t2": false,
  "t9": null,
  "keyakinan": 45,
- "fokus": "DATA LIVE: feed Setra FX tertinggal 12-20 jam (blocker). Riset: kandidat SUSULAN s/d 22:00 WIB (mitigasi SL), SNR tahap 2 definisi baru",
+ "fokus": "MILESTONE: kandidat manajemen KELUAR (kunci +0,75R→+0,4R, parsial 50% @1,5R) + SUS-rng5 + monitor PF pair w0,5 — runtun 9, DD 14%, WR 49%; sisa T1 (2019 −1%), T9 (P 2019+ 0,84), T10 SNR. Feed live sudah Dukascopy.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -33,6 +33,11 @@
    "minggu": "2026-12-15",
    "teks": "SNR FX lulus/tutup (20 Des)",
    "status": "belum"
+  },
+  {
+   "minggu": "2026-12-01",
+   "teks": "T7/T6 lewat manajemen keluar (WF-2): runtun 14→9, DD 24→14%; sisa tahun minus 2019 & P_rasio 2019+ 0,84 → bayangan + F016 ACAK malam",
+   "status": "jalan"
   }
  ],
  "blocker": [
@@ -45,7 +50,7 @@
    "status": "selesai"
   }
  ],
- "sesi_terakhir": "2026-11-29",
+ "sesi_terakhir": "2026-12-03",
  "_catatan": "Status fx untuk dashboard. Diperbarui sesi riset fx (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {

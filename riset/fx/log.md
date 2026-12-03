@@ -29,3 +29,21 @@
   didominasi SUSULAN. F014 (SUSULAN s/d 22:00) kandidat → MENU; F013 (BE SUSULAN) ditolak.
 - SNR tahap 2 put.2 (konfluensi di level) & put.3 (jarak zona, F012) gagal → sesi berikut definisi baru (sesi 3/3).
 - Edge baru: nilai relatif pairs (F015) gagal. Saringan massal dijalankan lokal: 188 varian, 18 penantang (16 F012, 1 F014, 1 F013).
+
+## 3 Des 2026 — sesi dorong T7/T6/T1: manajemen keluar di atas juara (keputusan pemilik: lolos T1-T10 31 Des, target tidak dilonggarkan)
+- Juara live (mesin saringan, H1 7 pair, risiko 0,75%): WR 42% PF 1,26 14,5%/thn DD 24,3% runtun 14, minus 2018 & 2023
+  (stres 0,05R: minus 2018/2019/2023/2024, DD 31%). Runtun ≈ log(N·WR)/log(1/(1−WR)) → T7 butuh WR ±55%+.
+- Lapisan keluar FX (`eksperimen/t7_keluar_fx.py`, versi FX t7_overlay): KUNCI +b R → SL +k R mulai candle berikutnya, PARSIAL f di
+  +p R; candle isi & candle keluar asli DIABAIKAN, biaya keluar baru = spread asli + 0,02R. SUSULAN & LANJUT tetap (ATURAN J).
+  Grid terdaftar 1.260 varian (KUNCI 9 × PARSIAL 7 × rng5 2 × monitor PF pair 2 × jeda 5).
+- WF-1 (aturan seleksi terdaftar: skor stres = (−thn minus, target lolos, −runtun, rasio)): pilihan memakai monitor w0 + jeda →
+  uji 2019-26 WR 48% DD 13,6% runtun 8 tetapi 2,2 trade/mgg (GAGAL T8) & minus 2019 + 2021; P_rasio 2019+ 0,68 · 2023+ 0,955. GAGAL.
+- WF-2 (didaftarkan SETELAH melihat WF-1 → jendela uji sebagian terkontaminasi): + monitor w0,5 (frekuensi tetap), T8 syarat keras.
+  Pilihan ≤2020, ≤2022, ≤2024 sama: **b0,75 k0,4 p1,5 f0,5 + rng5 SUSULAN q80 + monitor PF pair 365 h <1 → 0,5×, tanpa jeda**;
+  ≤2018 memilih tanpa lapisan. Uji gabungan 2019-26: WR 47% PF 1,34 13,0%/thn DD 14,4% runtun 11 3,0/mgg, minus 2019 (−3,5%);
+  juara: WR 41% PF 1,25 DD 22,6% runtun 14, minus 2023. P_rasio 2019+ 0,84 (stres 0,77) · 2023+ 0,97 (stres 0,96).
+- Versi itu di data penuh: WR 49% PF 1,33 13,0%/thn DD 14,4% runtun 9 3,1/mgg, minus 2019 −1,0% (stres: −6,5%, DD 17,5%).
+  OOS 2023+: 7/7 (stres 6/7: 8,1%/thn). Validasi M5 (4 pair 2020-26, mesin diulang di M5, parameter tetap): WR 58% vs 42%,
+  DD 9,7R vs 22,4R, runtun 8 vs 21, P_rasio 0,93 (stres 0,91) → arah konsisten, H1 tidak optimis untuk lapisan ini.
+- Status: kandidat (ide #27) → bayangan. MASIH GAGAL: T1 (2019 minus, IS), T7 di uji gabungan WF (11; jendela 2019-20), T8 tipis
+  (3,0-3,1/mgg), T9 P 2019+ < 0,90, T10 SNR. Keluarga malam baru F016_ACAK_t7_keluar (60 varian/malam). Hasil: eksperimen/hasil_t7_keluar_fx_2026_12_03.txt.
