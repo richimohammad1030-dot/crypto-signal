@@ -1,0 +1,9 @@
+m0.25 s0.25 t1.0 | H1 terburuk n2097 WR 29% PF 0.39 R/thn -137.1 runtun 23 | H1 mesin n2097 WR 49% PF 1.02 R/thn +3.3 runtun 12 | M5 n2003 WR 46% PF 0.78 R/thn -36.4 runtun 17 | gagal
+m0.25 s0.25 t1.5 | H1 terburuk n2097 WR 26% PF 0.42 R/thn -133.8 runtun 23 | H1 mesin n2097 WR 43% PF 1.05 R/thn +8.7 runtun 13 | M5 n2003 WR 40% PF 0.84 R/thn -29.1 runtun 17 | gagal
+m0.25 s0.4 t1.0 | H1 terburuk n2097 WR 42% PF 0.70 R/thn -45.8 runtun 15 | H1 mesin n2097 WR 49% PF 1.02 R/thn +1.9 runtun 13 | M5 n2003 WR 48% PF 0.92 R/thn -9.9 runtun 16 | gagal
+m0.25 s0.4 t1.5 | H1 terburuk n2097 WR 40% PF 0.72 R/thn -42.8 runtun 18 | H1 mesin n2097 WR 47% PF 1.05 R/thn +6.4 runtun 13 | M5 n2003 WR 45% PF 0.94 R/thn -7.6 runtun 15 | gagal
+m0.4 s0.25 t1.0 | H1 terburuk n2618 WR 29% PF 0.37 R/thn -176.9 runtun 31 | H1 mesin n2618 WR 51% PF 1.13 R/thn +22.9 runtun 10 | M5 n2488 WR 48% PF 0.83 R/thn -32.9 runtun 11 | gagal
+m0.4 s0.25 t1.5 | H1 terburuk n2618 WR 25% PF 0.39 R/thn -178.4 runtun 31 | H1 mesin n2618 WR 45% PF 1.11 R/thn +22.0 runtun 13 | M5 n2488 WR 40% PF 0.84 R/thn -34.2 runtun 17 | gagal
+m0.4 s0.4 t1.0 | H1 terburuk n2618 WR 42% PF 0.67 R/thn -60.8 runtun 14 | H1 mesin n2618 WR 51% PF 1.10 R/thn +14.3 runtun 14 | M5 n2488 WR 49% PF 0.94 R/thn -9.2 runtun 15 | gagal
+m0.4 s0.4 t1.5 | H1 terburuk n2618 WR 39% PF 0.69 R/thn -58.8 runtun 21 | H1 mesin n2618 WR 48% PF 1.11 R/thn +16.9 runtun 14 | M5 n2488 WR 46% PF 0.96 R/thn -5.5 runtun 15 | gagal
+gerbang ukuran: 0/8 lolos (syarat >= 6) -> MOS DITUTUP

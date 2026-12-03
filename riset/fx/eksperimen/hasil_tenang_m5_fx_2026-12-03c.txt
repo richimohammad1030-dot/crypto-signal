@@ -1,0 +1,5 @@
+# Validasi M5 TENANG mandiri (4 pair 2020-02..2026, semua pair-hari Sel-Jum, aturan candle sama) — dijalankan sesudah putaran 3
+TENANG ('open', 0.25, 0.25, 'J') | H1 n2097 WR 46% PF 0.78 R/thn -36.0 runtun 14 | M5 n2003 WR 47% PF 0.80 R/thn -32.1 runtun 14
+TENANG ('open', 0.4, 0.4, 'J') | H1 n2618 WR 45% PF 0.72 R/thn -47.0 runtun 14 | M5 n2488 WR 46% PF 0.74 R/thn -42.2 runtun 14
+TENANG ('mid', 0.25, 0.4, 'J') | H1 n1415 WR 52% PF 0.77 R/thn -18.7 runtun 9 | M5 n1333 WR 53% PF 0.78 R/thn -16.9 runtun 10
+TENANG ('open', 0.25, 0.4, '1R') | H1 n2097 WR 47% PF 0.79 R/thn -28.0 runtun 12 | M5 n2003 WR 47% PF 0.81 R/thn -26.1 runtun 19

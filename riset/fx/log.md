@@ -72,3 +72,26 @@
 
 ## 3 Des 2026 (koreksi) · bug lapis T7
 - Lapis FX (`eksperimen/t7_keluar_fx.py`, salinan lapis crypto) menghitung TP parsial dari harga SETELAH posisi ditutup kunci → angka #27 terlalu bagus. Diperbaiki (parsial hanya bila tersentuh sebelum candle keluar kunci). WF-2 ulang (`hasil_t7_keluar_fx_wf2_koreksi_2026-12-03.txt`): uji 2019-26 WR 43%, PF 1,28, +11,3%/thn, DD 16,4%, runtun 11, 2,9 trade/mgg, minus 2019 & 2023 → GAGAL T1/T7/T8; P_rasio 2019+ 0,51, 2023+ 0,89. Pilihan terakhir (kunci 1,0→0,4 + 50% @1,5R + rng5 + monitor pair w0) di data penuh: 7/7 target (0 tahun minus, runtun 9, DD 17,4%), tetapi itu pilihan in-sample, bukan bukti WF.
+
+## 3 Des 2026 (c) · agen riset FX: SUMBER EDGE BARU untuk T1 (4 putaran terdaftar, ±3.150 varian)
+- Pra-registrasi di docstring tiap skrip SEBELUM dijalankan; WF berjangkar (pilih ≤2018/20/22/24), skor stres 0,05R targets-first,
+  spread asli, P_rasio vs juara live. Hasil: `eksperimen/hasil_*_2026-12-03c.txt`.
+- Putaran 1 (`edge_tenang_fx`, 1.548 varian): modul TENANG (fade intraday rezim vol rendah di slot SUSULAN) + saklar biaya H3 +
+  lapisan O0-O3. TENANG mandiri PF 0,63-0,74 di SEMUA tahun; M5 (4 pair 2020+) PF 0,74-0,81 = sama dengan H1 → tidak ada edge.
+  WF gabungan 2019-26: WR 47% PF 1,34 11,3%/thn DD 13,7% runtun 9 tetapi 2,31/mgg & minus 2019 −2,0%; P 2019+ 0,72 · 2023+ 0,93. GAGAL.
+- Putaran 2 (`sesi_mom_fx`, 396 varian, kebalikan TENANG = momentum sesi, TERKONTAMINASI sebagian): mandiri PF 0,35-0,73 di H1
+  aturan candle isi terburuk. WF gabungan 1,93/mgg, minus 2019 & 2025, P 2019+ 0,29. GAGAL.
+- Putaran 3 (`sesi_mom_jalur_fx`, gerbang ukuran terdaftar): MOS H1 jalur mesin PF 1,02-1,13 tetapi M5 PF 0,78-0,96 → 0/8 lolos,
+  MOS DITUTUP. Pelajaran: untuk order stop intraday, H1 jalur OHLC mesin optimis ±20-30% PF vs M5 (sejalan dengan G.1).
+- Putaran 4 (`wf_saklar_fx`, 1.192 varian = ruang F018): saklar ex-ante angka tetap (spread/R > C, vol < V) × bobot × modul ×
+  lapisan. WF ≤2018 memilih "SUSULAN dilewati bila spread/R > 0,08" → uji 2019 +5,0% (pertama kali 2019 positif di WF) tetapi
+  2,05/mgg & runtun 11; jendela berikut minus 2023 & 2025; gabungan PF 1,27, 2,29/mgg, P 2019+ 0,33 · 2023+ 0,17. GAGAL.
+  0/1.192 varian tanpa tahun minus bahkan di data penuh.
+- Kesimpulan jujur: belum ada versi FX yang lolos T1-T9 di WF. Saklar biaya memperbaiki 2019 HANYA dengan membuang SUSULAN
+  (frekuensi turun di bawah 3/mgg = T8 gagal) dan memindahkan tahun minus ke 2023/2025. Edge intraday berjangkar open 07:00
+  (fade maupun momentum) tidak ada setelah spread (M5). `versi_milestone` tidak diisi, MENU tidak diubah.
+  Keluarga malam baru F018_ACAK_saklar_rezim (60 varian/malam).
+- Arah berikut yang belum diuji (usulan): edge LINTAS HARI yang tidak bergantung spread/R kecil — mis. SL lebih lebar (0,5-0,8 ATR)
+  untuk SUSULAN pada spread/R > 0,08 alih-alih melewatinya (frekuensi T8 tetap, biaya/R turun), atau sumber frekuensi baru
+  (pair tambahan likuid: EURJPY/GBPJPY/EURGBP — perlu data & persetujuan pemilik karena daftar pair = aturan pemilik).
+

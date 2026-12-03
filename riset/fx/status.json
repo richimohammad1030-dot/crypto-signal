@@ -4,7 +4,7 @@
  "t2": false,
  "t9": null,
  "keyakinan": 45,
- "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF (3 Des b, 805 varian: kunci ketat kalah setelah spread FX, monitor modul & saringan biaya SUSULAN tidak terpilih). Kandidat terbaik tetap #27 (data penuh 6/7, minus 2019 −1,0%; WF gabungan minus 2019 −3,5%, runtun 11, P 2019+ 0,75-0,84). Celah: T1 2019 (spread/R tertinggi), T9, T10 SNR. F016+F017 ACAK malam.",
+ "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF (3 Des c, ±3.150 varian: modul edge baru TENANG/MOS tanpa edge di M5; saklar biaya ex-ante membuat 2019 +5% di WF tetapi T8 2,05/mgg & minus pindah ke 2023/2025). Kandidat terbaik tetap #27. Celah: T1 2019/2023 tanpa membuang frekuensi, T8, T9. F016-F018 ACAK malam.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -42,6 +42,11 @@
   {
    "minggu": "2026-12-01",
    "teks": "3 Des (b): WF terdaftar 3 putaran (805 varian) — kunci ketat, monitor modul, saringan biaya SUSULAN, skor tanpa stres: GAGAL T1 2019/T9; tidak ada kandidat baru ke bayangan",
+   "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-01",
+   "teks": "3 Des (c): sumber edge baru — TENANG fade & MOS momentum sesi (gagal di M5, PF 0,74-0,96), saklar rezim ex-ante (1.192 varian WF: 2019 +5% tetapi T8 ❌, minus 2023/2025) → tidak ada versi lolos; F018 ACAK malam",
    "status": "selesai"
   }
  ],
@@ -237,5 +242,12 @@
   }
  ],
  "revenge_susulan": true,
- "revenge_susulan_catatan": "susulan 15:00 WIB; revenge setelah SL belum ada (riset)"
+ "revenge_susulan_catatan": "susulan 15:00 WIB; revenge setelah SL belum ada (riset)",
+ "biaya": [
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "capex-agen",
+   "target": "FX T1 2019/2023 lewat sumber edge baru (TENANG, MOS) + saklar rezim ex-ante; WF 4 putaran ±3.150 varian; hasil: belum lolos"
+  }
+ ]
 }

@@ -31,7 +31,13 @@ F016 ACAK lapisan KELUAR di atas trade juara (sinyal tetap, SUSULAN/LANJUT tetap
 Sesi 3 Des 2026 bagian b (riset/fx/eksperimen/*_2026-12-03b.py):
 F017 ACAK kunci KETAT/sedang + saringan BIAYA SUSULAN (spread/R > kuantil 75% trade SUS tahun sebelumnya -> bobot 0,5 /
      dilewati) + rng5 SUSULAN (dilewati / bobot 0,5 = frekuensi T8 tetap) + monitor PF pair / MODUL (pair x strat). Celah:
-     T1 2019 (tahun spread/R tertinggi) & T7 di WF; kunci b0,3-0,5 k0,1-0,2 kalah setelah spread FX (putaran 1)."""
+     T1 2019 (tahun spread/R tertinggi) & T7 di WF; kunci b0,3-0,5 k0,1-0,2 kalah setelah spread FX (putaran 1).
+Sesi 3 Des 2026 bagian c (riset/fx/eksperimen/*_2026-12-03c.py): modul edge baru TENANG (fade) & MOS (momentum sesi) GAGAL
+     (M5: PF 0,78-0,96) → tidak masuk keluarga. Yang tersisa untuk malam:
+F018 ACAK SAKLAR REZIM ex-ante dengan ambang ANGKA TETAP (bukan kuantil): biaya per trade spread/R > C (0,08/0,10/0,12) dan/atau
+     rezim vol ATR14/ATR100 D1 < V (0,7/0,8/0,9) → risiko × w (0 / 0,5 / 0,75) untuk modul terpilih (SUS / N3+SUS / semua), di atas
+     lapisan O0-O3 (O1 monitor pair w0,5 · O2 #27 koreksi kunci 1,0→0,4 + 50%@1,5R + rng5 + monitor w0 · O3 kunci 0,75→0,4 +
+     50%@1,5R + rng5 + monitor w0,5). Celah: T1 2019/2023 tanpa membuang frekuensi T8 (w > 0)."""
 import os, sys, time, itertools
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -274,6 +280,29 @@ def F017_ACAK_kunci_biaya(M, n=60):
         if bi != "-": tr = K2.bobot(tr, kena_b, 0.0 if bi == "lewat" else 0.5)
         tr = K2.monitor(tr, mo)
         yield f"F017 ACAK kunci-biaya b{b} k{k} p{p} f{f} rng5:{rg} biaya:{bi} mon:{mo}", tr
+
+
+def F018_ACAK_saklar_rezim(M, n=60):
+    import random
+    E1 = __import__("edge_tenang_fx_2026-12-03c")
+    rng = random.Random(getattr(M, "benih", 1) + 18)
+    if "ru18" not in _C: _C["ru18"] = E1.Ruang(M.data, M)
+    RU = _C["ru18"]
+    for _ in range(n):
+        o = rng.choice(("O0", "O1", "O2", "O3"))
+        c, wc = rng.choice((None, 0.08, 0.10, 0.12)), rng.choice((0.0, 0.5, 0.75))
+        v, wv = rng.choice((None, 0.7, 0.8, 0.9)), rng.choice((0.0, 0.5, 0.75))
+        mod = rng.choice((("SUS",), ("N3", "SUS"), ("N3", "SUS", "B3")))
+        if c is None and v is None: continue
+        tr = RU.varian(None, None, o)
+        hari = RU.tenang_vol(v) if v else set(); out = []
+        for x in tr:
+            k = 1.0
+            if x["strat"] in mod:
+                if c is not None and x.get("sp", 0) > c: k *= wc
+                if v is not None and (x["pair"], x["t0"] // 86400) in hari: k *= wv
+            if k > 0: out.append(dict(x, r=x["r"] * k, w=x.get("w", 1.0) * k) if k != 1.0 else x)
+        yield f"F018 ACAK saklar {o} biaya>{c} w{wc} vol<{v} w{wv} {'+'.join(mod)}", out
 
 
 if __name__ == "__main__":
