@@ -4,7 +4,12 @@ Lapisan di atas trade juara (jalur harga candle antara isi dan keluar asli; kelu
   KUNCI b/k : setelah harga mencapai +b R (dicek per candle CLOSE-nya selesai), SL pindah ke +k R mulai candle BERIKUTNYA (k > 0 = menang kecil).
   PARSIAL p/f: f bagian ditutup di +p R (limit) saat high/low menyentuhnya; sisanya mengikuti hasil asli / KUNCI.
 Anti-optimis: di candle yang sama tidak ada asumsi urutan yang menguntungkan (KUNCI baru aktif candle berikutnya; jika candle berikutnya
-membuka di bawah kunci -> keluar di open); biaya tambahan BIAYA R untuk tiap keluar baru."""
+membuka di bawah kunci -> keluar di open); biaya tambahan BIAYA R untuk tiap keluar baru.
+AUDIT 3 Des 2026 (riset/AUDIT_2026-12-03.md) — BATASAN PASCA-PROSES, wajib dibaca sebelum memakai angka lapis() sebagai klaim:
+  (1) tidak ada masuk ulang setelah keluar kunci (di mesin nyata slot/koin bebas lebih cepat -> trade crypto swing ±2x lipat);
+  (2) trade REVENGE yang induk SL-nya berubah jadi keluar kunci tetap dihitung (crypto K3: 13/39 daftar bot, 11/27 PIT);
+  (3) jalur() di skrip pemanggil (searchsorted t_exit = open candle keluar) TIDAK memuat candle keluar -> kunci tidak dicek di
+      candle itu (sedikit pesimis). Angka live-konsisten: riset/audit_2026-12-03/audit_crypto_replay.py mode k3e (kunci di mesin)."""
 import numpy as np
 
 BIAYA = 0.02

@@ -1,0 +1,10 @@
+285 varian
+pilih 2019-2021: b0.2 k0.05 p1.0 f0.5 jeda2 skor (np.int64(0), 3, -3, 2.574267075270657) | off (0, 1, -16, 3.9116707845883734)
+pilih 2019-2023: b0.2 k0.2 p1.0 f0.33 jedaNone skor (np.int64(0), 3, -5, 1.4345843869219104) | off (0, 0, -22, 2.008635554074764)
+pilih 2019-2025: b0.2 k0.2 p0.5 f0.5 jedaNone skor (np.int64(0), 3, -5, 0.9077970995163118) | off (0, 0, -22, 2.0948582558420874)
+WF penantang 2022-26       SEMUA WR 74% PF 1.23 %/thn 11 DD 11.0% runtun 6 minus [] | OOS WR 74% %/thn 9 DD 11.0% runtun 5
+juara 2022-26              SEMUA WR 38% PF 1.46 %/thn 48 DD 26.9% runtun 22 minus [] | OOS WR 40% %/thn 44 DD 15.6% runtun 17
+P_rasio 0.117 P_R 0.004 {'R_thn': 10.96, 'DD': 11.52, 'rasio': 4.6} {'R_thn': 48.2, 'DD': 30.82, 'rasio': 7.56} | stres 0.009
+WF stitched lengkap        SEMUA WR 74% PF 1.23 %/thn 11 DD 11.0% runtun 6 minus [] | OOS WR 74% %/thn 9 DD 11.0% runtun 5
+K2 + b0.2 k0.2 p1 f0.5 jeda3 (semua) SEMUA WR 74% PF 1.25 %/thn 12 DD 11.0% runtun 6 minus [] | OOS WR 74% %/thn 9 DD 11.0% runtun 5
+K2 saja                    SEMUA WR 39% PF 1.70 %/thn 72 DD 26.9% runtun 22 minus [] | OOS WR 40% %/thn 63 DD 15.3% runtun 17

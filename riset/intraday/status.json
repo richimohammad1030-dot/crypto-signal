@@ -307,6 +307,12 @@
    "T7": true,
    "T8": true,
    "T9": true
+  },
+  "audit": {
+   "tanggal": "2026-12-03",
+   "vonis": "LOLOS-DENGAN-CATATAN",
+   "ringkas": "Tereproduksi persis (PIT PF 1,28, WR 63,1%, DD 15,2R harian / 15,4R per trade = 14,8% komp, runtun 9, 0 tahun minus). Tidak ada look-ahead di gen_REV/rev_i51. Catatan: WF 'lebih baik' hanya pada subset pemicu A (P_rasio 0,669); WF semua hipotesis P 0,199; revenge sendiri minus di 2025/2026 (syarat pra-daftar 'positif di tahun uji' tidak terpenuhi). Stres -0,03R: 2025 -0,6R dan DD 21,5% (T1/T6 tidak tahan stres). T1-T9 nominal tetap lolos (juara saja sudah lolos).",
+   "file": "riset/AUDIT_2026-12-03.md"
   }
  }
 }
