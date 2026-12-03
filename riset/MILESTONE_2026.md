@@ -24,6 +24,15 @@ Saringan malam memakai `T1_MULAI = 2015` di `riset/massal/xau.py`.
 **Prioritas Des (3 Des 2026):** pekerjaan non-riset (website, fitur bot baru) dibekukan s.d. 31 Des. Sesi manual dipusatkan ke
 intraday (tinggal T8 revenge/susulan + T10) lalu FX; XAU & crypto swing tetap lewat saringan malam + sesi rutin.
 
+**Keputusan pemilik 3 Des 2026 (semua bot):** milestone 2026 = **lolos 10 target dulu**. Besar profit di atas T5 (≥ 10%/thn) TIDAK dinilai
+tahun ini (profit dan target lain = milestone 2027). Konsekuensi riset: seleksi & penantang mengutamakan jumlah target lolos
+(`inti.penantang`: target lolos lebih banyak di IS dan OOS = lebih baik walau profit turun); manajemen keluar untuk T7 (`riset/massal/t7_overlay.py`)
+boleh memotong profit selama T5 tetap lolos. Target & gerbang TIDAK dilonggarkan.
+
+**Struktur kerja Des (direktur riset, 3 Des):** agen riset paralel per bot (XAU, FX) + sesi rutin; saringan malam = karyawan gratis
+(keluarga ACAK baru: intraday IM011/IM012, crypto CM013, XAU & FX T7-keluar). Urutan serangan: T7 (manajemen keluar) → T1 → T10 (SNR
+sebagai titik keluar/TP parsial di atas lapisan T7) → T2/T9 (monitor edge + WF).
+
 "Mencapai milestone" pada 31 Des = tiap bot punya versi (juara atau penantang) yang lolos T1-T10 di backtest + walk-forward
 dan sudah berjalan di bayangan. Pemasangan live tetap lewat persetujuan pemilik (uji maju 6 minggu boleh dipersingkat oleh
 pemilik setelah membaca bukti).

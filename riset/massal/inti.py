@@ -112,6 +112,9 @@ def kunci(s):
 def penantang(si, so, ji, jo):
     if not (si and so and ji and jo): return False
     lebih_baik = len(si["minus"]) < len(ji["minus"]) or (len(si["minus"]) == len(ji["minus"]) and si["rasio"] >= 1.25 * ji["rasio"])
+    # milestone 2026 = TARGET DULU (pemilik 3 Des 2026: besar profit di atas T5 tidak dinilai tahun ini): lebih banyak target lolos
+    # di IS DAN OOS (tanpa tambah tahun minus) juga dihitung lebih baik, walau rasio/profit tidak naik.
+    lebih_baik = lebih_baik or (si["n_lolos"] > ji["n_lolos"] and so["n_lolos"] >= jo["n_lolos"] and len(si["minus"]) <= len(ji["minus"]))
     # anti-optimis (pemilik, 26 Nov 2026): OOS harus tetap untung setelah biaya tambahan STRES R/trade (slip/urutan candle)
     tahan = (so.get("stres") or {}).get("pf", 0) > 1.0
     return (lebih_baik and si["n_lolos"] >= ji["n_lolos"] and so["pf"] > TARGET["pf"] and len(so["minus"]) <= len(jo["minus"])
