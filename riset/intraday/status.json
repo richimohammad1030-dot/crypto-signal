@@ -292,5 +292,21 @@
   }
  ],
  "revenge_susulan": true,
- "revenge_susulan_catatan": "Versi milestone = juara v3 + I-51 revenge A (BAYANGAN sejak 3 Des), lolos T1-T9 di backtest + WF. LIVE belum: gerbang live tetap P_rasio ≥ 0,90 + uji maju (pemilik 3 Des: tidak dilonggarkan). WF saat ini P 0,669."
+ "revenge_susulan_catatan": "Versi milestone = juara v3 + I-51 revenge A (BAYANGAN sejak 3 Des), lolos T1-T9 di backtest + WF. LIVE belum: gerbang live tetap P_rasio ≥ 0,90 + uji maju (pemilik 3 Des: tidak dilonggarkan). WF saat ini P 0,669.",
+ "versi_milestone": {
+  "nama": "juara v3 + I-51 revenge A (bayangan)",
+  "diukur": "2026-12-03",
+  "bukti": "eksperimen/hasil_2026-12-03.log (PIT 2020-26 + WF 2022-26)",
+  "angka": "semua periode PF 1,28 · WR 63,1% · DD 15,2R (=15,2% @1%) · runtun 9 · 0 tahun minus · ±40%/thn · WF rasio 8,67 vs 8,05",
+  "lolos": {
+   "T1": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "T9": true
+  }
+ }
 }

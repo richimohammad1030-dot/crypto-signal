@@ -196,3 +196,114 @@ def IM010_ACAK_tindaklanjut(M, n=150):
                 r0 = slm * atr_o(o); x = _sim_mkt(D, i, o["d"], r0, tpm * r0, hold * 4, P); ext.append(dict(x, strat="S", koin=o["c"]))
             nm = f"IM010 ACAK susulan B sl{slm:g} tp{tpm:g} h{hold}"
         yield nm, sorted(base + _slot1(ext), key=lambda x: x["t1"])
+
+
+# ============================================================== sesi 3 Des 2026 (dorong milestone, pemilik)
+# SNR tahap 2 putaran 4 (T10) + paket WAJIB revenge I-51 (ATURAN J: penantang diuji sudah termasuk revenge-nya).
+# I-51 = setelah SL modul A -> market long searah di open 15m berikutnya, SL 1 ATR H1, TP 1R, 8 jam, slot sendiri CAP 1.
+def _rev_i51(M, tr, syarat=None):
+    import backtest_intraday as BI
+    P = dict(BI.PARAM); ext = []
+    for o in tr:
+        if o.get("why") != "SL" or o["m"] != "A": continue
+        if syarat is not None and not syarat(o): continue
+        D = M.M15[o["c"]]; i = int(np.searchsorted(D["T"], o["t_exit"]))
+        if i >= len(D["T"]) or D["T"][i] != o["t_exit"]: continue
+        G = M.H1[o["c"]]; k = _bis.bisect_right(G["T"], o["t"] - 3600) - 1; r0 = float(G["A"][k])
+        x = _sim_mkt(D, i, 1, r0, r0, 32, P); ext.append(dict(x, strat="R", koin=o["c"]))
+    return _slot1(ext)
+
+def _swing_d1(M, n=3):
+    key = f"sw{n}"
+    if key in _CACHE: return _CACHE[key]
+    SW = {}
+    for c, G in M.H1.items():
+        d_ = G["T"] // 86400; u, inv = np.unique(d_, return_inverse=True); cnt = np.bincount(inv)
+        mx = np.full(len(u), -np.inf); mn = np.full(len(u), np.inf); np.maximum.at(mx, inv, G["H"]); np.minimum.at(mn, inv, G["L"])
+        ok = cnt >= 20; u, mx, mn = u[ok], mx[ok], mn[ok]; px, on = [], []
+        for i in range(n, len(u) - n):
+            t_on = int(u[i + n]) * 86400 + 86400
+            if mx[i] == mx[i - n:i + n + 1].max(): px.append(mx[i]); on.append(t_on)
+            if mn[i] == mn[i - n:i + n + 1].min(): px.append(mn[i]); on.append(t_on)
+        SW[c] = (np.array(px, float), np.array(on, np.int64))
+    _CACHE[key] = SW
+    return SW
+
+def _periode(M):
+    if "lv" in _CACHE: return _CACHE["lv"]
+    LV = {}
+    for c, G in M.H1.items():
+        d_ = G["T"] // 86400; w_ = (d_ + 3) // 7; tab = []
+        for key, need in ((d_, 20), (w_, 140)):
+            hi, lo = {}, {}
+            u, inv = np.unique(key, return_inverse=True); cnt = np.bincount(inv)
+            mx = np.full(len(u), -np.inf); mn = np.full(len(u), np.inf); np.maximum.at(mx, inv, G["H"]); np.minimum.at(mn, inv, G["L"])
+            for k, kk in enumerate(u):
+                if cnt[k] >= need: hi[int(kk)], lo[int(kk)] = float(mx[k]), float(mn[k])
+            tab += [hi, lo]
+        LV[c] = tab
+    _CACHE["lv"] = LV
+    return LV
+
+def _level_fn(M, jenis, n, umur):
+    SW = _swing_d1(M, n); LV = _periode(M)
+    def sw(c, t):
+        px, on = SW[c]; m = (on <= t) & (on + umur * 86400 > t); return list(px[m])
+    def pr(c, t):
+        dh, dl, wh, wl = LV[c]; d_ = t // 86400; w_ = (d_ + 3) // 7
+        return [x for x in (dh.get(d_ - 1), dl.get(d_ - 1), wh.get(w_ - 1), wl.get(w_ - 1)) if x is not None]
+    return sw if jenis == "swing" else (lambda c, t: sw(c, t) + pr(c, t))
+
+def IM011_ACAK_snr_tp(M, n=40):
+    """SNR putaran 4 (dataran putaran 3, I-53): TP order B DIPOTONG sebelum level lawan di jalur TP (SWING-D1 / dua),
+    b ATR sebelum level, hanya bila TP baru >= fmin x jarak asli. Replay penuh (TP berubah -> slot berubah) + revenge I-51."""
+    import random, backtest_intraday as BI, signal_bot as sb
+    rng = random.Random(getattr(M, "benih", 1) + 11); P = dict(BI.PARAM)
+    QA = dict(P, B_ON=False); ordA = BI.orders(M.H1, M.M15, QA)
+    for _ in range(n):
+        jenis, sn, umur = rng.choice(("swing", "dua")), rng.choice((2, 3, 4)), rng.choice((15, 30, 60))
+        b, fmin, arah = rng.choice((0.0, 0.1, 0.25, 0.4)), rng.choice((0.3, 0.5, 0.7)), rng.choice(("semua", "long"))
+        lvf = _level_fn(M, jenis, sn, umur); out = list(ordA)
+        for c, D in M.M15.items():
+            T = D["T"]; G = M.H1[c]; GA = G["A"]; nxt = 0
+            for i in np.flatnonzero(T % 86400 == 0):
+                if i < max(nxt, 900) or T[i] < P["START"]: continue
+                k = D["h1"].get(int(T[i]) - 3600)
+                if k is None or k < 400: continue
+                a = GA[k]; vr = a / GA[k - 336:k].mean(); tr = int(G["reg"][k])
+                if vr < P["B_VR"] or a / G["C"][k] < P["B_ATRP"] or tr == 0: continue
+                if P["B_BTC"] and int(G["btc"][k]) != tr: continue
+                if tr == -1 and (not P["B_SHORT"] or (BI.funding_avg72(G, int(G["T"][k])) or 0) <= 0): continue
+                o = D["O"][i]; lim = o - tr * P["B_K"] * a; tp = lim + tr * P["B_TPF"] * P["B_K"] * a; dist = tr * (tp - lim)
+                if arah == "semua" or tr == 1:
+                    jl = [x for x in lvf(c, int(T[i])) if 0 < tr * (x - lim) < dist]
+                    if jl:
+                        x = min(jl, key=lambda x: tr * (x - lim)); nt = x - tr * b * a
+                        if tr * (nt - lim) >= fmin * dist: tp = nt
+                r, nxt = BI.sim(D, i, tr, lim, P["B_SL"] * a, tp, P["B_VALID_JAM"] * 4, P["B_HOLD_JAM"] * 4, None, P)
+                out.append(dict(r, t=int(T[i]), c=c, m="B", d=tr, vr=float(vr)))
+        _, taken = BI.portfolio(out, sb.COINS, P["CAP"], P["PEND"])
+        base = _ke_inti(taken, lambda o: 1.0); rv = _rev_i51(M, taken)
+        yield (f"IM011 ACAK snr-tp {jenis} n{sn} u{umur} b{b:g} f{fmin:g} {arah} +I51",
+               sorted(base + rv, key=lambda x: x["t1"]))
+
+def IM012_ACAK_snr_revenge(M, n=60):
+    """SNR × revenge (T10 + ATURAN J): revenge I-51 hanya bila SL modul A terjadi SETELAH harga menembus level (SWING/periode/dua)
+    di antara entry dan SL (tembus = kelanjutan, pelajaran tahap 1) — atau kebalikannya (hanya bila TIDAK ada level)."""
+    import random
+    rng = random.Random(getattr(M, "benih", 1) + 12); tr = _trade_lengkap(M); base = _ke_inti(tr, lambda o: 1.0)
+    for _ in range(n):
+        jenis, sn, umur = rng.choice(("swing", "dua", "periode")), rng.choice((2, 3)), rng.choice((15, 30, 60))
+        pad, mode = rng.choice((0.0, 0.25, 0.5)), rng.choice(("tembus", "bersih"))
+        lvf = _level_fn(M, "dua" if jenis == "periode" else jenis, sn, umur)
+        if jenis == "periode":
+            LV = _periode(M)
+            def lvf(c, t, LV=LV):
+                dh, dl, wh, wl = LV[c]; d_ = t // 86400; w_ = (d_ + 3) // 7
+                return [x for x in (dh.get(d_ - 1), dl.get(d_ - 1), wh.get(w_ - 1), wl.get(w_ - 1)) if x is not None]
+        def syarat(o, lvf=lvf, pad=pad, mode=mode):
+            G = M.H1[o["c"]]; k = _bis.bisect_right(G["T"], o["t"] - 3600) - 1; a = float(G["A"][k])
+            ada = any(o["exit"] - pad * a <= x <= o["entry"] for x in lvf(o["c"], o["t"]))
+            return ada if mode == "tembus" else not ada
+        rv = _rev_i51(M, tr, syarat)
+        yield f"IM012 ACAK snr-revenge {jenis} n{sn} u{umur} pad{pad:g} {mode}", sorted(base + rv, key=lambda x: x["t1"])
