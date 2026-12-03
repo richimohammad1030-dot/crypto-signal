@@ -4,40 +4,40 @@
    "pend": [
     -1,
     55130.0,
-    58452.66644403514
+    60475.857840173034
    ],
    "pos": null,
-   "conv": "HIGH",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 6.027,
-    "ext": 2.03,
-    "trend": 0.852,
-    "dist": 10.232,
-    "mom20": 13.899,
+    "slpct": 9.697,
+    "ext": 5.88,
+    "trend": 0.662,
+    "dist": 1.562,
+    "mom20": 18.107,
     "rank": 0,
     "btc": 1,
-    "skor": 4,
-    "fund": 8.9294625e-06
+    "skor": 1,
+    "fund": 8.386579166666668e-06
    }
   },
   "ETH": {
    "pend": [
     -1,
     1538.0,
-    1648.616852833131
+    1701.785539716968
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 7.192,
-    "ext": 1.308,
-    "trend": 0.783,
-    "dist": 9.086,
-    "mom20": 14.005,
+    "slpct": 10.649,
+    "ext": 4.925,
+    "trend": 0.638,
+    "dist": 1.94,
+    "mom20": 18.444,
     "rank": 1,
     "btc": 1,
-    "skor": 4,
-    "fund": 8.457743055555556e-06
+    "skor": 2,
+    "fund": 8.339508333333334e-06
    }
   },
   "BNB": {
@@ -139,56 +139,56 @@
    "pend": [
     -1,
     7.972,
-    8.587763757929109
+    8.760725028379147
    ],
    "pos": null,
-   "conv": "HIGH",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 7.724,
-    "ext": 2.461,
-    "trend": 0.356,
-    "dist": 12.122,
-    "mom20": 8.564,
+    "slpct": 9.894,
+    "ext": 5.123,
+    "trend": 0.417,
+    "dist": 6.096,
+    "mom20": 13.255,
     "rank": 9,
     "btc": 1,
-    "skor": 3,
-    "fund": 7.721131944444444e-06
+    "skor": 1,
+    "fund": 7.712227777777778e-06
    }
   },
   "ADA": {
    "pend": [
     -1,
     0.1333,
-    0.14504704861394713
+    0.14818503372196334
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 8.812,
-    "ext": 1.267,
-    "trend": 0.151,
-    "dist": 8.308,
-    "mom20": 13.599,
+    "slpct": 11.167,
+    "ext": 3.618,
+    "trend": 0.228,
+    "dist": 3.816,
+    "mom20": 17.75,
     "rank": 10,
     "btc": 1,
     "skor": 2,
-    "fund": 5.372940277777778e-06
+    "fund": 5.851708333333334e-06
    }
   },
   "NEAR": {
    "pend": [
     1,
     3.639,
-    3.105791876502707
+    2.969861380278889
    ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 14.653,
-    "ext": 2.593,
-    "trend": 0.483,
-    "dist": 5.821,
-    "mom20": -2.636,
+    "slpct": 18.388,
+    "ext": 0.667,
+    "trend": 0.379,
+    "dist": 6.014,
+    "mom20": -10.63,
     "rank": 11,
     "btc": -1,
     "skor": -1
@@ -211,11 +211,7 @@
    }
   },
   "BCH": {
-   "pend": [
-    1,
-    229.2,
-    213.52847847029557
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -230,18 +226,23 @@
    }
   },
   "LTC": {
-   "pend": null,
+   "pend": [
+    -1,
+    37.42,
+    40.71624568345307
+   ],
    "pos": null,
-   "conv": "HIGH",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 6.562,
-    "ext": 0.437,
-    "trend": 0.458,
-    "dist": 19.368,
-    "mom20": -15.362,
+    "slpct": 8.809,
+    "ext": 6.311,
+    "trend": 0.415,
+    "dist": 7.16,
+    "mom20": 17.494,
     "rank": 14,
-    "btc": 0,
-    "skor": 2
+    "btc": 1,
+    "skor": 0,
+    "fund": 4.0271958333333335e-06
    }
   },
   "UNI": {
@@ -264,20 +265,20 @@
    "pend": [
     -1,
     6.015,
-    6.489312713578143
+    6.664467237934854
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 7.885,
-    "ext": 2.197,
-    "trend": 1.046,
-    "dist": 7.168,
-    "mom20": 20.188,
+    "slpct": 10.797,
+    "ext": 5.174,
+    "trend": 0.874,
+    "dist": 1.49,
+    "mom20": 25.723,
     "rank": 16,
     "btc": 1,
-    "skor": 1,
-    "fund": 2.235726388888889e-06
+    "skor": 0,
+    "fund": 3.908055555555557e-07
    }
   },
   "SUI": {
@@ -439,11 +440,7 @@
    }
   },
   "PUMP": {
-   "pend": [
-    1,
-    0.003564,
-    0.0032138180375597394
-   ],
+   "pend": null,
    "pos": null,
    "conv": "LOW",
    "feat": {
@@ -458,19 +455,23 @@
    }
   },
   "ASTER": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.4,
+    0.4719296638128075
+   ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 8.216,
-    "ext": 5.363,
-    "trend": 1.489,
-    "dist": 1.98,
-    "mom20": 26.707,
+    "slpct": 17.982,
+    "ext": 9.516,
+    "trend": 1.041,
+    "dist": 0.4,
+    "mom20": 37.726,
     "rank": 27,
     "btc": 1,
-    "skor": 0,
-    "fund": 1.0591625e-05
+    "skor": -2,
+    "fund": 9.382579166666668e-06
    }
   },
   "DOT": {
@@ -525,19 +526,19 @@
    "pend": [
     1,
     0.05881,
-    0.05414414091795107
+    0.0531182298718659
    ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 7.934,
-    "ext": 4.394,
-    "trend": 2.347,
-    "dist": 12.979,
-    "mom20": -10.794,
+    "slpct": 9.678,
+    "ext": 0.636,
+    "trend": 1.83,
+    "dist": 13.549,
+    "mom20": -14.457,
     "rank": 31,
     "btc": -1,
-    "skor": -2
+    "skor": -1
    }
   },
   "PEPE": {
@@ -731,20 +732,20 @@
    "pend": [
     -1,
     5.555,
-    6.3133686096197605
+    6.551844800586995
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 13.652,
-    "ext": 0.06,
-    "trend": 0.707,
-    "dist": 6.435,
-    "mom20": 15.513,
+    "slpct": 17.945,
+    "ext": 1.668,
+    "trend": 0.565,
+    "dist": 3.202,
+    "mom20": 19.952,
     "rank": 44,
     "btc": 1,
     "skor": 0,
-    "fund": 6.855254166666668e-06
+    "fund": 6.506491666666667e-06
    }
   },
   "AERO": {
@@ -815,7 +816,7 @@
    }
   }
  },
- "last_ts": 1796274000,
+ "last_ts": 1796281200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -827,7 +828,9 @@
   "new": [
    "LINKUSDT",
    "ADAUSDT",
-   "ETHUSDT"
+   "ETHUSDT",
+   "LTCUSDT",
+   "ASTERUSDT"
   ],
   "upd": {
    "SKYUSDT": [
@@ -842,6 +845,14 @@
    ],
    [
     "DOGEUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "BCHUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "PUMPUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1325,7 +1336,7 @@
    0.571
   ]
  ],
- "digest_key": "2026-12-03-1",
+ "digest_key": "2026-12-03-2",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1350,18 +1361,6 @@
  "recap_month": "2026-11-01T00:00:00+07:00",
  "web": {
   "ids": {
-   "BCH": {
-    "id": "swing-BCH",
-    "t": 1796104985,
-    "sym": "BCHUSDT",
-    "d": 1
-   },
-   "PUMP": {
-    "id": "swing-PUMP",
-    "t": 1796104985,
-    "sym": "PUMPUSDT",
-    "d": 1
-   },
    "NEAR": {
     "id": "swing-NEAR",
     "t": 1796155388,
@@ -1409,14 +1408,26 @@
     "t": 1796270634,
     "sym": "ETHUSDT",
     "d": -1
+   },
+   "LTC": {
+    "id": "swing-LTC",
+    "t": 1796285046,
+    "sym": "LTCUSDT",
+    "d": -1
+   },
+   "ASTER": {
+    "id": "swing-ASTER",
+    "t": 1796285046,
+    "sym": "ASTERUSDT",
+    "d": -1
    }
   },
-  "t": 1796277782
+  "t": 1796285046
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.432,
   "n": 53,
-  "t": 1796277782
+  "t": 1796284993
  }
 }
