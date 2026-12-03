@@ -54,6 +54,17 @@ T2 (monitor edge) belum ada di bot mana pun. T8/T9 dicek per kandidat.
 - Crypto: semua lolos kecuali T7 (kalah beruntun 25; IS & OOS). Catatan jujur: sistem tren WR ±42% dengan ±350 trade/thn
   hampir pasti punya runtun 10+ kalah; T7 ≤ 10 berarti mengubah karakter strategi — perlu keputusan pemilik.
 
+## Rencana direktur sisa Des (3 Des 2026, setelah sesi dorong + 5 agen riset)
+Status 3 Des: intraday & crypto swing lolos T1-T9 (versi milestone di bayangan), sisa T10. FX & XAU belum.
+Pelajaran kunci: (1) T7 = matematika WR × jumlah trade → diselesaikan dengan manajemen keluar (kunci profit) / kunci saat runtun
+(XAU #109b lolos T7 di WF); (2) XAU 2018-21 & FX 2019 = rezim TANPA edge (PF ±1,0) → lapisan/filter/monitor dari data lama overfit;
+T1 butuh SUMBER EDGE baru yang positif di periode itu, bukan lapisan; (3) SNR gagal sebagai filter, bobot, TP/SL, dan acuan keluar
+(5 putaran) → putaran berikut wajib DEFINISI BARU: SNR sebagai SUMBER SINYAL/TIMING (entry di level yang ditembus = arah tembus
+yang terbukti di tahap 1), bukan pengubah sistem lama.
+Prioritas sesi rutin (urut): T10 semua bot (definisi baru di atas) → XAU T1 (edge baru 2018-21 + gabung #109b) → FX T1 2019 &
+stabilitas WF → konfirmasi PIT crypto K3*. Saringan malam (gratis) sudah memuat: IM011-IM013, CM013-CM014, X018-X019, F016-F017.
+Kejujuran: angka hanya dari WF; bug lapis T7 3 Des (parsial setelah tutup kunci) sudah diperbaiki dan semua angka dikoreksi.
+
 ## Rencana mingguan
 | Minggu | Pekerjaan | Hasil yang ditagih |
 |---|---|---|
