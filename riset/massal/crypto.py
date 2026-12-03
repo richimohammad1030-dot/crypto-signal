@@ -14,7 +14,11 @@ STRES = 0.03                       # biaya tambahan R/trade untuk uji anti-optim
 PERIODE = (("2020-01-01", "2024-01-01"), ("2024-01-01", None))
 
 
+DATA_DIR = None
+
+
 def muat(data_dir):
+    global DATA_DIR; DATA_DIR = data_dir
     out = os.path.join(data_dir, "massal_crypto_juara.csv")
     subprocess.run([sys.executable, os.path.join(REPO, "riset", "crypto", "eksperimen", "tahap0_semua_tahun.py"), REPO, data_dir, out],
                    check=True, cwd=REPO, capture_output=True)
@@ -24,7 +28,8 @@ def muat(data_dir):
 class Mesin:
     def __init__(self, df):
         self.base = sorted([dict(t0=int(r.t_fill) // (1000 if r.t_fill > 1e11 else 1), t1=int(r.t_exit) // (1000 if r.t_exit > 1e11 else 1),
-                                 r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin) for r in df.itertuples()],
+                                 r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin,
+                                 e=float(r.e), d=int(r.d), r0=float(r.r0)) for r in df.itertuples()],
                            key=lambda x: x["t1"])
 
 

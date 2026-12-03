@@ -282,3 +282,4 @@ Skrip: `eksperimen/runtun_sl.py`, `sesi_2026_11_27_t7.py` (keluarga CM005-CM008)
 
 ## 3 Des 2026 · sesi dorong milestone (bersama pemilik)
 - T2: monitor edge 365 hari tingkat bot (PF trade tutup < 1,0, min 20 trade → risiko 0,5) DIPASANG di `signal_bot.py` (pra-setuju pemilik 25 Nov, syarat B3). Bukti: saringan juara 2018-26 monitor tidak pernah aktif (0/2424 trade), P_rasio 0,50 semua & OOS = netral; varian per strategi/180 hari LEBIH BURUK (P 0,45 / 0,01) → tidak dipakai. Live: PF 365 hari 1,43 (53 trade) → faktor 1,0. Hanya mengubah ukuran posisi pribadi + notifikasi saat status berubah.
+- T7 (pemilik: target tidak dilonggarkan): akar masalah = matematis (runtun terpanjang ≈ log(N·WR)/log(1/(1−WR)) → WR 41% & ±2.400 trade ⇒ ±13) + kerugian berkelompok. Manajemen keluar + jeda (ide 104) menembus runtun 9 di semua periode tetapi WF belum stabil. CM013 dipasang di saringan malam.

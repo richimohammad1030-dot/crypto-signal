@@ -211,3 +211,28 @@ def CM010_ACAK_revenge(M, n=30):
               f"{'' if cfg['searah_maks'] is None else ' searah<=' + str(cfg['searah_maks'])}{'' if cfg['jeda_koin'] is None else ' jeda' + str(cfg['jeda_koin']) + 'h'}")
         yield nm, [dict(t0=int(r.t_fill), t1=int(r.t_exit), r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin)
                    for r in df.itertuples()]
+
+
+# ============================================================== sesi dorong 3 Des 2026 (pemilik: T7 tanpa melonggarkan target)
+# T7 lewat MANAJEMEN KELUAR (riset/massal/t7_overlay.py) + jeda setelah k kalah. Bukti awal 3 Des (pasca-hoc, daftar bot):
+# kunci +0,2R setelah +0,5R + parsial 50% di +1R + jeda 3 -> WR 60%, runtun 9, DD 9,1%, +54%/thn (juara 83%/thn, DD 16,2%, runtun 25);
+# WF 2022-26 BELUM stabil (pilihan berganti, 2022-23 runtun 15) -> dataran dicari di sini, keputusan tetap lewat WF + P_rasio.
+def CM013_ACAK_t7_keluar(M, n=60):
+    import random, json as _j, numpy as _np
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "massal"))
+    import t7_overlay as T7, crypto as _C, inti
+    rng = random.Random(getattr(M, "benih", 1) + 13); K = {}
+    def jalur(x):
+        c = x["koin"]
+        if c not in K:
+            K[c] = _np.array(_j.load(open(os.path.join(_C.DATA_DIR, "klines", f"{c}.json"))), float)
+        a = K[c]; T = a[:, 0].astype(_np.int64); i0 = _np.searchsorted(T, x["t0"]); i1 = _np.searchsorted(T, x["t1"])
+        s = slice(i0, max(i1, i0 + 1)); return T[s], a[s, 1], a[s, 2], a[s, 3], a[s, 4]
+    for _ in range(n):
+        b, k = rng.choice((None, 0.4, 0.5, 0.6, 0.75, 1.0)), rng.choice((0.05, 0.1, 0.2, 0.3))
+        p, f = rng.choice(((None, 0.0), (0.5, 0.33), (0.5, 0.5), (0.75, 0.5), (1.0, 0.33), (1.0, 0.5), (1.5, 0.5)))
+        jd = rng.choice((None, 2, 3, 4, 5, 6))
+        if b is None and p is None: continue
+        tr = T7.lapis(M.base, jalur, b, k, p, f)
+        if jd: tr = inti.jeda_beruntun(tr, jd)
+        yield f"CM013 ACAK t7-keluar b{b} k{k} p{p} f{f} jeda{jd}", tr
