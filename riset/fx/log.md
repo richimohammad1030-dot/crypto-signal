@@ -69,3 +69,6 @@
   tertinggi) — semua varian lapisan/saringan/monitor di stres 0,05R tetap minus 2019, dan jendela ≤2018 (3,5 thn) tidak punya alasan
   memilih lapisan. Tidak ada versi baru ditambahkan ke bayangan; `versi_milestone` tidak diisi. Kandidat #27 tetap kandidat terbaik
   (data penuh 6/7, OOS 2023+ 7/7). Keluarga malam baru F017_ACAK_kunci_biaya (60 varian/malam). Ide diuji +805 → total ±2.900+.
+
+## 3 Des 2026 (koreksi) · bug lapis T7
+- Lapis FX (`eksperimen/t7_keluar_fx.py`, salinan lapis crypto) menghitung TP parsial dari harga SETELAH posisi ditutup kunci → angka #27 terlalu bagus. Diperbaiki (parsial hanya bila tersentuh sebelum candle keluar kunci). WF-2 ulang (`hasil_t7_keluar_fx_wf2_koreksi_2026-12-03.txt`): uji 2019-26 WR 43%, PF 1,28, +11,3%/thn, DD 16,4%, runtun 11, 2,9 trade/mgg, minus 2019 & 2023 → GAGAL T1/T7/T8; P_rasio 2019+ 0,51, 2023+ 0,89. Pilihan terakhir (kunci 1,0→0,4 + 50% @1,5R + rng5 + monitor pair w0) di data penuh: 7/7 target (0 tahun minus, runtun 9, DD 17,4%), tetapi itu pilihan in-sample, bukan bukti WF.
