@@ -1,16 +1,16 @@
-🛰 <b>PENGAWAS HARIAN</b> · Wed 02 Dec 21:44 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Fri 04 Dec 02:06 WIB
 
-🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.16 · live: minggu lalu -3.92R · minggu ini -3.56R · saringan malam: 300 varian · sesi riset terakhir 2026-11-30
-• DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 11 Nov
+🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.16 · live: minggu lalu -3.92R · minggu ini -3.28R · saringan malam: 1948 varian · sesi riset terakhir 2026-12-03
+• DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 12 Nov
 • KINERJA: MR rugi 2 minggu berturut-turut (-0.41R, -1.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
 
-🟠 <b>FX</b> · live: minggu lalu -0.01R · minggu ini +1.67R · saringan malam: 250 varian · sesi riset terakhir 2026-11-29
-• PENANTANG SIAP (7, P ≥ 0,90): F012 ACAK snr0.25/1.5 N3 er5 atas q0.7 w0.5 SUS rng5 atas q0.85 w0 → sesi berikutnya WAJIB walk-forward + bayangan
+🟠 <b>FX</b> · live: minggu lalu -0.01R · minggu ini +1.67R · saringan malam: 613 varian · sesi riset terakhir 2026-11-29
+• PENANTANG SIAP (8, P ≥ 0,90): F012 ACAK snr0.25/1.5 N3 er5 atas q0.7 w0.5 SUS rng5 atas q0.85 w0 → sesi berikutnya WAJIB walk-forward + bayangan
 
-✅ <b>Crypto swing</b> · live: minggu lalu +12.72R · minggu ini -1.89R · saringan malam: 70 varian · sesi riset terakhir 2026-12-01
+✅ <b>Crypto swing</b> · live: minggu lalu +12.72R · minggu ini -1.60R · saringan malam: 312 varian · sesi riset terakhir 2026-12-01
 
-🟠 <b>Crypto intraday</b> · live: minggu lalu +1.94R · minggu ini +0.00R · saringan malam: 350 varian · sesi riset terakhir 2026-12-02
-🔴 BARU BLOCKER menunggu jawaban Anda: Intraday tetap live tanpa revenge/susulan sementara riset berjalan (ATURAN J) (id B6) — jawab di chat project Trading Bot
-🔴 BARU BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot
+🟠 <b>Crypto intraday</b> · live: minggu lalu +1.94R · minggu ini +0.00R · saringan malam: 572 varian · sesi riset terakhir 2026-12-02
+• BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot
+🔴 BARU MESIN MALAM: keluarga gagal → IM011_ACAK_snr_tp: ValueError: not enough values to unpack (expected 4, got 2); IM012_ACAK_snr_revenge: ValueError: not enough values to unpack (expected 4, got
 
 🚀 Layak automation: belum ada
