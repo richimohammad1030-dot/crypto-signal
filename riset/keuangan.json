@@ -73,5 +73,512 @@
   "kurs_idr": 18362,
   "kurs_sumber": "Bisnis.com, penutupan 26 Nov 2026",
   "catatan": "Setara harga API. Bila memakai paket langganan Claude, biaya nyata = langganan tetap; angka ini mengukur porsi pemakaian."
- }
+ },
+ "model_perkiraan": {
+  "dasar": "Sesi 3 Des 2026 TERUKUR: 147 permintaan = $15,52 (±$0,106/permintaan, harga API Opus 5.5). Sesi lain belum diukur saat itu → dipakai RENTANG.",
+  "chat": {
+   "min": 2.0,
+   "max": 8.5,
+   "alasan": "percakapan interaktif ±20-80 permintaan"
+  },
+  "sesi_terjadwal": {
+   "min": 4.0,
+   "max": 16.0,
+   "alasan": "sesi riset otomatis 10-40 menit, ±40-150 permintaan"
+  },
+  "gratis": "GitHub Actions (4 bot sinyal, rutinitas harian, saringan malam), Cloudflare Pages (MyTradePro), Netlify (halaman owner), Telegram — Rp0"
+ },
+ "riwayat": [
+  {
+   "tanggal": "2026-10-17",
+   "jenis": "peristiwa",
+   "kategori": "peluncuran",
+   "judul": "Proyek dimulai: bot sinyal crypto swing (repo crypto-signal)"
+  },
+  {
+   "tanggal": "2026-10-18",
+   "jenis": "peristiwa",
+   "kategori": "peluncuran",
+   "judul": "Bot XAU Gold Daily Straddle (OCO 07:00) live + channel terpisah"
+  },
+  {
+   "tanggal": "2026-10-20",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "Bot belajar: jurnal trade, cek kesehatan, laporan bulanan, prosedur riset"
+  },
+  {
+   "tanggal": "2026-10-23",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "Riset dipisah per bot; crypto v2 (cut-loss stagnan + TP 25%)"
+  },
+  {
+   "tanggal": "2026-10-23",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-10-27",
+   "jenis": "peristiwa",
+   "kategori": "peluncuran",
+   "judul": "Bot crypto INTRADAY live (15 menit)"
+  },
+  {
+   "tanggal": "2026-10-30",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-10-30",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-10-30",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-10-31",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "Bot XAU multi-strategi (MR RSI2 + breakout K6)"
+  },
+  {
+   "tanggal": "2026-11-06",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-06",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-06",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-10",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "Bot XAU: kombinasi Alligator+MACD+RSI(2)"
+  },
+  {
+   "tanggal": "2026-11-11",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "Kurikulum skill bot (skill 1 = SNR)"
+  },
+  {
+   "tanggal": "2026-11-11",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-11",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jenis": "chat",
+   "judul": "Chat: Bot XAU",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jenis": "chat",
+   "judul": "Chat: Bot Intraday Crypto",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jenis": "chat",
+   "judul": "Chat: Bot Swing Crypto",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jenis": "chat",
+   "judul": "Chat: Strategi trading bot crypto",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jenis": "chat",
+   "judul": "Chat: Trading bot telegram notifications",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jenis": "chat",
+   "judul": "Chat: MT5 trading journal project",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jenis": "chat",
+   "judul": "Chat: Riset strategi intraday crypto futures",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-13",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-13",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-13",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-16",
+   "jenis": "chat",
+   "judul": "Chat: Audit bot XAU live",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jenis": "chat",
+   "judul": "Chat: Riset mingguan dan optimasi token",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jenis": "peristiwa",
+   "kategori": "peluncuran",
+   "judul": "Percepatan riset: rutinitas harian & saringan di GitHub Actions; bot FX major (7 pair) dibangun"
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-21",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-22",
+   "jenis": "sesi",
+   "bot": "fx",
+   "judul": "Sesi riset terjadwal fx",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-23",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-24",
+   "jenis": "chat",
+   "judul": "Chat: Bot forex pair major intraday",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-24",
+   "jenis": "chat",
+   "judul": "Chat: Strategi momentum candle XAU",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-24",
+   "jenis": "chat",
+   "judul": "Chat: Order flow untuk bot",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-24",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "Milestone 2026 (10 target) + dashboard riset"
+  },
+  {
+   "tanggal": "2026-11-24",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-25",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-26",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-27",
+   "jenis": "chat",
+   "judul": "Chat: Riset skill bot dan forex",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-27",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "XAU v2 (adaptif OCO) live"
+  },
+  {
+   "tanggal": "2026-11-27",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-27",
+   "jenis": "sesi",
+   "bot": "fx",
+   "judul": "Sesi riset terjadwal fx",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-27",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-28",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-29",
+   "jenis": "chat",
+   "judul": "Chat: Bot sinyal crypto otomatis",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-29",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "Eksekutor Binance otomatis (ditunda menunggu VPS)"
+  },
+  {
+   "tanggal": "2026-11-29",
+   "jenis": "sesi",
+   "bot": "fx",
+   "judul": "Sesi riset terjadwal fx",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-30",
+   "jenis": "chat",
+   "judul": "Chat: Revenge Signal",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-11-30",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-12-01",
+   "jenis": "chat",
+   "judul": "Chat: Riset dan penguatan bot",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-12-01",
+   "jenis": "chat",
+   "judul": "Chat: Home Website",
+   "usd_min": 2.0,
+   "usd_max": 8.5,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-12-01",
+   "jenis": "peristiwa",
+   "kategori": "peluncuran",
+   "judul": "Website MyTradePro (Cloudflare) + halaman owner + tombol chart"
+  },
+  {
+   "tanggal": "2026-12-01",
+   "jenis": "sesi",
+   "bot": "crypto",
+   "judul": "Sesi riset terjadwal crypto",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-12-02",
+   "jenis": "sesi",
+   "bot": "intraday",
+   "judul": "Sesi riset terjadwal intraday",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "peristiwa",
+   "kategori": "fitur",
+   "judul": "Sesi dorong milestone: progres 52,5% → 77,8% (T1-T9), keuangan token"
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "sesi",
+   "bot": "xau",
+   "judul": "Sesi riset terjadwal xau",
+   "usd_min": 4.0,
+   "usd_max": 16.0,
+   "terukur": false
+  }
+ ],
+ "proyek_mulai": "2026-10-17"
 }
