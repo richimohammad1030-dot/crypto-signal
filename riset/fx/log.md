@@ -47,3 +47,25 @@
   DD 9,7R vs 22,4R, runtun 8 vs 21, P_rasio 0,93 (stres 0,91) → arah konsisten, H1 tidak optimis untuk lapisan ini.
 - Status: kandidat (ide #27) → bayangan. MASIH GAGAL: T1 (2019 minus, IS), T7 di uji gabungan WF (11; jendela 2019-20), T8 tipis
   (3,0-3,1/mgg), T9 P 2019+ < 0,90, T10 SNR. Keluarga malam baru F016_ACAK_t7_keluar (60 varian/malam). Hasil: eksperimen/hasil_t7_keluar_fx_2026_12_03.txt.
+
+## 3 Des 2026 (b) — agen riset FX: kunci ketat, T1 2019, aturan seleksi (3 putaran WF terdaftar, total 805 varian)
+- Diagnosa 2019: juara 2019 +2,8R (UTAMA +4,8 / SUSULAN −2,4 / LANJUT +0,4; USDCHF −6,0R, USDCAD −2,0R). Kandidat #27 2019 −1,4R
+  (UTAMA +1,2 / SUSULAN −3,0 / LANJUT +0,4) → lapisan keluar memotong pemenang 2019; SUSULAN = modul rugi. Spread/R median 2019 0,093
+  = tertinggi 2015-26 (2015: 0,049); SUSULAN kuartil spread/R teratas ±impas (+0,02R/trade vs +0,14..0,19).
+- Putaran 1 (`eksperimen/t7_kunci_ketat_fx_2026-12-03b.py`, 400 varian, skor stres 0,05R targets-first): KUNCI KETAT b0,3-0,5 k0,1-0,2
+  TIDAK menang di FX (biaya keluar spread 0,05-0,10R + 0,02R membuat k ≤ 0,2 ≈ impas → di stres jadi kalah, runtun naik) — beda dengan
+  crypto. Monitor per MODUL (pair×strat) / per strat tidak memperbaiki 2019. WF: ≤2018 tetap memilih "tanpa lapisan + rng5 + monitor
+  pair" (0 tahun minus & 7/7 di 2015-18 stres) → uji 2019 −3,5%; gabungan 2019-26 WR 47% PF 1,32 12,1%/thn DD 14,4% runtun 11
+  2,96/mgg, minus 2019; P_rasio 2019+ 0,75 · 2023+ 0,97. GAGAL T1, T7, T8, T9.
+- Putaran 2 (`eksperimen/t1_biaya_sus_fx_2026-12-03b.py`, 405 varian, ide dari data penuh = TERKONTAMINASI): saringan BIAYA SUSULAN
+  (spread/R > q75 tahun sebelumnya → 0,5×/lewat) + rng5 bobot 0,5 (frekuensi tetap). WF memilih persis sama dengan putaran 1 (saringan
+  biaya tidak pernah terpilih) → hasil identik. GAGAL.
+- Putaran 3 (`eksperimen/wf_tanpa_stres_fx_2026-12-03b.py`, kepekaan, ruang 805 varian yang sama, skor TANPA stres = definisi target
+  asli): pilihan tiap jendela BERBEDA (≤2018 b0,75/k0,4/p1,5 + rng5 + monitor pair+modul; ≤2020 b1,0/k0,4/p1,5 + rng5 + pair+modul;
+  ≤2022 b1,0/k0,4 tanpa parsial + rng5 + biaya 0,5× + pair+modul; ≤2024 b0,75/k0,4/p1,5 + rng5 0,5× + biaya 0,5×). Gabungan 2019-26:
+  WR 47% PF 1,31 10,6%/thn DD 14,3% runtun 10 3,07/mgg, minus 2019 (−0,8%) → 6/7; stres: minus 2019/2021/2023/2025, PF 1,12.
+  P_rasio 2019+ 0,61 (stres 0,38) · 2023+ 0,86 (0,76). GAGAL T1, T9; pilihan tidak stabil dan rapuh terhadap biaya.
+- Kesimpulan: belum ada versi FX yang lolos T1-T9 di WF. Sumber gagal yang tersisa = 2019 (tahun volatilitas rendah, spread/R
+  tertinggi) — semua varian lapisan/saringan/monitor di stres 0,05R tetap minus 2019, dan jendela ≤2018 (3,5 thn) tidak punya alasan
+  memilih lapisan. Tidak ada versi baru ditambahkan ke bayangan; `versi_milestone` tidak diisi. Kandidat #27 tetap kandidat terbaik
+  (data penuh 6/7, OOS 2023+ 7/7). Keluarga malam baru F017_ACAK_kunci_biaya (60 varian/malam). Ide diuji +805 → total ±2.900+.

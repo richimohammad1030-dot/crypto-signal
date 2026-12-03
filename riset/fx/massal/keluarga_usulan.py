@@ -27,7 +27,11 @@ Sesi 3 Des 2026 (T7 lewat manajemen keluar, riset/fx/eksperimen/t7_keluar_fx.py)
 F016 ACAK lapisan KELUAR di atas trade juara (sinyal tetap, SUSULAN/LANJUT tetap): KUNCI +b R -> SL +k R (candle berikutnya),
      PARSIAL f di +p R, biaya spread asli + 0,02R per keluar baru, candle isi & candle keluar diabaikan (konservatif);
      + SUSULAN rng5 > q80 WF (opsional) + monitor PF per pair 365 h (w0 / w0,5, opsional) + jeda beruntun (opsional).
-     Benih = tanggal -> 60 varian baru tiap malam. Kandidat WF-2: b0,75 k0,4 p1,5 f0,5 + rng5 + monPF w0,5."""
+     Benih = tanggal -> 60 varian baru tiap malam. Kandidat WF-2: b0,75 k0,4 p1,5 f0,5 + rng5 + monPF w0,5.
+Sesi 3 Des 2026 bagian b (riset/fx/eksperimen/*_2026-12-03b.py):
+F017 ACAK kunci KETAT/sedang + saringan BIAYA SUSULAN (spread/R > kuantil 75% trade SUS tahun sebelumnya -> bobot 0,5 /
+     dilewati) + rng5 SUSULAN (dilewati / bobot 0,5 = frekuensi T8 tetap) + monitor PF pair / MODUL (pair x strat). Celah:
+     T1 2019 (tahun spread/R tertinggi) & T7 di WF; kunci b0,3-0,5 k0,1-0,2 kalah setelah spread FX (putaran 1)."""
 import os, sys, time, itertools
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -246,6 +250,30 @@ def F016_ACAK_t7_keluar(M, n=60):
         if mp is not None: tr = inti.monitor_pf(tr, 365, 1.0, mp, 20, "pair")
         if jd: tr = inti.jeda_beruntun(tr, jd)
         yield f"F016 ACAK t7-keluar b{b} k{k} p{p} f{f} rng5{int(rg)} monPF{mp} jeda{jd}", tr
+
+
+def F017_ACAK_kunci_biaya(M, n=60):
+    import random, inti, t7_keluar_fx as T7F
+    K2 = __import__("t1_biaya_sus_fx_2026-12-03b")
+    rng = random.Random(getattr(M, "benih", 1) + 17)
+    if "t7" not in _C: _C["t7"] = (T7F.mentah(M.data), T7F.pembuat_jalur(M.data))
+    base, jalur = _C["t7"]; FE = _fitur(M)
+    if "t17" not in _C:
+        semua = {(x["pair"], x["t0"], x["strat"]) for x in base}
+        kena_rng5 = semua - {(x["pair"], x["t0"], x["strat"]) for x in _wf(base, FE, ("SUS",), "rng5", 0.8, 0.0, "atas", None)}
+        th = K2.ambang_biaya(base)
+        kena_b = {(x["pair"], x["t0"], x["strat"]) for x in base if x["strat"] == "SUS" and th.get(_yr(x["t0"])) and x["sp"] > th[_yr(x["t0"])]}
+        _C["t17"] = (kena_rng5, kena_b)
+    kena_rng5, kena_b = _C["t17"]
+    for _ in range(n):
+        b, k = rng.choice(((0.3, 0.2), (0.4, 0.2), (0.5, 0.2), (0.5, 0.3), (0.6, 0.3), (0.75, 0.3), (0.75, 0.4), (1.0, 0.4), (1.0, 0.5), (1.25, 0.5)))
+        p, f = rng.choice(((None, 0.0), (1.0, 0.5), (1.25, 0.5), (1.5, 0.5), (1.5, 0.33), (2.0, 0.5)))
+        rg, bi, mo = rng.choice(("-", "lewat", "w0.5")), rng.choice(("-", "w0.5", "lewat")), rng.choice(("-", "pair", "modul", "pair+modul"))
+        tr = T7F.lapis(base, jalur, b, k, p, f)
+        if rg != "-": tr = K2.bobot(tr, kena_rng5, 0.0 if rg == "lewat" else 0.5)
+        if bi != "-": tr = K2.bobot(tr, kena_b, 0.0 if bi == "lewat" else 0.5)
+        tr = K2.monitor(tr, mo)
+        yield f"F017 ACAK kunci-biaya b{b} k{k} p{p} f{f} rng5:{rg} biaya:{bi} mon:{mo}", tr
 
 
 if __name__ == "__main__":

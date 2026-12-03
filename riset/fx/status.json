@@ -4,7 +4,7 @@
  "t2": false,
  "t9": null,
  "keyakinan": 45,
- "fokus": "MILESTONE: kandidat manajemen KELUAR (kunci +0,75R→+0,4R, parsial 50% @1,5R) + SUS-rng5 + monitor PF pair w0,5 — runtun 9, DD 14%, WR 49%; sisa T1 (2019 −1%), T9 (P 2019+ 0,84), T10 SNR. Feed live sudah Dukascopy.",
+ "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF (3 Des b, 805 varian: kunci ketat kalah setelah spread FX, monitor modul & saringan biaya SUSULAN tidak terpilih). Kandidat terbaik tetap #27 (data penuh 6/7, minus 2019 −1,0%; WF gabungan minus 2019 −3,5%, runtun 11, P 2019+ 0,75-0,84). Celah: T1 2019 (spread/R tertinggi), T9, T10 SNR. F016+F017 ACAK malam.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -38,6 +38,11 @@
    "minggu": "2026-12-01",
    "teks": "T7/T6 lewat manajemen keluar (WF-2): runtun 14→9, DD 24→14%; sisa tahun minus 2019 & P_rasio 2019+ 0,84 → bayangan + F016 ACAK malam",
    "status": "jalan"
+  },
+  {
+   "minggu": "2026-12-01",
+   "teks": "3 Des (b): WF terdaftar 3 putaran (805 varian) — kunci ketat, monitor modul, saringan biaya SUSULAN, skor tanpa stres: GAGAL T1 2019/T9; tidak ada kandidat baru ke bayangan",
+   "status": "selesai"
   }
  ],
  "blocker": [

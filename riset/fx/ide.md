@@ -1,7 +1,7 @@
 # Daftar ide · FX MAJOR
 
 Total ide/varian diuji sebelum live (20 Nov 2026): ±1.400 varian dalam 7 putaran (`forex_major/hasil_putaran*`).
-Total sejak live: +10 (22 Nov) → ±1.410; +±420 (27 Nov: massal F001-F011 + skill) → ±1.830; +±270 (29 Nov: massal F012-F015 188 + skill put.2 72 + tetangga/WF) → **±2.100** (perkiraan).
+Total sejak live: +10 (22 Nov) → ±1.410; +±420 (27 Nov: massal F001-F011 + skill) → ±1.830; +±270 (29 Nov: massal F012-F015 188 + skill put.2 72 + tetangga/WF) → **±2.100** (perkiraan); +±1.260 (3 Des #27) +805 (3 Des b #28-29) → **±4.200** (perkiraan).
 Status: `antri` · `disaring` · `diuji` · `kandidat` · `perlu-data` · `uji-maju` · `lolos` · `gagal` · `dipasang`.
 
 | # | Ide | Status | Catatan |
@@ -33,3 +33,5 @@ Status: `antri` · `disaring` · `diuji` · `kandidat` · `perlu-data` · `uji-m
 | 25 | Nilai relatif pairs (AUD/NZD, EUR/GBP, EUR/CHF) rev/mom 07:00→23:00 [lit] | disaring | 29 Nov: 112 varian; terbaik mandiri EURCHF IS PF 1,29 (111 trade) OOS 0,99; gabungan juara lebih buruk. Gatev, Goetzmann & Rouwenhorst 2006 |
 | 26 | SUSULAN rezim rng5 (27 Nov, P 0,92-0,95) belum masuk MENU | antri | OOS terkontaminasi; tambahkan ke bayangan setelah sumber data live diperbaiki |
 | 27 | T7 lewat MANAJEMEN KELUAR (sinyal tetap): KUNCI +0,75R→SL +0,4R (candle berikutnya), PARSIAL 50% di +1,5R, + SUSULAN dilewati bila rng5 > q80 WF + monitor PF per pair 365 h <1 → risiko 0,5× (F016 ACAK malam) | kandidat | 3 Des: WF-2 berjangkar (pilih ≤2018/20/22/24, skor stres 0,05R + syarat T8) memilih versi ini 3 dari 4 jendela; uji gabungan 2019-26 WR 47% PF 1,34 13,0%/thn DD 14,4% runtun 11 (jendela 2019-20 memilih tanpa lapisan) minus 2019 −3,5%; P_rasio 2019+ 0,84 (stres 0,77), 2023+ 0,97 (0,96); M5 4 pair 0,93/0,91. Data penuh: DD 14,4% runtun 9 WR 49% 3,1/mgg, tahun minus 2019 −1,0% (stres −6,5%). WF-1 (aturan terdaftar awal, monitor w0 + jeda) gagal T8 (2,2/mgg) & minus 2019+2021. Skrip eksperimen/t7_keluar_fx.py |
+| 28 | KUNCI KETAT FX (b0,3-0,5R → SL +0,1..0,2R) + monitor PF per MODUL (pair×strat) / per strat | gagal | 3 Des (b): 400 varian, WF terdaftar (skor stres targets-first). Biaya keluar spread 0,05-0,10R + 0,02R → k ≤ 0,2 ≈ impas, di stres jadi kalah; tidak terpilih di WF mana pun. Gabungan WF 2019-26 = sama dengan #27 (minus 2019 −3,5%, runtun 11, 2,96/mgg, P 2019+ 0,75). Skrip eksperimen/t7_kunci_ketat_fx_2026-12-03b.py |
+| 29 | T1 2019: saringan BIAYA SUSULAN (spread/R > q75 WF → 0,5×/lewat) + rng5 bobot 0,5 (frekuensi T8 tetap) | gagal | 3 Des (b): 405 varian, ide dari data penuh (terkontaminasi): SUSULAN kuartil biaya teratas +0,02R/trade, spread/R 2019 tertinggi. WF tidak pernah memilihnya (skor stres). Kepekaan skor tanpa stres (805 varian): gabungan 6/7 (minus 2019 −0,8%, runtun 10, 3,07/mgg) tetapi P_rasio 2019+ 0,61, stres 4 tahun minus → GAGAL T1/T9. Skrip t1_biaya_sus_fx / wf_tanpa_stres_fx _2026-12-03b.py; F017 ACAK malam |
