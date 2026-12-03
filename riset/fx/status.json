@@ -4,7 +4,7 @@
  "t2": false,
  "t9": null,
  "keyakinan": 45,
- "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF (3 Des c, ±3.150 varian: modul edge baru TENANG/MOS tanpa edge di M5; saklar biaya ex-ante membuat 2019 +5% di WF tetapi T8 2,05/mgg & minus pindah ke 2023/2025). Kandidat terbaik tetap #27. Celah: T1 2019/2023 tanpa membuang frekuensi, T8, T9. F016-F018 ACAK malam.",
+ "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF. 3 Des d: 5 pair cross (EURJPY GBPJPY EURGBP AUDJPY EURCHF) dengan mesin sama TIDAK punya edge (PF bersih 0,54-1,06; kotor tanpa spread 0,80-1,28) → menambah pair tidak menyelesaikan konflik T1 vs T8; WF 420 varian gagal (T8 1,9-2,8/mgg, minus 2019/2023/2025). Kandidat terbaik tetap #27. Celah: T1 2019/2023 + T8 butuh sumber frekuensi BER-EDGE (bukan pair tambahan). F016-F019 ACAK malam.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -47,6 +47,11 @@
   {
    "minggu": "2026-12-01",
    "teks": "3 Des (c): sumber edge baru — TENANG fade & MOS momentum sesi (gagal di M5, PF 0,74-0,96), saklar rezim ex-ante (1.192 varian WF: 2019 +5% tetapi T8 ❌, minus 2023/2025) → tidak ada versi lolos; F018 ACAK malam",
+   "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-01",
+   "teks": "3 Des (d): pair tambahan (5 cross, data fx-data) × saklar biaya SUSULAN (lewat/SL lebar) × lapisan #27 × rng5 + monitor pair 0,5× — WF 420 varian: GAGAL (cross tanpa edge setelah spread; T8 < 3/mgg, minus 2019/2023/2025, P 2019+ 0,46); F019 ACAK malam",
    "status": "selesai"
   }
  ],
@@ -248,6 +253,11 @@
    "tanggal": "2026-12-03",
    "jenis": "capex-agen",
    "target": "FX T1 2019/2023 lewat sumber edge baru (TENANG, MOS) + saklar rezim ex-ante; WF 4 putaran ±3.150 varian; hasil: belum lolos"
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "capex-agen",
+   "target": "FX T8 lewat pair tambahan (EURJPY GBPJPY EURGBP AUDJPY EURCHF) + saklar biaya SUSULAN + lapisan #27 + monitor edge 0,5×; WF 420 varian; hasil: belum lolos (cross tanpa edge)"
   }
  ]
 }

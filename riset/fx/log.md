@@ -95,3 +95,24 @@
   untuk SUSULAN pada spread/R > 0,08 alih-alih melewatinya (frekuensi T8 tetap, biaya/R turun), atau sumber frekuensi baru
   (pair tambahan likuid: EURJPY/GBPJPY/EURGBP — perlu data & persetujuan pemilik karena daftar pair = aturan pemilik).
 
+
+## 3 Des 2026 (d) · agen riset FX: PAIR TAMBAHAN untuk T8 (keputusan pemilik 3 Des), 420 varian WF terdaftar
+- Data: H1 Dukascopy 2015-2026 EURJPY, GBPJPY, EURGBP, AUDJPY, EURCHF (workflow fx-data, kelimanya lengkap). Spread cross = asumsi
+  ritel konservatif (repo belum punya spread asli): 2,0 / 3,2 / 1,6 / 2,0 / 2,2 pip; stres +0,05R. Batas UTAMA 2/hari tetap; batas
+  "searah USD" hanya untuk pair ber-USD (7 major tetap identik dengan mesin live: 2.099 trade, +228,57R).
+- Pra-registrasi di docstring `eksperimen/pair_tambah_fx_2026-12-03d.py`: himpunan pair (semua / JPY3 / EUR3 / tunggal / PILIH-WF
+  = cross dengan PF stres > 1 di jendela pilih) × lapisan O0/K1/K2 (#27) × saklar biaya SUSULAN ex-ante (lewat / SL dilebarkan,
+  LANJUT dihitung ulang) × rng5; monitor PF pair 365 h → 0,5× selalu (T2). Hasil: `eksperimen/hasil_pair_tambah_fx_2026-12-03d.txt/.json`.
+- Temuan utama: edge breakout level minggu lalu TIDAK ada di cross. PF bersih per pair (run +5): EURJPY 0,92 · GBPJPY 1,06 ·
+  EURGBP 0,99 · AUDJPY 0,84 · EURCHF 0,54 (major 0,90-1,60). Kotor tanpa spread 0,80-1,28; spread ×0,6 masih ≤ 1,14 → bukan
+  sekadar asumsi biaya. Menambah cross = menambah trade tanpa edge (+5 semua: UTAMA 2018-20 & 2023-24 minus besar).
+- WF (skor stres terdaftar): ≤2018 memilih +EURGBP + SUSULAN lewat 0,08 + rng5; ≤2020/22/24 memilih 7 major + SUSULAN lewat 0,08
+  (tanpa lapisan). Gabungan uji 2019-26: WR 39% PF 1,29 9,6%/thn DD 14,8% runtun 13 2,41/mgg, minus 2019/2023/2025 (stres PF 1,13,
+  DD 21,7%). P_rasio vs juara 2019+ 0,46 (stres 0,45) · 2023+ 0,51. Target: T3 ✅ T6 ✅; T1 T4 T5 T7 T8 T9 ❌ → T2 ❌.
+- Kepekaan skor tanpa stres: memilih +EURGBP/+GBPJPY dengan K1 + saklar → 2,78/mgg, minus 2019/2023/2025, P 2019+ 0,28. GAGAL.
+- M5 (4 major 2020-26, pilihan terakhir tetap): PF juara 1,30 vs kandidat 1,35; P_rasio M5 0,74 (stres 0,62); H1 0,39 → tidak lolos.
+- Kesimpulan jujur: konflik T1 vs T8 TIDAK bisa diselesaikan dengan 5 cross ini (tanpa edge). Tidak ada versi lolos T1-T9 di WF;
+  `versi_milestone` tidak diisi; MENU tidak diubah. Catatan blocker untuk nanti: harian_fx.py (bayangan) hanya memakai FL.PAIRS &
+  fetch Setra/Dukascopy 7 major dan MENU tidak bisa memuat lapisan/monitor — pair baru perlu perluasan alat bayangan.
+  Keluarga malam baru F019_ACAK_pair_tambah (60 varian/malam). Arah berikut: frekuensi BER-EDGE dari major sendiri (mis. SUSULAN
+  kedua di level lain / UTAMA maks 3 posisi bila pair bebas — batas pemilik, perlu persetujuan).

@@ -37,7 +37,12 @@ Sesi 3 Des 2026 bagian c (riset/fx/eksperimen/*_2026-12-03c.py): modul edge baru
 F018 ACAK SAKLAR REZIM ex-ante dengan ambang ANGKA TETAP (bukan kuantil): biaya per trade spread/R > C (0,08/0,10/0,12) dan/atau
      rezim vol ATR14/ATR100 D1 < V (0,7/0,8/0,9) → risiko × w (0 / 0,5 / 0,75) untuk modul terpilih (SUS / N3+SUS / semua), di atas
      lapisan O0-O3 (O1 monitor pair w0,5 · O2 #27 koreksi kunci 1,0→0,4 + 50%@1,5R + rng5 + monitor w0 · O3 kunci 0,75→0,4 +
-     50%@1,5R + rng5 + monitor w0,5). Celah: T1 2019/2023 tanpa membuang frekuensi T8 (w > 0)."""
+     50%@1,5R + rng5 + monitor w0,5). Celah: T1 2019/2023 tanpa membuang frekuensi T8 (w > 0).
+Sesi 3 Des 2026 bagian d (riset/fx/eksperimen/pair_tambah_fx_2026-12-03d.py; keputusan pemilik 3 Des: pair tambahan boleh):
+F019 ACAK PAIR TAMBAHAN: 7 major + himpunan acak cross (EURJPY GBPJPY EURGBP AUDJPY EURCHF; data H1 fx-data, spread ritel konservatif
+     2,0/3,2/1,6/2,0/2,2 pip) dengan mesin SAMA (UTAMA maks 2/hari; batas searah USD hanya pair ber-USD) × saklar biaya SUSULAN
+     ex-ante (spread/(0,3 ATR) > C → lewat / SL dilebarkan ke s ATR; LANJUT dihitung ulang) × lapisan keluar (#27) × rng5 SUSULAN ×
+     monitor PF pair 365 h → 0,5× (T2). Celah: T8 >= 3/mgg sambil membuang SUSULAN mahal demi T1. Pair tidak ada → dilewati."""
 import os, sys, time, itertools
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -303,6 +308,22 @@ def F018_ACAK_saklar_rezim(M, n=60):
                 if v is not None and (x["pair"], x["t0"] // 86400) in hari: k *= wv
             if k > 0: out.append(dict(x, r=x["r"] * k, w=x.get("w", 1.0) * k) if k != 1.0 else x)
         yield f"F018 ACAK saklar {o} biaya>{c} w{wc} vol<{v} w{wv} {'+'.join(mod)}", out
+
+
+def F019_ACAK_pair_tambah(M, n=60):
+    import random
+    PT = __import__("pair_tambah_fx_2026-12-03d")
+    rng = random.Random(getattr(M, "benih", 1) + 19)
+    if "ru19" not in _C:
+        cr = [P for P in (B.load(p) for p in PT.BARU) if P is not None]
+        _C["ru19"] = PT.Ruang(list(M.data) + cr) if cr else None
+    RU = _C["ru19"]
+    if RU is None: return
+    ada = [c for c in PT.BARU if c in RU.semua]
+    for _ in range(n):
+        cro = tuple(c for c in ada if rng.random() < 0.5) or (rng.choice(ada),)
+        lap, sak, rg = rng.choice(list(PT.LAPIS)), rng.choice(list(PT.SAKLAR)), rng.choice(PT.RNG5)
+        yield f"F019 ACAK pair+{'+'.join(cro)} {lap} sus:{sak} rng5{rg} monPF0.5", RU.varian(cro, lap, sak, rg)
 
 
 if __name__ == "__main__":
