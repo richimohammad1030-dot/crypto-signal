@@ -720,3 +720,25 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Edge baru #105 gap akhir pekan (X015): tidak ada edge mandiri → gagal. Revenge #106 (X017): parameter live stabil, WF P 0,07 → tetap.
 - Saringan massal 2 Des: 300 varian X011, 77 penantang, signifikansi terbaik P 0,83 (tidak ada 'siap'). Bank: + X015, X016, X017.
 - Total ide XAU diuji: 74.
+
+## 3 Des 2026 — Sesi dorong T7/T1 (arahan direktur: lapisan keluar seperti crypto swing; target tidak dilonggarkan)
+- Juara = LIVE v2 + revenge (mesin_v2.trades). Data 2005-26 @0,5%: PF 1,21, WR 46%, +9,3%/thn, DD 13,7% (29R), runtun 15, minus
+  2018 (−0,0%) & 2021 (−5,0%) → gagal T1, T5, T7. @0,8% (B.8b): +14,9%/thn tetapi DD 21,3% → gagal T6. Sejak 2015: runtun 10, +10,0%/thn.
+  Runtun 15 = SATU episode 18 Jun - 4 Jul 2007 (banyak rugi kecil TUTUP −0,06..−0,3R + SL), bukan pola 2015+.
+- #107 (t7_keluar_xau.py): lapisan KUNCI/PARSIAL/jeda tanpa mengubah sinyal; revenge dihitung ULANG sesudah lapisan (kunci ≠ SL →
+  tanpa revenge, ATURAN J), revenge ikut dilapis, anti-optimis (candle isi tidak dipakai, ambigu = terburuk, gap open tanpa batas,
+  +0,02 R/keluar baru). Tanpa lapisan = juara IDENTIK (6.193 trade, selisih 0,0R).
+- WF pra-registrasi (t7_keluar_wf_2026-12-03.py, 336 varian, skor (−minus, target lolos @0,8, −runtun, rasio), anchored 4 jendela):
+  pilih ≤2017 & ≤2019 kunci 1,5/0,25 + jeda 4; ≤2021 & ≤2023 kunci 1,5/0,1. Disambung 2018-26 @0,5: PF 1,19 WR 48% +8,8%/thn
+  DD 11,4% runtun 8 minus [2021] vs juara PF 1,18 WR 46% +9,0% DD 10,9% runtun 10 minus [2018, 2021]; @0,8 +14,0%/thn DD 17,8%
+  (6/7, gagal T1) vs juara 6/7. P_rasio 0,525, P_R 0,373, stres −0,03 P 0,513 (PF stres 1,09) → GAGAL (< 0,70).
+  Versi final kunci 1,5/0,1 data 2005-26: +9,4%/thn @0,5, DD 13,3%, runtun TETAP 15, minus [2021] (2018 jadi +1,7%).
+- Sebab gagal (beda dengan crypto): edge XAU ±0,07 R/trade berasal dari keluar WAKTU 22:00 (pemenang besar sedikit). Kunci b ≤ 1 /
+  parsial memotong pemenang: mis. kunci 0,5/0,25 runtun 8 tetapi rasio 0,11 (juara 0,64); parsial 0,25-0,5R memangkas %/thn 45-80%.
+  k ≤ 0,1 setelah biaya 0,40/r0 justru rugi kecil. Jeda (3-8) menaikkan runtun di tempat lain (11-13) dan menurunkan %/thn.
+- #108 (t1_monitor_bot_wf_2026-12-03.py, 57 varian): monitor PF tingkat bot + kunci → WF 2018-26 minus [2018, 2019, 2021],
+  DD 38,8R, P_rasio 0,147 → GAGAL (overfit 2004-17).
+- Bank: X018_ACAK_t7_keluar (60 varian acak/malam: b 0,3-2, k 0,1-0,75, p 0,25-2, jeda) — uji asap lokal 11 varian OK; belum ada
+  varian lolos T7 tanpa membuang %/thn. Tidak ada perubahan live/bayangan.
+- Sisa celah (jujur): T1 2021 (MR −15,8R, K6 −16,6R, SUS −8R; KOMBO +20,8R), T7 episode 2007, T5/T6 bersamaan (risiko 0,8% butuh
+  DD ≤ 26R; sekarang 28-29R), T2 (WF P v2 0,73), T9, T10 SNR. Total ide XAU diuji: 76.

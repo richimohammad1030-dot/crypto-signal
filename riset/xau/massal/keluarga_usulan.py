@@ -336,3 +336,27 @@ if __name__ == "__main__":
     for _, nm, si, so in hs[:10]:
         print(f"{nm} | {inti.baris(si)} | {inti.baris(so)} | penantang {inti.penantang(si, so, ji, jo)}")
     print(f"varian {len(hs)} · penantang {sum(inti.penantang(h[2], h[3], ji, jo) for h in hs)}")
+
+
+# ---------------- 3 Des 2026 (sesi dorong T7, arahan direktur): LAPISAN KELUAR di atas LIVE v2 (#107) ----------------
+def X018_ACAK_t7_keluar(M, n=60):
+    """#107 T7 runtun 15 -> <= 10 lewat manajemen keluar TANPA mengubah sinyal/entry v2 (riset/xau/eksperimen/t7_keluar_xau.py):
+    KUNCI (setelah +b R, SL ke +k R mulai candle berikutnya), PARSIAL (f bagian di +p R), jeda beruntun j. Revenge dihitung ULANG
+    sesudah lapisan (trade keluar kunci tidak memicu revenge; ATURAN J). Anti-optimis: candle isi tidak dipakai, ambigu = terburuk,
+    +0,02 R per keluar baru. WF pra-registrasi 3 Des (336 varian): P_rasio 0,525 -> gagal; keluarga acak ini menjelajah ruang
+    lebih lebar (b kecil/k > biaya, p kecil) — tetap WAJIB WF + P_rasio sebelum dipakai."""
+    import random, t7_keluar_xau as TK
+    rng = random.Random(getattr(M, "benih", 1) + 18)
+    if "lapis" not in M._c: M._c["lapis"] = TK.Lapis(M.D, M.A, M.F)
+    L = M._c["lapis"]; dilihat = set()
+    for _ in range(n):
+        b, k = rng.choice((None, 0.3, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0)), rng.choice((0.1, 0.2, 0.25, 0.3, 0.5, 0.75))
+        if b is not None and k >= b: continue
+        p, f = rng.choice(((None, 0.0), (0.25, 0.25), (0.4, 0.33), (0.5, 0.33), (0.5, 0.5), (0.75, 0.33), (1.0, 0.33), (1.0, 0.5),
+                           (1.5, 0.33), (2.0, 0.5)))
+        jd = rng.choice((None, None, 4, 6, 8))
+        g = (b, k if b is not None else None, p, f, jd)
+        if (b is None and p is None) or g in dilihat: continue
+        dilihat.add(g)
+        tr = L.jalan(b, k, p, f, jd)
+        yield f"X018 ACAK t7-keluar b{b} k{g[1]} p{p} f{f} jeda{jd}", [{kk: v for kk, v in x.items() if kk not in ("_id", "induk")} for x in tr]
