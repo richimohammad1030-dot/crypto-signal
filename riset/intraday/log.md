@@ -386,3 +386,4 @@ dikunci di docstring sebelum run), keluaran `eksperimen/hasil_skill_snr_keluar_2
 - Keluarga malam baru `massal/keluarga_usulan.py` **IM013_ACAK_snr_keluar** (40 varian acak/putaran, F vs A/B/L/AB × swing/dua × n × umur,
   + I-51), smoke-test OK (daftar bot, 43 dtk untuk 5 varian).
 - Tidak ada kandidat baru → bayangan.py tidak diubah. Bot live tidak diubah.
+- **SNR putaran 6** (`eksperimen/skill_snr_sinyal_2026-12-03.py`, sesi dorong prioritas 1): SNR sebagai sumber sinyal (ikut tembus) → modul sendiri negatif 128/128 varian, WF selalu menolak → GAGAL. Total cara pakai SNR yang gagal di intraday: 6 (pantul, filter, bobot, TP/SL, acuan keluar, sinyal tembus). Sisa ruang yang belum dicoba: SNR timeframe tinggi (H4/D1) sebagai konteks rezim (mis. jarak ke level D1 sebagai pengganti filter rezim reg) — diserahkan ke sesi rutin. Laporan jujur ke pemilik: T10 intraday berisiko tidak tercapai per 31 Des.

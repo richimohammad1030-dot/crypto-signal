@@ -8,9 +8,9 @@
  "skill": {
   "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
   "tahap": 2,
-  "putaran": "4b (gagal) → putaran 5 definisi baru",
-  "status": "3 Des (agen SNR): putaran 4b SNR sebagai acuan keluar di atas versi milestone (I-54): WF_S (PER-B/PER-B/SW-A) P_rasio 0,522 vs lapisan sama fixed-R (stres 0,655), 0,638 vs milestone, 0,686 vs juara → belum lulus. Putaran 3 (I-53 TP/SL di level) juga gagal (P 0,43).",
-  "berikutnya": "Sabtu 5 Des: nilai IM011/IM012/IM013 (SNR TP/revenge/keluar) dari saringan malam; teratas → WF PIT sesuai masanya. Definisi baru bila tetap gagal: level H4 / angka bulat / konfluensi level dengan revenge I-51.",
+  "putaran": "6 (gagal)",
+  "status": "3 Des: putaran 6 SNR sebagai SUMBER SINYAL (ikut tembus, I-55) negatif 128/128 varian → gagal. 6 cara pakai SNR gagal (I-30..I-55). Belum lulus tahap 2.",
+  "berikutnya": "Putaran 7: SNR timeframe tinggi (H4/D1) sebagai KONTEKS rezim (jarak/posisi terhadap level D1) menggantikan/menambah filter reg; WF penuh, gerbang 0,90",
   "batas": "2026-12-31"
  },
  "item": [
