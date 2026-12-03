@@ -1,0 +1,103 @@
+koin dimuat 226
+JUARA PIT: n 2965 R 258.2 PF 1.28 WR 63.3 DD 15.8 beruntun 9 th {2020: 38.0, 2021: 92.6, 2022: 35.6, 2023: 24.9, 2024: 25.3, 2025: 9.4, 2026: 32.3}
+  modul A selesai (35s)
+  modul B selesai (72s)
+  modul AB selesai (111s)
+
+######## SEMUA VARIAN (semua periode)
+  CAP-0-periode-A        n 2965 R +254.4 PF 1.27 WR 63.3 DD 16.2 beruntun 9 minus 0 rasio22+ 1.56 (juara 1.61)
+  CAP-0.25-periode-A     n 2965 R +254.4 PF 1.27 WR 63.3 DD 16.3 beruntun 9 minus 0 rasio22+ 1.54 (juara 1.61)
+  CAP-0-swing-A          n 2965 R +258.0 PF 1.28 WR 63.3 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  CAP-0.25-swing-A       n 2965 R +259.3 PF 1.28 WR 63.3 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  CAP-0-dua-A            n 2965 R +254.7 PF 1.27 WR 63.3 DD 16.2 beruntun 9 minus 0 rasio22+ 1.56 (juara 1.61)
+  CAP-0.25-dua-A         n 2965 R +254.7 PF 1.27 WR 63.3 DD 16.3 beruntun 9 minus 0 rasio22+ 1.54 (juara 1.61)
+  CAP-0-periode-B        n 2966 R +257.3 PF 1.28 WR 63.7 DD 15.0 beruntun 9 minus 0 rasio22+ 1.67 (juara 1.61)
+  CAP-0.25-periode-B     n 2965 R +256.3 PF 1.28 WR 63.4 DD 15.3 beruntun 9 minus 0 rasio22+ 1.64 (juara 1.61)
+  CAP-0-swing-B          n 2967 R +263.3 PF 1.29 WR 63.8 DD 14.2 beruntun 9 minus 0 rasio22+ 1.84 (juara 1.61)
+  CAP-0.25-swing-B       n 2965 R +263.4 PF 1.29 WR 63.6 DD 14.4 beruntun 9 minus 0 rasio22+ 1.88 (juara 1.61)
+  CAP-0-dua-B            n 2968 R +262.4 PF 1.29 WR 64.0 DD 14.4 beruntun 9 minus 0 rasio22+ 1.97 (juara 1.61)
+  CAP-0.25-dua-B         n 2965 R +265.7 PF 1.29 WR 63.8 DD 14.4 beruntun 9 minus 0 rasio22+ 2.10 (juara 1.61)
+  CAP-0-periode-AB       n 2966 R +253.6 PF 1.28 WR 63.7 DD 15.4 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  CAP-0.25-periode-AB    n 2965 R +252.6 PF 1.27 WR 63.4 DD 15.8 beruntun 9 minus 0 rasio22+ 1.57 (juara 1.61)
+  CAP-0-swing-AB         n 2967 R +263.1 PF 1.29 WR 63.8 DD 14.2 beruntun 9 minus 0 rasio22+ 1.84 (juara 1.61)
+  CAP-0.25-swing-AB      n 2965 R +264.6 PF 1.29 WR 63.6 DD 14.4 beruntun 9 minus 0 rasio22+ 1.88 (juara 1.61)
+  CAP-0-dua-AB           n 2968 R +259.0 PF 1.28 WR 64.0 DD 14.4 beruntun 9 minus 0 rasio22+ 1.95 (juara 1.61)
+  CAP-0.25-dua-AB        n 2965 R +262.2 PF 1.29 WR 63.8 DD 14.4 beruntun 9 minus 0 rasio22+ 2.04 (juara 1.61)
+  EXT-0.25-periode-A     n 2965 R +258.2 PF 1.28 WR 63.3 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  EXT-0.5-periode-A      n 2965 R +258.3 PF 1.28 WR 63.3 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  EXT-0.25-swing-A       n 2965 R +258.2 PF 1.28 WR 63.3 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  EXT-0.5-swing-A        n 2965 R +258.3 PF 1.28 WR 63.3 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  EXT-0.25-dua-A         n 2965 R +258.2 PF 1.28 WR 63.3 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  EXT-0.5-dua-A          n 2965 R +258.4 PF 1.28 WR 63.3 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  EXT-0.25-periode-B     n 2965 R +255.9 PF 1.28 WR 63.2 DD 15.7 beruntun 9 minus 0 rasio22+ 1.60 (juara 1.61)
+  EXT-0.5-periode-B      n 2965 R +256.0 PF 1.27 WR 63.0 DD 16.1 beruntun 9 minus 0 rasio22+ 1.56 (juara 1.61)
+  EXT-0.25-swing-B       n 2965 R +258.7 PF 1.28 WR 63.2 DD 15.7 beruntun 9 minus 0 rasio22+ 1.62 (juara 1.61)
+  EXT-0.5-swing-B        n 2965 R +261.2 PF 1.28 WR 63.1 DD 15.1 beruntun 9 minus 0 rasio22+ 1.69 (juara 1.61)
+  EXT-0.25-dua-B         n 2965 R +257.4 PF 1.28 WR 63.2 DD 15.7 beruntun 9 minus 0 rasio22+ 1.62 (juara 1.61)
+  EXT-0.5-dua-B          n 2965 R +259.0 PF 1.28 WR 62.9 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  EXT-0.25-periode-AB    n 2965 R +255.9 PF 1.28 WR 63.2 DD 15.7 beruntun 9 minus 0 rasio22+ 1.60 (juara 1.61)
+  EXT-0.5-periode-AB     n 2965 R +256.1 PF 1.27 WR 63.0 DD 16.1 beruntun 9 minus 0 rasio22+ 1.56 (juara 1.61)
+  EXT-0.25-swing-AB      n 2965 R +258.7 PF 1.28 WR 63.2 DD 15.7 beruntun 9 minus 0 rasio22+ 1.62 (juara 1.61)
+  EXT-0.5-swing-AB       n 2965 R +261.3 PF 1.28 WR 63.1 DD 15.1 beruntun 9 minus 0 rasio22+ 1.69 (juara 1.61)
+  EXT-0.25-dua-AB        n 2965 R +257.4 PF 1.28 WR 63.2 DD 15.7 beruntun 9 minus 0 rasio22+ 1.62 (juara 1.61)
+  EXT-0.5-dua-AB         n 2965 R +259.2 PF 1.28 WR 62.9 DD 15.8 beruntun 9 minus 0 rasio22+ 1.61 (juara 1.61)
+  SLLV-periode-A         n 2962 R +260.0 PF 1.28 WR 63.3 DD 15.2 beruntun 9 minus 0 rasio22+ 1.65 (juara 1.61)
+  SLLV-swing-A           n 2963 R +257.3 PF 1.28 WR 63.2 DD 15.4 beruntun 9 minus 0 rasio22+ 1.63 (juara 1.61)
+  SLLV-dua-A             n 2962 R +260.8 PF 1.28 WR 63.2 DD 15.2 beruntun 9 minus 0 rasio22+ 1.59 (juara 1.61)
+  SLLV-periode-B         n 2956 R +263.4 PF 1.29 WR 63.8 DD 17.1 beruntun 9 minus 0 rasio22+ 1.57 (juara 1.61)
+  SLLV-swing-B           n 2962 R +258.8 PF 1.28 WR 63.6 DD 16.1 beruntun 9 minus 0 rasio22+ 1.59 (juara 1.61)
+  SLLV-dua-B             n 2954 R +267.7 PF 1.3 WR 63.9 DD 17.3 beruntun 9 minus 0 rasio22+ 1.57 (juara 1.61)
+  SLLV-periode-AB        n 2953 R +265.5 PF 1.3 WR 63.9 DD 17.1 beruntun 9 minus 0 rasio22+ 1.54 (juara 1.61)
+  SLLV-swing-AB          n 2960 R +257.9 PF 1.28 WR 63.6 DD 16.2 beruntun 9 minus 0 rasio22+ 1.57 (juara 1.61)
+  SLLV-dua-AB            n 2951 R +268.7 PF 1.3 WR 63.9 DD 17.4 beruntun 9 minus 0 rasio22+ 1.48 (juara 1.61)
+
+######## WALK-FORWARD CAP (18 varian + off)
+  pilih<=2021: teratas CAP-0-swing-B (0 minus, rasio 4.761) · CAP-0-swing-AB (0 minus, rasio 4.755) · CAP-0-dua-B (0 minus, rasio 4.718) · CAP-0-dua-AB (0 minus, rasio 4.631) | off peringkat 12/19 -> PILIH CAP-0-swing-B
+  pilih<=2023: teratas CAP-0-swing-B (0 minus, rasio 3.431) · CAP-0-swing-AB (0 minus, rasio 3.428) · CAP-0.25-swing-AB (0 minus, rasio 3.361) · CAP-0.25-swing-A (0 minus, rasio 3.343) | off peringkat 8/19 -> PILIH CAP-0-swing-B
+  pilih<=2025: teratas CAP-0.25-dua-B (0 minus, rasio 2.714) · CAP-0-swing-B (0 minus, rasio 2.702) · CAP-0-swing-AB (0 minus, rasio 2.700) · CAP-0.25-swing-AB (0 minus, rasio 2.698) | off peringkat 13/19 -> PILIH CAP-0.25-dua-B
+  UJI 2022-26: penantang n 1753 R +126.3 PF 1.22 WR 64.2 DD 14.0 beruntun 8 | juara n 1752 R +127.6 PF 1.22 DD 15.8 beruntun 8
+  P_rasio 0.432 P_R 0.37 pen {'R_thn': 25.68, 'DD': 13.96, 'rasio': 9.05} jua {'R_thn': 25.93, 'DD': 15.84, 'rasio': 8.05}
+  STRES -0,03R/trade: P_rasio 0.437 pen {'R_thn': 14.99, 'DD': 20.0, 'rasio': 3.69} jua {'R_thn': 15.25, 'DD': 21.97, 'rasio': 3.41}
+    CAP-0-swing-B                semua n 2967 PF 1.29 WR 63.8 DD 14.2 beruntun 9 th {2020: 39.1, 2021: 95.9, 2022: 34.1, 2023: 25.4, 2024: 26.9, 2025: 8.5, 2026: 33.4}
+    CAP-0.25-dua-B               semua n 2965 PF 1.29 WR 63.8 DD 14.4 beruntun 9 th {2020: 36.6, 2021: 96.5, 2022: 33.2, 2023: 25.7, 2024: 27.7, 2025: 14.4, 2026: 31.5}
+
+######## WALK-FORWARD EXT (18 varian + off)
+  pilih<=2021: teratas EXT-0.5-swing-AB (0 minus, rasio 4.642) · EXT-0.5-swing-B (0 minus, rasio 4.637) · EXT-0.5-dua-AB (0 minus, rasio 4.582) · EXT-0.5-dua-B (0 minus, rasio 4.575) | off peringkat 13/19 -> PILIH EXT-0.5-swing-AB
+  pilih<=2023: teratas EXT-0.5-swing-AB (0 minus, rasio 3.400) · EXT-0.5-swing-B (0 minus, rasio 3.397) · EXT-0.5-dua-AB (0 minus, rasio 3.380) · EXT-0.5-dua-B (0 minus, rasio 3.377) | off peringkat 14/19 -> PILIH EXT-0.5-swing-AB
+  pilih<=2025: teratas EXT-0.5-swing-AB (0 minus, rasio 2.533) · EXT-0.5-swing-B (0 minus, rasio 2.531) · EXT-0.5-dua-AB (0 minus, rasio 2.410) · EXT-0.5-dua-B (0 minus, rasio 2.408) | off peringkat 14/19 -> PILIH EXT-0.5-swing-AB
+  UJI 2022-26: penantang n 1752 R +127.8 PF 1.22 WR 63.7 DD 15.1 beruntun 8 | juara n 1752 R +127.6 PF 1.22 DD 15.8 beruntun 8
+  P_rasio 0.416 P_R 0.546 pen {'R_thn': 25.98, 'DD': 15.11, 'rasio': 8.46} jua {'R_thn': 25.93, 'DD': 15.84, 'rasio': 8.05}
+  STRES -0,03R/trade: P_rasio 0.452 pen {'R_thn': 15.3, 'DD': 21.24, 'rasio': 3.54} jua {'R_thn': 15.25, 'DD': 21.97, 'rasio': 3.41}
+    EXT-0.5-swing-AB             semua n 2965 PF 1.28 WR 63.1 DD 15.1 beruntun 9 th {2020: 37.8, 2021: 95.7, 2022: 36.8, 2023: 25.3, 2024: 24.7, 2025: 9.2, 2026: 31.8}
+
+######## WALK-FORWARD SLLV (9 varian + off)
+  pilih<=2021: teratas SLLV-dua-AB (0 minus, rasio 5.390) · SLLV-dua-B (0 minus, rasio 5.055) · SLLV-swing-AB (0 minus, rasio 4.996) · SLLV-swing-B (0 minus, rasio 4.960) | off peringkat 9/10 -> PILIH SLLV-dua-AB
+  pilih<=2023: teratas SLLV-dua-AB (0 minus, rasio 3.845) · SLLV-dua-B (0 minus, rasio 3.693) · SLLV-swing-AB (0 minus, rasio 3.602) · SLLV-swing-B (0 minus, rasio 3.563) | off peringkat 10/10 -> PILIH SLLV-dua-AB
+  pilih<=2025: teratas SLLV-dua-A (0 minus, rasio 2.502) · SLLV-periode-A (0 minus, rasio 2.501) · SLLV-swing-A (0 minus, rasio 2.430) · off (0 minus, rasio 2.377) | off peringkat 4/10 -> PILIH SLLV-dua-A
+  UJI 2022-26: penantang n 1743 R +126.0 PF 1.23 WR 64.4 DD 17.4 beruntun 8 | juara n 1752 R +127.6 PF 1.22 DD 15.8 beruntun 8
+  P_rasio 0.454 P_R 0.445 pen {'R_thn': 25.61, 'DD': 17.36, 'rasio': 7.26} jua {'R_thn': 25.93, 'DD': 15.84, 'rasio': 8.05}
+  STRES -0,03R/trade: P_rasio 0.498 pen {'R_thn': 14.98, 'DD': 20.4, 'rasio': 3.61} jua {'R_thn': 15.25, 'DD': 21.97, 'rasio': 3.41}
+    SLLV-dua-AB                  semua n 2951 PF 1.3 WR 63.9 DD 17.4 beruntun 9 th {2020: 47.9, 2021: 92.8, 2022: 29.5, 2023: 30.5, 2024: 25.7, 2025: 8.0, 2026: 34.3}
+    SLLV-dua-A                   semua n 2962 PF 1.28 WR 63.2 DD 15.2 beruntun 9 th {2020: 43.2, 2021: 96.3, 2022: 35.6, 2023: 24.2, 2024: 21.7, 2025: 7.6, 2026: 32.3}
+
+######## WALK-FORWARD SEMUA cara SNR (45 varian + off)
+  pilih<=2021: teratas SLLV-dua-AB (0 minus, rasio 5.390) · SLLV-dua-B (0 minus, rasio 5.055) · SLLV-swing-AB (0 minus, rasio 4.996) · SLLV-swing-B (0 minus, rasio 4.960) | off peringkat 32/46 -> PILIH SLLV-dua-AB
+  pilih<=2023: teratas SLLV-dua-AB (0 minus, rasio 3.845) · SLLV-dua-B (0 minus, rasio 3.693) · SLLV-swing-AB (0 minus, rasio 3.602) · SLLV-swing-B (0 minus, rasio 3.563) | off peringkat 30/46 -> PILIH SLLV-dua-AB
+  pilih<=2025: teratas CAP-0.25-dua-B (0 minus, rasio 2.714) · CAP-0-swing-B (0 minus, rasio 2.702) · CAP-0-swing-AB (0 minus, rasio 2.700) · CAP-0.25-swing-AB (0 minus, rasio 2.698) | off peringkat 29/46 -> PILIH CAP-0.25-dua-B
+  UJI 2022-26: penantang n 1743 R +125.2 PF 1.22 WR 64.4 DD 17.4 beruntun 8 | juara n 1752 R +127.6 PF 1.22 DD 15.8 beruntun 8
+  P_rasio 0.443 P_R 0.419 pen {'R_thn': 25.45, 'DD': 17.36, 'rasio': 7.21} jua {'R_thn': 25.93, 'DD': 15.84, 'rasio': 8.05}
+  STRES -0,03R/trade: P_rasio 0.482 pen {'R_thn': 14.82, 'DD': 20.4, 'rasio': 3.58} jua {'R_thn': 15.25, 'DD': 21.97, 'rasio': 3.41}
+    SLLV-dua-AB                  semua n 2951 PF 1.3 WR 63.9 DD 17.4 beruntun 9 th {2020: 47.9, 2021: 92.8, 2022: 29.5, 2023: 30.5, 2024: 25.7, 2025: 8.0, 2026: 34.3}
+    CAP-0.25-dua-B               semua n 2965 PF 1.29 WR 63.8 DD 14.4 beruntun 9 th {2020: 36.6, 2021: 96.5, 2022: 33.2, 2023: 25.7, 2024: 27.7, 2025: 14.4, 2026: 31.5}
+
+######## PASCA-HOC 2022+ (TIDAK dipakai keputusan)
+  CAP-0.25-dua-B         P 0.933 {'R_thn': 26.94, 'DD': 12.61, 'rasio': 10.51}
+  CAP-0.25-dua-AB        P 0.9 {'R_thn': 26.59, 'DD': 12.84, 'rasio': 10.19}
+  CAP-0.25-swing-B       P 0.811 {'R_thn': 26.84, 'DD': 14.04, 'rasio': 9.4}
+  CAP-0.25-swing-AB      P 0.811 {'R_thn': 26.84, 'DD': 14.04, 'rasio': 9.4}
+  SLLV-dua-B             P 0.801 {'R_thn': 27.59, 'DD': 17.35, 'rasio': 7.83}
+  SLLV-periode-B         P 0.722 {'R_thn': 27.24, 'DD': 17.07, 'rasio': 7.85}
+  CAP-0.25-periode-B     P 0.693 {'R_thn': 25.54, 'DD': 15.32, 'rasio': 8.21}
+  SLLV-periode-AB        P 0.629 {'R_thn': 26.76, 'DD': 17.06, 'rasio': 7.72}
+  porsi P >= 0,90: 2/45 · >= 0,5: 29/45
+SELESAI (2.0 mnt)

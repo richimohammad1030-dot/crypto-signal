@@ -1,0 +1,287 @@
+{
+ "juara": {
+  "n": 2965,
+  "per_tahun": 440,
+  "win": 63.3,
+  "avgR": 0.0871,
+  "totR": 258.2,
+  "totR_thn": 38.3,
+  "pf": 1.28,
+  "maxDD": 15.8,
+  "rasio": 2.42,
+  "win_beruntun": 21,
+  "kalah_beruntun": 9,
+  "tanpa_top2": 159.9,
+  "fill": 61.9
+ },
+ "CAP": {
+  "pilih": [
+   "CAP-0-swing-B",
+   "CAP-0-swing-B",
+   "CAP-0.25-dua-B"
+  ],
+  "P": 0.432,
+  "P_R": 0.37,
+  "stres": 0.437,
+  "pen": {
+   "n": 1753,
+   "per_tahun": 356,
+   "win": 64.2,
+   "avgR": 0.0721,
+   "totR": 126.3,
+   "totR_thn": 25.7,
+   "pf": 1.22,
+   "maxDD": 14.0,
+   "rasio": 1.84,
+   "win_beruntun": 21,
+   "kalah_beruntun": 8,
+   "tanpa_top2": 83.5,
+   "fill": null
+  },
+  "jua": {
+   "n": 1752,
+   "per_tahun": 356,
+   "win": 63.9,
+   "avgR": 0.0728,
+   "totR": 127.6,
+   "totR_thn": 25.9,
+   "pf": 1.22,
+   "maxDD": 15.8,
+   "rasio": 1.64,
+   "win_beruntun": 21,
+   "kalah_beruntun": 8,
+   "tanpa_top2": 84.7,
+   "fill": null
+  },
+  "rev_tahun": {
+   "2020": 0,
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 0,
+   "2026": 0
+  }
+ },
+ "EXT": {
+  "pilih": [
+   "EXT-0.5-swing-AB",
+   "EXT-0.5-swing-AB",
+   "EXT-0.5-swing-AB"
+  ],
+  "P": 0.416,
+  "P_R": 0.546,
+  "stres": 0.452,
+  "pen": {
+   "n": 1752,
+   "per_tahun": 356,
+   "win": 63.7,
+   "avgR": 0.073,
+   "totR": 127.8,
+   "totR_thn": 26.0,
+   "pf": 1.22,
+   "maxDD": 15.1,
+   "rasio": 1.72,
+   "win_beruntun": 21,
+   "kalah_beruntun": 8,
+   "tanpa_top2": 84.3,
+   "fill": null
+  },
+  "jua": {
+   "n": 1752,
+   "per_tahun": 356,
+   "win": 63.9,
+   "avgR": 0.0728,
+   "totR": 127.6,
+   "totR_thn": 25.9,
+   "pf": 1.22,
+   "maxDD": 15.8,
+   "rasio": 1.64,
+   "win_beruntun": 21,
+   "kalah_beruntun": 8,
+   "tanpa_top2": 84.7,
+   "fill": null
+  },
+  "rev_tahun": {
+   "2020": 0,
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 0,
+   "2026": 0
+  }
+ },
+ "SLLV": {
+  "pilih": [
+   "SLLV-dua-AB",
+   "SLLV-dua-AB",
+   "SLLV-dua-A"
+  ],
+  "P": 0.454,
+  "P_R": 0.445,
+  "stres": 0.498,
+  "pen": {
+   "n": 1743,
+   "per_tahun": 354,
+   "win": 64.4,
+   "avgR": 0.0723,
+   "totR": 126.0,
+   "totR_thn": 25.6,
+   "pf": 1.23,
+   "maxDD": 17.4,
+   "rasio": 1.48,
+   "win_beruntun": 21,
+   "kalah_beruntun": 8,
+   "tanpa_top2": 83.5,
+   "fill": null
+  },
+  "jua": {
+   "n": 1752,
+   "per_tahun": 356,
+   "win": 63.9,
+   "avgR": 0.0728,
+   "totR": 127.6,
+   "totR_thn": 25.9,
+   "pf": 1.22,
+   "maxDD": 15.8,
+   "rasio": 1.64,
+   "win_beruntun": 21,
+   "kalah_beruntun": 8,
+   "tanpa_top2": 84.7,
+   "fill": null
+  },
+  "rev_tahun": {
+   "2020": 0,
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 0,
+   "2026": 0
+  }
+ },
+ "SEMUA cara SNR": {
+  "pilih": [
+   "SLLV-dua-AB",
+   "SLLV-dua-AB",
+   "CAP-0.25-dua-B"
+  ],
+  "P": 0.443,
+  "P_R": 0.419,
+  "stres": 0.482,
+  "pen": {
+   "n": 1743,
+   "per_tahun": 354,
+   "win": 64.4,
+   "avgR": 0.0718,
+   "totR": 125.2,
+   "totR_thn": 25.5,
+   "pf": 1.22,
+   "maxDD": 17.4,
+   "rasio": 1.47,
+   "win_beruntun": 21,
+   "kalah_beruntun": 8,
+   "tanpa_top2": 82.6,
+   "fill": null
+  },
+  "jua": {
+   "n": 1752,
+   "per_tahun": 356,
+   "win": 63.9,
+   "avgR": 0.0728,
+   "totR": 127.6,
+   "totR_thn": 25.9,
+   "pf": 1.22,
+   "maxDD": 15.8,
+   "rasio": 1.64,
+   "win_beruntun": 21,
+   "kalah_beruntun": 8,
+   "tanpa_top2": 84.7,
+   "fill": null
+  },
+  "rev_tahun": {
+   "2020": 0,
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 0,
+   "2026": 0
+  }
+ },
+ "pasca": [
+  [
+   0.933,
+   "CAP-0.25-dua-B",
+   {
+    "R_thn": 26.94,
+    "DD": 12.61,
+    "rasio": 10.51
+   }
+  ],
+  [
+   0.9,
+   "CAP-0.25-dua-AB",
+   {
+    "R_thn": 26.59,
+    "DD": 12.84,
+    "rasio": 10.19
+   }
+  ],
+  [
+   0.811,
+   "CAP-0.25-swing-B",
+   {
+    "R_thn": 26.84,
+    "DD": 14.04,
+    "rasio": 9.4
+   }
+  ],
+  [
+   0.811,
+   "CAP-0.25-swing-AB",
+   {
+    "R_thn": 26.84,
+    "DD": 14.04,
+    "rasio": 9.4
+   }
+  ],
+  [
+   0.801,
+   "SLLV-dua-B",
+   {
+    "R_thn": 27.59,
+    "DD": 17.35,
+    "rasio": 7.83
+   }
+  ],
+  [
+   0.722,
+   "SLLV-periode-B",
+   {
+    "R_thn": 27.24,
+    "DD": 17.07,
+    "rasio": 7.85
+   }
+  ],
+  [
+   0.693,
+   "CAP-0.25-periode-B",
+   {
+    "R_thn": 25.54,
+    "DD": 15.32,
+    "rasio": 8.21
+   }
+  ],
+  [
+   0.629,
+   "SLLV-periode-AB",
+   {
+    "R_thn": 26.76,
+    "DD": 17.06,
+    "rasio": 7.72
+   }
+  ]
+ ]
+}

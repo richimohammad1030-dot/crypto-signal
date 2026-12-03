@@ -8,9 +8,9 @@
  "skill": {
   "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
   "tahap": 2,
-  "putaran": "2/3",
-  "status": "2 Des: dataran massal IM009 diuji replay penuh PIT WF: filter dekat level P_rasio 0,089, bobot 0,383 → belum lulus. Pasca-hoc bobot w0,5 x0,75-1,0 hari/dua B P 0,91-0,94 (tidak dipakai).",
-  "berikutnya": "Sabtu 5 Des: SNR sebagai TP/keluar (TP B sebelum level lawan) + level SWING-H4/D1 sebagai bobot; laporkan dataran jujur",
+  "putaran": "3 (gagal) → putaran 4 definisi baru",
+  "status": "3 Des: putaran 3 SNR sebagai TP/SL (I-53) WF P 0,43-0,45 → belum lulus. Pola: TP sebelum level lawan (SWING/dua) di modul B memangkas DD 15,8→14,3R di semua periode, tetapi WF tidak lolos. Putaran 1-2 (filter/bobot) juga gagal.",
+  "berikutnya": "Sabtu 5 Des: putaran 4 = keluarga massal IM011 (CAP-B SWING/dua: jarak b, syarat minimum, level H4) + SNR × revenge I-51 (revenge hanya bila SL menembus level = kelanjutan tembus); lalu WF penuh",
   "batas": "2026-12-31"
  },
  "item": [
