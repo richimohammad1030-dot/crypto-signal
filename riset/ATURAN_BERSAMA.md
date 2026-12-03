@@ -200,3 +200,7 @@ Latar: MR XAU gagal ±2 minggu (−4,9R/12 trade sejak 2 Nov, celah #90 berulang
 ## K. Keuangan token (pemilik 3 Des 2026)
 Ikuti `riset/KEUANGAN.md`: tiap sesi terjadwal menambah 1 baris OPEX di `riset/<bot>/status.json` → `biaya` dan menulis ringkas biaya vs target
 di laporannya. Sesi terjadwal DILARANG membuat agen/subagen. Agen hanya di sesi yang dibuka pemilik, diumumkan dulu, dicatat sebagai CAPEX.
+
+## L. Organisasi & audit (pemilik 3 Des 2026)
+Ikuti `riset/ORGANISASI.md`. Klaim lolos T1-T9 hanya dihitung bila teraudit independen; uji milestone harus live-konsisten + stres −0,03R.
+CAPEX (agen) hanya lewat pengajuan direktur Jumat sore yang disetujui pemilik.

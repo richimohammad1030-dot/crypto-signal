@@ -1,0 +1,16 @@
+# Struktur organisasi riset bot (ditetapkan 3 Des 2026)
+
+| Peran | Siapa | Tugas | Biaya |
+|---|---|---|---|
+| **Komisaris / pemilik** | Richi | menetapkan target & keputusan, mengevaluasi, menyetujui CAPEX (Jumat sore) | – |
+| **Direktur** | Claude, sesi Jumat sore (tugas terjadwal "Pengajuan CAPEX Direktur") + sesi yang dibuka pemilik | menyusun laporan mingguan & PENGAJUAN CAPEX, mengatur prioritas dan prompt 4 manajer, mengeksekusi CAPEX yang disetujui (agen) | OPEX kecil (1 sesi/minggu) + CAPEX bila disetujui |
+| **Manajer bot** | 4 tugas terjadwal: XAU (Sen & Kam), crypto (Sel & Jum), FX (Rab & Min), intraday (Sab) | riset harian per bot sesuai prioritas direktur | OPEX |
+| **Karyawan malam** | GitHub Actions: saringan malam, rutinitas harian, dashboard | menguji ratusan varian per malam | Rp0 |
+| **Auditor independen** | agen terpisah (CAPEX) | WAJIB memeriksa setiap klaim "lolos T1-T9" sebelum dihitung milestone: kode, look-ahead, konsistensi dengan bot live, stres −0,03R | CAPEX |
+| **Keuangan** | `riset/KEUANGAN.md`, `keuangan.json`, tab Biaya | mencatat OPEX/CAPEX, biaya vs hasil | Rp0 |
+
+## Aturan kerja
+1. **Pengajuan CAPEX hanya Jumat sore** (pemilik 3 Des 2026, dekat reset mingguan). Pengajuan berisi: progres jujur per bot, celah, rencana agen (tugas, jumlah, perkiraan token & rupiah), hasil yang diharapkan, dan risiko. Tanpa persetujuan pemilik di chat = tidak ada CAPEX.
+2. **Klaim "lolos" harus teraudit**: `versi_milestone` di status.json baru dihitung bila ada field `audit` berisi vonis LOLOS / LOLOS-DENGAN-CATATAN dari auditor independen (pelajaran 3 Des: 2 bug ditemukan auditor).
+3. Semua uji milestone wajib **live-konsisten** (dijalankan seperti bot live, bukan pasca-proses) dan selalu melaporkan **stres −0,03R**.
+4. Target & gerbang tidak dilonggarkan oleh direktur/manajer; hanya pemilik yang boleh mengubah target.
