@@ -368,3 +368,21 @@ Data diunduh ulang s.d. 2 Des 2026 ±04:00 WIB (227 koin PIT) + **tambalan celah
 - Kesimpulan jujur: revenge A = edge nyata tapi kecil; P ≥ 0,90 belum bisa dibuktikan dengan data 2020-26. Tidak dicari terus sampai "kebetulan lolos" (ATURAN G/bias seleksi).
 - Milestone (MILESTONE_2026: versi lolos T1-T10 di backtest+WF DAN di bayangan): versi juara + I-51 lolos T1-T9 (semua periode PF 1,28, WR 63%, DD 15,2R, runtun 9, 0 tahun minus; WF 2022-26 rasio 8,67 vs 8,05). I-51 tetap BAYANGAN; dipasang live hanya bila uji maju + P_rasio ≥ 0,90.
 - **Skill SNR tahap 2 putaran 3 (T10)** `eksperimen/skill_snr_t2c_2026-12-03.py`: SNR sebagai TP/SL (definisi baru, hipotesis dikunci). 45 varian PIT WF: CAP 0,432 · EXT 0,416 · SLLV 0,454 · gabungan 0,443 → BELUM LULUS (gerbang 0,90 tidak dilonggarkan). Pelajaran: TP sebelum SWING-D1/level lawan di modul B memangkas DD secara konsisten (dataran), efeknya terlalu kecil untuk dibuktikan di WF. Gagal 3 putaran → wajib definisi baru (KURIKULUM butir 4), skill tidak ditutup.
+
+## 3 Des 2026 · agen riset SNR (T10) — SNR sebagai acuan keluar (lapisan manajemen keluar) · skill SNR tahap 2 putaran 4b (I-54)
+Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (replay penuh PIT 226 koin seperti sesi_2026-12-03.py; hipotesis/grid/gerbang
+dikunci di docstring sebelum run), keluaran `eksperimen/hasil_skill_snr_keluar_2026-12-03.log` + `.json`. Data /tmp/data (unduhan 3 Des).
+- Dasar = versi milestone juara v3 + I-51 (n 3.056, PF 1,28, WR 63,1%, DD 15,2R, runtun 9 — sama dengan hasil_2026-12-03.log; juara PIT
+  n 2.965 DD 15,8R identik). Lapisan dijalankan di jalur 15m antara isi & keluar asli (keluar hanya lebih awal; slot tetap = konservatif).
+  Hemat memori: RSI float32/rezim int8 (angka juara identik).
+- Pembanding wajib "versi sama tanpa SNR" = lapisan sama dengan pemicu fixed-R (F1 kunci +0,5R, F2 +1R, F3 parsial +0,5R, F4 +1R, F5 b0,5+p1).
+  Lapisan F sendiri TIDAK memperbaiki versi milestone (WF_F vs milestone P 0,59; F1/F5 menaikkan WR 63 → 70% tetapi R −15%).
+- Tetap (tanpa seleksi) vs milestone 2022-26: S PER A/B/L/AB P 0,56-0,66 (netral; DD naik 16,5-17,7R), S SW/ALL 0,11-0,54 (DD 16-21R).
+- **WF** (pilih ≤2021/≤2023/≤2025, skor −tahun minus lalu rasio): WF_S memilih PER-B, PER-B, SW-A → uji 2022-26 R/thn 26,2, DD 17,1R;
+  WF_F memilih p0,5, p0,5, b1,0 → R/thn 24,4, DD 15,8R. **P_rasio WF_S vs WF_F 0,522 (stres 0,655)**; vs milestone 0,638 (stres 0,52);
+  vs juara v3 0,686 (stres 0,58) → **SNR BELUM LULUS tahap 2 (T10 intraday belum)**. Gerbang tidak dilonggarkan.
+- Pelajaran: TP intraday sudah dekat (A 2R, B 1R) → jarang ada level di jalur sebelum TP; trailing di balik level yang ditembus memotong
+  pemenang (PERIODE netral, SWING merugikan) — konsisten dengan tahap 1 (level lebih sering ditembus) dan I-53.
+- Keluarga malam baru `massal/keluarga_usulan.py` **IM013_ACAK_snr_keluar** (40 varian acak/putaran, F vs A/B/L/AB × swing/dua × n × umur,
+  + I-51), smoke-test OK (daftar bot, 43 dtk untuk 5 varian).
+- Tidak ada kandidat baru → bayangan.py tidak diubah. Bot live tidak diubah.

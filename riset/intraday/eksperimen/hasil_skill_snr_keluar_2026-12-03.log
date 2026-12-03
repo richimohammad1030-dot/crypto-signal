@@ -1,0 +1,36 @@
+koin dimuat 226
+order A 1716 · B 42810 (3s)
+JUARA PIT n 2965 PF 1.28 DD 15.8 | MILESTONE (+I-51) n 3056 PF 1.28 WR 63.1 DD 15.2 beruntun 9 th {2020: 44.6, 2021: 94.6, 2022: 36.6, 2023: 25.7, 2024: 29.0, 2025: 9.3, 2026: 31.2}
+18 calon (5s)
+  off              n 3056 R +271.1 PF 1.28 WR 63.1 DD 15.2 beruntun 9 th {2020: 44.6, 2021: 94.6, 2022: 36.6, 2023: 25.7, 2024: 29.0, 2025: 9.3, 2026: 31.2} | tetap 2022-26 vs off P 0.5
+  F1 b0.5          n 3056 R +230.8 PF 1.29 WR 69.8 DD 14.4 beruntun 8 th {2020: np.float64(36.4), 2021: np.float64(89.3), 2022: np.float64(21.8), 2023: np.float64(28.7), 2024: np.float64(25.8), 2025: np.float64(5.4), 2026: np.float64(23.5)} | tetap 2022-26 vs off P 0.294
+  F2 b1.0          n 3056 R +270.1 PF 1.28 WR 63.3 DD 15.2 beruntun 9 th {2020: 44.5, 2021: 93.5, 2022: 36.5, 2023: 26.1, 2024: 29.0, 2025: 9.3, 2026: 31.2} | tetap 2022-26 vs off P 0.693
+  F3 p0.5          n 3056 R +247.4 PF 1.3 WR 65.3 DD 15.8 beruntun 8 th {2020: 39.2, 2021: 92.8, 2022: 29.7, 2023: 26.3, 2024: 24.8, 2025: 8.0, 2026: 26.7} | tetap 2022-26 vs off P 0.49
+  F4 p1.0          n 3056 R +268.6 PF 1.28 WR 63.3 DD 16.2 beruntun 9 th {2020: 44.3, 2021: 93.0, 2022: 37.0, 2023: 26.8, 2024: 27.7, 2025: 8.2, 2026: 31.4} | tetap 2022-26 vs off P 0.402
+  F5 b0.5+p1.0     n 3056 R +227.6 PF 1.28 WR 69.8 DD 15.4 beruntun 8 th {2020: np.float64(34.8), 2021: np.float64(88.8), 2022: np.float64(21.8), 2023: np.float64(29.6), 2024: np.float64(24.1), 2025: np.float64(4.7), 2026: np.float64(23.7)} | tetap 2022-26 vs off P 0.265
+  S PER A          n 3056 R +261.3 PF 1.28 WR 63.6 DD 16.5 beruntun 9 th {2020: np.float64(45.3), 2021: np.float64(86.3), 2022: np.float64(35.1), 2023: np.float64(25.1), 2024: np.float64(26.4), 2025: np.float64(10.7), 2026: np.float64(32.4)} | tetap 2022-26 vs off P 0.559
+  S PER B          n 3056 R +258.0 PF 1.28 WR 64.7 DD 17.1 beruntun 9 th {2020: np.float64(42.3), 2021: np.float64(87.6), 2022: np.float64(35.5), 2023: np.float64(24.2), 2024: np.float64(26.9), 2025: np.float64(10.5), 2026: np.float64(30.9)} | tetap 2022-26 vs off P 0.627
+  S PER L          n 3056 R +261.0 PF 1.28 WR 64.7 DD 17.7 beruntun 9 th {2020: 44.2, 2021: 86.7, 2022: 34.4, 2023: 26.2, 2024: 28.1, 2025: 10.4, 2026: 30.8} | tetap 2022-26 vs off P 0.66
+  S PER AB         n 3056 R +255.4 PF 1.28 WR 64.7 DD 17.2 beruntun 9 th {2020: np.float64(43.6), 2021: np.float64(82.7), 2022: np.float64(34.6), 2023: np.float64(24.6), 2024: np.float64(26.3), 2025: np.float64(10.8), 2026: np.float64(32.7)} | tetap 2022-26 vs off P 0.664
+  S SW A           n 3056 R +259.6 PF 1.28 WR 63.4 DD 16.0 beruntun 9 th {2020: np.float64(43.4), 2021: np.float64(89.6), 2022: np.float64(36.7), 2023: np.float64(24.3), 2024: np.float64(26.2), 2025: np.float64(7.8), 2026: np.float64(31.6)} | tetap 2022-26 vs off P 0.394
+  S SW B           n 3056 R +247.2 PF 1.27 WR 64.8 DD 19.6 beruntun 9 th {2020: np.float64(40.6), 2021: np.float64(91.1), 2022: np.float64(35.0), 2023: np.float64(24.9), 2024: np.float64(19.4), 2025: np.float64(5.1), 2026: np.float64(31.1)} | tetap 2022-26 vs off P 0.106
+  S SW L           n 3056 R +258.7 PF 1.28 WR 64.8 DD 18.2 beruntun 9 th {2020: np.float64(43.7), 2021: 92.2, 2022: 35.6, 2023: 26.8, 2024: 22.3, 2025: 5.8, 2026: 32.4} | tetap 2022-26 vs off P 0.223
+  S SW AB          n 3056 R +243.7 PF 1.27 WR 64.8 DD 19.1 beruntun 9 th {2020: np.float64(40.7), 2021: np.float64(85.7), 2022: np.float64(34.7), 2023: np.float64(23.7), 2024: np.float64(20.2), 2025: np.float64(6.3), 2026: np.float64(32.4)} | tetap 2022-26 vs off P 0.214
+  S ALL A          n 3056 R +258.4 PF 1.28 WR 63.8 DD 16.5 beruntun 9 th {2020: np.float64(44.5), 2021: np.float64(86.7), 2022: np.float64(36.0), 2023: np.float64(24.3), 2024: np.float64(25.0), 2025: np.float64(9.9), 2026: np.float64(32.0)} | tetap 2022-26 vs off P 0.544
+  S ALL B          n 3056 R +241.4 PF 1.27 WR 66.0 DD 21.3 beruntun 9 th {2020: np.float64(39.4), 2021: np.float64(87.6), 2022: np.float64(34.6), 2023: np.float64(24.0), 2024: np.float64(17.5), 2025: np.float64(7.1), 2026: np.float64(31.3)} | tetap 2022-26 vs off P 0.198
+  S ALL L          n 3056 R +251.8 PF 1.28 WR 66.0 DD 20.6 beruntun 9 th {2020: np.float64(43.7), 2021: 86.4, 2022: 34.0, 2023: 27.7, 2024: 20.5, 2025: 7.3, 2026: 32.1} | tetap 2022-26 vs off P 0.3
+  S ALL AB         n 3056 R +238.5 PF 1.27 WR 66.1 DD 20.8 beruntun 9 th {2020: np.float64(40.9), 2021: np.float64(80.4), 2022: np.float64(34.4), 2023: np.float64(23.6), 2024: np.float64(18.3), 2025: np.float64(8.5), 2026: np.float64(32.4)} | tetap 2022-26 vs off P 0.329
+  WF_S pilih<=2021: S PER B (0 minus, rasio 5.473) · S PER L (0 minus, rasio 5.444) · S PER AB (0 minus, rasio 5.234)
+  WF_S pilih<=2023: S PER B (0 minus, rasio 3.994) · S PER L (0 minus, rasio 3.982) · S PER AB (0 minus, rasio 3.843)
+  WF_S pilih<=2025: S SW A (0 minus, rasio 2.381) · S PER A (0 minus, rasio 2.319) · S ALL A (0 minus, rasio 2.286)
+  WF_F pilih<=2021: F3 p0.5 (0 minus, rasio 5.826) · F4 p1.0 (0 minus, rasio 5.612) · F5 b0.5+p1.0 (0 minus, rasio 5.607)
+  WF_F pilih<=2023: F3 p0.5 (0 minus, rasio 4.149) · F4 p1.0 (0 minus, rasio 4.111) · F2 b1.0 (0 minus, rasio 3.999)
+  WF_F pilih<=2025: F2 b1.0 (0 minus, rasio 2.618) · F4 p1.0 (0 minus, rasio 2.439) · F1 b0.5 (0 minus, rasio 2.401)
+UJI 2022-26 WF_S       n 1779 R +128.8 PF 1.23 WR 65.1 DD 17.1 beruntun 8 th {2020: 0.0, 2021: 0.0, 2022: np.float64(35.5), 2023: np.float64(24.2), 2024: np.float64(26.9), 2025: np.float64(10.5), 2026: np.float64(31.6)}
+UJI 2022-26 WF_F       n 1779 R +119.9 PF 1.23 WR 64.6 DD 15.8 beruntun 8 th {2020: 0.0, 2021: 0.0, 2022: 29.7, 2023: 26.3, 2024: 24.8, 2025: 8.0, 2026: 31.2}
+UJI 2022-26 milestone  n 1779 R +131.9 PF 1.22 WR 63.9 DD 15.2 beruntun 8 th {2020: 0.0, 2021: 0.0, 2022: 36.6, 2023: 25.7, 2024: 29.0, 2025: 9.3, 2026: 31.2}
+UJI 2022-26 juara      n 1752 R +127.6 PF 1.22 WR 63.9 DD 15.8 beruntun 8 th {2020: 0.0, 2021: 0.0, 2022: 35.6, 2023: 24.9, 2024: 25.3, 2025: 9.4, 2026: 32.3}
+WF_S vs_F: P_rasio 0.522 P_R 0.847 pen {'R_thn': 26.17, 'DD': 17.08, 'rasio': 7.54} ref {'R_thn': 24.38, 'DD': 15.83, 'rasio': 7.58} | stres 0.655
+WF_S vs_milestone: P_rasio 0.638 P_R 0.288 pen {'R_thn': 26.17, 'DD': 17.08, 'rasio': 7.54} ref {'R_thn': 26.81, 'DD': 15.21, 'rasio': 8.67} | stres 0.52
+WF_S vs_juara: P_rasio 0.686 P_R 0.584 pen {'R_thn': 26.17, 'DD': 17.08, 'rasio': 7.54} ref {'R_thn': 25.93, 'DD': 15.84, 'rasio': 8.05} | stres 0.583
+info WF_F vs milestone P_rasio 0.59

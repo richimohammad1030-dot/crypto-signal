@@ -1,0 +1,118 @@
+{
+ "pilih_S": [
+  "S PER B",
+  "S PER B",
+  "S SW A"
+ ],
+ "pilih_F": [
+  "F3 p0.5",
+  "F3 p0.5",
+  "F2 b1.0"
+ ],
+ "WF_S": {
+  "n": 1779,
+  "per_tahun": 362,
+  "win": 65.1,
+  "avgR": 0.0724,
+  "totR": 128.8,
+  "totR_thn": 26.2,
+  "pf": 1.23,
+  "maxDD": 17.1,
+  "rasio": 1.53,
+  "win_beruntun": 21,
+  "kalah_beruntun": 8,
+  "tanpa_top2": 86.7,
+  "fill": null
+ },
+ "WF_F": {
+  "n": 1779,
+  "per_tahun": 362,
+  "win": 64.6,
+  "avgR": 0.0674,
+  "totR": 119.9,
+  "totR_thn": 24.4,
+  "pf": 1.23,
+  "maxDD": 15.8,
+  "rasio": 1.54,
+  "win_beruntun": 21,
+  "kalah_beruntun": 8,
+  "tanpa_top2": 88.2,
+  "fill": null
+ },
+ "milestone": {
+  "n": 1779,
+  "per_tahun": 362,
+  "win": 63.9,
+  "avgR": 0.0741,
+  "totR": 131.9,
+  "totR_thn": 26.8,
+  "pf": 1.22,
+  "maxDD": 15.2,
+  "rasio": 1.76,
+  "win_beruntun": 21,
+  "kalah_beruntun": 8,
+  "tanpa_top2": 87.5,
+  "fill": null
+ },
+ "juara": {
+  "n": 1752,
+  "per_tahun": 356,
+  "win": 63.9,
+  "avgR": 0.0728,
+  "totR": 127.6,
+  "totR_thn": 25.9,
+  "pf": 1.22,
+  "maxDD": 15.8,
+  "rasio": 1.64,
+  "win_beruntun": 21,
+  "kalah_beruntun": 8,
+  "tanpa_top2": 84.7,
+  "fill": null
+ },
+ "vs_F": {
+  "P": 0.522,
+  "P_R": 0.847,
+  "stres": 0.655,
+  "pen": {
+   "R_thn": 26.17,
+   "DD": 17.08,
+   "rasio": 7.54
+  },
+  "ref": {
+   "R_thn": 24.38,
+   "DD": 15.83,
+   "rasio": 7.58
+  }
+ },
+ "vs_milestone": {
+  "P": 0.638,
+  "P_R": 0.288,
+  "stres": 0.52,
+  "pen": {
+   "R_thn": 26.17,
+   "DD": 17.08,
+   "rasio": 7.54
+  },
+  "ref": {
+   "R_thn": 26.81,
+   "DD": 15.21,
+   "rasio": 8.67
+  }
+ },
+ "vs_juara": {
+  "P": 0.686,
+  "P_R": 0.584,
+  "stres": 0.583,
+  "pen": {
+   "R_thn": 26.17,
+   "DD": 17.08,
+   "rasio": 7.54
+  },
+  "ref": {
+   "R_thn": 25.93,
+   "DD": 15.84,
+   "rasio": 8.05
+  }
+ },
+ "F_vs_milestone": 0.59
+}

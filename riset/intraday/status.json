@@ -8,9 +8,9 @@
  "skill": {
   "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
   "tahap": 2,
-  "putaran": "3 (gagal) → putaran 4 definisi baru",
-  "status": "3 Des: putaran 3 SNR sebagai TP/SL (I-53) WF P 0,43-0,45 → belum lulus. Pola: TP sebelum level lawan (SWING/dua) di modul B memangkas DD 15,8→14,3R di semua periode, tetapi WF tidak lolos. Putaran 1-2 (filter/bobot) juga gagal.",
-  "berikutnya": "Sabtu 5 Des: putaran 4 = keluarga massal IM011 (CAP-B SWING/dua: jarak b, syarat minimum, level H4) + SNR × revenge I-51 (revenge hanya bila SL menembus level = kelanjutan tembus); lalu WF penuh",
+  "putaran": "4b (gagal) → putaran 5 definisi baru",
+  "status": "3 Des (agen SNR): putaran 4b SNR sebagai acuan keluar di atas versi milestone (I-54): WF_S (PER-B/PER-B/SW-A) P_rasio 0,522 vs lapisan sama fixed-R (stres 0,655), 0,638 vs milestone, 0,686 vs juara → belum lulus. Putaran 3 (I-53 TP/SL di level) juga gagal (P 0,43).",
+  "berikutnya": "Sabtu 5 Des: nilai IM011/IM012/IM013 (SNR TP/revenge/keluar) dari saringan malam; teratas → WF PIT sesuai masanya. Definisi baru bila tetap gagal: level H4 / angka bulat / konfluensi level dengan revenge I-51.",
   "batas": "2026-12-31"
  },
  "item": [
@@ -156,7 +156,7 @@
    "t1": "2026-11-11",
    "t2": null,
    "t3": null,
-   "catatan": "Satu-satunya skill aktif. T10: tidak ditutup sebelum 31 Des. Tahap 2: I-30/I-35/I-36/I-39/I-43/I-47 belum ≥ 0,90 WF (terbaik I-36 0,825). 2 Des dataran IM009 replay PIT: filter 0,089, bobot 0,383 (pasca-hoc w0,5 0,91-0,94). I-35/I-36 di bayangan."
+   "catatan": "Satu-satunya skill aktif. T10: tidak ditutup sebelum 31 Des. Tahap 2: I-30/I-35/I-36/I-39/I-43/I-47 belum ≥ 0,90 WF (terbaik I-36 0,825). 2 Des dataran IM009 replay PIT: filter 0,089, bobot 0,383 (pasca-hoc w0,5 0,91-0,94). I-35/I-36 di bayangan. 3 Des I-54 (SNR acuan keluar di atas milestone) WF P 0,52 vs fixed-R, 0,64 vs milestone → gagal."
   },
   {
    "no": 2,

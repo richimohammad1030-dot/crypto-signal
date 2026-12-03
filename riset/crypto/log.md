@@ -284,3 +284,25 @@ Skrip: `eksperimen/runtun_sl.py`, `sesi_2026_11_27_t7.py` (keluarga CM005-CM008)
 - T2: monitor edge 365 hari tingkat bot (PF trade tutup < 1,0, min 20 trade → risiko 0,5) DIPASANG di `signal_bot.py` (pra-setuju pemilik 25 Nov, syarat B3). Bukti: saringan juara 2018-26 monitor tidak pernah aktif (0/2424 trade), P_rasio 0,50 semua & OOS = netral; varian per strategi/180 hari LEBIH BURUK (P 0,45 / 0,01) → tidak dipakai. Live: PF 365 hari 1,43 (53 trade) → faktor 1,0. Hanya mengubah ukuran posisi pribadi + notifikasi saat status berubah.
 - T7 (pemilik: target tidak dilonggarkan): akar masalah = matematis (runtun terpanjang ≈ log(N·WR)/log(1/(1−WR)) → WR 41% & ±2.400 trade ⇒ ±13) + kerugian berkelompok. Manajemen keluar + jeda (ide 104) menembus runtun 9 di semua periode tetapi WF belum stabil. CM013 dipasang di saringan malam.
 - **TEROBOSAN T7**: kunci profit KETAT (+0,2R) menaikkan WR ke ±76% → runtun 6 (matematika runtun teratasi). Dengan K2 revenge: WF 2022-26 lolos T1, T3-T9, P_rasio 1,00. Profit nominal turun (61 vs 69%/thn) — sesuai keputusan pemilik 3 Des (target dulu). K3 masuk bayangan.py hari ini. Sisa: T10 SNR + konfirmasi PIT + bayangan; pemasangan live tetap lewat persetujuan pemilik.
+
+## 3 Des 2026 · agen riset SNR (T10) — SNR sebagai acuan keluar di atas K3 · skill SNR tahap 2 putaran 5
+Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih dikunci di docstring SEBELUM run), keluaran
+`eksperimen/hasil_skill_snr_keluar_2026-12-03.log` + `.json`. Data: /tmp/data (crypto_k2.csv = K2 daftar bot, sama dengan bukti K3).
+- **BUG lapisan T7 (penting, semua bot yang memakai `riset/massal/t7_overlay.py`)**: `lapis()` mencari sentuhan parsial +p R di SELURUH
+  jalur trade asli, juga SETELAH kunci +k R sudah menutup posisi → parsial dihitung pada harga yang terjadi sesudah posisi tutup.
+  Dicek: kunci saja = identik (164,3R), parsial saja ≈ identik (427,8 vs 424,8R), gabungan berbeda di 756/2.418 trade, +318R.
+  K3 yang dihitung benar (K3*, mesin skrip ini: stop dicek dulu, parsial hanya sebelum keluar) = semua periode WR 75%, PF 1,45,
+  +21%/thn, DD 10,2%, runtun 6, 0 tahun minus; OOS PF 1,29, +15%/thn. WF uji 2022-26 K3* +19,4R/thn DD 10,0R vs juara live
+  +69,3R/thn DD 17,2R → P_rasio K3* vs juara 0,17 (bukan 1,00). T1/T3-T7 tetap lolos (T5 ±19-21%/thn ≥ 10%), tetapi angka
+  versi milestone K3 (PF 2,33, +61%/thn, DD 8%) TERLALU OPTIMIS. bayangan.py k3() dan CM013 memakai lapis() yang sama → perlu
+  diperbaiki (file bersama riset/massal; di luar wilayah agen ini — usulan ke direktur/pemilik).
+- **SNR putaran 5a** (20 varian: PD/PW/SW/ALL × A δ0/δ0,1, B, AB, C): PD/PW tidak pernah ada di depan harga (entry crypto swing = tembus
+  72 candle → PD/PW sudah di belakang). PD/PW A/B/AB = K3* persis; PD/PW C = K3* tanpa parsial (P tetap 0,95-0,96 — efek "tanpa parsial
+  50% di +1R", BUKAN SNR; plasebo jarak acak memberi angka identik). SW/ALL (pivot D1 di depan) merusak: P tetap 0,06-0,35.
+- **SNR putaran 5b** (didaftarkan setelah 5a, sebelum run; 8 varian D = SL sebelum kunci di balik level yang BARU ditembus − buf):
+  PD D buf0,1 DD 10,2 → 7,8%, runtun 7, P tetap 0,706; lainnya 0,16-0,52.
+- **WF (29 calon, aturan pilih K3)**: SW-B dipilih 3/3 jendela (0 tahun minus di periode pilih vs K3* 1) → uji 2022-26 R/thn 14,8 vs 19,4,
+  DD 9,2 vs 10,0R → **P_rasio 0,117, stres 0,053 vs K3*; vs juara live 0,089 → SNR BELUM LULUS tahap 2 (T10 crypto belum)**.
+- Pasca-hoc (bukan keputusan): "K3 tanpa parsial" (kunci 0,2 + jeda 3) P tetap 0,96 vs K3* — kandidat perbaikan K3 non-SNR, wajib WF sendiri.
+- Keluarga malam baru `massal/keluarga_usulan.py` **CM014_ACAK_snr_keluar** (40 varian acak/putaran, mesin sim() yang benar), smoke-test OK.
+- Tidak ada kandidat baru → bayangan.py tidak diubah. Bot live tidak diubah.

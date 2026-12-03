@@ -307,3 +307,55 @@ def IM012_ACAK_snr_revenge(M, n=60):
             return ada if mode == "tembus" else not ada
         rv = _rev_i51(M, tr, syarat)
         yield f"IM012 ACAK snr-revenge {jenis} n{sn} u{umur} pad{pad:g} {mode}", sorted(base + rv, key=lambda x: x["t1"])
+
+# ============================================================== skill SNR tahap 2 putaran 4b (3 Des 2026, T10)
+# SNR sebagai ACUAN KELUAR (eksperimen/skill_snr_keluar_2026-12-03.py): parsial di level pertama di depan (A), trailing di balik
+# level yang ditembus (B), kunci +k dipicu tembus level (L), gabungan (AB), dibanding pembanding fixed-R (F: kunci b / parsial p).
+# Jalur 15m antara isi & keluar asli; keluar hanya lebih awal; slot tetap (konservatif). Revenge I-51 ditambahkan TANPA lapisan.
+def _lapis_keluar(M, o, lvl, mode, b, k, p, f, buf):
+    import backtest_intraday as BI
+    P = BI.PARAM; D = M.M15[o["c"]]; T = D["T"]
+    if o["m"] == "A":
+        i = int(np.searchsorted(T, o["t"] - 900)); r0 = P["A_SL"] * float(D["A"][i])
+    else:
+        G = M.H1[o["c"]]; kk = D["h1"].get(int(o["t"]) - 3600)
+        if kk is None: return o["R"]
+        r0 = P["B_SL"] * float(G["A"][kk])
+    e, d = o["entry"], o["d"]; fee = e / r0 / 100
+    i0 = int(np.searchsorted(T, o["t_fill"])); i1 = int(np.searchsorted(T, o["t_exit"] - 900)); s = slice(i0, max(i1 + 1, i0 + 1))
+    O, H, L, C = D["O"][s], D["H"][s], D["L"][s], D["C"][s]
+    fav = (H - e) / r0 if d == 1 else (e - L) / r0; adv = (L - e) / r0 if d == 1 else (e - H) / r0
+    opn = (O - e) * d / r0; cls = (C - e) * d / r0
+    tp_asli = (o["exit"] - e) * d / r0 if o["why"] == "TP" else 99.0
+    lv = sorted(r for r in ((x - e) * d / r0 for x in lvl(o["c"], o["t_fill"])) if r >= 0.15) if mode != "F" else []
+    tp = p
+    if mode in ("A", "AB"):
+        c_ = [l for l in lv if 0.25 <= l < tp_asli]; tp = c_[0] if c_ else None
+    lock = nlock = False; trail = ntrail = -np.inf; part, r_part, sisa = False, 0.0, 1.0
+    for j in range(len(O)):
+        lock = lock or nlock; trail = max(trail, ntrail); st = max(k if lock else -np.inf, trail)
+        if j > 0 and st > -np.inf:
+            if opn[j] <= st: return r_part + sisa * (max(opn[j], -1.0) - 0.09 * fee)
+            if adv[j] <= st: return r_part + sisa * (st - 0.09 * fee)
+        if j == 0: continue
+        if tp is not None and not part and fav[j] >= tp and tp < tp_asli: r_part, sisa, part = f * (tp - 0.04 * fee), 1 - f, True
+        if b is not None and fav[j] >= b: nlock = True
+        if lv and mode in ("B", "AB", "L"):
+            br = [l for l in lv if cls[j] > l]
+            if br:
+                if mode == "L": nlock = True
+                else: ntrail = max(ntrail, br[-1] - buf)
+    return r_part + sisa * o["R"]
+
+def IM013_ACAK_snr_keluar(M, n=40):
+    import random
+    rng = random.Random(getattr(M, "benih", 1) + 13); tr = _trade_lengkap(M); rv = _rev_i51(M, tr)
+    for _ in range(n):
+        mode = rng.choice(("F", "A", "B", "L", "AB")); jenis, sn, umur = rng.choice(("swing", "dua")), rng.choice((2, 3)), rng.choice((30, 60, 120))
+        b = rng.choice((None, 0.3, 0.5, 1.0)); k = rng.choice((0.05, 0.1, 0.2)); p = rng.choice((None, 0.5, 1.0)); buf = rng.choice((0.1, 0.25))
+        if mode == "F" and b is None and p is None: continue
+        if mode != "F": p = None if mode in ("A", "AB") else p
+        lvf = _level_fn(M, jenis, sn, umur)
+        base = [dict(t0=o["t_fill"], t1=o["t_exit"], r=_lapis_keluar(M, o, lvf, mode, b, k, p, 0.5, buf), w=1.0, strat=o["m"], koin=o["c"]) for o in tr]
+        nm = f"IM013 ACAK snr-keluar {mode}{'' if mode == 'F' else ' ' + jenis + f' n{sn} u{umur}'} b{b} k{k} p{p} buf{buf} +I51"
+        yield nm, sorted(base + rv, key=lambda x: x["t1"])

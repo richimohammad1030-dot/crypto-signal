@@ -236,3 +236,25 @@ def CM013_ACAK_t7_keluar(M, n=60):
         tr = T7.lapis(M.base, jalur, b, k, p, f)
         if jd: tr = inti.jeda_beruntun(tr, jd)
         yield f"CM013 ACAK t7-keluar b{b} k{k} p{p} f{f} jeda{jd}", tr
+
+
+# ============================================================== skill SNR tahap 2 putaran 5 (3 Des 2026, T10)
+# SNR sebagai ACUAN KELUAR di atas lapisan T7 (eksperimen/skill_snr_keluar_2026-12-03.py). Temuan sesi: t7_overlay.lapis menghitung
+# parsial setelah kunci keluar (optimis, +318R pada K3) -> keluarga ini memakai mesin sim() yang sudah diperbaiki. Level PD/PW hampir
+# tidak pernah di depan harga (entry = tembus 72 candle); SW/ALL ada. Pencarian acak mode K3/A/B/AB/C/D × level × kunci × parsial × jeda.
+def CM014_ACAK_snr_keluar(M, n=40):
+    import random, importlib.util as _iu
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "massal"))
+    import crypto as _C
+    _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "eksperimen", "skill_snr_keluar_2026-12-03.py")
+    _s = _iu.spec_from_file_location("skill_snr_keluar_c", _p); S = _iu.module_from_spec(_s); _s.loader.exec_module(S)
+    S.DATA = _C.DATA_DIR
+    rng = random.Random(getattr(M, "benih", 1) + 14)
+    for _ in range(n):
+        jen = rng.choice(("PD", "PW", "SW", "ALL")); mode = rng.choice(("K3", "A", "B", "AB", "C", "D"))
+        kw = dict(jenis=None if mode == "K3" else jen, mode=mode, b=rng.choice((0.2, 0.3, 0.5)), k=rng.choice((0.1, 0.2)),
+                  p=rng.choice((0.75, 1.0, 1.5, 99.0)), delta=rng.choice((0.0, 0.1, 0.25)), buf=rng.choice((0.1, 0.25)))
+        jd = rng.choice((None, 3, 4))
+        nm = (f"CM014 ACAK snr-keluar {mode}{'' if mode == 'K3' else ' ' + jen} b{kw['b']} k{kw['k']} p{kw['p']:g} "
+              f"d{kw['delta']} buf{kw['buf']} jeda{jd}")
+        yield nm, S.lapis(M.base, jeda=jd, **kw)
