@@ -1,0 +1,59 @@
+{
+ "dibuat": "2026-12-03",
+ "catatan": "lihat riset/KEUANGAN.md",
+ "opex_jadwal": [
+  {
+   "tugas": "Riset Bot XAU",
+   "jadwal": "Senin & Kamis 02:18 WIB"
+  },
+  {
+   "tugas": "Riset Bot Crypto",
+   "jadwal": "Selasa & Jumat 02:59 WIB"
+  },
+  {
+   "tugas": "Riset Bot Intraday",
+   "jadwal": "Rabu & Sabtu 03:37 WIB"
+  },
+  {
+   "tugas": "Riset Bot FX",
+   "jadwal": "Minggu 03:17 WIB"
+  }
+ ],
+ "opex": [],
+ "capex": [
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "sesi dorong milestone + 5 agen sekali jalan",
+   "agen": [
+    {
+     "nama": "XAU T7/T1 putaran 1",
+     "token": 164693,
+     "hasil": "gagal (pelajaran: edge XAU dari keluar 22:00)"
+    },
+    {
+     "nama": "FX T7/T1 putaran 1",
+     "token": 158827,
+     "hasil": "DD 24→14% di data penuh, WF gagal"
+    },
+    {
+     "nama": "SNR T10 crypto+intraday",
+     "token": 214149,
+     "hasil": "gagal; menemukan bug lapis T7 (penting)"
+    },
+    {
+     "nama": "XAU putaran 2",
+     "token": 180705,
+     "hasil": "T7 lolos WF (#109b), T1 gagal"
+    },
+    {
+     "nama": "FX putaran 2",
+     "token": 158736,
+     "hasil": "gagal (2019)"
+    }
+   ],
+   "token_agen": 877110,
+   "token_sesi_utama": null,
+   "target_naik": "progres 52,5% → 67,5% (intraday T7/T8, crypto T2/T7/T8/T9)"
+  }
+ ]
+}
