@@ -80,6 +80,29 @@
    ],
    "token_agen": 374887,
    "target_naik": "crypto K3* terkonfirmasi PIT (T1,T3-T8)"
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "dorong ke-3 (sempat kena batas pemakaian 5 jam)",
+   "agen": [
+    {
+     "nama": "FX pair tambahan",
+     "token": 195268,
+     "hasil": "gagal: 5 cross tanpa edge"
+    },
+    {
+     "nama": "XAU modul kedua",
+     "token": 159002,
+     "hasil": "gagal T1 (2019, 2021); rezim K6 stabil"
+    },
+    {
+     "nama": "Auditor independen",
+     "token": 228133,
+     "hasil": "intraday lolos-dengan-catatan; crypto K3* GAGAL versi live-konsisten"
+    }
+   ],
+   "token_agen": 582403,
+   "target_naik": "tidak ada; audit menurunkan crypto (temuan penting sebelum live)"
   }
  ],
  "tarif": {
