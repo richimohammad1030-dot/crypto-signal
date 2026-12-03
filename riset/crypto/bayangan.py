@@ -48,7 +48,7 @@ KANDIDAT = {"K1 T7 TP67%@0,4R": ("2026-11-27", jalan(TP1_R=0.4, TP1_FRAC=0.67)),
             "K2 revenge searah 72 W3": ("2026-12-01", jalan_rev(dict(rev=dict(arah="searah", lvl="72", k=8, W=3))))}
 # 3 Des 2026 (sesi dorong milestone): K3 = K2 + MANAJEMEN KELUAR T7 (riset/massal/t7_overlay.py): setelah +0,2R SL dikunci di +0,2R
 # (mulai candle berikutnya, candle isi tidak dipakai), 50% ditutup di +1R, jeda setelah 3 kalah (sampai trade bayangan menang).
-# WF 2022-26: WR 76%, PF 2,33, DD 8,0%, runtun 6, 0 tahun minus, P_rasio 1,00 (stres 1,00) — riset/crypto/eksperimen/t7_keluar_wf_2026-12-03.py
+# WF 2022-26 (setelah perbaikan bug lapis 3 Des): WR 75%, PF 1,55, DD 10,7%, runtun 6, 0 tahun minus; P_rasio vs juara 0,34 (bukan usulan live)
 sys.path.insert(0, os.path.join(REPO, "riset", "massal"))
 import t7_overlay as _T7, inti as _inti
 _K = {}

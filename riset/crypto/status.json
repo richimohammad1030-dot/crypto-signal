@@ -4,7 +4,7 @@
  "t2": true,
  "t9": true,
  "keyakinan": 40,
- "fokus": "K3 (v2 + K2 revenge + keluar T7) lolos T1-T9 di WF (P_rasio 1,00) → bayangan sejak 3 Des. Sisa: T10 SNR (pakai SNR sebagai titik TP parsial/kunci di atas K3), konfirmasi PIT. Live hanya lewat persetujuan pemilik.",
+ "fokus": "K3* (v2 + K2 revenge + keluar T7) lolos T1, T3-T9 di WF setelah koreksi bug (PF 1,55, DD 10,7%, runtun 6) → bayangan. Lebih buruk dari juara secara rasio (P 0,34) → tidak diusulkan live. Sisa: T10 SNR, konfirmasi PIT.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -260,10 +260,10 @@
  "revenge_susulan": true,
  "revenge_susulan_catatan": "Belum live. 1 Des: revenge searah 72 candle W3 (K2) di bayangan, WF P_rasio 0,67; revenge berbalik gagal. Susulan bawaan mesin: order dipasang ulang tiap cek 4 jam bila slot kosong & tren masih searah. Keputusan pemilik: B3.",
  "versi_milestone": {
-  "nama": "K3: v2 + K2 revenge + keluar T7 (bayangan)",
+  "nama": "K3*: v2 + K2 revenge + keluar T7 (bayangan)",
   "diukur": "2026-12-03",
-  "bukti": "eksperimen/t7_keluar_k2_wf_2026-12-03.py (WF 2022-26, daftar koin bot)",
-  "angka": "WF uji 2022-26: WR 76%, PF 2,33, +61%/thn, DD 8,0%, runtun 6, 0 tahun minus, P_rasio 1,00",
+  "bukti": "eksperimen/t7_keluar_k2_wf_2026-12-03.py (WF 2022-26, daftar koin bot, lapis diperbaiki)",
+  "angka": "WF uji 2022-26: WR 75%, PF 1,55, +25%/thn, DD 10,7%, runtun 6, 0 tahun minus; OOS 2024+ +26%/thn. P_rasio vs juara 0,34 (bukan usulan live)",
   "lolos": {
    "T1": true,
    "T3": true,
