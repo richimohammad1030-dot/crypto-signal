@@ -360,3 +360,28 @@ def X018_ACAK_t7_keluar(M, n=60):
         dilihat.add(g)
         tr = L.jalan(b, k, p, f, jd)
         yield f"X018 ACAK t7-keluar b{b} k{g[1]} p{p} f{f} jeda{jd}", [{kk: v for kk, v in x.items() if kk not in ("_id", "induk")} for x in tr]
+
+
+def X019_ACAK_kunci_runtun(M, n=60):
+    """#109/#110 (sesi 3 Des b): lapisan di atas LIVE v2 + revenge (riset/xau/eksperimen/lapis_t1t7_2026-12-03b.py):
+    KUNCI SAAT RUNTUN (T7: hanya bila bot sedang kalah beruntun >= N, trade berikutnya memakai kunci b/k BERSIH biaya) +
+    monitor edge per strategi (T2/T1: PF bayangan strategi `hari` < ambang -> bobot w; REV ikut induk) + bobot KOMBO wk.
+    WF pra-registrasi 3 Des b: kunci murni -> runtun WF 7 (juara 10) tetapi P_rasio 0,41; + monitor/KOMBO -> P_rasio 0,08-0,09
+    (overfit 2005-17: 2018/2019/2021 minus di uji). Keluarga acak ini menjelajah N/b/k/hari/ambang lain — WAJIB WF + P_rasio."""
+    import random, importlib.util as iu
+    rng = random.Random(getattr(M, "benih", 1) + 19)
+    if "lapis_t1t7" not in M._c:
+        p = os.path.join(REPO, "riset", "xau", "eksperimen", "lapis_t1t7_2026-12-03b.py")
+        s = iu.spec_from_file_location("lapis_t1t7", p); LP = iu.module_from_spec(s); s.loader.exec_module(LP)
+        M._c["lapis_t1t7"] = LP.Eng(M.D, M.A, M.F)
+    E = M._c["lapis_t1t7"]; dilihat = set()
+    for _ in range(n):
+        kn = rng.choice((None, 3, 4, 5, 6, 7, 8))
+        b, k = rng.choice((0.4, 0.5, 0.6, 0.75, 1.0)), rng.choice((0.05, 0.1, 0.15, 0.2, 0.3))
+        mon = rng.choice((None, None, (rng.choice((120, 180, 270, 365, 540)), rng.choice((0.8, 0.9, 1.0, 1.1)), rng.choice((0.0, 0.25, 0.5)))))
+        wk = rng.choice((1.0, 1.0, 1.25, 1.5))
+        g = (kn, b if kn else None, k if kn else None, mon, wk)
+        if (kn is None and mon is None and wk == 1.0) or g in dilihat or (kn and k >= b): continue
+        dilihat.add(g)
+        tr = E.jalan(mon, kn, b, k, wk=wk, k_bersih=True)
+        yield f"X019 ACAK kunci-runtun N{kn} b{g[1]} k{g[2]} mon{mon} kombo{wk}", [dict({kk: v for kk, v in x.items() if kk not in ("why", "kunci")}, ip=None) for x in tr]

@@ -742,3 +742,27 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   varian lolos T7 tanpa membuang %/thn. Tidak ada perubahan live/bayangan.
 - Sisa celah (jujur): T1 2021 (MR −15,8R, K6 −16,6R, SUS −8R; KOMBO +20,8R), T7 episode 2007, T5/T6 bersamaan (risiko 0,8% butuh
   DD ≤ 26R; sekarang 28-29R), T2 (WF P v2 0,73), T9, T10 SNR. Total ide XAU diuji: 76.
+
+## 3 Des 2026 — Sesi dorong T7/T1 b (agen riset; target tidak dilonggarkan, T1 = 2015-2026)
+- Mesin lapisan baru `eksperimen/lapis_t1t7_2026-12-03b.py` (tanpa lapisan = juara IDENTIK 6.193 trade, selisih 0,0R; 0,02 dtk/varian):
+  kunci SAAT RUNTUN (#109), monitor edge per strategi dari trade bayangan (#110), bobot KOMBO; revenge dihitung ulang (ATURAN J).
+- Data penuh (informasi, bukan seleksi): kunci saat runtun b 0,5 N 4-8 menurunkan runtun 15 → 8-9 tanpa memotong %/thn (pemenang
+  22:00 tidak disentuh); monitor per strategi memindah tahun minus (365 h → 2021 saja; 180 h → 2018 saja); KOMBO 2× menghapus keduanya.
+- WF1 pra-registrasi (`t1t7_wf_2026-12-03b.py`, 988 varian × risiko {0,5 0,65 0,8}, skor (−minus 2015+, target lolos, −minus lama,
+  −runtun, rasio), anchored ≤2017/≤2019/≤2021/≤2023): pilihan mon 270-365 h + kunci N4 + KOMBO 1,25-2×. Disambung 2018-26 @risiko
+  terpilih (0,5): PF 1,16 WR 46% +7,6%/thn DD 13,4% runtun 7 minus [2018, 2019, 2021] vs juara PF 1,18 +9,0% DD 10,9% runtun 10
+  minus [2018, 2021]. P_rasio 0,077 · P_R 0,126 · stres P 0,167 → GAGAL. Versi final (≤2023) mon 365/1,0/0,5 + kunci 4/0,5/0,15 +
+  KOMBO 2× terlihat 7/7 di 2005-26 (+11,2%/thn, DD 15,4%, runtun 8) = hasil seleksi IS, stres −0,03 → runtun 15, minus 2018/19/21.
+- Temuan biaya: kunci k 0,15 kotor hanya bersih ±+0,04R (r0 kecil 2007, biaya 0,40 USD/r0) → di stres jadi rugi kecil lagi.
+  #109b k BERSIH (level kunci = k + biaya). WF2 (`t7_kunci_runtun_wf_2026-12-03b.py`, 323 varian + monitor): disambung +11,1%/thn
+  (risiko terpilih 0,65-0,8) DD 17,6% runtun 6 minus [2018, 2019, 2021], P_rasio 0,092 → GAGAL (monitor overfit lagi).
+- WF3 kunci MURNI (`--tanpa-monitor`, 17 varian, pra-registrasi sebelum hasil): pilihan N4 b0,5/0,75 k0,1/0,2. Disambung 2018-26
+  @0,5-0,65: PF 1,16 WR 47% +8,8%/thn DD 12,7% runtun 7 (juara 10) minus [2018 −0,2, 2019 −1,4, 2021 −5,7]; P_rasio 0,411,
+  P_R 0,348, stres P 0,384 (PF stres 1,08). Final kunci 4/0,75/0,2 2005-26: runtun 10, minus [2021], +9,1%/thn, DD 14,3%.
+  → T7 bisa dicapai lapisan ini di WF, tetapi versi tidak lebih baik dari juara (bukan kandidat). Tetangga b 0,5 stabil (runtun 8-9).
+- Kesimpulan jujur: T1 2018-2021 TIDAK bisa diperbaiki dengan filter/monitor/bobot yang dipilih di masa lalu — 2018-21 adalah rezim
+  tanpa edge untuk v2 (juara 2018-19 PF 1,01, 2020-21 PF 0,99). Butuh sumber edge baru yang positif di 2018-21 (mis. SNR × rezim,
+  strategi rentang) — bukan lapisan. T5 @0,5 = 9,0-9,3%/thn; @0,8 (B.8b) DD 2005-26 21,3% (2015+ 17%) → T6 gagal di data penuh;
+  syarat B2 (monitor lolos WF + P_rasio) belum terpenuhi → risiko tetap 0,5%. Tidak ada versi lolos T1-T9 → `versi_milestone` tidak
+  diisi, bayangan tidak diubah. Keluarga X019_ACAK_kunci_runtun (60 varian/malam) di bank, uji asap 10 varian OK.
+- Total ide XAU diuji: 78 (+#109, #110; varian sesi ini 988 + 323 + 17).
