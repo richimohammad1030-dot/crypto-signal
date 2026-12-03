@@ -1,7 +1,7 @@
 {
  "nama": "Crypto swing",
  "risiko": 1.0,
- "t2": false,
+ "t2": true,
  "t9": null,
  "keyakinan": 40,
  "fokus": "T7 kalah beruntun ≤ 10 TANPA mengorbankan untung (pemilik 27 Nov: bukan TP cepat #91) + ATURAN J revenge/susulan. 1 Des: revenge, batas posisi searah, jeda koin TIDAK menurunkan runtun (tetap 18 di WF). Sisa arah T7 belum diuji: batas rugi harian portofolio, filter rezim BTC untuk sisi berlawanan, entry bertahap, ukuran risiko turun saat runtun.",
@@ -43,6 +43,11 @@
    "minggu": "2026-12-01",
    "teks": "Revenge (ATURAN J): K2 bayangan 4 mgg + CM010 ACAK tiap putaran saringan",
    "status": "jalan"
+  },
+  {
+   "minggu": "2026-12-01",
+   "teks": "T2: monitor edge 365 hari (PF<1 → risiko 0,5) DIPASANG di signal_bot.py 3 Des (pra-setuju B3; WF netral: 0/2424 trade terdampak, P_rasio 0,50 semua & OOS; juara v2 sudah WF sesuai masanya 27 Nov). PF 365 hari live sekarang 1,43 (53 trade) → normal.",
+   "status": "selesai"
   }
  ],
  "blocker": [

@@ -365,6 +365,20 @@ def tg_send(text, chat=None, pin=False, markup=None):
 def new_events():
     return {"new": [], "upd": [], "cancel": [], "fill": [], "trail": [], "exit": [], "partial": []}
 
+# ======================================================================= monitor edge (T2)
+MON_HARI, MON_PF, MON_MIN, MON_W = 365, 1.0, 20, 0.5     # pra-setuju pemilik 25 Nov 2026 (B3); dipasang 3 Des 2026 (WF netral)
+
+
+def monitor_edge(hist, now):
+    """T2 milestone (sama dengan intraday_bot): faktor risiko 0,5 bila PF (R) trade yang SUDAH TUTUP dalam 365 hari terakhir < 1,0
+    dengan minimal 20 trade; selain itu 1,0. Tidak mengubah sinyal, entry, SL, TP. hist: [coin, d, t0, t_exit, entry, exit, R]."""
+    r = [h[6] for h in hist if now - MON_HARI * 86400 <= h[3] < now]
+    pos, neg = sum(x for x in r if x > 0), -sum(x for x in r if x < 0)
+    pf = pos / neg if neg > 0 else None
+    aktif = len(r) >= MON_MIN and pf is not None and pf < MON_PF
+    return (MON_W if aktif else 1.0), pf, len(r)
+
+
 def make_notifier(ev, risk_pct, modal, priv=None):
     """ev: kumpulan kejadian (disusun menjadi 2 bubble). priv: ukuran posisi pribadi pemilik (MODAL_USDT)."""
     def notify(kind, coin, **k):
@@ -484,7 +498,17 @@ def main():
             fcache[key] = fetch_funding_avg(coin, t)
         return fcache[key]
     ev, priv = new_events(), []
-    base_notify = make_notifier(ev, risk_pct, modal, priv)
+    faktor, pf_mon, n_mon = monitor_edge(state.get("hist", []), time.time())
+    lama = (state.get("monitor") or {}).get("faktor", 1.0)
+    state["monitor"] = {"faktor": faktor, "pf": round(pf_mon, 3) if pf_mon is not None else None, "n": n_mon, "t": int(time.time())}
+    if faktor != lama:                  # beri tahu channel & pemilik hanya saat status berubah
+        teks = ("🔵 <b>SWING</b> · 🛡️ <b>Monitor edge " + ("AKTIF" if faktor < 1 else "NORMAL") + "</b>\n"
+                + (f"Profit factor 365 hari terakhir {pf_mon:.2f} (< {MON_PF:g}, {n_mon} trade). Sementara gunakan "
+                   f"{faktor * 100:.0f}% dari risiko biasa per trade sampai edge pulih." if faktor < 1 else
+                   "Edge pulih. Risiko per trade kembali normal (100%)."))
+        tg_send(teks, chat=state.get("channel_id")); tg_send(teks)
+    risk_eff = risk_pct * faktor        # hanya ukuran posisi; rekap tetap memakai risiko biasa
+    base_notify = make_notifier(ev, risk_eff, modal, priv)
     import jurnal
     def notify(kind, coin, **k):
         cs = state["coins"].setdefault(coin, {"pend": None, "pos": None})
@@ -597,7 +621,7 @@ def main():
     json.dump(state, open(STATE_FILE, "w"), indent=1)
     # Ukuran posisi pribadi (MODAL_USDT) hanya ke chat pemilik
     if priv:
-        tg_send("🔒 <b>Ukuran posisi Anda</b> (modal " + f"{modal:,.0f} USDT, risiko {risk_pct}%)\n" + "\n".join(priv))
+        tg_send("🔒 <b>Ukuran posisi Anda</b> (modal " + f"{modal:,.0f} USDT, risiko {risk_eff:g}%" + (" · monitor edge aktif" if faktor < 1 else "") + ")\n" + "\n".join(priv))
     print(head, *buf, *priv, sep="\n\n")
 
 if __name__ == "__main__":

@@ -279,3 +279,6 @@ Skrip: `eksperimen/runtun_sl.py`, `sesi_2026_11_27_t7.py` (keluarga CM005-CM008)
   CM012 SNR bobot risiko konfluensi (30, putaran 4).
 - MENU bayangan: K2 revenge searah 72 W3 (sejak 1 Des). Blocker B3 (keputusan pemilik soal revenge, ATURAN J). Total ide crypto diuji: ±33
   (+ #98-#102); varian dinilai sesi ini 10 (saringan) + 11 (WF). Strategi bot: tidak ada perubahan.
+
+## 3 Des 2026 · sesi dorong milestone (bersama pemilik)
+- T2: monitor edge 365 hari tingkat bot (PF trade tutup < 1,0, min 20 trade → risiko 0,5) DIPASANG di `signal_bot.py` (pra-setuju pemilik 25 Nov, syarat B3). Bukti: saringan juara 2018-26 monitor tidak pernah aktif (0/2424 trade), P_rasio 0,50 semua & OOS = netral; varian per strategi/180 hari LEBIH BURUK (P 0,45 / 0,01) → tidak dipakai. Live: PF 365 hari 1,43 (53 trade) → faktor 1,0. Hanya mengubah ukuran posisi pribadi + notifikasi saat status berubah.
