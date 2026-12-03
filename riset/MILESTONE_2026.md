@@ -37,6 +37,10 @@ sebagai titik keluar/TP parsial di atas lapisan T7) → T2/T9 (monitor edge + WF
 **T1-T9 WAJIB lolos untuk keempat bot** (tidak dilonggarkan). Riset skill tetap boleh berjalan sebagai pekerjaan sampingan berprioritas rendah.
 Akibatnya intraday & crypto swing (versi milestone di bayangan) sudah memenuhi milestone; tenaga dialihkan ke FX lalu XAU.
 
+**Keputusan pemilik 3 Des 2026 (FX pair):** riset FX BOLEH menambah pair di luar 7 major untuk menjaga T8 (≥ 3 trade/minggu) saat trade
+berbiaya tinggi dibuang demi T1. Data H1 2015+ EURJPY, GBPJPY, EURGBP, AUDJPY, EURCHF diunduh lewat workflow fx-data (gratis).
+Struktur UTAMA 07:00 / SUSULAN / LANJUT / tutup 23:00 tetap. Pemasangan pair baru di bot live tetap lewat persetujuan pemilik.
+
 "Mencapai milestone" pada 31 Des = tiap bot punya versi (juara atau penantang) yang lolos T1-T10 di backtest + walk-forward
 dan sudah berjalan di bayangan. Pemasangan live tetap lewat persetujuan pemilik (uji maju 6 minggu boleh dipersingkat oleh
 pemilik setelah membaca bukti).
