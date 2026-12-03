@@ -19,7 +19,7 @@ def row(nm,tr):
 import calendar, signifikansi as SG, time
 yr=lambda t: time.gmtime(t).tm_year
 V={"off":base}
-for b,k,p,f,jd in itertools.product((None,0.5,0.75,1.0),(0.05,0.2),(None,0.5,1.0),(0.0,0.33,0.5),(None,2,3,4,5,6)):
+for b,k,p,f,jd in itertools.product((None,0.2,0.25,0.3,0.4,0.5,0.75),(0.05,0.1,0.2),(None,0.5,1.0),(0.0,0.33,0.5),(None,2,3)):
     if (p is None)!=(f==0.0): continue
     if b is None and k!=0.05: continue
     tr=base if (b is None and p is None) else T7.lapis(base,jalur,b,k,p,f)
@@ -36,7 +36,7 @@ def sk(tr,y0,y1):
     run=cur=0
     for v in r: cur=cur+1 if v<0 else 0; run=max(run,cur)
     lol=int(run<=10)+int((r>0).mean()>=0.40)+int(dd*B.RISIKO<=20)
-    return (-sum(v<0 for v in th.values()), lol, r.sum()/(y1-y0+1)/max(dd,1))
+    return (-sum(v<0 for v in th.values()), lol, -run, r.sum()/(y1-y0+1)/max(dd,1))
 JEN=((2019,2021,2022,2023),(2019,2023,2024,2025),(2019,2025,2026,2026))
 uji=[];uj=[]
 for a0,a1,b0,b1 in JEN:
@@ -47,3 +47,5 @@ t22=calendar.timegm((2022,1,1,0,0,0))
 g=SG.banding([(x['t1'],x['r']) for x in uj],[(x['t1'],x['r']) for x in uji],t22,None)
 gs=SG.banding([(x['t1'],x['r']-0.03) for x in uj],[(x['t1'],x['r']-0.03) for x in uji],t22,None)
 print("P_rasio",g['P_rasio_lebih_baik'],"P_R",g['P_R_lebih_baik'],g['penantang'],g['juara'],"| stres",gs['P_rasio_lebih_baik'])
+print(row("WF stitched lengkap",uji)[2])
+import json as _j
