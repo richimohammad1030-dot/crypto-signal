@@ -72,7 +72,9 @@ def jeda_beruntun(trades, k=5, sampai="menang_bayangan"):
 
 
 # ---------------- penilaian ----------------
-def nilai(trades, risiko, a=None, b=None, minggu_min=0.0):
+def nilai(trades, risiko, a=None, b=None, minggu_min=0.0, t1_mulai=None):
+    """t1_mulai: tahun pertama yang dihitung untuk T1 (XAU milestone 2026 = 2015, keputusan pemilik 3 Des 2026);
+    tahun minus sebelum itu tetap dilaporkan di minus_lama."""
     tr = sorted([x for x in trades if (a is None or x["t0"] >= ts(a)) and (b is None or x["t0"] < ts(b))], key=lambda x: x["t1"])
     if len(tr) < 10:
         return None
@@ -90,7 +92,8 @@ def nilai(trades, risiko, a=None, b=None, minggu_min=0.0):
     rthn = float(r.sum()) / lama
     s = dict(n=len(r), pf=float(win.sum() / -los.sum()) if len(los) else 99.0, wr=float((r > 0).mean()), rthn=rthn,
              persen=rthn * risiko, dd=ddp, ddR=ddR, beruntun=best, mgg=len(r) / (lama * 52.18),
-             minus=sorted(y for y, v in th.items() if v < 0), thn={y: round(v * risiko, 1) for y, v in sorted(th.items())},
+             minus=sorted(y for y, v in th.items() if v < 0 and (t1_mulai is None or y >= t1_mulai)),
+             minus_lama=sorted(y for y, v in th.items() if v < 0 and t1_mulai is not None and y < t1_mulai), thn={y: round(v * risiko, 1) for y, v in sorted(th.items())},
              rasio=rthn / ddR if ddR > 0 else 99.0)
     # risiko yang membuat DD tepat 20% (dibatasi 1%) dan %/thn pada risiko itu: ukuran efisiensi bebas skala
     s["risiko20"] = min(1.0, risiko * TARGET["dd"] / ddp) if ddp > 0 else 1.0

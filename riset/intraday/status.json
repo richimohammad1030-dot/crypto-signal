@@ -4,7 +4,7 @@
  "t2": true,
  "t9": true,
  "keyakinan": 85,
- "fokus": "Juara v3 + monitor T2 live. DATA: celah November di pengunduh riset (I-50, B7). SNR tahap 2 putaran 2 belum lulus (T10, 31 Des). Revenge/susulan (ATURAN J) belum ada yang lolos; massal IM010 mencari",
+ "fokus": "Juara v3 + monitor T2 live. T8: kandidat revenge I-51 (setelah SL modul A, lanjut, SL 1 ATR, TP 1R, 8 jam) lebih baik di semua ukuran tetapi P_rasio WF 0,67 → menunggu keputusan gerbang netral (B8). DATA: celah November (B7). SNR tahap 2 (T10) Sabtu 5 Des.",
  "skill": {
   "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
   "tahap": 2,
@@ -53,6 +53,11 @@
    "minggu": "2026-12-07",
    "teks": "Skill SNR tahap 2 putaran 3: SNR sebagai TP/keluar + swing H4/D1 bobot",
    "status": "belum"
+  },
+  {
+   "minggu": "2026-11-30",
+   "teks": "Revenge (ATURAN J) I-51: revenge setelah SL modul A → kandidat, bayangan sejak 3 Des; menunggu B8",
+   "status": "jalan"
   }
  ],
  "blocker": [
@@ -76,7 +81,7 @@
    "id": "B6",
    "bot": "intraday",
    "judul": "Intraday tetap live tanpa revenge/susulan sementara riset berjalan (ATURAN J)",
-   "detail": "2 Des: revenge 'balik' −0,15..−0,27R/trade, 'lanjut' +0,03..+0,05R/trade tetapi WF P_rasio 0,20 & DD 22,5 vs 15,8R; susulan −0,07R/trade. Belum ada definisi yang lolos. Usul: sama seperti swing (B3) — bot tetap live tanpa revenge, keluarga massal IM010 mencari tiap putaran, dipasang begitu lolos WF + persetujuan.",
+   "detail": "2 Des: revenge 'balik' −0,15..−0,27R/trade, 'lanjut' +0,03..+0,05R/trade tetapi WF P_rasio 0,20 & DD 22,5 vs 15,8R; susulan −0,07R/trade. Belum ada definisi yang lolos. Usul: sama seperti swing (B3) — bot tetap live tanpa revenge, keluarga massal IM010 mencari tiap putaran, dipasang begitu lolos WF + persetujuan. · 3 Des: kandidat I-51 ditemukan (lihat B8).",
    "sejak": "2026-12-02",
    "status": "menunggu"
   },
@@ -87,9 +92,17 @@
    "detail": "riset/unduh_crypto.py & riset/unduh_intraday.py: arsip bulanan Nov 2026 belum terbit 1-2 Des (404) → seluruh November hilang dari data riset/harian/saringan malam (replay 1 Des: 1 dari 18 trade). Usul: bila arsip bulanan 404, ambil bulan itu dari API (seperti riset/intraday/eksperimen/isi_celah_bulan.py); unduh_pit.py lewati snapshot CMC bulan berjalan bila belum ada; pengawas alarm bila jumlah trade replay ≪ live. File bersama di luar wilayah sesi intraday → butuh pemilik/chat project. Bot live TIDAK terdampak.",
    "sejak": "2026-12-02",
    "status": "menunggu"
+  },
+  {
+   "id": "B8",
+   "bot": "intraday",
+   "judul": "Gerbang netral untuk revenge wajib (ATURAN J) → pasang I-51?",
+   "detail": "I-51 revenge setelah SL modul A: WF 2022-26 R/thn 26,8 vs 25,9, DD 15,2 vs 15,8R, PF sama, runtun sama, 0 tahun minus; P_rasio 0,669 (stres 0,642) — lebih baik di semua ukuran tetapi < 0,90 karena efek kecil (±13 trade/thn). Usul: untuk komponen WAJIB ATURAN J pakai gerbang netral (P ≥ 0,5 dan tidak ada target T1-T9 memburuk), sama dengan monitor T2 (B3). Bila disetujui: pasang I-51 di intraday_bot.py (risiko 1%, slot sendiri) → T8 intraday lolos; tetap dibayangi.",
+   "sejak": "2026-12-03",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-12-02",
+ "sesi_terakhir": "2026-12-03",
  "_catatan": "Status intraday untuk dashboard. Diperbarui sesi riset intraday (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -279,5 +292,5 @@
   }
  ],
  "revenge_susulan": false,
- "revenge_susulan_catatan": "2 Des: revenge balik/lanjut (I-48) & susulan B tidak terisi (I-49) gagal WF; massal IM010 mencari; blocker B6 (usul live tanpa revenge sementara, seperti swing B3)"
+ "revenge_susulan_catatan": "3 Des: I-51 revenge A kandidat (bayangan sejak 3 Des). WF P_rasio 0,669, stres 0,642, DD 15,2 vs 15,8R, 0 tahun minus, runtun 9. Belum dipasang; menunggu B8."
 }

@@ -31,11 +31,12 @@ t_mulai = time.time()
 M = B.Mesin(*B.muat(data_dir))
 (a_is, b_is), (a_o, b_o) = B.PERIODE
 STRES = getattr(B, "STRES", 0.03)
+T1M = getattr(B, "T1_MULAI", None)   # XAU: T1 milestone 2026 dihitung 2015+ (pemilik 3 Des 2026)
 def nilai3(tr):
     tr_s = [dict(x, r=x["r"] - STRES) for x in tr]
-    st = inti.nilai(tr_s, B.RISIKO, a_o, b_o, B.MINGGU_MIN), inti.nilai(tr_s, B.RISIKO, a_is, None, B.MINGGU_MIN)
-    hasil = (inti.nilai(tr, B.RISIKO, a_is, b_is, B.MINGGU_MIN), inti.nilai(tr, B.RISIKO, a_o, b_o, B.MINGGU_MIN),
-            inti.nilai(tr, B.RISIKO, a_is, None, B.MINGGU_MIN))
+    st = inti.nilai(tr_s, B.RISIKO, a_o, b_o, B.MINGGU_MIN, T1M), inti.nilai(tr_s, B.RISIKO, a_is, None, B.MINGGU_MIN, T1M)
+    hasil = (inti.nilai(tr, B.RISIKO, a_is, b_is, B.MINGGU_MIN, T1M), inti.nilai(tr, B.RISIKO, a_o, b_o, B.MINGGU_MIN, T1M),
+            inti.nilai(tr, B.RISIKO, a_is, None, B.MINGGU_MIN, T1M))
     if hasil[1] is not None and st[0] is not None: hasil[1]["stres"] = dict(pf=st[0]["pf"], minus=st[0]["minus"], rthn=st[0]["rthn"])
     if hasil[2] is not None and st[1] is not None: hasil[2]["stres"] = dict(pf=st[1]["pf"], minus=st[1]["minus"], persen=st[1]["persen"])
     return hasil

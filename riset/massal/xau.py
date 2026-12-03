@@ -12,6 +12,7 @@ gb = m.gb
 
 RISIKO = 0.5                       # risiko live (%)
 MINGGU_MIN = 3.0
+T1_MULAI = 2015                    # T1 milestone 31 Des 2026 dihitung 2015-2026; 2004-2014 = milestone 2027 (pemilik 3 Des 2026)
 STRES = 0.03                       # biaya tambahan R/trade untuk uji anti-optimis (FX lebih besar: H1 lebih optimis dari M5)                   # T8 XAU
 PERIODE = (("2005-01-01", "2022-01-01"), ("2022-01-01", None))   # IS, OOS
 BIAYA = 0.40

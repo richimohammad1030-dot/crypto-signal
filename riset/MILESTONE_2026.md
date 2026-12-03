@@ -17,6 +17,13 @@ dengan menambah satu baris di `riset/<bot>/RAPOR.md` (file di folder bot ikut te
 | T9 | Lolos data baru | Hasil OOS & Setra tidak jauh di bawah backtest (P_rasio, ATURAN_BERSAMA) |
 | T10 | Skill SNR bisa dipakai | SNR lulus tahap 2 (BISA MEMAKAI, gerbang biasa P ≥ 0,90) di tiap bot paling lambat 31 Des 2026 → tahap 3 (live) di 2027 (pemilik, 26 Nov) |
 
+**Keputusan pemilik 3 Des 2026 (XAU T1):** target utama XAU tetap tanpa tahun minus sejak 2004, tetapi untuk milestone 31 Des 2026
+T1 XAU dihitung **2015-2026**. Tahun minus 2004-2014 dikerjakan di milestone 2027 (tetap dilaporkan sebagai `minus_lama`).
+Saringan malam memakai `T1_MULAI = 2015` di `riset/massal/xau.py`.
+
+**Prioritas Des (3 Des 2026):** pekerjaan non-riset (website, fitur bot baru) dibekukan s.d. 31 Des. Sesi manual dipusatkan ke
+intraday (tinggal T8 revenge/susulan + T10) lalu FX; XAU & crypto swing tetap lewat saringan malam + sesi rutin.
+
 "Mencapai milestone" pada 31 Des = tiap bot punya versi (juara atau penantang) yang lolos T1-T10 di backtest + walk-forward
 dan sudah berjalan di bayangan. Pemasangan live tetap lewat persetujuan pemilik (uji maju 6 minggu boleh dipersingkat oleh
 pemilik setelah membaca bukti).

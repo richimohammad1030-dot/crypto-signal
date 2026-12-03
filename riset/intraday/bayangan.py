@@ -8,6 +8,9 @@ Bayangan (maks 3 kandidat, ATURAN_BERSAMA E.3): (I-25 GAGAL konfirmasi 2018-2019
        (w = 0,25 -> kolom I35a; w = 0,5 -> kolom I35b). Modul A tidak berubah. Hanya trade dengan order sejak 20 Nov dihitung.
   I-36 kandidat (sejak 21 Nov 2026 00 UTC): idem, tetapi level = SWING-D1 (pivot fraktal n=3 di D1 UTC dari H1 koin itu, aktif
        setelah 3 candle kanan close, berlaku 30 hari), w = 0,5 ATR H1 (pilihan walk-forward jendela terakhir) -> kolom I36.
+  I-51 kandidat (sejak 3 Des 2026 00 UTC, ATURAN J revenge; menggantikan kolom I-25 yang gagal): setelah trade juara modul A
+       kena SL -> market LONG searah di open 15m berikutnya, SL 1,0 ATR H1 (saat order), TP 1,0R, tutup paksa 8 jam, risiko 1%,
+       slot sendiri CAP 1 (tidak memakan slot juara). Pilihan walk-forward sesi 3 Des (eksperimen/sesi_2026-12-03.py). Kolom I51.
 Penilaian strategi hanya dari akumulasi >= 4-8 minggu (intraday: >= 60 trade sebelum usulan).
 Pemakaian: python riset/intraday/bayangan.py <repo> <data_dir>"""
 import bisect, calendar, collections, datetime as dt, json, os, sys, time
@@ -18,7 +21,8 @@ import backtest_intraday as bi, signal_bot as sb
 
 LIVE_START = calendar.timegm((2026, 10, 30, 9, 0, 0))      # juara v3 live 30 Okt 16:00 WIB
 MULAI = {"I-25 bobot dispersi": calendar.timegm((2026, 11, 6, 0, 0, 0)), "I-35": calendar.timegm((2026, 11, 20, 0, 0, 0)),
-         "I-36": calendar.timegm((2026, 11, 21, 0, 0, 0))}
+         "I-36": calendar.timegm((2026, 11, 21, 0, 0, 0)),
+         "I-51": calendar.timegm((2026, 12, 3, 0, 0, 0))}
 now = time.time()
 P, sent, ref = bi.run(REPO, DATA)
 H1, M15 = bi.load(DATA, sb.COINS)
@@ -82,6 +86,28 @@ I35 = {}
 for nm, w, lf, mu in (("I35a", 0.25, levels, "I-35"), ("I35b", 0.5, levels, "I-35"), ("I36", 0.5, swing, "I-36")):
     _, tk = bi.portfolio(orders_i35(w, lf), sb.COINS, P["CAP"], P["PEND"])
     I35[nm] = [o for o in tk if o["t"] >= MULAI[mu] and o["t_exit"] < now]
+# ---- I-51: revenge 'lanjut' setelah SL modul A (ATURAN J)
+def rev_i51(trades, slm=1.0, tpm=1.0, hold_jam=8):
+    out, bebas = [], 0
+    for o in sorted(trades, key=lambda x: x["t_exit"]):
+        if o.get("m") != "A" or o.get("why") != "SL" or o["t_exit"] < bebas: continue
+        D = M15[o["c"]]; i = int(np.searchsorted(D["T"], o["t_exit"]))
+        if i >= len(D["T"]) or D["T"][i] != o["t_exit"]: continue
+        G = H1[o["c"]]; k = bisect.bisect_right(G["T"], o["t"] - 3600) - 1
+        r0 = slm * float(G["A"][k]); T, O, H, L, C = D["T"], D["O"], D["H"], D["L"], D["C"]; n = len(T)
+        fill = float(O[i]); sl, tp = fill - r0, fill + tpm * r0
+        for j in range(i, min(i + hold_jam * 4, n)):
+            if L[j] <= sl: px, cx = (sl if j == i else min(sl, O[j])), P["TAKER"]; break
+            if H[j] >= tp:
+                if j == i and C[j] < tp: continue
+                px, cx = tp, P["MAKER"]; break
+        else:
+            j = min(i + hold_jam * 4, n) - 1; px, cx = C[j], P["TAKER"]
+            if j == n - 1 and int(T[j]) + 900 > now - 900: continue      # masih terbuka -> belum dihitung
+        pnl = (px - fill) - (P["TAKER"] + cx) / 100 * fill - bi.funding_cost(D, int(T[i]), int(T[j]), 1) * fill
+        out.append(dict(t=int(o["t_exit"]), t_exit=int(T[j]) + 900, R=float(pnl / r0), c=o["c"])); bebas = int(T[j]) + 900
+    return out
+I51 = [o for o in rev_i51(ref) if o["t"] >= MULAI["I-51"] and o["t_exit"] < now]
 w_raw = lambda o: float(np.clip(drel(o["t"]), 0.5, 2.0))
 norm = np.mean([w_raw(o) for o in ref if o["t"] < bi.IS_END])
 
@@ -90,18 +116,19 @@ live = [h for h in hist if h[3] >= LIVE_START and h[4] < now]
 rep = [o for o in ref if o["t_fill"] >= LIVE_START and o["t_exit"] < now]
 wk = lambda t: (dt.datetime.fromtimestamp(t, dt.timezone.utc) + dt.timedelta(hours=7)).strftime("%G-W%V")
 print(f"Sejak {time.strftime('%d %b %Y %H:%M', time.gmtime(LIVE_START + 7 * 3600))} WIB · normalisasi bobot I-25 = {norm:.3f}")
-print(f"{'minggu':<9}{'live n':>7}{'live R':>8}{'replay n':>9}{'replay R':>9}{'I-25 R':>8}{'I35a R':>8}{'I35b R':>8}{'I36 R':>8}")
-W = collections.defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0.0, 0.0, 0.0])
+print(f"{'minggu':<9}{'live n':>7}{'live R':>8}{'replay n':>9}{'replay R':>9}{'I-25 R':>8}{'I35a R':>8}{'I35b R':>8}{'I36 R':>8}{'I51 R':>8}")
+W = collections.defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 for h in live: W[wk(h[4])][0] += 1; W[wk(h[4])][1] += h[7]
 for o in rep:
     W[wk(o["t_exit"])][2] += 1; W[wk(o["t_exit"])][3] += o["R"]
     if o["t"] >= MULAI["I-25 bobot dispersi"]: W[wk(o["t_exit"])][4] += o["R"] * w_raw(o) / norm
 for j, nm in ((5, "I35a"), (6, "I35b"), (7, "I36")):
     for o in I35[nm]: W[wk(o["t_exit"])][j] += o["R"]
+for o in I51: W[wk(o["t_exit"])][8] += o["R"]
 for k in sorted(W):
-    a = W[k]; print(f"{k:<9}{a[0]:>7}{a[1]:>+8.2f}{a[2]:>9}{a[3]:>+9.2f}{a[4]:>+8.2f}{a[5]:>+8.2f}{a[6]:>+8.2f}{a[7]:>+8.2f}")
-tot = [sum(W[k][i] for k in W) for i in range(8)]
-print(f"{'total':<9}{tot[0]:>7}{tot[1]:>+8.2f}{tot[2]:>9}{tot[3]:>+9.2f}{tot[4]:>+8.2f}{tot[5]:>+8.2f}{tot[6]:>+8.2f}{tot[7]:>+8.2f}")
+    a = W[k]; print(f"{k:<9}{a[0]:>7}{a[1]:>+8.2f}{a[2]:>9}{a[3]:>+9.2f}{a[4]:>+8.2f}{a[5]:>+8.2f}{a[6]:>+8.2f}{a[7]:>+8.2f}{a[8]:>+8.2f}")
+tot = [sum(W[k][i] for k in W) for i in range(9)]
+print(f"{'total':<9}{tot[0]:>7}{tot[1]:>+8.2f}{tot[2]:>9}{tot[3]:>+9.2f}{tot[4]:>+8.2f}{tot[5]:>+8.2f}{tot[6]:>+8.2f}{tot[7]:>+8.2f}{tot[8]:>+8.2f}")
 uj = [o for o in rep if o["t"] >= MULAI["I-25 bobot dispersi"]]
 print(f"Uji maju I-25 sejak 6 Nov: {len(uj)} trade · juara {sum(o['R'] for o in uj):+.2f}R · I-25 {sum(o['R'] * w_raw(o) / norm for o in uj):+.2f}R "
       f"· bobot rata-rata {np.mean([w_raw(o) / norm for o in uj]) if uj else 0:.2f} · syarat usulan: >= 6 minggu & >= 60 trade")
@@ -109,4 +136,5 @@ for mu, cols, tgl in (("I-35", ("I35a", "I35b"), "20 Nov"), ("I-36", ("I36",), "
     uj = [o for o in rep if o["t"] >= MULAI[mu]]
     print(f"Kandidat {mu} sejak {tgl} (data baru saja): juara {len(uj)} trade {sum(o['R'] for o in uj):+.2f}R · "
           + " · ".join(f"{nm} {len(I35[nm])} trade {sum(o['R'] for o in I35[nm]):+.2f}R" for nm in cols))
+print(f"Kandidat I-51 revenge A sejak 3 Des (ATURAN J): {len(I51)} trade {sum(o['R'] for o in I51):+.2f}R (tambahan di atas juara, slot sendiri)")
 print("Kandidat: naik uji-maju bila >= 6 minggu & lebih baik dari juara; gagal bila 8 minggu tidak lebih baik")

@@ -355,3 +355,11 @@ Data diunduh ulang s.d. 2 Des 2026 ±04:00 WIB (227 koin PIT) + **tambalan celah
   DD 22,5 vs 15,8R → gagal; I-49 susulan −0,06..−0,08R/tr → gagal. Keluarga massal baru IM010 (revenge/susulan ACAK 150/putaran) di keluarga_usulan.py.
 - Penantang massal 'IM009 ACAK snr dua B1 x1 w0' (P_semua 0,889 pasca-trade, daftar bot) tidak bertahan di replay PIT → bukan kandidat.
 - Tidak ada kandidat baru → bayangan.py tidak diubah. Total ide bernomor diuji: 35 (+ 81 varian hari ini). Juara v3 & bot tidak diubah.
+
+## 3 Des 2026 (Kamis) · sesi dorong bersama pemilik — T8 revenge (ATURAN J)
+- Prioritas Des (pemilik): intraday dulu karena tinggal T8 + T10. Data unduh baru PIT 226 koin (Nov masih celah, B7).
+- `eksperimen/sesi_2026-12-03.py`: 162 varian revenge 'lanjut' (balik sudah gagal 2 Des), seleksi WF dengan RASIO (bukan R/thn seperti 2 Des, yang memilih varian ber-DD besar). Hipotesis & gerbang dikunci di docstring sebelum hasil.
+- Temuan: SL modul A (pullback dalam rezim naik) diikuti lanjutan naik yang bisa diambil: modul revenge A positif 27/27 varian. Revenge setelah SL B (limit harian) tipis dan tidak stabil di WF (2022, 2025, 2026 minus).
+- I-51 (WF keluarga A, pilihan sama 3 jendela: sl1 tp1 h8): P_rasio 0,669, stres 0,642; R/thn 26,8 vs 25,9, DD 15,2 vs 15,8R. Revenge sendiri di tahun uji +1,0/+0,8/+3,7/−0,1/−1,1R. Belum lulus gerbang biasa 0,90 → kandidat, masuk bayangan (menggantikan kolom I-25 yang gagal).
+- Cek daftar koin bot (bukan PIT): 81 trade +0,166R/tr, tahun 2022 −0,1R dan 2026 −1,0R → konsisten.
+- Blocker B8 ke pemilik: gerbang netral untuk komponen wajib ATURAN J. Bila disetujui, I-51 = revenge intraday → T8 lolos.
