@@ -52,6 +52,11 @@
     <h2>Riwayat keputusan</h2>
     <div class="gulir" style="margin-top:10px"><table class="tabel" id="riwayat"></table></div>
   </section>
+  <section class="bagian pelat">
+    <h2>Keuangan token riset (OPEX &amp; CAPEX)</h2>
+    <p class="redup kecil" id="keu-catatan" style="margin:6px 0 10px"></p>
+    <div class="gulir"><table class="tabel" id="keuangan"></table></div>
+  </section>
   <section class="bagian">
     <h2 style="margin-bottom:10px">Dashboard riset lengkap</h2>
     <iframe class="panel" id="panel" src="dashboard.html" title="Dashboard riset"></iframe>
@@ -88,6 +93,31 @@ function mulai(s) {
   muat();
 }
 
+
+var KEU = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/riset/keuangan.json";
+function rp(x) { return "Rp" + Math.round(x).toLocaleString("id-ID"); }
+function usd(x) { return "$" + x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function ribu(x) { return Math.round(x).toLocaleString("id-ID"); }
+function keuangan(bots) {
+  fetch(KEU + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (k) {
+    var t = k.tarif, kurs = t.kurs_idr, M = 1e6, rows = [], tot = 0, totMax = 0;
+    function biaya(s) { return (s.input || 0) / M * t.input + (s.cache_tulis || 0) / M * t.cache_tulis + (s.cache_baca || 0) / M * t.cache_baca + (s.output || 0) / M * t.output; }
+    (k.capex || []).forEach(function (c) {
+      if (c.token_sesi_utama) { var s = c.token_sesi_utama, u = biaya(s); tot += u; totMax += u;
+        rows.push(["CAPEX", c.tanggal, "Sesi dorong bersama pemilik", ribu((s.input||0)+(s.cache_tulis||0)+(s.cache_baca||0)+(s.output||0)) + " (output " + ribu(s.output) + ")", usd(u), rp(u * kurs)]); }
+      (c.agen || []).forEach(function (a) { var lo = a.token / M * t.cache_baca, hi = a.token / M * t.output; tot += lo; totMax += hi;
+        rows.push(["CAPEX", c.tanggal, "Agen: " + a.nama, ribu(a.token), usd(lo) + "–" + usd(hi), rp(lo * kurs) + "–" + rp(hi * kurs)]); });
+    });
+    Object.keys(bots || {}).forEach(function (b) { ((bots[b].status || {}).biaya || []).forEach(function (o) {
+      var u = o.token ? biaya(o.token) : null; if (u) { tot += u; totMax += u; }
+      rows.push(["OPEX", o.tanggal || "", "Sesi rutin " + b + (o.target ? " · " + o.target : ""), o.token ? ribu((o.token.input||0)+(o.token.cache_tulis||0)+(o.token.cache_baca||0)+(o.token.output||0)) : (o.durasi_menit ? o.durasi_menit + " menit" : "–"), u ? usd(u) : "belum terukur", u ? rp(u * kurs) : "–"]); }); });
+    $("keuangan").innerHTML = '<tr><th>Pos</th><th>Tanggal</th><th>Rincian</th><th>Token</th><th>USD</th><th>Rupiah</th></tr>' +
+      rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") +
+      '<tr><th colspan="4">Total tercatat</th><th>' + usd(tot) + (totMax > tot ? "–" + usd(totMax) : "") + '</th><th>' + rp(tot * kurs) + (totMax > tot ? "–" + rp(totMax * kurs) : "") + "</th></tr>";
+    $("keu-catatan").textContent = t.model + ": input $" + t.input + ", cache baca $" + t.cache_baca + ", cache tulis $" + t.cache_tulis + ", output $" + t.output +
+      " per 1 juta token · kurs " + rp(kurs) + "/USD (" + t.kurs_sumber + "). " + t.catatan;
+  }).catch(function () { $("keuangan").innerHTML = '<tr><td>Gagal memuat buku keuangan.</td></tr>'; });
+}
 var JAWAB = [];
 function muat() {
   Promise.all([fetch(RAW + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }),
@@ -100,7 +130,7 @@ function muat() {
       var tunggu = L.filter(function (b) { return b.status === "menunggu"; });
       $("segar").textContent = "Data riset " + waktu(d.dibangun);
       $("keputusan").innerHTML = tunggu.length ? tunggu.map(kartu).join("") : '<div class="kosong">Tidak ada keputusan yang menunggu. 👍</div>';
-      riwayat();
+      riwayat(); keuangan(d.bot);
     }).catch(function () { $("keputusan").innerHTML = '<div class="galat" style="display:block">Gagal memuat data riset.</div>'; });
 }
 function kunci(b) { return b.bot + ":" + b.id; }

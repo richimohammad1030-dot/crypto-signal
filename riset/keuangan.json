@@ -52,8 +52,26 @@
     }
    ],
    "token_agen": 877110,
-   "token_sesi_utama": null,
-   "target_naik": "progres 52,5% → 67,5% (intraday T7/T8, crypto T2/T7/T8/T9)"
+   "token_sesi_utama": {
+    "permintaan": 147,
+    "input": 314,
+    "cache_tulis": 627195,
+    "cache_baca": 47938325,
+    "output": 139771,
+    "diukur": "2026-12-03 13:00 WIB"
+   },
+   "target_naik": "progres 52,5% → 67,5% (intraday T7/T8, crypto T2/T7/T8/T9)",
+   "catatan_agen": "Rincian jenis token per agen tidak tercatat; biaya agen ditampilkan sebagai rentang (semua cache-baca s.d. semua output)."
   }
- ]
+ ],
+ "tarif": {
+  "model": "Claude Opus 5.5 (harga API standar, USD per 1 juta token)",
+  "input": 4.0,
+  "cache_tulis": 5.0,
+  "cache_baca": 0.2,
+  "output": 20.0,
+  "kurs_idr": 18362,
+  "kurs_sumber": "Bisnis.com, penutupan 26 Nov 2026",
+  "catatan": "Setara harga API. Bila memakai paket langganan Claude, biaya nyata = langganan tetap; angka ini mengukur porsi pemakaian."
+ }
 }
