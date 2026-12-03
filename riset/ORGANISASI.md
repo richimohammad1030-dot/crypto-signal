@@ -10,7 +10,10 @@
 | **Keuangan** | `riset/KEUANGAN.md`, `keuangan.json`, tab Biaya | mencatat OPEX/CAPEX, biaya vs hasil | Rp0 |
 
 ## Aturan kerja
-1. **Pengajuan CAPEX hanya Jumat sore** (pemilik 3 Des 2026, dekat reset mingguan). Pengajuan berisi: progres jujur per bot, celah, rencana agen (tugas, jumlah, perkiraan token & rupiah), hasil yang diharapkan, dan risiko. Tanpa persetujuan pemilik di chat = tidak ada CAPEX.
+1. **Pengajuan CAPEX hanya Jumat sore** (pemilik 3 Des 2026). Tugas terjadwal "Pengajuan CAPEX Direktur" jalan Jumat 13:43 WIB.
+   CAPEX OPSIONAL (tergantung sisa token mingguan pemilik). Reset mingguan pemilik = **Jumat 17:00 WIB**: pengajuan masuk sebelum itu dan
+   semua pekerjaan CAPEX harus selesai sebelum 17:00 (estimasi durasi wajib ada). Ditolak = tidak mengajukan lagi hari itu.
+   Bila CAPEX tidak perlu: tidak ada pesan ke pemilik (hanya catatan di riset/laporan/direktur/); pemilik bertanya sendiri soal progres. Pengajuan berisi: progres jujur per bot, celah, rencana agen (tugas, jumlah, perkiraan token & rupiah), hasil yang diharapkan, dan risiko. Tanpa persetujuan pemilik di chat = tidak ada CAPEX.
 2. **Klaim "lolos" harus teraudit**: `versi_milestone` di status.json baru dihitung bila ada field `audit` berisi vonis LOLOS / LOLOS-DENGAN-CATATAN dari auditor independen (pelajaran 3 Des: 2 bug ditemukan auditor).
 3. Semua uji milestone wajib **live-konsisten** (dijalankan seperti bot live, bukan pasca-proses) dan selalu melaporkan **stres −0,03R**.
 4. Target & gerbang tidak dilonggarkan oleh direktur/manajer; hanya pemilik yang boleh mengubah target.
