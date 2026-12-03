@@ -2,18 +2,23 @@
  "nama": "Crypto swing",
  "risiko": 1.0,
  "t2": true,
- "t9": true,
- "keyakinan": 40,
- "fokus": "K3* (v2 + K2 revenge + keluar T7) lolos T1, T3-T9 di WF setelah koreksi bug (PF 1,55, DD 10,7%, runtun 6) → bayangan. Lebih buruk dari juara secara rasio (P 0,34) → tidak diusulkan live. Sisa: T10 SNR, konfirmasi PIT.",
+ "t9": false,
+ "keyakinan": 30,
+ "fokus": "Versi milestone LIVE-KONSISTEN (kunci di dalam mesin, revenge hanya dari SL nyata, masuk ulang). WF TETAP (1 konfigurasi dipilih 2020-21) GAGAL T6/T7 di uji 2022-26. Kandidat K4 (kunci +0,15R→SL +0,1R di candle cek, tanpa jeda) lolos T1,T3-T8 di daftar bot (juga stres) tetapi dipilih pasca-hoc dan PIT stres DD 21,4% → bayangan K4, BELUM klaim milestone. Bug data Nov 2026 ditemukan & ditambal.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
   "putaran": "5",
-  "status": "Tahap 2 putaran 5 gagal 3 Des (agen SNR): SNR sebagai acuan keluar di atas K3 (parsial di level, trailing di balik level tembus, parsial setelah tembus, SL di balik level baru tembus). WF memilih SW-B: P_rasio 0,117 vs K3* (stres 0,053), 0,089 vs juara. PD/PW hampir tidak pernah di depan harga (entry = tembus 72 candle).",
+  "status": "Tahap 2 putaran 5 gagal 3 Des (agen SNR): SNR sebagai acuan keluar di atas K3 (parsial di level, trailing di balik level tembus, parsial setelah tembus, SL di balik level baru tembus). WF memilih SW-B: P_rasio 0,117 vs K3* (stres 0,053), 0,089 vs juara. PD/PW hampir tidak pernah di depan harga (entry = tembus 72 candle). · 4 Des: tidak dikerjakan (T10 add-on; waktu dipakai untuk versi live-konsisten T1-T9).",
   "berikutnya": "Saringan malam CM014 (SNR keluar acak, mesin tanpa bug). Definisi berikut: level yang BARU ditembus sebagai SL awal (PD D: DD 10,2→7,8%, P 0,71) dikombinasikan dengan K3 tanpa parsial; level timeframe H4/round number di depan harga.",
   "batas": "2026-12-31"
  },
  "item": [
+  {
+   "minggu": "2026-12-08",
+   "teks": "Versi milestone live-konsisten: WF TETAP yang lolos T1-T9 + stres (K4 di bayangan sejak 4 Des)",
+   "status": "jalan"
+  },
   {
    "minggu": "2026-12-08",
    "teks": "Kalah beruntun ≤ 10",
@@ -48,6 +53,11 @@
    "minggu": "2026-12-01",
    "teks": "T2: monitor edge 365 hari (PF<1 → risiko 0,5) DIPASANG di signal_bot.py 3 Des (pra-setuju B3; WF netral: 0/2424 trade terdampak, P_rasio 0,50 semua & OOS; juara v2 sudah WF sesuai masanya 27 Nov). PF 365 hari live sekarang 1,43 (53 trade) → normal.",
    "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-04",
+   "teks": "Data: celah Nov 2026 (721 jam, semua koin) di data riset → ditambal di sebab_sl/bayangan (lengkapi_celah.py); perbaikan unduh_crypto.py = usulan (B4)",
+   "status": "jalan"
   }
  ],
  "blocker": [
@@ -74,9 +84,17 @@
    "detail": "Diputuskan 1 Des 2026 (pemilik: 'atasi'): (a) + (c). K2 (revenge searah, STOP high/low 72 candle, W 3 hari, SL 8 ATR) tetap di MENU bayangan sejak 1 Des; dinilai ulang setelah 4 minggu (±29 Des) — dipasang bila bayangan ≥ juara dan WF/P lolos. Bersamaan: definisi lain dicari otomatis tiap putaran saringan (keluarga CM010_ACAK_revenge, 30 varian/putaran, 2x/hari); penantang revenge dengan P ≥ 0,90 langsung diusulkan. Pengecualian ATURAN J untuk crypto swing berlaku sampai revenge lolos.",
    "sejak": "2026-12-01",
    "status": "selesai"
+  },
+  {
+   "id": "B4",
+   "bot": "crypto",
+   "judul": "Perbaikan teknis unduh_crypto.py (file bersama riset/)",
+   "detail": "4 Des: arsip bulanan Binance bulan lalu belum terbit di awal bulan, sedangkan klines_recent() hanya mengambil sejak awal bulan berjalan → seluruh Nov 2026 hilang dari data riset sejak 1 Des (kesehatan harian 'replay 9 trade vs live 46', SL live tercatat DATA, saringan malam tanpa Nov). Usulan: klines_recent mulai dari candle terakhir arsip (atau tambal celah seperti riset/crypto/eksperimen/lengkapi_celah.py). Kemungkinan sama di unduh_intraday.py & saringan malam semua bot crypto. Sesi crypto hanya boleh menulis di riset/crypto → menunggu direktur/pemilik. Sementara: sebab_sl.py & bayangan.py crypto sudah menambal sendiri.",
+   "sejak": "2026-12-04",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-12-03",
+ "sesi_terakhir": "2026-12-04",
  "_catatan": "Status crypto untuk dashboard. Diperbarui sesi riset crypto (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -110,6 +128,22 @@
    "mitigasi": "#101 searah maks · #102 jeda koin (CM011 malam: N 4-8, jeda 1-5h)",
    "uji": "saringan daftar tetap 1 Des",
    "status": "ditolak"
+  },
+  {
+   "penyebab": "SL 7 hari (25 Nov-3 Des, data ditambal): AAVE SELL MEDIUM BTC searah (CELAH) · AERO SELL (LONJAKAN 3,0 ATR)",
+   "jumlah": "2 SL + 2 stagnan, -1,60R / 5 trade",
+   "analisis": "Data harian sebelumnya bolong Nov 2026 → SL tercatat DATA. Setelah ditambal: replay 47 trade +11,9R vs live 46 +12,4R (8 beda rantai slot). Kelompok SELL MEDIUM BTC searah 2/13 vs historis 7% (P binomial 0,21) = normal; tidak ada kategori ≥ 3 kali.",
+   "mitigasi": "Tidak wajib (bukan berulang). Mitigasi struktural rugi kecil/SL yang sempat untung = kunci profit di mesin (K4).",
+   "uji": "sebab_sl.py ulang 4 Des dengan data ditambal",
+   "status": "dianalisis"
+  },
+  {
+   "penyebab": "Rugi kecil trailing setelah sempat untung (T7) — versi LIVE-KONSISTEN",
+   "jumlah": "daftar bot 2020-26: 4.111 trade K4, 2.960 keluar kunci",
+   "analisis": "Kunci pasca-proses (K3) menyembunyikan masuk ulang: di mesin trade ±1,7x, kunci longgar (b ≥ 0,5) runtun 11-14 (CM013 lapis menunjukkan 7-8 → terlalu optimis). Kunci k 0,05 rapuh: stres -0,03R mengubah keluar kunci jadi rugi → runtun 16-20.",
+   "mitigasi": "K4: kunci +0,15R → SL +0,1R di candle cek (dataran sempit: b0,2 k0,1 stres DD 20,5%; k0,05 stres runtun 20)",
+   "uji": "169 varian mesin (daftar bot) + WF tetap & bergulir + PIT sekali",
+   "status": "lolos"
   }
  ],
  "kurikulum": [
@@ -258,30 +292,40 @@
   }
  ],
  "revenge_susulan": true,
- "revenge_susulan_catatan": "Belum live. 1 Des: revenge searah 72 candle W3 (K2) di bayangan, WF P_rasio 0,67; revenge berbalik gagal. Susulan bawaan mesin: order dipasang ulang tiap cek 4 jam bila slot kosong & tren masih searah. Keputusan pemilik: B3.",
+ "revenge_susulan_catatan": "Belum live. K2 (revenge searah 72 W3) di bayangan sejak 1 Des; K4 = K2 + kunci di mesin sejak 4 Des (revenge hanya dari SL nyata). Keputusan pemilik: B3 (±29 Des).",
  "versi_milestone": {
-  "nama": "K3*: v2 + K2 revenge + keluar T7 (bayangan)",
-  "diukur": "2026-12-03",
-  "bukti": "eksperimen/t7_keluar_k2_wf_2026-12-03.py (WF 2022-26, daftar koin bot, lapis diperbaiki)",
-  "angka": "WF uji 2022-26: WR 75%, PF 1,55, +25%/thn, DD 10,7%, runtun 6, 0 tahun minus; OOS 2024+ +26%/thn. P_rasio vs juara 0,34 (bukan usulan live)",
+  "nama": "K4 (kandidat): v2 + K2 revenge + kunci profit DI DALAM mesin (+0,15R → SL +0,1R di candle cek 4 jam, TP 25% @1R asli, tanpa jeda)",
+  "diukur": "2026-12-04",
+  "bukti": "eksperimen/k4.py + k4_mesin_2026-12-04.py (mesin asli) + k4_wf_2026-12-04.py; laporan riset/laporan/crypto/riset-2026-12-04.md",
+  "angka": "Daftar bot 2022-26 (1 konfigurasi): WR 68%, PF 1,59, +46%/thn, DD 13,1%, runtun 9, 0 tahun minus; stres -0,03R PF 1,33, +28%/thn, DD 15,8%, runtun 9, 0 minus. PIT 2022-26: WR 67%, PF 1,51, +40%/thn, DD 15,0%, runtun 10, 0 minus; stres PF 1,26, DD 21,4% (T6 ❌), runtun 10. Tanpa 2% trade terbaik PF 0,99 (bot) / 0,92 (PIT). P_rasio vs juara 0,60 (stres 0,08).",
   "lolos": {
-   "T1": false,
+   "T1": true,
    "T3": true,
    "T4": true,
    "T5": true,
-   "T6": true,
-   "T7": false,
+   "T6": false,
+   "T7": true,
    "T8": true,
-   "T9": true
+   "T9": false
   },
-  "koreksi_2026_12_03": "Bug riset/massal/t7_overlay.lapis (parsial dihitung setelah kunci menutup posisi, +318R). K3 dihitung benar (eksperimen/skill_snr_keluar_2026-12-03.py, K3*): semua periode WR 75%, PF 1,45, +21%/thn, DD 10,2%, runtun 6, 0 tahun minus; WF uji 2022-26 PF 1,40, +19%/thn, DD 10,0%, P_rasio vs juara 0,17. T1/T3-T7 tetap lolos; angka di atas terlalu optimis. bayangan.py k3() & CM013 perlu diperbaiki (file bersama).",
-  "pit": "3 Des: PIT lolos T1,T3-T8 (WR 74%, PF 1,25, +12%/thn, DD 11%, runtun 6, 0 minus); T5 tipis (OOS +9%/thn)",
+  "status": "BELUM LOLOS milestone: WF TETAP (pra-daftar, konfigurasi dipilih 2020-21 lalu tidak diubah) gagal T6/T7 di uji 2022-26 (skor1: b0,75 k0,05 DD 20,8% runtun 13; skor2: b0,2 k0,1 f0,625 jeda-bayangan3 DD 21,3% runtun 11). K4 dipilih SETELAH melihat uji (inti keluarga b0,15 k0,1 yang mendominasi 10 teratas skor2) → angka 2022-26 bukan bukti OOS; T7 PIT tepat di batas (10); T6 PIT stres 21,4%.",
+  "wf_bergulir": "pembanding prosedur (campuran 3 konfigurasi keluarga b0,15-0,2 k0,1): daftar bot 2022-26 WR 68%, PF 1,56, +42%/thn, DD 12,8%, runtun 10, 0 minus; stres runtun 14 (T7 ❌). Diterapkan ke PIT tanpa memilih: PF 1,50, DD 14,8%, runtun 8; stres DD 16,9%, runtun 10, 0 minus.",
   "audit": {
-   "tanggal": "2026-12-03",
-   "vonis": "GAGAL (versi live-konsisten) / LOLOS-DENGAN-CATATAN (angka pasca-proses tereproduksi persis)",
-   "ringkas": "Angka klaim tereproduksi persis dengan kode independen (WF daftar bot WR 75%, PF 1,55, +25%/thn, DD 10,7%, runtun 6; PIT WR 74%, PF 1,25, +11,8%/thn, DD 11,0%, runtun 6). TETAPI lapis() pasca-proses tidak setara bot live: kunci di DALAM mesin (masuk ulang + revenge hanya dari SL nyata) PIT 2022-26 = PF 1,28, +23%/thn, DD 15,5%, runtun 11 (T7 GAGAL), 2025 -0,3R (T1 GAGAL). Rapuh: PIT stres -0,03R -> +0,2%/thn, 3 tahun minus; tanpa 2% trade terbaik PF 0,94. WF 1,55 = campuran 3 konfigurasi berbeda, bukan K3* tetap (K3* tetap 2022-26 PF 1,40, +19%/thn).",
-   "lolos_sebelum_audit": "T1-T9 semua true",
-   "file": "riset/AUDIT_2026-12-03.md"
+   "tanggal": "2026-12-04",
+   "versi": "live-konsisten",
+   "isi": "Kunci & parsial dijalankan DI DALAM signal_bot.Engine (SL baru aktif candle berikutnya, SL dicek dulu, gap → open, posisi yang keluar membebaskan slot → masuk ulang); revenge K2 hanya dari SL penuh nyata (0 revenge yatim); candle keluar ikut jalur mesin; jeda (bila ada) di dalam mesin (bayangan/jam). Biaya REAL add_costs. Refactor k4.py diverifikasi identik dengan skrip grid. Belum diaudit independen (ATURAN L).",
+   "status": "menunggu audit independen"
+  },
+  "sebelumnya": {
+   "nama": "K3*: v2 + K2 revenge + keluar T7 (bayangan)",
+   "audit": {
+    "tanggal": "2026-12-03",
+    "vonis": "GAGAL (versi live-konsisten) / LOLOS-DENGAN-CATATAN (angka pasca-proses tereproduksi persis)",
+    "ringkas": "Angka klaim tereproduksi persis dengan kode independen (WF daftar bot WR 75%, PF 1,55, +25%/thn, DD 10,7%, runtun 6; PIT WR 74%, PF 1,25, +11,8%/thn, DD 11,0%, runtun 6). TETAPI lapis() pasca-proses tidak setara bot live: kunci di DALAM mesin (masuk ulang + revenge hanya dari SL nyata) PIT 2022-26 = PF 1,28, +23%/thn, DD 15,5%, runtun 11 (T7 GAGAL), 2025 -0,3R (T1 GAGAL). Rapuh: PIT stres -0,03R -> +0,2%/thn, 3 tahun minus; tanpa 2% trade terbaik PF 0,94. WF 1,55 = campuran 3 konfigurasi berbeda, bukan K3* tetap (K3* tetap 2022-26 PF 1,40, +19%/thn).",
+    "lolos_sebelum_audit": "T1-T9 semua true",
+    "file": "riset/AUDIT_2026-12-03.md"
+   },
+   "catatan": "K3/K3* (lapis pasca-proses) dipensiunkan dari bayangan 4 Des; diganti K4."
   }
  },
  "biaya": [
@@ -289,6 +333,13 @@
    "tanggal": "2026-12-03",
    "jenis": "capex-sesi-dorong",
    "target": "konfirmasi PIT K3*: T1,T3-T8 tetap lolos; T5 tipis"
+  },
+  {
+   "tanggal": "2026-12-04",
+   "jenis": "opex-sesi-terjadwal",
+   "durasi_menit": 75,
+   "token": "tidak terukur",
+   "target": "Tidak ada target naik/turun yang sah: versi milestone dinilai ulang LIVE-KONSISTEN → T6 ❌ (PIT stres 21,4%), T9 ❌ (WF tetap gagal); sebelumnya T1/T7 ❌ (audit 3 Des) → kini T1/T7 ✅ di K4 (kandidat). Temuan bug data Nov 2026 (B4)."
   }
  ]
 }

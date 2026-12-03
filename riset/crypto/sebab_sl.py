@@ -19,6 +19,9 @@ sys.path.insert(0, os.path.join(REPO, "riset", "crypto", "eksperimen")); sys.pat
 import tahap0_semua_tahun as t0
 from signal_bot import http_json, NEWS_URL
 VERSI_SEJAK = "2026-10-24T00:00+07:00"   # aturan bot terakhir berubah (v2); perbarui tiap ganti aturan
+import lengkapi_celah, signal_bot as _sbm      # 4 Des 2026: tambal celah bulan lalu (arsip bulanan belum terbit) sebelum replay
+try: lengkapi_celah.tambal(DATA_DIR, _sbm.COINS)
+except Exception as _e: print("lengkapi_celah GAGAL:", _e)
 rp = t0.rp; rp.load(REPO, DATA_DIR); sb = rp.sb
 wib = lambda t: (dt.datetime.fromtimestamp(t, dt.timezone.utc) + dt.timedelta(hours=7)).strftime("%a %d %b %H:%M")
 now = dt.datetime.now(dt.timezone.utc).timestamp()

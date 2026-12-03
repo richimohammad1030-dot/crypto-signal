@@ -1,0 +1,374 @@
+# K4 4 Des 2026 — keluaran mentah (grid mesin daftar bot 169 varian, WF, PIT sekali)
+
+######## grid_bot
+koin 49
+b0_k0_f0.25_cek_none             n  2456 rev  40 lock     0 virt    0 R   +572.0    10s
+b0.15_k0.05_f0.25_cek_none       n  3873 rev  35 lock  2669 virt    0 R   +363.6    11s
+b0.15_k0.05_f0.25_cek_bay3       n  3535 rev  23 lock  2434 virt  342 R   +370.7    10s
+b0.15_k0.05_f0.25_cek_bay4       n  3707 rev  28 lock  2554 virt  167 R   +359.8     9s
+b0.15_k0.05_f0.25_cek_jam3h48    n  3580 rev  31 lock  2441 virt    0 R   +326.9    12s
+b0.15_k0.05_f0.625_cek_none      n  3873 rev  35 lock  2669 virt    0 R   +290.9    11s
+b0.15_k0.05_f0.625_cek_bay3      n  3535 rev  23 lock  2434 virt  342 R   +293.5    11s
+b0.15_k0.05_f0.625_cek_bay4      n  3707 rev  28 lock  2554 virt  167 R   +288.4    11s
+b0.15_k0.05_f0.625_cek_jam3h48   n  3580 rev  31 lock  2441 virt    0 R   +259.7     9s
+b0.15_k0.1_f0.25_cek_none        n  4119 rev  35 lock  2960 virt    0 R   +362.0     9s
+b0.15_k0.1_f0.25_cek_bay3        n  3748 rev  23 lock  2698 virt  372 R   +342.5    12s
+b0.15_k0.1_f0.25_cek_bay4        n  3931 rev  26 lock  2834 virt  189 R   +359.7    11s
+b0.15_k0.1_f0.25_cek_jam3h48     n  3781 rev  31 lock  2696 virt    0 R   +315.1    11s
+b0.15_k0.1_f0.625_cek_none       n  4119 rev  35 lock  2960 virt    0 R   +293.5    10s
+b0.15_k0.1_f0.625_cek_bay3       n  3748 rev  23 lock  2698 virt  372 R   +276.9    10s
+b0.15_k0.1_f0.625_cek_bay4       n  3931 rev  26 lock  2834 virt  189 R   +293.6    10s
+b0.15_k0.1_f0.625_cek_jam3h48    n  3781 rev  31 lock  2696 virt    0 R   +248.3     9s
+b0.2_k0.05_f0.25_cek_none        n  3592 rev  43 lock  2232 virt    0 R   +374.7     9s
+b0.2_k0.05_f0.25_cek_bay3        n  3248 rev  28 lock  2022 virt  350 R   +343.5    10s
+b0.2_k0.05_f0.25_cek_bay4        n  3413 rev  33 lock  2120 virt  182 R   +344.2     9s
+b0.2_k0.05_f0.25_cek_jam3h48     n  3366 rev  32 lock  2103 virt    0 R   +341.1     9s
+b0.2_k0.05_f0.625_cek_none       n  3592 rev  43 lock  2232 virt    0 R   +294.4    10s
+b0.2_k0.05_f0.625_cek_bay3       n  3248 rev  28 lock  2022 virt  350 R   +263.0    10s
+b0.2_k0.05_f0.625_cek_bay4       n  3413 rev  33 lock  2120 virt  182 R   +271.0     9s
+b0.2_k0.05_f0.625_cek_jam3h48    n  3366 rev  32 lock  2103 virt    0 R   +260.5     9s
+b0.2_k0.1_f0.25_cek_none         n  3833 rev  41 lock  2516 virt    0 R   +354.6    10s
+b0.2_k0.1_f0.25_cek_bay3         n  3451 rev  25 lock  2279 virt  388 R   +310.1    11s
+b0.2_k0.1_f0.25_cek_bay4         n  3659 rev  30 lock  2405 virt  179 R   +341.4     9s
+b0.2_k0.1_f0.25_cek_jam3h48      n  3526 rev  33 lock  2319 virt    0 R   +319.1     8s
+b0.2_k0.1_f0.625_cek_none        n  3833 rev  41 lock  2516 virt    0 R   +283.4     8s
+b0.2_k0.1_f0.625_cek_bay3        n  3451 rev  25 lock  2279 virt  388 R   +247.7     9s
+b0.2_k0.1_f0.625_cek_bay4        n  3659 rev  30 lock  2405 virt  179 R   +274.0     8s
+b0.2_k0.1_f0.625_cek_jam3h48     n  3526 rev  33 lock  2319 virt    0 R   +252.8    10s
+b0.2_k0.2_f0.25_cek_none         n  4350 rev  46 lock  3082 virt    0 R   +321.7    11s
+b0.2_k0.2_f0.25_cek_bay3         n  3950 rev  25 lock  2811 virt  411 R   +286.8     8s
+b0.2_k0.2_f0.25_cek_bay4         n  4163 rev  30 lock  2954 virt  194 R   +314.6    10s
+b0.2_k0.2_f0.25_cek_jam3h48      n  3969 rev  33 lock  2824 virt    0 R   +267.9     9s
+b0.2_k0.2_f0.625_cek_none        n  4350 rev  46 lock  3082 virt    0 R   +268.7     9s
+b0.2_k0.2_f0.625_cek_bay3        n  3950 rev  25 lock  2811 virt  411 R   +240.9     8s
+b0.2_k0.2_f0.625_cek_bay4        n  4163 rev  30 lock  2954 virt  194 R   +263.8    11s
+b0.2_k0.2_f0.625_cek_jam3h48     n  3969 rev  33 lock  2824 virt    0 R   +225.3     9s
+b0.3_k0.05_f0.25_cek_none        n  3176 rev  37 lock  1612 virt    0 R   +414.1     9s
+b0.3_k0.05_f0.25_cek_bay3        n  2779 rev  25 lock  1421 virt  403 R   +351.8     9s
+b0.3_k0.05_f0.25_cek_bay4        n  2985 rev  32 lock  1516 virt  198 R   +410.8    10s
+b0.3_k0.05_f0.25_cek_jam3h48     n  3000 rev  29 lock  1521 virt    0 R   +385.5     8s
+b0.3_k0.05_f0.625_cek_none       n  3176 rev  37 lock  1612 virt    0 R   +335.3    10s
+b0.3_k0.05_f0.625_cek_bay3       n  2779 rev  25 lock  1421 virt  403 R   +277.4     9s
+b0.3_k0.05_f0.625_cek_bay4       n  2985 rev  32 lock  1516 virt  198 R   +329.9     9s
+b0.3_k0.05_f0.625_cek_jam3h48    n  3000 rev  29 lock  1521 virt    0 R   +311.0     8s
+b0.3_k0.1_f0.25_cek_none         n  3331 rev  38 lock  1799 virt    0 R   +393.5     8s
+b0.3_k0.1_f0.25_cek_bay3         n  2929 rev  23 lock  1596 virt  410 R   +353.4     8s
+b0.3_k0.1_f0.25_cek_bay4         n  3086 rev  31 lock  1675 virt  252 R   +371.5     8s
+b0.3_k0.1_f0.25_cek_jam3h48      n  3094 rev  22 lock  1681 virt    0 R   +356.6     8s
+b0.3_k0.1_f0.625_cek_none        n  3331 rev  38 lock  1799 virt    0 R   +327.9     9s
+b0.3_k0.1_f0.625_cek_bay3        n  2929 rev  23 lock  1596 virt  410 R   +293.9    11s
+b0.3_k0.1_f0.625_cek_bay4        n  3086 rev  31 lock  1675 virt  252 R   +308.6    10s
+b0.3_k0.1_f0.625_cek_jam3h48     n  3094 rev  22 lock  1681 virt    0 R   +296.4     9s
+b0.3_k0.2_f0.25_cek_none         n  3708 rev  43 lock  2209 virt    0 R   +370.1     9s
+b0.3_k0.2_f0.25_cek_bay3         n  3270 rev  28 lock  1950 virt  439 R   +318.9    10s
+b0.3_k0.2_f0.25_cek_bay4         n  3485 rev  35 lock  2085 virt  229 R   +358.5     9s
+b0.3_k0.2_f0.25_cek_jam3h48      n  3350 rev  29 lock  1991 virt    0 R   +340.3     8s
+b0.3_k0.2_f0.625_cek_none        n  3708 rev  43 lock  2209 virt    0 R   +317.3     9s
+b0.3_k0.2_f0.625_cek_bay3        n  3270 rev  28 lock  1950 virt  439 R   +271.9     9s
+b0.3_k0.2_f0.625_cek_bay4        n  3485 rev  35 lock  2085 virt  229 R   +306.9     9s
+b0.3_k0.2_f0.625_cek_jam3h48     n  3350 rev  29 lock  1991 virt    0 R   +286.0     7s
+b0.3_k0.3_f0.25_cek_none         n  4120 rev  48 lock  2667 virt    0 R   +292.9    11s
+b0.3_k0.3_f0.25_cek_bay3         n  3604 rev  29 lock  2336 virt  521 R   +252.4    10s
+b0.3_k0.3_f0.25_cek_bay4         n  3825 rev  36 lock  2495 virt  298 R   +273.6    10s
+b0.3_k0.3_f0.25_cek_jam3h48      n  3684 rev  38 lock  2385 virt    0 R   +264.7     7s
+b0.3_k0.3_f0.625_cek_none        n  4120 rev  48 lock  2667 virt    0 R   +268.6    10s
+b0.3_k0.3_f0.625_cek_bay3        n  3604 rev  29 lock  2336 virt  521 R   +230.4     9s
+b0.3_k0.3_f0.625_cek_bay4        n  3825 rev  36 lock  2495 virt  298 R   +253.3     9s
+b0.3_k0.3_f0.625_cek_jam3h48     n  3684 rev  38 lock  2385 virt    0 R   +238.1     8s
+b0.4_k0.05_f0.25_cek_none        n  2959 rev  41 lock  1232 virt    0 R   +428.0     8s
+b0.4_k0.05_f0.25_cek_bay3        n  2483 rev  30 lock  1046 virt  476 R   +395.1     9s
+b0.4_k0.05_f0.25_cek_bay4        n  2697 rev  34 lock  1132 virt  263 R   +418.0     9s
+b0.4_k0.05_f0.25_cek_jam3h48     n  2689 rev  28 lock  1121 virt    0 R   +446.0     9s
+b0.4_k0.05_f0.625_cek_none       n  2959 rev  41 lock  1232 virt    0 R   +345.5    10s
+b0.4_k0.05_f0.625_cek_bay3       n  2483 rev  30 lock  1046 virt  476 R   +324.0    10s
+b0.4_k0.05_f0.625_cek_bay4       n  2697 rev  34 lock  1132 virt  263 R   +340.9     8s
+b0.4_k0.05_f0.625_cek_jam3h48    n  2689 rev  28 lock  1121 virt    0 R   +370.8     9s
+b0.4_k0.1_f0.25_cek_none         n  3074 rev  42 lock  1360 virt    0 R   +407.0     9s
+b0.4_k0.1_f0.25_cek_bay3         n  2583 rev  32 lock  1163 virt  495 R   +362.6     9s
+b0.4_k0.1_f0.25_cek_bay4         n  2782 rev  36 lock  1251 virt  295 R   +384.1     9s
+b0.4_k0.1_f0.25_cek_jam3h48      n  2779 rev  28 lock  1246 virt    0 R   +416.3    11s
+b0.4_k0.1_f0.625_cek_none        n  3074 rev  42 lock  1360 virt    0 R   +332.5     9s
+b0.4_k0.1_f0.625_cek_bay3        n  2583 rev  32 lock  1163 virt  495 R   +302.9     7s
+b0.4_k0.1_f0.625_cek_bay4        n  2782 rev  36 lock  1251 virt  295 R   +318.3    10s
+b0.4_k0.1_f0.625_cek_jam3h48     n  2779 rev  28 lock  1246 virt    0 R   +354.5    10s
+b0.4_k0.2_f0.25_cek_none         n  3325 rev  40 lock  1651 virt    0 R   +388.4     9s
+b0.4_k0.2_f0.25_cek_bay3         n  2774 rev  26 lock  1382 virt  553 R   +321.9     8s
+b0.4_k0.2_f0.25_cek_bay4         n  3051 rev  33 lock  1533 virt  277 R   +373.5    10s
+b0.4_k0.2_f0.25_cek_jam3h48      n  3003 rev  27 lock  1499 virt    0 R   +383.3     8s
+b0.4_k0.2_f0.625_cek_none        n  3325 rev  40 lock  1651 virt    0 R   +326.0     9s
+b0.4_k0.2_f0.625_cek_bay3        n  2774 rev  26 lock  1382 virt  553 R   +270.5     9s
+b0.4_k0.2_f0.625_cek_bay4        n  3051 rev  33 lock  1533 virt  277 R   +318.7     9s
+b0.4_k0.2_f0.625_cek_jam3h48     n  3003 rev  27 lock  1499 virt    0 R   +330.8     8s
+b0.4_k0.3_f0.25_cek_none         n  3665 rev  46 lock  2050 virt    0 R   +339.1     9s
+b0.4_k0.3_f0.25_cek_bay3         n  3085 rev  29 lock  1718 virt  590 R   +282.1     9s
+b0.4_k0.3_f0.25_cek_bay4         n  3335 rev  37 lock  1875 virt  339 R   +303.7    10s
+b0.4_k0.3_f0.25_cek_jam3h48      n  3265 rev  31 lock  1816 virt    0 R   +323.1     8s
+b0.4_k0.3_f0.625_cek_none        n  3665 rev  46 lock  2050 virt    0 R   +301.5     8s
+b0.4_k0.3_f0.625_cek_bay3        n  3085 rev  29 lock  1718 virt  590 R   +244.7    10s
+b0.4_k0.3_f0.625_cek_bay4        n  3335 rev  37 lock  1875 virt  339 R   +276.7     9s
+b0.4_k0.3_f0.625_cek_jam3h48     n  3265 rev  31 lock  1816 virt    0 R   +284.9     9s
+b0.5_k0.05_f0.25_cek_none        n  2778 rev  45 lock   908 virt    0 R   +513.0     9s
+b0.5_k0.05_f0.25_cek_bay3        n  2143 rev  22 lock   708 virt  644 R   +414.1     8s
+b0.5_k0.05_f0.25_cek_bay4        n  2368 rev  25 lock   794 virt  419 R   +460.5    10s
+b0.5_k0.05_f0.25_cek_jam3h48     n  2500 rev  29 lock   827 virt    0 R   +493.8    10s
+b0.5_k0.05_f0.625_cek_none       n  2778 rev  45 lock   908 virt    0 R   +401.4     9s
+b0.5_k0.05_f0.625_cek_bay3       n  2143 rev  22 lock   708 virt  644 R   +328.7     9s
+b0.5_k0.05_f0.625_cek_bay4       n  2368 rev  25 lock   794 virt  419 R   +372.5    10s
+b0.5_k0.05_f0.625_cek_jam3h48    n  2500 rev  29 lock   827 virt    0 R   +382.3     8s
+b0.5_k0.1_f0.25_cek_none         n  2859 rev  45 lock  1012 virt    0 R   +501.9     9s
+b0.5_k0.1_f0.25_cek_bay3         n  2191 rev  20 lock   785 virt  675 R   +432.8     9s
+b0.5_k0.1_f0.25_cek_bay4         n  2454 rev  28 lock   888 virt  414 R   +452.8    10s
+b0.5_k0.1_f0.25_cek_jam3h48      n  2536 rev  25 lock   915 virt    0 R   +465.2     9s
+b0.5_k0.1_f0.625_cek_none        n  2859 rev  45 lock  1012 virt    0 R   +392.7     9s
+b0.5_k0.1_f0.625_cek_bay3        n  2191 rev  20 lock   785 virt  675 R   +341.8    10s
+b0.5_k0.1_f0.625_cek_bay4        n  2454 rev  28 lock   888 virt  414 R   +367.6     9s
+b0.5_k0.1_f0.625_cek_jam3h48     n  2536 rev  25 lock   915 virt    0 R   +367.7     8s
+b0.5_k0.2_f0.25_cek_none         n  3014 rev  44 lock  1222 virt    0 R   +485.8     9s
+b0.5_k0.2_f0.25_cek_bay3         n  2332 rev  22 lock   956 virt  690 R   +388.7     9s
+b0.5_k0.2_f0.25_cek_bay4         n  2628 rev  26 lock  1093 virt  396 R   +418.5     9s
+b0.5_k0.2_f0.25_cek_jam3h48      n  2686 rev  26 lock  1095 virt    0 R   +443.1     7s
+b0.5_k0.2_f0.625_cek_none        n  3014 rev  44 lock  1222 virt    0 R   +384.2     8s
+b0.5_k0.2_f0.625_cek_bay3        n  2332 rev  22 lock   956 virt  690 R   +318.2     8s
+b0.5_k0.2_f0.625_cek_bay4        n  2628 rev  26 lock  1093 virt  396 R   +348.5     9s
+b0.5_k0.2_f0.625_cek_jam3h48     n  2686 rev  26 lock  1095 virt    0 R   +354.3    10s
+b0.5_k0.3_f0.25_cek_none         n  3258 rev  49 lock  1494 virt    0 R   +403.3    10s
+b0.5_k0.3_f0.25_cek_bay3         n  2540 rev  21 lock  1185 virt  729 R   +327.1     8s
+b0.5_k0.3_f0.25_cek_bay4         n  2771 rev  23 lock  1292 virt  491 R   +369.7     9s
+b0.5_k0.3_f0.25_cek_jam3h48      n  2872 rev  28 lock  1320 virt    0 R   +335.6     8s
+b0.5_k0.3_f0.625_cek_none        n  3258 rev  49 lock  1494 virt    0 R   +332.3    10s
+b0.5_k0.3_f0.625_cek_bay3        n  2540 rev  21 lock  1185 virt  729 R   +277.6    10s
+b0.5_k0.3_f0.625_cek_bay4        n  2771 rev  23 lock  1292 virt  491 R   +312.2     9s
+b0.5_k0.3_f0.625_cek_jam3h48     n  2872 rev  28 lock  1320 virt    0 R   +281.2     8s
+b0.75_k0.05_f0.25_cek_none       n  2593 rev  43 lock   471 virt    0 R   +532.1     8s
+b0.75_k0.05_f0.25_cek_bay3       n  1685 rev  13 lock   292 virt  913 R   +347.0     8s
+b0.75_k0.05_f0.25_cek_bay4       n  1834 rev  13 lock   333 virt  768 R   +432.3     8s
+b0.75_k0.05_f0.25_cek_jam3h48    n  2283 rev  24 lock   410 virt    0 R   +439.0     7s
+b0.75_k0.05_f0.625_cek_none      n  2593 rev  43 lock   471 virt    0 R   +406.5     9s
+b0.75_k0.05_f0.625_cek_bay3      n  1685 rev  13 lock   292 virt  913 R   +279.4     8s
+b0.75_k0.05_f0.625_cek_bay4      n  1840 rev  13 lock   334 virt  762 R   +332.6     9s
+b0.75_k0.05_f0.625_cek_jam3h48   n  2283 rev  24 lock   410 virt    0 R   +334.4     9s
+b0.75_k0.1_f0.25_cek_none        n  2612 rev  42 lock   512 virt    0 R   +541.9    10s
+b0.75_k0.1_f0.25_cek_bay3        n  1718 rev  13 lock   321 virt  900 R   +376.6     9s
+b0.75_k0.1_f0.25_cek_bay4        n  1881 rev  13 lock   364 virt  741 R   +446.4     9s
+b0.75_k0.1_f0.25_cek_jam3h48     n  2306 rev  23 lock   455 virt    0 R   +432.2     9s
+b0.75_k0.1_f0.625_cek_none       n  2612 rev  42 lock   512 virt    0 R   +413.2     9s
+b0.75_k0.1_f0.625_cek_bay3       n  1718 rev  13 lock   321 virt  900 R   +291.9     9s
+b0.75_k0.1_f0.625_cek_bay4       n  1887 rev  13 lock   365 virt  735 R   +345.7     9s
+b0.75_k0.1_f0.625_cek_jam3h48    n  2306 rev  23 lock   455 virt    0 R   +343.3     9s
+b0.75_k0.2_f0.25_cek_none        n  2677 rev  44 lock   637 virt    0 R   +510.3     9s
+b0.75_k0.2_f0.25_cek_bay3        n  1792 rev  14 lock   422 virt  894 R   +346.7    11s
+b0.75_k0.2_f0.25_cek_bay4        n  1993 rev  21 lock   478 virt  693 R   +339.6    10s
+b0.75_k0.2_f0.25_cek_jam3h48     n  2313 rev  20 lock   544 virt    0 R   +456.0     9s
+b0.75_k0.2_f0.625_cek_none       n  2677 rev  44 lock   637 virt    0 R   +396.5     8s
+b0.75_k0.2_f0.625_cek_bay3       n  1792 rev  14 lock   422 virt  894 R   +273.2     9s
+b0.75_k0.2_f0.625_cek_bay4       n  1993 rev  21 lock   478 virt  693 R   +285.2     7s
+b0.75_k0.2_f0.625_cek_jam3h48    n  2313 rev  20 lock   544 virt    0 R   +366.6     8s
+b0.75_k0.3_f0.25_cek_none        n  2770 rev  44 lock   773 virt    0 R   +466.1     9s
+b0.75_k0.3_f0.25_cek_bay3        n  1893 rev  10 lock   521 virt  889 R   +298.9     9s
+b0.75_k0.3_f0.25_cek_bay4        n  2150 rev  21 lock   594 virt  637 R   +350.3     9s
+b0.75_k0.3_f0.25_cek_jam3h48     n  2397 rev  24 lock   668 virt    0 R   +435.5     7s
+b0.75_k0.3_f0.625_cek_none       n  2770 rev  44 lock   773 virt    0 R   +368.5     8s
+b0.75_k0.3_f0.625_cek_bay3       n  1893 rev  10 lock   521 virt  889 R   +244.3    10s
+b0.75_k0.3_f0.625_cek_bay4       n  2150 rev  21 lock   594 virt  637 R   +294.3    10s
+b0.75_k0.3_f0.625_cek_jam3h48    n  2397 rev  24 lock   668 virt    0 R   +349.2     7s
+
+######## wf_bot
+varian dinilai: 169
+
+== Pembanding 2022-26 ==
+  JUARA v2 (live)                    n  1818 WR 39.5% PF 1.67  +70.5%/thn DD  16.2% runtun 25 minus - [13.56.]
+    stres -0,03R                     n  1818 WR 38.3% PF 1.53  +59.5%/thn DD  18.0% runtun 25 minus - [13.56.]
+    tanpa 2% terbaik                 n  1782 WR 38.3% PF 1.18  +19.0%/thn DD  25.0% runtun 25 minus [2025] [.3.5..]
+    per tahun %                      {2022: 50.1, 2023: 102.8, 2024: 113.5, 2025: 25.6, 2026: 55.4}
+  K2 (v2 + revenge)                  n  1813 WR 39.6% PF 1.66  +69.1%/thn DD  16.7% runtun 24 minus - [13.56.]
+    stres -0,03R                     n  1813 WR 38.5% PF 1.52  +58.0%/thn DD  18.2% runtun 24 minus - [13.56.]
+    tanpa 2% terbaik                 n  1777 WR 38.4% PF 1.19  +19.8%/thn DD  26.1% runtun 24 minus [2025] [.3.5..]
+    per tahun %                      {2022: 48.3, 2023: 101.9, 2024: 98.4, 2025: 27.8, 2026: 63.7}
+
+== WF TETAP: pilih di 2020-2021 (10 teratas) ==
+  b0.75_k0.05_f0.25_cek_none         skor (0, -7, 0, -12.811912557443799)  | uji 22-26 n  1918 WR 46.0% PF 1.61  +63.3%/thn DD  20.8% runtun 13 minus - [1345..]
+  b0.75_k0.2_f0.25_cek_none          skor (0, -7, 0, -12.23446767186382)  | uji 22-26 n  1959 WR 46.8% PF 1.60  +63.8%/thn DD  19.7% runtun 15 minus - [13456.]
+  b0.75_k0.2_f0.625_cek_none         skor (0, -7, 0, -11.150820490083863)  | uji 22-26 n  1959 WR 46.9% PF 1.45  +48.1%/thn DD  17.6% runtun 15 minus - [13456.]
+  b0.5_k0.05_f0.25_cek_none          skor (0, -7, 0, -11.118314910603354)  | uji 22-26 n  2043 WR 55.8% PF 1.69  +65.3%/thn DD  20.7% runtun 13 minus - [1345..]
+  b0.75_k0.05_f0.625_cek_none        skor (0, -7, 0, -10.295920739099081)  | uji 22-26 n  1918 WR 46.1% PF 1.45  +46.7%/thn DD  19.1% runtun 13 minus - [13456.]
+  b0.5_k0.05_f0.625_cek_none         skor (0, -7, 0, -10.194660595442185)  | uji 22-26 n  2043 WR 55.8% PF 1.52  +49.3%/thn DD  19.8% runtun 13 minus - [13456.]
+  b0.75_k0.1_f0.25_cek_bay4          skor (0, -7, 0, -10.098609860811974)  | uji 22-26 n  1351 WR 48.1% PF 1.80  +55.7%/thn DD  16.7% runtun 12 minus - [13456.]
+  b0.5_k0.05_f0.25_cek_bay4          skor (0, -7, 0, -9.746622536468047)  | uji 22-26 n  1715 WR 57.3% PF 1.78  +58.4%/thn DD  17.2% runtun 12 minus - [13456.]
+  b0.75_k0.05_f0.25_cek_bay4         skor (0, -7, 0, -9.439274506783491)  | uji 22-26 n  1313 WR 46.9% PF 1.78  +53.4%/thn DD  17.3% runtun 12 minus - [13456.]
+  b0.75_k0.05_f0.25_cek_bay3         skor (0, -7, 0, -9.402442543488982)  | uji 22-26 n  1210 WR 47.4% PF 1.60  +37.8%/thn DD  16.4% runtun 12 minus - [13456.]
+  porsi lolos T1,T3-T7 uji 22-26: 10 teratas 0/10 · semua 54/169
+
+== VERSI TETAP: b0.75_k0.05_f0.25_cek_none ==
+  uji 2022-26 (satu konfigurasi)     n  1918 WR 46.0% PF 1.61  +63.3%/thn DD  20.8% runtun 13 minus - [1345..]
+    stres -0,03R                     n  1918 WR 41.4% PF 1.47  +51.7%/thn DD  22.5% runtun 20 minus - [1345..]
+    tanpa 2% terbaik                 n  1880 WR 44.9% PF 1.12  +12.8%/thn DD  26.6% runtun 13 minus [2026] [.345..]
+    per tahun %                      {2022: 48.6, 2023: 99.2, 2024: 90.3, 2025: 31.4, 2026: 42.6}
+  OOS 2024-26                        n  1176 WR 45.4% PF 1.52  +56.0%/thn DD  20.8% runtun 13 minus - [1345..]
+    stres -0,03R                     n  1176 WR 41.8% PF 1.38  +44.0%/thn DD  22.5% runtun 19 minus - [1345..]
+    tanpa 2% terbaik                 n  1152 WR 44.3% PF 1.03   +3.2%/thn DD  26.7% runtun 13 minus [2026] [..4...]
+    per tahun %                      {2024: 90.3, 2025: 31.4, 2026: 42.6}
+  semua 2020-26                      n  2588 WR 47.4% PF 1.80  +77.1%/thn DD  20.8% runtun 13 minus - [1345..]
+    stres -0,03R                     n  2588 WR 43.4% PF 1.64  +65.9%/thn DD  22.5% runtun 20 minus - [1345..]
+    tanpa 2% terbaik                 n  2536 WR 46.4% PF 1.27  +26.2%/thn DD  24.2% runtun 13 minus - [1345..]
+    per tahun %                      {2020: 111.4, 2021: 111.3, 2022: 48.6, 2023: 99.2, 2024: 90.3, 2025: 31.4, 2026: 42.6}
+  P_rasio 2022+ vs juara 0.221 (stres 0.155) · vs K2 0.195
+  tetangga (uji 2022-26):
+    b0.5_k0.05_f0.25_cek_none        n  2043 WR 55.8% PF 1.69  +65.3%/thn DD  20.7% runtun 13 minus - [1345..] | stres n  2043 WR 45.3% PF 1.52  +52.8%/thn DD  22.5% runtun 20 minus - [1345..]
+    b0.75_k0.1_f0.25_cek_none        n  1928 WR 46.8% PF 1.63  +65.7%/thn DD  20.5% runtun 13 minus - [1345..] | stres n  1928 WR 46.2% PF 1.49  +54.0%/thn DD  22.2% runtun 13 minus - [1345..]
+
+== WF BERGULIR (pembanding prosedur) ==
+  pilih 2020-2021: b0.75_k0.05_f0.25_cek_none       -> uji 2022-2023: n   742 WR 46.9% PF 1.76  +73.9%/thn DD  15.3% runtun 12 minus - [13456.]
+  pilih 2020-2023: b0.5_k0.05_f0.25_cek_jam3h48     -> uji 2024-2025: n   731 WR 56.4% PF 1.82  +65.0%/thn DD  11.4% runtun 13 minus - [13456.]
+  pilih 2020-2025: b0.15_k0.05_f0.25_cek_bay3       -> uji 2026-2026: n   530 WR 63.4% PF 1.51  +39.3%/thn DD  15.1% runtun  5 minus - [134567]
+  WF bergulir 2022-26 (CAMPURAN - bukan satu versi) n  2003 WR 54.7% PF 1.74  +64.0%/thn DD  15.3% runtun 13 minus - [13456.]
+    stres -0,03R                     n  2003 WR 42.3% PF 1.56  +51.8%/thn DD  17.5% runtun 20 minus - [13456.]
+    tanpa 2% terbaik                 n  1963 WR 53.8% PF 1.16  +14.0%/thn DD  28.2% runtun 13 minus - [1345..]
+    per tahun %                      {2022: 48.6, 2023: 99.2, 2024: 89.6, 2025: 41.5, 2026: 36.0}
+  P_rasio vs juara 0.683 (stres 0.566)
+
+######## wf_bot_skor2
+varian dinilai: 169
+
+== Pembanding 2022-26 ==
+  JUARA v2 (live)                    n  1818 WR 39.5% PF 1.67  +70.5%/thn DD  16.2% runtun 25 minus - [13.56.]
+    stres -0,03R                     n  1818 WR 38.3% PF 1.53  +59.5%/thn DD  18.0% runtun 25 minus - [13.56.]
+    tanpa 2% terbaik                 n  1782 WR 38.3% PF 1.18  +19.0%/thn DD  25.0% runtun 25 minus [2025] [.3.5..]
+    per tahun %                      {2022: 50.1, 2023: 102.8, 2024: 113.5, 2025: 25.6, 2026: 55.4}
+  K2 (v2 + revenge)                  n  1813 WR 39.6% PF 1.66  +69.1%/thn DD  16.7% runtun 24 minus - [13.56.]
+    stres -0,03R                     n  1813 WR 38.5% PF 1.52  +58.0%/thn DD  18.2% runtun 24 minus - [13.56.]
+    tanpa 2% terbaik                 n  1777 WR 38.4% PF 1.19  +19.8%/thn DD  26.1% runtun 24 minus [2025] [.3.5..]
+    per tahun %                      {2022: 48.3, 2023: 101.9, 2024: 98.4, 2025: 27.8, 2026: 63.7}
+
+== WF TETAP: pilih di 2020-2021 (10 teratas) ==
+  b0.2_k0.1_f0.625_cek_bay3          skor (0, -7, 0, -7, 5, -6.228010346214861)  | uji 22-26 n  2462 WR 67.7% PF 1.35  +26.8%/thn DD  21.3% runtun 11 minus - [1345..]
+  b0.2_k0.1_f0.25_cek_bay3           skor (0, -7, 0, -7, 5, -6.137992258799422)  | uji 22-26 n  2462 WR 67.7% PF 1.45  +34.5%/thn DD  24.7% runtun 11 minus - [1345..]
+  b0.15_k0.1_f0.25_cek_none          skor (0, -7, 0, -7, 6, -8.447103911916713)  | uji 22-26 n  2967 WR 67.7% PF 1.59  +46.3%/thn DD  13.1% runtun  9 minus - [134567]
+  b0.15_k0.1_f0.625_cek_none         skor (0, -7, 0, -7, 6, -8.174915624339043)  | uji 22-26 n  2967 WR 67.7% PF 1.48  +37.4%/thn DD  12.5% runtun  9 minus - [134567]
+  b0.15_k0.1_f0.625_cek_bay4         skor (0, -7, 0, -7, 6, -7.244088982815346)  | uji 22-26 n  2831 WR 67.9% PF 1.53  +38.6%/thn DD  11.8% runtun 10 minus - [134567]
+  b0.2_k0.1_f0.625_cek_bay4          skor (0, -7, 0, -7, 6, -7.071303404166222)  | uji 22-26 n  2629 WR 67.9% PF 1.39  +31.8%/thn DD  13.3% runtun 11 minus - [13456.]
+  b0.15_k0.1_f0.25_cek_bay3          skor (0, -7, 0, -7, 6, -6.8033953519774375)  | uji 22-26 n  2690 WR 67.7% PF 1.65  +45.3%/thn DD  13.1% runtun 10 minus - [134567]
+  b0.15_k0.1_f0.625_cek_bay3         skor (0, -7, 0, -7, 6, -6.630746871448232)  | uji 22-26 n  2690 WR 67.7% PF 1.53  +36.9%/thn DD  12.3% runtun 10 minus - [134567]
+  b0.15_k0.1_f0.25_cek_bay4          skor (0, -7, 0, -7, 6, -6.612752094010288)  | uji 22-26 n  2831 WR 67.9% PF 1.65  +47.7%/thn DD  12.7% runtun 10 minus - [134567]
+  b0.2_k0.1_f0.25_cek_bay4           skor (0, -7, 0, -7, 6, -6.420174327229451)  | uji 22-26 n  2629 WR 67.9% PF 1.50  +40.6%/thn DD  14.6% runtun 11 minus - [13456.]
+  porsi lolos T1,T3-T7 uji 22-26: 10 teratas 6/10 · semua 54/169
+
+== VERSI TETAP: b0.2_k0.1_f0.625_cek_bay3 ==
+  uji 2022-26 (satu konfigurasi)     n  2462 WR 67.7% PF 1.35  +26.8%/thn DD  21.3% runtun 11 minus - [1345..]
+    stres -0,03R                     n  2462 WR 63.9% PF 1.15  +11.8%/thn DD  33.0% runtun 14 minus [2025, 2026] [.345..]
+    tanpa 2% terbaik                 n  2413 WR 67.1% PF 1.02   +1.5%/thn DD  27.5% runtun 11 minus [2026] [..4...]
+    per tahun %                      {2022: 28.6, 2023: 57.9, 2024: 24.2, 2025: 12.4, 2026: 8.8}
+  OOS 2024-26                        n  1511 WR 68.0% PF 1.19  +15.5%/thn DD  21.3% runtun 11 minus - [1345..]
+    stres -0,03R                     n  1511 WR 64.3% PF 1.00   -0.0%/thn DD  33.0% runtun 11 minus [2025, 2026] [..4...]
+    tanpa 2% terbaik                 n  1481 WR 67.3% PF 0.91   -7.3%/thn DD  32.9% runtun 11 minus [2026] [..4...]
+    per tahun %                      {2024: 24.2, 2025: 12.4, 2026: 8.8}
+  semua 2020-26                      n  3443 WR 68.6% PF 1.50  +35.9%/thn DD  21.3% runtun 11 minus - [1345..]
+    stres -0,03R                     n  3443 WR 64.8% PF 1.27  +21.0%/thn DD  33.0% runtun 14 minus [2025, 2026] [.345..]
+    tanpa 2% terbaik                 n  3374 WR 68.0% PF 1.14   +9.8%/thn DD  27.5% runtun 11 minus [2026] [.34...]
+    per tahun %                      {2020: 62.1, 2021: 54.9, 2022: 28.6, 2023: 57.9, 2024: 24.2, 2025: 12.4, 2026: 8.8}
+  P_rasio 2022+ vs juara 0.057 (stres 0.002) · vs K2 0.050
+  tetangga (uji 2022-26):
+    b0.15_k0.1_f0.625_cek_bay3       n  2690 WR 67.7% PF 1.53  +36.9%/thn DD  12.3% runtun 10 minus - [134567] | stres n  2690 WR 62.5% PF 1.27  +20.4%/thn DD  18.7% runtun 10 minus - [134567]
+    b0.3_k0.1_f0.625_cek_bay3        n  2118 WR 66.7% PF 1.50  +38.4%/thn DD  15.4% runtun  9 minus - [134567] | stres n  2118 WR 64.9% PF 1.32  +25.5%/thn DD  17.4% runtun 10 minus - [134567]
+    b0.2_k0.05_f0.625_cek_bay3       n  2362 WR 64.9% PF 1.42  +31.4%/thn DD  13.8% runtun 10 minus - [134567] | stres n  2362 WR 45.1% PF 1.21  +17.0%/thn DD  18.2% runtun 16 minus - [13456.]
+    b0.2_k0.2_f0.625_cek_bay3        n  2810 WR 68.1% PF 1.33  +28.3%/thn DD  13.9% runtun 11 minus - [13456.] | stres n  2810 WR 64.9% PF 1.12  +11.2%/thn DD  27.2% runtun 14 minus [2025] [.345..]
+
+== WF BERGULIR (pembanding prosedur) ==
+  pilih 2020-2021: b0.2_k0.1_f0.625_cek_bay3        -> uji 2022-2023: n   951 WR 67.3% PF 1.62  +43.3%/thn DD  12.2% runtun  9 minus - [134567]
+  pilih 2020-2023: b0.15_k0.1_f0.25_cek_bay4        -> uji 2024-2025: n  1164 WR 69.3% PF 1.57  +41.8%/thn DD   9.9% runtun 10 minus - [134567]
+  pilih 2020-2025: b0.15_k0.1_f0.25_cek_jam3h48     -> uji 2026-2026: n   531 WR 64.0% PF 1.45  +37.6%/thn DD  12.8% runtun  9 minus - [134567]
+  WF bergulir 2022-26 (CAMPURAN - bukan satu versi) n  2646 WR 67.5% PF 1.56  +41.6%/thn DD  12.8% runtun 10 minus - [134567]
+    stres -0,03R                     n  2646 WR 62.8% PF 1.32  +25.5%/thn DD  14.9% runtun 14 minus - [13456.]
+    tanpa 2% terbaik                 n  2593 WR 66.9% PF 1.05   +3.9%/thn DD  30.4% runtun 10 minus [2026] [..4..7]
+    per tahun %                      {2022: 28.6, 2023: 57.9, 2024: 45.2, 2025: 38.4, 2026: 34.7}
+  P_rasio vs juara 0.425 (stres 0.062)
+
+######## bot_k4
+varian dinilai: 169
+
+== Pembanding 2022-26 ==
+  JUARA v2 (live)                    n  1818 WR 39.5% PF 1.67  +70.5%/thn DD  16.2% runtun 25 minus - [13.56.]
+    stres -0,03R                     n  1818 WR 38.3% PF 1.53  +59.5%/thn DD  18.0% runtun 25 minus - [13.56.]
+    tanpa 2% terbaik                 n  1782 WR 38.3% PF 1.18  +19.0%/thn DD  25.0% runtun 25 minus [2025] [.3.5..]
+    per tahun %                      {2022: 50.1, 2023: 102.8, 2024: 113.5, 2025: 25.6, 2026: 55.4}
+  K2 (v2 + revenge)                  n  1813 WR 39.6% PF 1.66  +69.1%/thn DD  16.7% runtun 24 minus - [13.56.]
+    stres -0,03R                     n  1813 WR 38.5% PF 1.52  +58.0%/thn DD  18.2% runtun 24 minus - [13.56.]
+    tanpa 2% terbaik                 n  1777 WR 38.4% PF 1.19  +19.8%/thn DD  26.1% runtun 24 minus [2025] [.3.5..]
+    per tahun %                      {2022: 48.3, 2023: 101.9, 2024: 98.4, 2025: 27.8, 2026: 63.7}
+
+== KONFIGURASI DIPAKSA (tanpa memilih): b0.15_k0.1_f0.25_cek_none ==
+
+== VERSI TETAP: b0.15_k0.1_f0.25_cek_none ==
+  uji 2022-26 (satu konfigurasi)     n  2967 WR 67.7% PF 1.59  +46.3%/thn DD  13.1% runtun  9 minus - [134567]
+    stres -0,03R                     n  2967 WR 62.6% PF 1.33  +28.2%/thn DD  15.8% runtun  9 minus - [134567]
+    tanpa 2% terbaik                 n  2908 WR 67.0% PF 0.99   -0.7%/thn DD  32.5% runtun  9 minus [2023, 2026] [..4..7]
+    per tahun %                      {2022: 34.3, 2023: 74.2, 2024: 45.4, 2025: 35.6, 2026: 37.9}
+  OOS 2024-26                        n  1831 WR 68.1% PF 1.50  +40.7%/thn DD  13.1% runtun  9 minus - [134567]
+    stres -0,03R                     n  1831 WR 63.0% PF 1.25  +21.9%/thn DD  15.8% runtun  9 minus - [134567]
+    tanpa 2% terbaik                 n  1794 WR 67.4% PF 0.92   -6.2%/thn DD  33.8% runtun  9 minus [2026] [..4..7]
+    per tahun %                      {2024: 45.4, 2025: 35.6, 2026: 37.9}
+  semua 2020-26                      n  4111 WR 67.8% PF 1.70  +52.4%/thn DD  13.1% runtun  9 minus - [134567]
+    stres -0,03R                     n  4111 WR 62.8% PF 1.43  +34.6%/thn DD  15.8% runtun  9 minus - [134567]
+    tanpa 2% terbaik                 n  4029 WR 67.1% PF 1.05   +3.9%/thn DD  29.6% runtun  9 minus [2026] [..4..7]
+    per tahun %                      {2020: 86.1, 2021: 49.6, 2022: 34.3, 2023: 74.2, 2024: 45.4, 2025: 35.6, 2026: 37.9}
+  P_rasio 2022+ vs juara 0.600 (stres 0.077) · vs K2 0.620
+  tetangga (uji 2022-26):
+    b0.2_k0.1_f0.25_cek_none         n  2775 WR 67.7% PF 1.48  +41.7%/thn DD  15.5% runtun  9 minus - [134567] | stres n  2775 WR 64.0% PF 1.27  +24.8%/thn DD  20.5% runtun  9 minus - [1345.7]
+    b0.15_k0.05_f0.25_cek_none       n  2820 WR 65.3% PF 1.59  +44.4%/thn DD  16.0% runtun 10 minus - [134567] | stres n  2820 WR 44.6% PF 1.33  +27.2%/thn DD  19.4% runtun 20 minus - [13456.]
+
+######## pit_k4
+varian dinilai: 5
+
+== Pembanding 2022-26 ==
+  JUARA v2 (live)                    n  1735 WR 38.7% PF 1.48  +49.9%/thn DD  26.9% runtun 22 minus - [13.5..]
+    stres -0,03R                     n  1735 WR 37.7% PF 1.36  +39.3%/thn DD  31.5% runtun 22 minus - [13.5..]
+    tanpa 2% terbaik                 n  1700 WR 37.4% PF 1.06   +6.5%/thn DD  40.9% runtun 22 minus [2023, 2025] [......]
+    per tahun %                      {2022: 25.6, 2023: 81.4, 2024: 81.9, 2025: 17.5, 2026: 39.2}
+  K2 (v2 + revenge)                  n  1725 WR 38.8% PF 1.59  +61.1%/thn DD  26.9% runtun 22 minus - [13.5..]
+    stres -0,03R                     n  1725 WR 37.8% PF 1.46  +50.6%/thn DD  31.4% runtun 22 minus - [13.5..]
+    tanpa 2% terbaik                 n  1691 WR 37.6% PF 1.08   +8.7%/thn DD  34.9% runtun 22 minus [2025] [......]
+    per tahun %                      {2022: 22.4, 2023: 86.4, 2024: 120.1, 2025: 22.1, 2026: 50.0}
+
+== KONFIGURASI DIPAKSA (tanpa memilih): b0.15_k0.1_f0.25_cek_none ==
+
+== VERSI TETAP: b0.15_k0.1_f0.25_cek_none ==
+  uji 2022-26 (satu konfigurasi)     n  2934 WR 66.9% PF 1.51  +40.1%/thn DD  15.0% runtun 10 minus - [134567]
+    stres -0,03R                     n  2934 WR 61.5% PF 1.26  +22.2%/thn DD  21.4% runtun 10 minus - [1345.7]
+    tanpa 2% terbaik                 n  2875 WR 66.2% PF 0.92   -6.5%/thn DD  43.9% runtun 10 minus [2023, 2025, 2026] [..4..7]
+    per tahun %                      {2022: 25.3, 2023: 68.0, 2024: 39.6, 2025: 19.5, 2026: 44.8}
+  OOS 2024-26                        n  1729 WR 67.5% PF 1.47  +35.5%/thn DD  15.0% runtun 10 minus - [134567]
+    stres -0,03R                     n  1729 WR 62.2% PF 1.22  +17.8%/thn DD  17.2% runtun 10 minus - [134567]
+    tanpa 2% terbaik                 n  1694 WR 66.8% PF 0.88   -8.8%/thn DD  32.5% runtun 10 minus [2024, 2025, 2026] [..4..7]
+    per tahun %                      {2024: 39.6, 2025: 19.5, 2026: 44.8}
+  semua 2020-26                      n  4175 WR 67.4% PF 1.62  +46.2%/thn DD  15.0% runtun 10 minus - [134567]
+    stres -0,03R                     n  4175 WR 62.5% PF 1.35  +28.1%/thn DD  21.4% runtun 10 minus - [1345.7]
+    tanpa 2% terbaik                 n  4091 WR 66.7% PF 0.99   -0.8%/thn DD  41.5% runtun 10 minus [2023, 2025, 2026] [..4..7]
+    per tahun %                      {2020: 95.1, 2021: 27.6, 2022: 25.3, 2023: 68.0, 2024: 39.6, 2025: 19.5, 2026: 44.8}
+  P_rasio 2022+ vs juara 0.700 (stres 0.221) · vs K2 0.479
+  tetangga (uji 2022-26):
+
+######## PIT WF bergulir (pilihan daftar bot, tanpa memilih di PIT)
+  PIT: WF bergulir skor2 (pilihan daftar bot) n  2611 WR 67.5% PF 1.50  +35.8%/thn DD  14.8% runtun  8 minus - [134567]
+    stres -0,03R                     n  2611 WR 62.6% PF 1.26  +19.9%/thn DD  16.9% runtun 10 minus - [134567]
+    tanpa 2% terbaik                 n  2559 WR 66.9% PF 1.00   -0.1%/thn DD  34.5% runtun  8 minus [2024, 2025, 2026] [..4..7]
+    per tahun %                      {2022: 35.2, 2023: 45.2, 2024: 39.4, 2025: 23.0, 2026: 33.7}
+P vs juara PIT 0.682 stres 0.243
+  PIT tetap b0.2_k0.1_f0.625_cek_bay3 n  2383 WR 68.2% PF 1.43  +30.5%/thn DD  11.3% runtun  8 minus - [134567]
+    stres -0,03R                     n  2383 WR 64.5% PF 1.21  +15.9%/thn DD  14.3% runtun  9 minus [2025] [.34567]
+    tanpa 2% terbaik                 n  2335 WR 67.6% PF 1.09   +6.2%/thn DD  19.3% runtun  8 minus [2025, 2026] [..4.67]
+    per tahun %                      {2022: 35.2, 2023: 45.2, 2024: 30.7, 2025: 11.9, 2026: 26.9}
+
+######## kunci h1 (referensi)
+== VERSI TETAP: b0.15_k0.1_f0.25_h1_none ==
+  uji 2022-26 (satu konfigurasi)     n  3289 WR 74.4% PF 1.49  +39.5%/thn DD  13.2% runtun 11 minus - [13456.]
+    stres -0,03R                     n  3289 WR 69.3% PF 1.22  +19.4%/thn DD  19.5% runtun 11 minus - [13456.]
+    tanpa 2% terbaik                 n  3223 WR 73.9% PF 0.89   -8.6%/thn DD  48.3% runtun 11 minus [2023, 2024, 2025, 2026] [..4...]
+    per tahun %                      {2022: 22.3, 2023: 68.0, 2024: 30.8, 2025: 30.8, 2026: 42.2}
+  OOS 2024-26                        n  2026 WR 75.3% PF 1.42  +35.5%/thn DD  13.2% runtun 11 minus - [13456.]
+    stres -0,03R                     n  2026 WR 70.0% PF 1.16  +14.7%/thn DD  19.5% runtun 11 minus - [13456.]
+    tanpa 2% terbaik                 n  1985 WR 74.8% PF 0.85  -12.3%/thn DD  36.1% runtun 11 minus [2024, 2025, 2026] [..4...]
+    per tahun %                      {2024: 30.8, 2025: 30.8, 2026: 42.2}
+  semua 2020-26                      n  4543 WR 75.1% PF 1.62  +47.3%/thn DD  13.2% runtun 11 minus - [13456.]
+    stres -0,03R                     n  4543 WR 70.1% PF 1.34  +27.6%/thn DD  19.5% runtun 11 minus - [13456.]
+    tanpa 2% terbaik                 n  4452 WR 74.6% PF 0.97   -2.0%/thn DD  42.2% runtun 11 minus [2023, 2024, 2025, 2026] [..4...]
+    per tahun %                      {2020: 83.9, 2021: 50.1, 2022: 22.3, 2023: 68.0, 2024: 30.8, 2025: 30.8, 2026: 42.2}
+  P_rasio 2022+ vs juara 0.357 (stres 0.007)

@@ -1,0 +1,61 @@
+<b>RISET CRYPTO</b>
+Jumat, 4 Des 2026 · riset biasa
+────────────────────
+
+<b>ALARM / DATA</b>
+────────────────────
+Data riset bolong 31 Okt-1 Des (721 jam,
+semua koin): arsip Nov Binance belum
+terbit, unduh_crypto hanya ambil sejak
+awal bulan. Akibat: harian "replay 9 vs
+live 46", SL dicap DATA, saringan malam
+tanpa November. Ditambal di sebab_sl &amp;
+bayangan crypto. Perbaikan unduh_crypto
+(file bersama) = blocker B4, menunggu.
+
+<b>KINERJA</b>
+────────────────────
+<pre>Minggu ini   5 trade  -1,60R
+Minggu lalu 13 trade +12,72R
+Sejak 24 Okt 46 trade +12,41R
+Replay (ditambal) 47  +11,91R</pre>
+Dalam rentang ekspektasi. Kesehatan OK.
+SL: AAVE SELL (celah, P 0,21 normal),
+AERO SELL (lonjakan 3 ATR). Tidak ada SL
+berulang -&gt; aksi tidak wajib.
+
+<b>VERSI MILESTONE LIVE-KONSISTEN</b>
+────────────────────
+Kunci profit kini DI DALAM mesin (masuk
+ulang, revenge hanya dari SL nyata).
+169 varian, uji 2022-26:
+<pre>Versi        PF   DD    runtun
+Juara       1,67 16,2%  25
+WF tetap    1,61 20,8%x 13x
+K4 bot      1,59 13,1%   9
+K4 stres    1,33 15,8%   9
+K4 PIT      1,51 15,0%  10
+K4 PIT stres1,26 21,4%x 10</pre>
+K4 = kunci +0,15R -&gt; SL +0,1R di candle
+cek 4 jam, tanpa jeda, + revenge K2.
+Jujur: WF tetap (pilih 2020-21) GAGAL
+T6/T7; K4 dipilih setelah melihat uji,
+PIT stres DD 21,4%. BELUM lolos
+milestone. K4 masuk bayangan (ganti K3).
+Penantang malam CM013 (lapis) terlalu
+optimis: versi mesin runtun 11-14.
+
+<b>MILESTONE (K4, PIT)</b>
+────────────────────
+<pre>T1 ok  T2 ok  T3 1,51 T4 67%
+T5 +40% T6 x(stres 21%) T7 10
+T8 ok  T9 x (WF tetap)  T10 -</pre>
+
+<b>USULAN</b>
+────────────────────
+1. B4: perbaiki unduh_crypto.py (celah
+bulan lalu). 2. Tidak ada usulan live.
+
+Biaya vs hasil: 1 sesi OPEX ±75 mnt,
+0 target naik sah, 1 bug data besar
+ditemukan.

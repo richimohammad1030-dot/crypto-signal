@@ -9,6 +9,9 @@ REPO, DATA_DIR = sys.argv[1], sys.argv[2]
 sys.argv = sys.argv[:3]
 sys.path.insert(0, os.path.join(REPO, "riset", "crypto", "eksperimen")); sys.path.insert(0, REPO)
 import tahap0_semua_tahun as t0, kesehatan
+import lengkapi_celah, signal_bot as _sbm      # 4 Des 2026: tambal celah bulan lalu (arsip bulanan belum terbit) sebelum replay
+try: lengkapi_celah.tambal(DATA_DIR, _sbm.COINS)
+except Exception as _e: print("lengkapi_celah GAGAL:", _e)
 rp = t0.rp; rp.load(REPO, DATA_DIR); sb = rp.sb
 mulai = kesehatan.LIVE_START["crypto"]
 t0.lengkapi_hl(mulai - 10 * 86400)
@@ -46,25 +49,19 @@ def jalan_rev(cfg):
 KANDIDAT = {"K1 T7 TP67%@0,4R": ("2026-11-27", jalan(TP1_R=0.4, TP1_FRAC=0.67)),   # 27 Nov: WF P_rasio 0,64, runtun 9, 7/7 target
             # 1 Des: REVENGE searah (ATURAN J) setelah SL penuh, 3 hari, STOP di high/low 72 candle, SL 8 ATR; WF P_rasio 0,67
             "K2 revenge searah 72 W3": ("2026-12-01", jalan_rev(dict(rev=dict(arah="searah", lvl="72", k=8, W=3))))}
-# 3 Des 2026 (sesi dorong milestone): K3 = K2 + MANAJEMEN KELUAR T7 (riset/massal/t7_overlay.py): setelah +0,2R SL dikunci di +0,2R
-# (mulai candle berikutnya, candle isi tidak dipakai), 50% ditutup di +1R, jeda setelah 3 kalah (sampai trade bayangan menang).
-# WF 2022-26 (setelah perbaikan bug lapis 3 Des): WR 75%, PF 1,55, DD 10,7%, runtun 6, 0 tahun minus; P_rasio vs juara 0,34 (bukan usulan live)
-sys.path.insert(0, os.path.join(REPO, "riset", "massal"))
-import t7_overlay as _T7, inti as _inti
-_K = {}
-def _jalur(x):
-    c = x["koin"]
-    if c not in _K: _K[c] = np.array(json.load(open(os.path.join(DATA_DIR, "klines", f"{c}.json"))), float)
-    a = _K[c]; T = a[:, 0].astype(np.int64); i0 = np.searchsorted(T, x["t0"]); i1 = np.searchsorted(T, x["t1"])
-    sl_ = slice(i0, max(i1, i0 + 1)); return T[sl_], a[sl_, 1], a[sl_, 2], a[sl_, 3], a[sl_, 4]
-def k3(df):
-    tr = [dict(t0=int(r.t_fill), t1=int(r.t_exit), r=float(r.R_REAL), koin=r.coin, e=float(r.e), d=int(r.d), r0=float(r.r0), i=i)
-          for i, r in enumerate(df.itertuples())]
-    tr = _inti.jeda_beruntun(_T7.lapis(tr, _jalur, 0.2, 0.2, 1.0, 0.5), 3)
-    out = df.iloc[[x["i"] for x in tr]].copy()
-    out["R_REAL"] = [x["r"] for x in tr]; out["R_KOTOR"] = out["R_REAL"]; out["t_exit"] = [x["t1"] for x in tr]
-    return out
-KANDIDAT["K3 K2 + keluar T7 (b0,2 p1 f0,5 jeda3)"] = ("2026-12-03", k3(KANDIDAT["K2 revenge searah 72 W3"][1]))
+# 4 Des 2026: K3 (lapis() pasca-proses, AUDIT 3 Des: tidak setara live) DIGANTI K4 = K2 + kunci profit DI DALAM mesin (eksperimen/k4.py):
+# posisi yang pernah +0,15R (candle setelah isi) -> SL ke +0,1R di candle cek 4 jam (aktif candle berikutnya, gap -> open), TP 25% @1R asli,
+# tanpa jeda, revenge K2 hanya dari SL nyata. Daftar bot 2022-26 WR 68%, PF 1,59, DD 13,1%, runtun 9 (stres 15,8% / 9);
+# PIT 2022-26 PF 1,51, DD 15,0%, runtun 10 (stres DD 21,4%). Dipilih pasca-hoc (bukan WF tetap) -> kandidat bayangan, bukan klaim milestone.
+import k4 as _k4
+def jalan_k4(cfg):
+    _rv.pasang(sb, dict(rev=dict(arah="searah", lvl="72", k=8, W=3))); _k4.pasang(sb, cfg)
+    try:
+        df = jalan(TP1_FRAC=cfg["frac"])
+        df = _k4.tandai(df); return df[~df.virt]
+    finally:
+        _k4.lepas(); _rv.lepas()
+KANDIDAT["K4 K2 + kunci 0,15/0,1 di mesin (live-konsisten)"] = ("2026-12-04", jalan_k4(dict(b=0.15, k=0.1, frac=0.25, lock_at="cek", jeda=None)))
 MENU["LOW risiko 1/2"] = skala(base, np.where([lab(r) == "LOW" if r.t_exit >= mulai else False for r in base.itertuples()], 0.5, 1.0))
 live = []
 for f in sorted(glob.glob(os.path.join(REPO, "jurnal", "crypto-*.json"))): live += json.load(open(f))

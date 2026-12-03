@@ -308,3 +308,29 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
 - Tidak ada kandidat baru → bayangan.py tidak diubah. Bot live tidak diubah.
 - **KOREKSI (3 Des, siang)**: angka K3 sebelumnya (PF 2,33-2,48, +61-66%/thn, P_rasio 1,00) SALAH — bug di `t7_overlay.lapis`: TP parsial dihitung dari harga SETELAH posisi ditutup kunci (ditemukan agen SNR, sudah diperbaiki). Angka benar: K3* (K2 + kunci b0,2 k0,2 + 50% @ +1R + jeda3) semua periode WR 75%, PF 1,45, +20%/thn, DD 10,2%, runtun 6, 0 tahun minus. WF ulang (270 varian, skor target-dulu): uji 2022-26 WR 75%, PF 1,55, +25%/thn, DD 10,7%, runtun 6, 0 tahun minus; OOS 2024+ +26%/thn (tidak di bawah backtest). P_rasio vs juara 0,34 (stres 0,09): lebih buruk secara rasio → BUKAN usulan live (gerbang live 0,90), tetapi memenuhi T1, T3-T8 milestone (pemilik: target dulu). T9 dinilai dari OOS vs backtest versi itu sendiri.
 - **K3* PIT (data terkunci, ATURAN B.3; `eksperimen/k3_pit_replay_2026-12-03.py` + `k3_pit_wf_2026-12-03.py`)**: K3* (b0,2 k0,2 + 50% @1R + jeda3, TIDAK disetel ulang) pada daftar koin sesuai masanya: WR 74%, PF 1,25, +12%/thn, DD 11,0%, runtun 6, 0 tahun minus → T1, T3-T8 TETAP LOLOS. Catatan: T5 tipis (+12%/thn; OOS 2024+ +9%/thn), P_rasio vs juara PIT 0,12 (rasio lebih buruk; bukan usulan live). Sensitivitas (info saja, DILARANG dipakai memilih karena data terkunci): b0,25 k0,1 → PF 1,48, +25%/thn, runtun 6. Pemilihan parameter ulang hanya lewat WF data daftar bot / saringan malam CM013.
+
+## 4 Des 2026 · RISET (Jumat) · versi milestone LIVE-KONSISTEN (K4) · bug data Nov 2026
+- Mode: riset biasa (sesi crypto berikutnya Selasa 8 Des, masih Desember). Alarm crypto: kosong (info: minggu lalu +12,72R, minggu ini -1,60R).
+- **BUG DATA (penting)**: semua koin bolong 31 Okt 23:00 → 1 Des 00:00 UTC (721 jam). Sebab: `riset/unduh_crypto.py` mengambil arsip bulanan
+  (Nov 2026 belum terbit, 404) lalu API hanya sejak awal bulan berjalan. Akibat sejak 1 Des: kesehatan harian "replay 9 trade vs live 46",
+  SL live dicap DATA, bayangan & saringan malam tanpa November. Tambal: `eksperimen/lengkapi_celah.py` (dipanggil otomatis di sebab_sl.py &
+  bayangan.py). Setelah tambal: replay 47 trade +11,9R vs live 46 +12,4R kotor (8 beda = rantai slot) → KESEHATAN OK. Perbaikan unduh_crypto.py
+  (file bersama) = blocker B4 (menunggu). Juara daftar tetap 2026: +43,4R (bolong) → +56,1R (lengkap).
+- KINERJA: minggu ini 5 trade -1,60R (SL AAVE SELL CELAH MEDIUM BTC searah, P 0,21 · AERO SELL LONJAKAN 3,0 ATR; 2 stagnan), minggu lalu +12,7R;
+  ekspektasi 5 × 0,26 = +1,3R ± 6R → dalam rentang. Tidak ada kategori SL ≥ 3 kali → tidak wajib aksi.
+- **K4 (ide #113)**: kunci profit/parsial/jeda DI DALAM mesin (`eksperimen/k4.py`, grid `k4_mesin_2026-12-04.py`, nilai `k4_wf_2026-12-04.py`,
+  keluaran `hasil_k4_2026-12-04.log`). Kunci digeser di candle cek 4 jam (mekanisme trailing bot live; versi per-H1 tidak lebih baik: runtun 11).
+  169 varian daftar bot (±10 dtk/replay).
+  - WF TETAP (pra-daftar: pilih 2020-21, tidak diubah 2022-26): skor1 → b0,75 k0,05: uji WR 46%, PF 1,61, DD 20,8% ❌, runtun 13 ❌. 10 teratas IS 0/10 lolos uji.
+  - Skor2 (pasca-hoc, ditambah margin T7 di bawah stres): b0,2 k0,1 f0,625 jeda-bayangan3 → DD 21,3% ❌, runtun 11 ❌; 10 teratas 6/10 lolos uji.
+  - WF bergulir skor2 (campuran 3 konfigurasi keluarga b0,15-0,2 k0,1 — BUKAN satu versi): 2022-26 PF 1,56, +42%/thn, DD 12,8%, runtun 10, 0 minus;
+    stres runtun 14 ❌. P_rasio vs juara 0,43.
+  - K4 = b0,15 k0,1 f0,25 tanpa jeda (inti keluarga; dipilih setelah melihat uji → bukan bukti OOS): bot 2022-26 WR 68%, PF 1,59, +46%/thn, DD 13,1%,
+    runtun 9; stres PF 1,33, DD 15,8%, runtun 9; tanpa 2% terbaik PF 0,99. Tetangga: b0,2 k0,1 stres DD 20,5%; b0,15 k0,05 stres runtun 20 (dataran sempit).
+  - **PIT (data terkunci, sekali, tanpa memilih)**: K4 2022-26 WR 67%, PF 1,51, +40%/thn, DD 15,0%, runtun 10, 0 minus; stres PF 1,26, DD 21,4% (T6 ❌),
+    runtun 10; tanpa 2% terbaik PF 0,92. Juara PIT: PF 1,48, DD 26,9%, runtun 22. WF bergulir diterapkan ke PIT: PF 1,50, DD 14,8%, runtun 8; stres DD 16,9%, runtun 10.
+  - Vonis jujur: versi live-konsisten JAUH lebih baik dari K3e audit (runtun 11, 2025 minus) tetapi BELUM lolos milestone secara ketat (WF tetap gagal;
+    K4 pasca-hoc; T6 PIT stres 21,4%; T7 tepat di batas). K4 → MENU bayangan (ganti K3). versi_milestone di status.json diperbarui (lolos T6/T9 = false).
+- Penantang malam (CM013/CM014, lapis pasca-proses): BUKAN bukti milestone. Padanan mesinnya (b0,5-0,75 k0,05-0,2 f0,625 jeda-bayangan) runtun IS 11-14
+  (lapis: 7-8) → saringan malam keluarga lapis terlalu optimis untuk T7. Usulan: keluarga malam berikutnya memakai `eksperimen/k4.py` (mesin).
+- T10 SNR tidak dikerjakan (add-on). Total ide crypto diuji: ±35 (+#113); varian dinilai sesi ini 169 + 6 (h1/PIT).
