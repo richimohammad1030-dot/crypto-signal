@@ -10,7 +10,7 @@ import numpy as np
 BIAYA = 0.02
 
 
-def lapis(trades, jalur, b=None, k=0.1, p=None, f=0.0):
+def lapis(trades, jalur, b=None, k=0.1, p=None, f=0.0, lewati_isi=True):
     """trades: dict(t0,t1,r,...,e,d,r0) ; jalur(trade) -> (T, O, H, L, C) candle yang tumpang tindih [t0, t1).
     Mengembalikan daftar baru (r diganti). Trade tanpa e/d/r0 dibiarkan."""
     out = []
@@ -22,6 +22,8 @@ def lapis(trades, jalur, b=None, k=0.1, p=None, f=0.0):
         fav = (H - e) * d / r0 if d == 1 else (e - L) / r0          # ekskursi menguntungkan per candle (R)
         adv = (L - e) * d / r0 if d == 1 else (e - H) * 1 / r0        # titik terburuk per candle (R, negatif = rugi)
         opn = (O - e) * d / r0
+        if lewati_isi and len(T) > 1:          # anti-optimis: candle tempat order terisi tidak dipakai (urutan dalam candle tidak diketahui)
+            fav = fav.copy(); fav[0] = -np.inf
         r_part, sisa, t_out = 0.0, 1.0, None
         if p is not None and f > 0:
             hit = np.flatnonzero(fav >= p)
