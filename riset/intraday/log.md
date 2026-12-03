@@ -363,3 +363,7 @@ Data diunduh ulang s.d. 2 Des 2026 ±04:00 WIB (227 koin PIT) + **tambalan celah
 - I-51 (WF keluarga A, pilihan sama 3 jendela: sl1 tp1 h8): P_rasio 0,669, stres 0,642; R/thn 26,8 vs 25,9, DD 15,2 vs 15,8R. Revenge sendiri di tahun uji +1,0/+0,8/+3,7/−0,1/−1,1R. Belum lulus gerbang biasa 0,90 → kandidat, masuk bayangan (menggantikan kolom I-25 yang gagal).
 - Cek daftar koin bot (bukan PIT): 81 trade +0,166R/tr, tahun 2022 −0,1R dan 2026 −1,0R → konsisten.
 - Blocker B8 ke pemilik: gerbang netral untuk komponen wajib ATURAN J. Bila disetujui, I-51 = revenge intraday → T8 lolos.
+- Pemilik MENOLAK gerbang netral (B8 dibatalkan): target & gerbang tidak dilonggarkan. Gerbang LIVE tetap P_rasio ≥ 0,90 + uji maju.
+- Bagian B `eksperimen/sesi_2026-12-03b.py` (hipotesis dikunci): H4 bobot revenge A 1,5-2× → WF P 0,589 (stres 0,63), 2026 −2,2R; H5 susulan A: positif 9/27, WF memilih off tiap jendela → gagal; H6 revenge+susulan A: P 0,647, DD 20,2R → gagal. Total hari ini 9 keluarga, 351 varian.
+- Kesimpulan jujur: revenge A = edge nyata tapi kecil; P ≥ 0,90 belum bisa dibuktikan dengan data 2020-26. Tidak dicari terus sampai "kebetulan lolos" (ATURAN G/bias seleksi).
+- Milestone (MILESTONE_2026: versi lolos T1-T10 di backtest+WF DAN di bayangan): versi juara + I-51 lolos T1-T9 (semua periode PF 1,28, WR 63%, DD 15,2R, runtun 9, 0 tahun minus; WF 2022-26 rasio 8,67 vs 8,05). I-51 tetap BAYANGAN; dipasang live hanya bila uji maju + P_rasio ≥ 0,90.
