@@ -4,7 +4,7 @@
  "t2": false,
  "t9": null,
  "keyakinan": 35,
- "fokus": "v2 live (OCO adaptif aktif tiap hari). 3 Des c: SUMBER EDGE BARU #111 — PDR (tembus rentang hari kemarin, posisi kedua 15:00 WIB) positif di 2018-21 (+0,12 R/trade), WF v2+PDR+kunci #109b: +13,9%/thn, runtun 8, DD 14,2%, P_rasio 0,81 tetapi minus 2018/2019/2021 (T1 gagal). Sesi London/NY/arah USD/tren multi-hari tanpa edge setelah biaya. Celah: T1 (2019 PDR −16R, 2021 v2), T9/T2 (P < 0,90), T6 stres, T10 SNR.",
+ "fokus": "v2 live (OCO adaptif aktif tiap hari). 3 Des d (#112): modul kedua multi-hari (PWR/VCE/ID/GAP/DON) + rezim MR/K6 + PDR sederhana di WF: terbaik +13,2%/thn, runtun 7, DD 14,6% @0,65, P_rasio 0,71, minus 2019 −3,5 / 2021 −5,3 (T1 gagal); stres DD 25,5%. PDR sederhana tidak lolos t ≥ 2 di jendela ≤2019. Celah: T1 2021 (v2 −5%) & 2019, T9/T2 (P < 0,90), T6 stres, T10 SNR.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -97,6 +97,16 @@
   {
    "minggu": "2026-12-08",
    "teks": "T1 2019/2021 di atas v2+PDR+kunci: nilai X020 saringan malam (WF + P_rasio); cari modul kedua yang positif 2019 (PDR −16R) & 2021",
+   "status": "belum"
+  },
+  {
+   "minggu": "2026-12-03",
+   "teks": "#112 (sesi dorong d): modul kedua multi-hari PWR/VCE/ID/GAP/DON + rezim MR/K6 (faktor 0/1) + admisi PDR sederhana, WF pra-registrasi 216 varian → P_rasio 0,71 (admisi 0,54), T1 gagal 2019/2021, stres DD 25,5%; rezim K6=0 stabil terpilih; X021_ACAK_modul2_rezim di bank malam",
+   "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-08",
+   "teks": "T1 2021: v2 −5%/thn di 2021 tidak tertutup modul/rezim mana pun yang terpilih ≤2019 → bedah sumber rugi 2021 per hari OCO vs mesin dasar (bukan strategi) + nilai X020/X021 saringan malam",
    "status": "belum"
   }
  ],
@@ -314,6 +324,11 @@
    "tanggal": "2026-12-03",
    "jenis": "capex-agen",
    "target": "XAU T1 sumber edge baru 2018-21 (#111 PDR posisi kedua + kunci #109b; WF P_rasio 0,81, T1 belum)"
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "capex-agen",
+   "target": "XAU T1 2019/2021 modul kedua multi-hari + rezim MR/K6 + PDR sederhana (#112; WF P_rasio 0,71, T1 belum)"
   }
  ]
 }

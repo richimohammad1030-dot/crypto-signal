@@ -1,0 +1,74 @@
+juara identik: n 6193 vs 6193, selisih +0.000R
+   admisi <= 2017 PDR-ikut-1.0-None n 832 rata +0.062 t +0.83
+   admisi <= 2017 PWR            n 1234 rata -0.003 t -0.06
+   admisi <= 2017 VCE            n 47 rata +0.021 t +0.00
+   admisi <= 2017 ID             n 81 rata +0.196 t +0.00
+   admisi <= 2017 GAP            n 278 rata +0.043 t +0.37
+   admisi <= 2017 DON            n 187 rata -0.195 t -1.49
+pilih <= 2017: modul - rezim (1, 0) kunci (4, 0.5, 0.1) @0.65 skor (0, 7, -8, np.float64(0.702043)) | juara@0,5 (0, 5, -15, np.float64(0.655753))  (15 dtk, 12 varian)
+      runner-up modul - rezim (1, 0) kunci (4, 0.5, 0.1) @0.8 (0, 7, -8, np.float64(0.702043))
+      runner-up modul - rezim (0, 0) kunci (4, 0.5, 0.1) @0.65 (0, 7, -8, np.float64(0.648521))
+      runner-up modul - rezim (1, 1) kunci (4, 0.5, 0.1) @0.65 (0, 7, -8, np.float64(0.620395))
+      runner-up modul - rezim (0, 1) kunci (4, 0.5, 0.1) @0.65 (0, 7, -8, np.float64(0.601003))
+   uji 2018-2019: penantang n 518 PF 0.99 WR 48% -0.5%/thn DD 9.3% (19.2R) runtun 7 5.0/mg minus [2018, 2019] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']
+              juara     n 550 PF 1.01 WR 47% +0.3%/thn DD 6.0% (12.2R) runtun 7 5.3/mg minus [2018] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']
+   thn pen {2018: np.float64(-0.6), 2019: np.float64(-0.5)} | juara {2018: np.float64(-0.0), 2019: np.float64(0.6)}
+   admisi <= 2019 PDR-ikut-1.0-None n 961 rata +0.048 t +0.69
+   admisi <= 2019 PWR            n 1395 rata -0.016 t -0.30
+   admisi <= 2019 VCE            n 56 rata +0.159 t +0.00
+   admisi <= 2019 ID             n 99 rata +0.205 t +0.00
+   admisi <= 2019 GAP            n 331 rata +0.012 t +0.11
+   admisi <= 2019 DON            n 221 rata -0.115 t -0.93
+pilih <= 2019: modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.65 skor (0, 7, -10, np.float64(0.602979)) | juara@0,5 (-1, 4, -15, np.float64(0.571024))  (22 dtk, 12 varian)
+      runner-up modul - rezim (1, 1) kunci (4, 0.75, 0.2) @0.65 (0, 7, -10, np.float64(0.524787))
+      runner-up modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.5 (0, 6, -10, np.float64(0.602979))
+      runner-up modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.8 (0, 6, -10, np.float64(0.602979))
+      runner-up modul - rezim (1, 1) kunci (4, 0.75, 0.2) @0.5 (0, 6, -10, np.float64(0.524787))
+   uji 2020-2021: penantang n 512 PF 1.00 WR 47% +0.1%/thn DD 11.3% (23.7R) runtun 6 4.9/mg minus [2021] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']
+              juara     n 538 PF 0.99 WR 46% -0.2%/thn DD 9.5% (19.7R) runtun 8 5.2/mg minus [2021] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']
+   thn pen {2020: np.float64(5.4), 2021: np.float64(-5.2)} | juara {2020: np.float64(4.6), 2021: np.float64(-5.0)}
+   admisi <= 2021 PDR-ikut-1.0-None n 1080 rata +0.077 t +1.15
+   admisi <= 2021 PWR            n 1554 rata +0.017 t +0.33
+   admisi <= 2021 VCE            n 71 rata +0.208 t +0.00
+   admisi <= 2021 ID             n 106 rata +0.283 t +1.19
+   admisi <= 2021 GAP            n 374 rata -0.016 t -0.16
+   admisi <= 2021 DON            n 246 rata -0.024 t -0.20
+pilih <= 2021: modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.5 skor (-1, 5, -10, np.float64(0.532353)) | juara@0,5 (-2, 4, -15, np.float64(0.501954))  (27 dtk, 12 varian)
+      runner-up modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.65 (-1, 5, -10, np.float64(0.532353))
+      runner-up modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.8 (-1, 5, -10, np.float64(0.532353))
+      runner-up modul - rezim (1, 1) kunci (4, 0.75, 0.2) @0.5 (-1, 5, -10, np.float64(0.466325))
+      runner-up modul - rezim (1, 1) kunci (4, 0.75, 0.2) @0.65 (-1, 5, -10, np.float64(0.466325))
+   uji 2022-2023: penantang n 512 PF 1.33 WR 48% +12.9%/thn DD 7.6% (15.8R) runtun 7 4.9/mg minus [] lama [] lolos 7/7 gagal []
+              juara     n 535 PF 1.27 WR 46% +11.2%/thn DD 7.9% (16.4R) runtun 10 5.2/mg minus [] lama [] lolos 7/7 gagal []
+   thn pen {2022: np.float64(15.2), 2023: np.float64(10.4)} | juara {2022: np.float64(14.6), 2023: np.float64(7.8)}
+   admisi <= 2023 PDR-ikut-1.0-None n 1193 rata +0.078 t +1.24
+   admisi <= 2023 PWR            n 1732 rata +0.019 t +0.40
+   admisi <= 2023 VCE            n 78 rata +0.156 t +0.00
+   admisi <= 2023 ID             n 111 rata +0.284 t +1.24
+   admisi <= 2023 GAP            n 411 rata +0.005 t +0.05
+   admisi <= 2023 DON            n 272 rata -0.049 t -0.43
+pilih <= 2023: modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.65 skor (-1, 6, -10, np.float64(0.574634)) | juara@0,5 (-2, 4, -15, np.float64(0.530316))  (31 dtk, 12 varian)
+      runner-up modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.5 (-1, 5, -10, np.float64(0.574634))
+      runner-up modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.8 (-1, 5, -10, np.float64(0.574634))
+      runner-up modul - rezim (1, 1) kunci (4, 0.75, 0.2) @0.5 (-1, 5, -10, np.float64(0.498792))
+      runner-up modul - rezim (1, 1) kunci (4, 0.75, 0.2) @0.65 (-1, 5, -10, np.float64(0.498792))
+   uji 2024-2026: penantang n 896 PF 1.29 WR 46% +24.6%/thn DD 13.8% (28.9R) runtun 7 5.9/mg minus [] lama [] lolos 7/7 gagal []
+              juara     n 908 PF 1.30 WR 45% +19.9%/thn DD 9.3% (18.8R) runtun 9 6.0/mg minus [] lama [] lolos 7/7 gagal []
+   thn pen {2024: np.float64(23.2), 2025: np.float64(25.0), 2026: np.float64(23.6)} | juara {2024: np.float64(19.3), 2025: np.float64(20.2), 2026: np.float64(18.5)}
+
+WF disambung 2018-26 (risiko terpilih): penantang n 2438 PF 1.18 WR 47% +10.8%/thn DD 13.8% (28.9R) runtun 7 5.2/mg minus [2018, 2019, 2021] lama [] lolos 6/7 gagal ['T1']
+   T1✗ T3✓ T4✓ T5✓ T6✓ T7✓ T8✓
+   tahun {2018: np.float64(-0.6), 2019: np.float64(-0.5), 2020: np.float64(5.4), 2021: np.float64(-5.2), 2022: np.float64(15.2), 2023: np.float64(10.4), 2024: np.float64(23.2), 2025: np.float64(25.0), 2026: np.float64(23.6)}
+                       juara @0,5 n 2531 PF 1.18 WR 46% +9.0%/thn DD 10.9% (22.7R) runtun 10 5.4/mg minus [2018, 2021] lama [] lolos 5/7 gagal ['T1', 'T5']
+   tahun {2018: np.float64(-0.0), 2019: np.float64(0.6), 2020: np.float64(4.6), 2021: np.float64(-5.0), 2022: np.float64(14.6), 2023: np.float64(7.8), 2024: np.float64(19.3), 2025: np.float64(20.2), 2026: np.float64(18.5)}
+P_rasio 0.535 P_R 0.465 pen {'R_thn': 17.95, 'DD': 22.22, 'rasio': 7.2} juara {'R_thn': 18.05, 'DD': 22.69, 'rasio': 7.09}
+stres -0,03: P_rasio 0.604 | WF stres n 2438 PF 1.09 WR 46% +5.7%/thn DD 24.6% (53.1R) runtun 7 5.2/mg minus [2018, 2019, 2021] lama [] lolos 3/7 gagal ['T1', 'T3', 'T5', 'T6']
+   tahun stres {2018: np.float64(-5.5), 2019: np.float64(-5.7), 2020: np.float64(0.7), 2021: np.float64(-10.5), 2022: np.float64(11.3), 2023: np.float64(6.6), 2024: np.float64(18.0), 2025: np.float64(18.3), 2026: np.float64(17.9)}
+
+VERSI FINAL (pilih <= 2023): modul - rezim (1, 0) kunci (4, 0.75, 0.2) @0.65
+  sejak 2005-01-01: final n 5695 PF 1.22 WR 47% +12.2%/thn DD 16.7% (27.5R) runtun 10 5.0/mg minus [2021] lama [2005, 2006, 2013, 2014] lolos 6/7 gagal ['T1']
+     thn {2005: np.float64(-1.9), 2006: np.float64(-4.2), 2007: np.float64(13.3), 2008: np.float64(17.5), 2009: np.float64(25.9), 2010: np.float64(30.9), 2011: np.float64(14.5), 2012: np.float64(19.4), 2013: np.float64(-0.3), 2014: np.float64(-7.9), 2015: np.float64(16.4), 2016: np.float64(21.7), 2017: np.float64(13.8), 2018: np.float64(0.8), 2019: np.float64(1.4), 2020: np.float64(5.4), 2021: np.float64(-5.2), 2022: np.float64(19.7), 2023: np.float64(13.5), 2024: np.float64(23.2), 2025: np.float64(25.0), 2026: np.float64(23.6)}
+  sejak 2015-01-01: final n 3199 PF 1.22 WR 48% +13.4%/thn DD 13.8% (22.2R) runtun 7 5.1/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+     thn {2015: np.float64(16.4), 2016: np.float64(21.7), 2017: np.float64(13.8), 2018: np.float64(0.8), 2019: np.float64(1.4), 2020: np.float64(5.4), 2021: np.float64(-5.2), 2022: np.float64(19.7), 2023: np.float64(13.5), 2024: np.float64(23.2), 2025: np.float64(25.0), 2026: np.float64(23.6)}
+  final stres -0,03 2015-26: n 3199 PF 1.13 WR 47% +8.1%/thn DD 22.8% (37.1R) runtun 7 5.1/mg minus [2018, 2019, 2021] lama [] lolos 4/7 gagal ['T1', 'T5', 'T6']
+     thn {2015: np.float64(11.4), 2016: np.float64(16.6), 2017: np.float64(9.1), 2018: np.float64(-4.1), 2019: np.float64(-3.7), 2020: np.float64(0.7), 2021: np.float64(-10.5), 2022: np.float64(14.7), 2023: np.float64(8.6), 2024: np.float64(18.0), 2025: np.float64(18.3), 2026: np.float64(17.9)}

@@ -1,0 +1,74 @@
+juara identik: n 6193 vs 6193, selisih +0.000R
+pilih <= 2017: modul ID w1.0 rezim (0, 1) kunci (4, 0.5, 0.1) @0.65 skor (0, 7, -8, np.float64(0.815009)) | juara@0,5 (0, 5, -15, np.float64(0.655753))  (78 dtk, 216 varian)
+      runner-up modul ID w1.0 rezim (0, 1) kunci (4, 0.5, 0.1) @0.8 (0, 7, -8, np.float64(0.815009))
+      runner-up modul ID w0.5 rezim (0, 0) kunci (4, 0.5, 0.1) @0.65 (0, 7, -8, np.float64(0.813377))
+      runner-up modul ID w0.5 rezim (0, 0) kunci (4, 0.5, 0.1) @0.8 (0, 7, -8, np.float64(0.813377))
+      runner-up modul ID w1.0 rezim (0, 0) kunci (4, 0.5, 0.1) @0.5 (0, 7, -8, np.float64(0.782749))
+   uji 2018-2019: penantang n 488 PF 0.99 WR 47% -0.3%/thn DD 10.3% (21.4R) runtun 7 4.8/mg minus [2019] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']
+              juara     n 550 PF 1.01 WR 47% +0.3%/thn DD 6.0% (12.2R) runtun 7 5.3/mg minus [2018] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']
+   thn pen {2018: np.float64(2.9), 2019: np.float64(-3.5)} | juara {2018: np.float64(-0.0), 2019: np.float64(0.6)}
+pilih <= 2019: modul VCE w0.5 rezim (1, 0) kunci (4, 0.5, 0.1) @0.65 skor (0, 7, -8, np.float64(0.582051)) | juara@0,5 (-1, 4, -15, np.float64(0.571024))  (151 dtk, 216 varian)
+      runner-up modul VCE w1.0 rezim (1, 0) kunci (4, 0.5, 0.1) @0.65 (0, 7, -8, np.float64(0.547098))
+      runner-up modul VCE w1.0 rezim (1, 1) kunci (4, 0.5, 0.1) @0.65 (0, 7, -8, np.float64(0.52505))
+      runner-up modul VCE w1.0 rezim (0, 0) kunci (4, 0.5, 0.1) @0.65 (0, 7, -8, np.float64(0.518702))
+      runner-up modul ID w1.0 rezim (1, 1) kunci (4, 0.75, 0.2) @0.65 (0, 7, -10, np.float64(0.660499))
+   uji 2020-2021: penantang n 526 PF 1.00 WR 46% -0.2%/thn DD 12.0% (25.0R) runtun 6 5.1/mg minus [2021] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']
+              juara     n 538 PF 0.99 WR 46% -0.2%/thn DD 9.5% (19.7R) runtun 8 5.2/mg minus [2021] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']
+   thn pen {2020: np.float64(4.9), 2021: np.float64(-5.3)} | juara {2020: np.float64(4.6), 2021: np.float64(-5.0)}
+pilih <= 2021: modul ID w1.0 rezim (1, 0) kunci (4, 0.75, 0.2) @0.65 skor (0, 7, -10, np.float64(0.597084)) | juara@0,5 (-2, 4, -15, np.float64(0.501954))  (258 dtk, 216 varian)
+      runner-up modul ID w1.0 rezim (1, 0) kunci (4, 0.75, 0.2) @0.5 (0, 6, -10, np.float64(0.597084))
+      runner-up modul ID w1.0 rezim (1, 0) kunci (4, 0.75, 0.2) @0.8 (0, 6, -10, np.float64(0.597084))
+      runner-up modul PDR-ikut-1.0-None w0.5+PWR w0.5 rezim (0, 1) kunci (4, 0.5, 0.1) @0.65 (-1, 6, -9, np.float64(0.629755))
+      runner-up modul PDR-ikut-1.0-None w0.5+PWR w0.5 rezim (0, 1) kunci (4, 0.5, 0.1) @0.8 (-1, 6, -9, np.float64(0.629755))
+   uji 2022-2023: penantang n 517 PF 1.34 WR 48% +17.6%/thn DD 9.8% (20.5R) runtun 7 5.0/mg minus [] lama [] lolos 7/7 gagal []
+              juara     n 535 PF 1.27 WR 46% +11.2%/thn DD 7.9% (16.4R) runtun 10 5.2/mg minus [] lama [] lolos 7/7 gagal []
+   thn pen {2022: np.float64(22.9), 2023: np.float64(12.1)} | juara {2022: np.float64(14.6), 2023: np.float64(7.8)}
+pilih <= 2023: modul ID w1.0 rezim (1, 0) kunci (4, 0.75, 0.2) @0.65 skor (0, 7, -10, np.float64(0.635559)) | juara@0,5 (-2, 4, -15, np.float64(0.530316))  (349 dtk, 216 varian)
+      runner-up modul ID w1.0 rezim (1, 0) kunci (4, 0.75, 0.2) @0.5 (0, 6, -10, np.float64(0.635559))
+      runner-up modul ID w1.0 rezim (1, 0) kunci (4, 0.75, 0.2) @0.8 (0, 6, -10, np.float64(0.635559))
+      runner-up modul VCE w0.5 rezim (1, 0) kunci (4, 0.5, 0.1) @0.65 (-1, 6, -8, np.float64(0.552058))
+      runner-up modul VCE w1.0 rezim (1, 0) kunci (4, 0.5, 0.1) @0.65 (-1, 6, -8, np.float64(0.519472))
+   uji 2024-2026: penantang n 920 PF 1.33 WR 46% +28.6%/thn DD 14.6% (30.4R) runtun 7 6.1/mg minus [] lama [] lolos 7/7 gagal []
+              juara     n 908 PF 1.30 WR 45% +19.9%/thn DD 9.3% (18.8R) runtun 9 6.0/mg minus [] lama [] lolos 7/7 gagal []
+   thn pen {2024: np.float64(25.6), 2025: np.float64(31.8), 2026: np.float64(25.9)} | juara {2024: np.float64(19.3), 2025: np.float64(20.2), 2026: np.float64(18.5)}
+
+WF disambung 2018-26 (risiko terpilih): penantang n 2451 PF 1.20 WR 47% +13.2%/thn DD 14.6% (30.4R) runtun 7 5.3/mg minus [2019, 2021] lama [] lolos 6/7 gagal ['T1']
+   T1✗ T3✓ T4✓ T5✓ T6✓ T7✓ T8✓
+   tahun {2018: np.float64(2.9), 2019: np.float64(-3.5), 2020: np.float64(4.9), 2021: np.float64(-5.3), 2022: np.float64(22.9), 2023: np.float64(12.1), 2024: np.float64(25.6), 2025: np.float64(31.8), 2026: np.float64(25.9)}
+                       juara @0,5 n 2531 PF 1.18 WR 46% +9.0%/thn DD 10.9% (22.7R) runtun 10 5.4/mg minus [2018, 2021] lama [] lolos 5/7 gagal ['T1', 'T5']
+   tahun {2018: np.float64(-0.0), 2019: np.float64(0.6), 2020: np.float64(4.6), 2021: np.float64(-5.0), 2022: np.float64(14.6), 2023: np.float64(7.8), 2024: np.float64(19.3), 2025: np.float64(20.2), 2026: np.float64(18.5)}
+P_rasio 0.713 P_R 0.911 pen {'R_thn': 20.24, 'DD': 23.39, 'rasio': 7.72} juara {'R_thn': 18.05, 'DD': 22.69, 'rasio': 7.09}
+stres -0,03: P_rasio 0.847 | WF stres n 2451 PF 1.12 WR 45% +7.8%/thn DD 25.5% (55.6R) runtun 9 5.3/mg minus [2018, 2019, 2020, 2021] lama [] lolos 4/7 gagal ['T1', 'T5', 'T6']
+   tahun stres {2018: np.float64(-1.8), 2019: np.float64(-8.3), 2020: np.float64(-0.0), 2021: np.float64(-10.6), 2022: np.float64(17.8), 2023: np.float64(7.1), 2024: np.float64(20.2), 2025: np.float64(25.0), 2026: np.float64(20.2)}
+
+VERSI FINAL (pilih <= 2023): modul ID w1.0 rezim (1, 0) kunci (4, 0.75, 0.2) @0.65
+  sejak 2005-01-01: final n 5797 PF 1.25 WR 47% +13.8%/thn DD 16.8% (28.0R) runtun 10 5.1/mg minus [] lama [2005, 2006, 2013, 2014] lolos 7/7 gagal []
+     thn {2005: np.float64(-2.7), 2006: np.float64(-5.7), 2007: np.float64(11.2), 2008: np.float64(19.8), 2009: np.float64(26.7), 2010: np.float64(35.1), 2011: np.float64(11.0), 2012: np.float64(21.8), 2013: np.float64(-2.4), 2014: np.float64(-0.0), 2015: np.float64(14.8), 2016: np.float64(24.7), 2017: np.float64(15.4), 2018: np.float64(5.9), 2019: np.float64(0.7), 2020: np.float64(8.4), 2021: np.float64(0.1), 2022: np.float64(22.9), 2023: np.float64(12.1), 2024: np.float64(25.6), 2025: np.float64(31.8), 2026: np.float64(25.9)}
+  sejak 2015-01-01: final n 3260 PF 1.26 WR 48% +15.8%/thn DD 14.6% (23.4R) runtun 7 5.2/mg minus [] lama [] lolos 7/7 gagal []
+     thn {2015: np.float64(14.8), 2016: np.float64(24.7), 2017: np.float64(15.4), 2018: np.float64(5.9), 2019: np.float64(0.7), 2020: np.float64(8.4), 2021: np.float64(0.1), 2022: np.float64(22.9), 2023: np.float64(12.1), 2024: np.float64(25.6), 2025: np.float64(31.8), 2026: np.float64(25.9)}
+  final stres -0,03 2015-26: n 3260 PF 1.16 WR 47% +10.5%/thn DD 18.0% (29.6R) runtun 7 5.2/mg minus [2019, 2021] lama [] lolos 6/7 gagal ['T1']
+     thn {2015: np.float64(9.7), 2016: np.float64(19.6), 2017: np.float64(10.6), 2018: np.float64(0.8), 2019: np.float64(-4.6), 2020: np.float64(3.7), 2021: np.float64(-5.2), 2022: np.float64(17.8), 2023: np.float64(7.1), 2024: np.float64(20.2), 2025: np.float64(25.0), 2026: np.float64(20.2)}
+
+Tetangga final (2015-26, risiko sama; ganti satu komponen):
+  modul - rezim (1, 0) kunci (4, 0.75, 0.2)                              n 3199 PF 1.22 WR 48% +13.4%/thn DD 13.8% (22.2R) runtun 7 5.1/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul PDR-ikut-1.0-None w0.5 rezim (1, 0) kunci (4, 0.75, 0.2)         n 3835 PF 1.23 WR 46% +16.7%/thn DD 14.9% (24.1R) runtun 10 6.2/mg minus [2019] lama [] lolos 6/7 gagal ['T1']
+  modul PDR-ikut-1.0-None w1.0 rezim (1, 0) kunci (4, 0.75, 0.2)         n 3835 PF 1.24 WR 46% +20.3%/thn DD 16.7% (27.1R) runtun 10 6.2/mg minus [2019] lama [] lolos 6/7 gagal ['T1']
+  modul PWR w0.5 rezim (1, 0) kunci (4, 0.75, 0.2)                       n 4109 PF 1.21 WR 45% +16.2%/thn DD 14.0% (23.0R) runtun 8 6.6/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul PWR w1.0 rezim (1, 0) kunci (4, 0.75, 0.2)                       n 4109 PF 1.20 WR 45% +18.9%/thn DD 18.2% (30.4R) runtun 8 6.6/mg minus [2018, 2019] lama [] lolos 6/7 gagal ['T1']
+  modul VCE w0.5 rezim (1, 0) kunci (4, 0.75, 0.2)                       n 3250 PF 1.23 WR 48% +13.7%/thn DD 14.5% (23.5R) runtun 7 5.2/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul VCE w1.0 rezim (1, 0) kunci (4, 0.75, 0.2)                       n 3250 PF 1.23 WR 48% +14.0%/thn DD 15.2% (24.7R) runtun 7 5.2/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul ID w0.5 rezim (1, 0) kunci (4, 0.75, 0.2)                        n 3260 PF 1.24 WR 48% +14.6%/thn DD 14.2% (22.7R) runtun 7 5.2/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul GAP w0.5 rezim (1, 0) kunci (4, 0.75, 0.2)                       n 3427 PF 1.22 WR 47% +14.3%/thn DD 15.9% (26.0R) runtun 7 5.5/mg minus [2019, 2021] lama [] lolos 6/7 gagal ['T1']
+  modul GAP w1.0 rezim (1, 0) kunci (4, 0.75, 0.2)                       n 3427 PF 1.22 WR 47% +15.2%/thn DD 21.5% (36.7R) runtun 7 5.5/mg minus [2019, 2021] lama [] lolos 5/7 gagal ['T1', 'T6']
+  modul DON w0.5 rezim (1, 0) kunci (4, 0.75, 0.2)                       n 3364 PF 1.23 WR 47% +14.6%/thn DD 14.4% (23.4R) runtun 8 5.4/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul DON w1.0 rezim (1, 0) kunci (4, 0.75, 0.2)                       n 3364 PF 1.24 WR 47% +15.8%/thn DD 16.3% (26.9R) runtun 8 5.4/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul PDR-ikut-1.0-None w0.5+PWR w0.5 rezim (1, 0) kunci (4, 0.75, 0.2) n 4474 PF 1.22 WR 45% +18.1%/thn DD 14.3% (23.3R) runtun 11 7.2/mg minus [2019] lama [] lolos 5/7 gagal ['T1', 'T7']
+  modul PDR-ikut-1.0-None w0.5+VCE w0.5 rezim (1, 0) kunci (4, 0.75, 0.2) n 3840 PF 1.23 WR 46% +16.9%/thn DD 15.2% (24.7R) runtun 10 6.2/mg minus [2019] lama [] lolos 6/7 gagal ['T1']
+  modul PDR-ikut-1.0-None w0.5+ID w0.5 rezim (1, 0) kunci (4, 0.75, 0.2) n 3841 PF 1.24 WR 46% +16.9%/thn DD 14.9% (24.1R) runtun 10 6.2/mg minus [2019] lama [] lolos 6/7 gagal ['T1']
+  modul PDR-ikut-1.0-None w0.5+GAP w0.5 rezim (1, 0) kunci (4, 0.75, 0.2) n 3918 PF 1.23 WR 46% +16.7%/thn DD 14.7% (23.8R) runtun 10 6.3/mg minus [2019] lama [] lolos 6/7 gagal ['T1']
+  modul PDR-ikut-1.0-None w0.5+DON w0.5 rezim (1, 0) kunci (4, 0.75, 0.2) n 3871 PF 1.24 WR 46% +17.2%/thn DD 14.4% (23.3R) runtun 10 6.2/mg minus [2019] lama [] lolos 6/7 gagal ['T1']
+  modul ID w1.0 rezim (1, 1) kunci (4, 0.75, 0.2)                        n 3395 PF 1.24 WR 48% +15.3%/thn DD 14.6% (23.4R) runtun 7 5.5/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul ID w1.0 rezim (0, 1) kunci (4, 0.75, 0.2)                        n 2938 PF 1.25 WR 47% +15.0%/thn DD 14.6% (23.4R) runtun 8 4.7/mg minus [2019, 2021] lama [] lolos 6/7 gagal ['T1']
+  modul ID w1.0 rezim (0, 0) kunci (4, 0.75, 0.2)                        n 2802 PF 1.27 WR 48% +15.6%/thn DD 14.6% (23.4R) runtun 7 4.5/mg minus [2019, 2021] lama [] lolos 6/7 gagal ['T1']
+  modul ID w1.0 rezim (1, 0) kunci -                                     n 3265 PF 1.25 WR 47% +15.9%/thn DD 15.0% (24.5R) runtun 10 5.3/mg minus [2021] lama [] lolos 6/7 gagal ['T1']
+  modul ID w1.0 rezim (1, 0) kunci (4, 0.5, 0.1)                         n 3260 PF 1.25 WR 48% +15.2%/thn DD 14.1% (22.5R) runtun 8 5.2/mg minus [2019, 2021] lama [] lolos 6/7 gagal ['T1']

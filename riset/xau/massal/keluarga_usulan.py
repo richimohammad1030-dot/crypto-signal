@@ -413,3 +413,31 @@ def X020_ACAK_pdr_posisi2(M, n=40):
         tr = W.jalan_gabung(E, MD.jalan(v), kun, wm)
         yield (f"X020 ACAK pdr2 s{v[2]} tp{v[3]} jam{v[4]} buf{v[5]} w{wm} kunci{kun}",
                [dict({kk: x2 for kk, x2 in x.items() if kk not in ("why", "kunci")}, ip=None) for x in tr])
+
+
+def X021_ACAK_modul2_rezim(M, n=40):
+    """#112 (edge_baru_2026-12-03d.py + edge_baru_wf_2026-12-03d.py): modul kedua multi-hari (PWR rentang pekan lalu, VCE kontraksi
+    5/20 hari -> tembus 5 hari, ID inside day -> tembus hari induk, GAP gerak semalam >= 0,5 rentang harian, DON Donchian 20, PDR)
+    sebagai POSISI KEDUA (keputusan close 07 UTC = 15:00 WIB, sesudah revenge; maks 2/hari) + REZIM ex-ante (faktor 0/1 untuk MR/K6
+    yang sudah dikecilkan rezim v2, ER20 tinggi) + kunci saat runtun #109b. WF pra-registrasi 3 Des d: P_rasio 0,71 (grid) / 0,54
+    (admisi), T1 gagal 2019/2021; rezim K6=0 dipilih konsisten di 3-4 jendela. Acak: 1-2 modul x bobot {0,5 0,75 1} x rezim x kunci
+    {-, N3-5 b0,5-0,75 k0,1-0,2} — WAJIB WF + P_rasio."""
+    import random, importlib.util as iu
+    rng = random.Random(getattr(M, "benih", 1) + 21)
+    if "edge_wf_d" not in M._c:
+        p = os.path.join(REPO, "riset", "xau", "eksperimen", "edge_baru_wf_2026-12-03d.py")
+        s = iu.spec_from_file_location("edge_baru_wf_d", p); W = iu.module_from_spec(s); s.loader.exec_module(W)
+        E, MD = W.LP.Eng(M.D, M.A, M.F), W.E2.Modul2(M.D, M.A)
+        M._c["edge_wf_d"] = (W, E, {W.E2.nama(v): MD.jalan(v) for v in W.E2.SEMUA})
+    W, E, mt = M._c["edge_wf_d"]; dilihat = set(); nm = sorted(mt)
+    for _ in range(n):
+        mods = tuple(sorted(rng.sample(nm, rng.choice((1, 1, 2)))))
+        mo = tuple((k, rng.choice((0.5, 0.75, 1.0))) for k in mods)
+        rez = rng.choice(W.REZ)
+        kun = rng.choice((None, (rng.choice((3, 4, 5)), rng.choice((0.5, 0.75)), rng.choice((0.1, 0.2)))))
+        g = (mo, rez, kun)
+        if g in dilihat: continue
+        dilihat.add(g)
+        tr = W.gabung(E, [(mt[k], w) for k, w in mo], rez, kun)
+        yield (f"X021 ACAK modul2 {'+'.join(f'{k}w{w}' for k, w in mo)} rezim{rez} kunci{kun}",
+               [dict({kk: x2 for kk, x2 in x.items() if kk not in ("why", "kunci")}, ip=None) for x in tr])

@@ -791,3 +791,28 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   T1-T9 → `versi_milestone` tidak diisi, bayangan tidak diubah, risiko tetap 0,5% (B2: P < 0,90). Keluarga X020_ACAK_pdr_posisi2
   (40 varian/malam: jam 07-10 UTC, SL, TP, buf, bobot, kunci) di bank; uji asap 6 varian OK (2 dtk).
 - Total ide XAU diuji: 79 (+#111; varian sesi ini 24 + 8 mandiri, 195 + 76 WF).
+
+## 3 Des 2026 — Sesi dorong T1 d (agen riset; MODUL KEDUA + REZIM + PDR sederhana; target tidak dilonggarkan, T1 = 2015-2026)
+- Pra-registrasi ditulis SEBELUM hasil (docstring `eksperimen/edge_baru_2026-12-03d.py` & `edge_baru_wf_2026-12-03d.py`): 5 modul
+  multi-hari default tetap (PWR pekan lalu, VCE kontraksi 5/20 → tembus 5 hari, ID inside day, GAP semalam ≥ 0,5 rentang harian,
+  DON 20 hari), keputusan close 07 UTC (15:00 WIB, sesudah revenge), SL 1 ATR, tutup 23:00, posisi kedua (maks 2/hari, revenge
+  didahulukan); rezim ex-ante (MR/K6 yang sudah dikecilkan ER20 v2 → faktor 0/1); kunci #109b; risiko {0,5 0,65 0,8}.
+  Tanpa modul/rezim/kunci = juara IDENTIK (6.193 trade, selisih 0,000R).
+- Mandiri (informasi, `edge_baru_2026-12-03d_mandiri.txt`): PWR +0,093 R/tr 2018-21 tetapi 2019 −13,4R & 2005-14 negatif; GAP 2019
+  −14R; DON 2018-21 +0,52 R/tr (2019 +9R) tetapi 2005-14 −50R; ID/VCE positif semua era tetapi hanya 2-10 trade/thn; korelasi PDR 0,23-0,41.
+- WF grid (216 varian × 3 risiko, skor target-dulu): ≤2017 ID w1 + MR=0 + kunci 4/0,5/0,1 @0,65; ≤2019 VCE w0,5 + K6=0 + kunci @0,65;
+  ≤2021 & ≤2023 ID w1 + K6=0 + kunci 4/0,75/0,2 @0,65. Disambung 2018-26: PF 1,20 WR 47% **+13,2%/thn DD 14,6% runtun 7** 5,3/mg minus
+  [2019 −3,5, 2021 −5,3] → T1 ✗, T3-T8 ✓. P_rasio **0,713** (P_R 0,91), stres P 0,85; WF stres PF 1,12 +7,8%/thn DD 25,5% minus
+  [2018, 2019, 2020, 2021] → gagal T1/T5/T6 di stres. Final 2015-26 7/7 (+15,8%/thn DD 14,6%) tetapi 2019 +0,7 / 2021 +0,1 = tepi IS;
+  stres −0,03 minus [2019, 2021] → bukan bukti.
+- WF admisi (arah c, PDR/modul sederhana masuk bila mandiri t ≥ 2): PDR t +0,83/+0,69/+1,15/+1,24 di ≤2017/19/21/23 → tidak pernah
+  masuk; disambung = rezim K6=0 + kunci: +10,8%/thn DD 13,8% runtun 7 minus [2018, 2019, 2021], P_rasio 0,535 → GAGAL. Jawaban jujur
+  arah c: PDR sederhana TIDAK terpilih lebih awal oleh aturan yang wajar; edge PDR ≤2017 terlalu tipis (+0,06 R/tr).
+- Arah b: rezim K6 = 0 saat ER20 > q80 (K6 tembusan terlambat di tren ekstrem) dipilih di 3/4 jendela grid dan 4/4 admisi → komponen
+  paling stabil sesi ini, tetapi 2021 tetap −5%: kerugian 2021 bukan dari trade rezim tinggi saja.
+- Arah d: risiko 0,65% terpilih; DD WF 14,6% normal tetapi 25,5% stres → syarat "DD ≤ 20% termasuk stres" GAGAL → risiko tetap 0,5% (B2).
+- Kesimpulan: tidak ada versi lolos T1-T9 di WF jujur. Blocker utama tetap 2021 (v2 −5%/thn @0,5, tak satu modul pra-registrasi pun
+  terpilih di jendela ≤2019 yang menutupnya) dan 2019 (PDR/PWR/GAP minus; modul yang positif 2019 — DON — rugi besar 2005-14 sehingga
+  tidak mungkin dipilih jujur). `versi_milestone` tidak diisi, bayangan tidak diubah. Keluarga X021_ACAK_modul2_rezim (40 varian/malam)
+  di bank; uji asap 6 varian OK (7 dtk).
+- Total ide XAU diuji: 80 (+#112; varian sesi ini 6 mandiri, 216 × 3 WF grid + 12 × 3 WF admisi).
