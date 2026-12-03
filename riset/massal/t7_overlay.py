@@ -24,20 +24,21 @@ def lapis(trades, jalur, b=None, k=0.1, p=None, f=0.0, lewati_isi=True):
         opn = (O - e) * d / r0
         if lewati_isi and len(T) > 1:          # anti-optimis: candle tempat order terisi tidak dipakai (urutan dalam candle tidak diketahui)
             fav = fav.copy(); fav[0] = -np.inf
-        r_part, sisa, t_out = 0.0, 1.0, None
-        if p is not None and f > 0:
-            hit = np.flatnonzero(fav >= p)
-            if len(hit):
-                r_part, sisa = f * p - BIAYA * f, 1.0 - f
+        r_part, sisa, t_out, j_out = 0.0, 1.0, None, None
         r_rest = x["r"]
         if b is not None:
             reach = np.flatnonzero(fav >= b)
             if len(reach) and reach[0] + 1 < len(T):
-                j0 = reach[0] + 1
-                for j in range(j0, len(T)):
-                    if opn[j] <= k:   r_rest, t_out = max(opn[j], -1.0) - BIAYA, int(T[j]); break
-                    if adv[j] <= k:   r_rest, t_out = k - BIAYA, int(T[j]); break
-                # bila tidak tersentuh -> hasil asli (yang pasti >= kunci? tidak selalu: keluar waktu bisa di bawah k) tetap dipakai
+                for j in range(reach[0] + 1, len(T)):
+                    if opn[j] <= k:   r_rest, t_out, j_out = max(opn[j], -1.0) - BIAYA, int(T[j]), j; break
+                    if adv[j] <= k:   r_rest, t_out, j_out = k - BIAYA, int(T[j]), j; break
+        if p is not None and f > 0:
+            # PERBAIKAN 3 Des 2026 (temuan agen SNR): parsial hanya sah bila tersentuh SEBELUM posisi ditutup kunci
+            # (candle keluar kunci = ambigu -> tidak dihitung); tanpa kunci: sebelum candle keluar asli.
+            batas = j_out if j_out is not None else len(T) - 1
+            hit = np.flatnonzero(fav[:batas] >= p)
+            if len(hit):
+                r_part, sisa = f * p - BIAYA * f, 1.0 - f
         y = dict(x, r=r_part + sisa * r_rest)
         if t_out is not None: y["t1"] = max(t_out + 1, x["t0"] + 1)
         out.append(y)

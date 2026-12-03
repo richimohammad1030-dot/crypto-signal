@@ -60,16 +60,17 @@ def lapis(trades, jalur, b=None, k=0.1, p=None, f=0.0):
         fav = (H - e) / r0 if d == 1 else (e - L) / r0
         adv = (L - e) / r0 if d == 1 else (e - H) / r0
         opn = (O - e) * d / r0
-        r_part, sisa, t_out = 0.0, 1.0, None
-        if p is not None and f > 0 and np.any(fav >= p):
-            r_part, sisa = f * (p - biaya), 1.0 - f
+        r_part, sisa, t_out, j_out = 0.0, 1.0, None, None
         r_rest = x["r"]
         if b is not None:
             reach = np.flatnonzero(fav >= b)
             if len(reach) and reach[0] + 1 < len(T):
                 for j in range(reach[0] + 1, len(T)):
-                    if opn[j] <= k: r_rest, t_out = max(opn[j], -1.0) - biaya, int(T[j]); break
-                    if adv[j] <= k: r_rest, t_out = k - biaya, int(T[j]); break
+                    if opn[j] <= k: r_rest, t_out, j_out = max(opn[j], -1.0) - biaya, int(T[j]), j; break
+                    if adv[j] <= k: r_rest, t_out, j_out = k - biaya, int(T[j]), j; break
+        # PERBAIKAN 3 Des 2026: parsial hanya bila tersentuh SEBELUM keluar kunci (candle keluar = ambigu, tidak dihitung)
+        if p is not None and f > 0 and np.any(fav[:(j_out if j_out is not None else len(T) - 1)] >= p):
+            r_part, sisa = f * (p - biaya), 1.0 - f
         y = dict(x, r=r_part + sisa * r_rest)
         if t_out is not None: y["t1"] = max(t_out + 1, x["t0"] + 1)
         out.append(y)
