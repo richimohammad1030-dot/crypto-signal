@@ -5,7 +5,8 @@ Tujuan: setiap pemakaian token Claude milik pemilik TERCATAT dan DIKETAHUI pemil
 
 ## Aturan (wajib untuk semua sesi Claude)
 1. **OPEX** = biaya rutin terjadwal: scheduled task riset (XAU, crypto swing, intraday, FX). Tiap sesi menambah 1 baris di
-   `riset/keuangan.json` → `opex` (tanggal, bot, durasi menit, perkiraan token bila tersedia, target yang naik/turun).
+   `riset/<bot>/status.json` → `biaya` (tanggal, durasi menit, perkiraan token bila tersedia, target yang naik/turun) — folder
+   bot sendiri, karena sesi terjadwal hanya boleh menulis di folder botnya. `riset/keuangan.json` = rekap CAPEX + jadwal.
 2. **CAPEX** = biaya sekali (sesi dorong bersama pemilik, agen/karyawan tambahan). WAJIB:
    - agen/karyawan baru HANYA dibuat di dalam sesi yang dibuka pemilik (tidak pernah dari scheduled task);
    - sebelum membuat agen, sebutkan di chat: jumlah agen, tugas, perkiraan token; setelah selesai catat token aktualnya;

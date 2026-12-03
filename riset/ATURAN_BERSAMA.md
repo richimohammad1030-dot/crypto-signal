@@ -198,5 +198,5 @@ Latar: MR XAU gagal ±2 minggu (−4,9R/12 trade sejak 2 Nov, celah #90 berulang
 5. Batas posisi per hari tiap bot boleh naik untuk menampung revenge (XAU: maks 2/hari, pemilik 30 Nov).
 
 ## K. Keuangan token (pemilik 3 Des 2026)
-Ikuti `riset/KEUANGAN.md`: tiap sesi terjadwal menambah 1 baris OPEX di `riset/keuangan.json` dan menulis ringkas biaya vs target
+Ikuti `riset/KEUANGAN.md`: tiap sesi terjadwal menambah 1 baris OPEX di `riset/<bot>/status.json` → `biaya` dan menulis ringkas biaya vs target
 di laporannya. Sesi terjadwal DILARANG membuat agen/subagen. Agen hanya di sesi yang dibuka pemilik, diumumkan dulu, dicatat sebagai CAPEX.
