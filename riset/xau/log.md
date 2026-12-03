@@ -766,3 +766,28 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   syarat B2 (monitor lolos WF + P_rasio) belum terpenuhi → risiko tetap 0,5%. Tidak ada versi lolos T1-T9 → `versi_milestone` tidak
   diisi, bayangan tidak diubah. Keluarga X019_ACAK_kunci_runtun (60 varian/malam) di bank, uji asap 10 varian OK.
 - Total ide XAU diuji: 78 (+#109, #110; varian sesi ini 988 + 323 + 17).
+
+## 3 Des 2026 — Sesi dorong T1 c (agen riset; SUMBER EDGE BARU 2018-21, target tidak dilonggarkan, T1 = 2015-2026)
+- Arahan direktur: lapisan/filter dari data lama overfit → cari MODUL baru di jendela 07:00-23:00 WIB yang tidak berkorelasi dengan
+  MR/K6/KOMBO, gabung dengan kunci saat runtun #109b (T7) dan risiko 0,8% (T5) bila DD boleh. Aturan gabung pra-registrasi: modul =
+  POSISI KEDUA (maks 2 posisi/hari; revenge v2 ≤ 15:00 WIB didahulukan; trade modul ikut runtun & kunci). Tanpa modul = juara IDENTIK.
+- #111 bagian 1 (`edge_baru_2026-12-03c.py`, 24 varian, mandiri = informasi): LDN rentang Asia tembus/fade, NY momentum sesi London,
+  USD arah EURUSD (proksi DXY, data 2015+) ikut/divergensi → SEMUA negatif setelah biaya 0,40 USD/r0 di 2005-17 dan/atau 2018-21
+  (fade −0,1..−0,2 R/trade; USD ikut positif hanya 2022-26). Edge sesi intraday XAU habis oleh biaya.
+- Bagian 2 (pra-registrasi ditulis setelah bagian 1 gagal, sebelum hasil): TREN N 20/60 negatif; **PDR ikut** (close 15:00 WIB di luar
+  rentang hari UTC kemarin → searah, SL 1 ATR, tutup 23:00) POSITIF di 4 periode: +0,036/+0,189/+0,124/+0,209 R/trade
+  (2005-14/15-17/18-21/22-26), ±1,2 trade/mg, korelasi harian v2 0,34; per tahun 2018 +10,8 · 2019 −16,2 · 2020 +14,0 · 2021 +22,2 R.
+- WF pra-registrasi (`edge_baru_wf_2026-12-03c.py --bagian2`, 195 varian × risiko {0,5 0,65 0,8}, skor (−minus 2015+, target lolos,
+  −runtun, rasio), anchored ≤2017/≤2019/≤2021/≤2023): pilihan ≤2017 & ≤2019 = kunci #109b saja (PDR kalah tipis di rasio), ≤2021 & ≤2023
+  = PDR w0,5 + kunci 4/0,75/0,2 @0,65. Disambung 2018-26: PF 1,20 WR 46% **+13,9%/thn** DD 14,2% runtun 8 6,0/mg minus [2018 −0,2,
+  2019 −1,4, 2021 −5,7] (6/7, gagal T1) vs juara +9,0% runtun 10 minus [2018, 2021] (5/7). **P_rasio 0,81, P_R 0,96**, stres P 0,79;
+  WF stres +9,2%/thn DD 22,6% (gagal T1/T5/T6). Final (≤2023) 2015-26: +16,3%/thn @0,65, DD 14,7%, runtun 10, minus [2019 −2,2].
+- Bagian 3 (grid PDR SL/buf/bobot × kunci, 76 varian; TERKONTAMINASI karena PDR dipilih setelah melihat 2018-26 → informasi saja):
+  ≤2017 kini memilih PDR → 2018 +3,4 tetapi 2019 −2,8; WF disambung +10,9%/thn DD 14,0% runtun 9 minus [2019, 2021], P_rasio 0,867,
+  stres 0,83 (WF stres 3/7). Final PDR SL 0,75 buf 0,25 w0,5 + kunci 3/0,5/0,2 @0,5: 2015-26 7/7 (+12,3%/thn, DD 9,9%, runtun 10)
+  TETAPI 2019 tepat +0,0% dan stres −0,03 minus [2019, 2021] → hasil seleksi IS, BUKAN bukti milestone.
+- Kesimpulan jujur: PDR = sumber edge baru pertama yang positif di 2018-21 dan menaikkan P_rasio WF dari 0,41 (#109b) ke 0,81-0,87,
+  tetapi T1 di WF masih gagal (2021: v2 −5,7% dan PDR belum dipilih di jendela ≤2019; 2019: PDR sendiri −16R). Belum ada versi lolos
+  T1-T9 → `versi_milestone` tidak diisi, bayangan tidak diubah, risiko tetap 0,5% (B2: P < 0,90). Keluarga X020_ACAK_pdr_posisi2
+  (40 varian/malam: jam 07-10 UTC, SL, TP, buf, bobot, kunci) di bank; uji asap 6 varian OK (2 dtk).
+- Total ide XAU diuji: 79 (+#111; varian sesi ini 24 + 8 mandiri, 195 + 76 WF).

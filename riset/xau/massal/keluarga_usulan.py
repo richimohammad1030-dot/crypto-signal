@@ -385,3 +385,31 @@ def X019_ACAK_kunci_runtun(M, n=60):
         dilihat.add(g)
         tr = E.jalan(mon, kn, b, k, wk=wk, k_bersih=True)
         yield f"X019 ACAK kunci-runtun N{kn} b{g[1]} k{g[2]} mon{mon} kombo{wk}", [dict({kk: v for kk, v in x.items() if kk not in ("why", "kunci")}, ip=None) for x in tr]
+
+
+# ---------------- 3 Des 2026 c (agen riset, arahan direktur: SUMBER EDGE BARU 2018-21) — ide #111 ----------------
+def X020_ACAK_pdr_posisi2(M, n=40):
+    """#111 (edge_baru_2026-12-03c.py + edge_baru_wf_2026-12-03c.py): modul POSISI KEDUA di atas LIVE v2 + revenge (+ kunci saat
+    runtun #109b). PDR = tembus rentang hari UTC kemarin: close candle keputusan (jam UTC >= 07 = 14:00 WIB, sesudah revenge)
+    > high kemarin (+buf ATR) -> BUY, < low kemarin -> SELL, market open berikutnya, SL s ATR, TP opsional, tutup 23:00 WIB.
+    Maks 2 posisi/hari (revenge v2 didahulukan). Mandiri 2005-14/15-17/18-21/22-26: +0,036/+0,189/+0,124/+0,209 R/trade (ikut,
+    SL 1); WF pra-registrasi 3 Des c: P_rasio 0,81 (P_R 0,96) tetapi T1 gagal (2019; WF 2018/19/21). Acak: jam {7,8,9,10} x SL
+    {0,75..2} x TP {-,2,3} x buf {0,0,25,0,5} x bobot {0,5 0,75 1} x kunci {-, N3-6 b0,5-0,75 k0,1-0,2} — WAJIB WF + P_rasio."""
+    import random, importlib.util as iu
+    rng = random.Random(getattr(M, "benih", 1) + 20)
+    if "edge_wf" not in M._c:
+        p = os.path.join(REPO, "riset", "xau", "eksperimen", "edge_baru_wf_2026-12-03c.py")
+        s = iu.spec_from_file_location("edge_baru_wf", p); W = iu.module_from_spec(s); s.loader.exec_module(W)
+        M._c["edge_wf"] = (W, W.LP.Eng(M.D, M.A, M.F), W.EB.Modul(M.D, M.A))
+    W, E, MD = M._c["edge_wf"]; dilihat = set()
+    for _ in range(n):
+        v = ("PDR", "ikut", rng.choice((0.75, 1.0, 1.25, 1.5, 2.0)), rng.choice((None, None, 2.0, 3.0)),
+             rng.choice((7, 8, 9, 10)), rng.choice((0.0, 0.0, 0.25, 0.5)))
+        wm = rng.choice((0.5, 0.75, 1.0))
+        kun = rng.choice((None, (rng.choice((3, 4, 5, 6)), rng.choice((0.5, 0.75)), rng.choice((0.1, 0.2)))))
+        g = (v, wm, kun)
+        if g in dilihat: continue
+        dilihat.add(g)
+        tr = W.jalan_gabung(E, MD.jalan(v), kun, wm)
+        yield (f"X020 ACAK pdr2 s{v[2]} tp{v[3]} jam{v[4]} buf{v[5]} w{wm} kunci{kun}",
+               [dict({kk: x2 for kk, x2 in x.items() if kk not in ("why", "kunci")}, ip=None) for x in tr])

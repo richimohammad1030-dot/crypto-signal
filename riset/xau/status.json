@@ -4,7 +4,7 @@
  "t2": false,
  "t9": null,
  "keyakinan": 35,
- "fokus": "v2 live (OCO adaptif aktif tiap hari). 3 Des sesi dorong b: T7 TERCAPAI di WF lewat kunci SAAT RUNTUN (#109b, runtun WF 7 vs 10, pemenang 22:00 utuh) tetapi P_rasio 0,41 (bukan kandidat). T1 2018/2019/2021 = rezim tanpa edge v2: monitor per strategi + KOMBO 2× terlihat 7/7 di data penuh tetapi WF P 0,08 (overfit). Celah: T1 (butuh sumber edge 2018-21), T5/T6 (0,8% belum boleh, B2), T2, T9, T10 SNR.",
+ "fokus": "v2 live (OCO adaptif aktif tiap hari). 3 Des c: SUMBER EDGE BARU #111 — PDR (tembus rentang hari kemarin, posisi kedua 15:00 WIB) positif di 2018-21 (+0,12 R/trade), WF v2+PDR+kunci #109b: +13,9%/thn, runtun 8, DD 14,2%, P_rasio 0,81 tetapi minus 2018/2019/2021 (T1 gagal). Sesi London/NY/arah USD/tren multi-hari tanpa edge setelah biaya. Celah: T1 (2019 PDR −16R, 2021 v2), T9/T2 (P < 0,90), T6 stres, T10 SNR.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -87,6 +87,16 @@
   {
    "minggu": "2026-12-08",
    "teks": "T1 2018-2021: cari SUMBER EDGE yang positif di 2018-21 (rezim v2 tanpa edge), lalu gabung dengan kunci saat runtun #109b",
+   "status": "belum"
+  },
+  {
+   "minggu": "2026-12-03",
+   "teks": "#111 (sesi dorong c): sumber edge baru 2018-21 sebagai posisi kedua — LDN/NY/USD/TREN gagal; PDR ikut positif 4 periode; WF (195 varian) P_rasio 0,81, T1 gagal (2018/19/21); grid PDR terkontaminasi P 0,867; X020_ACAK_pdr_posisi2 di bank malam",
+   "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-08",
+   "teks": "T1 2019/2021 di atas v2+PDR+kunci: nilai X020 saringan malam (WF + P_rasio); cari modul kedua yang positif 2019 (PDR −16R) & 2021",
    "status": "belum"
   }
  ],
@@ -298,5 +308,12 @@
   }
  ],
  "revenge_susulan": true,
- "revenge_susulan_catatan": "revenge live 30 Nov (berbalik, SL 4 ATR, TP 3R, <=15:00 WIB) + susulan dasar"
+ "revenge_susulan_catatan": "revenge live 30 Nov (berbalik, SL 4 ATR, TP 3R, <=15:00 WIB) + susulan dasar",
+ "biaya": [
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "capex-agen",
+   "target": "XAU T1 sumber edge baru 2018-21 (#111 PDR posisi kedua + kunci #109b; WF P_rasio 0,81, T1 belum)"
+  }
+ ]
 }
