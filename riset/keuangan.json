@@ -62,6 +62,24 @@
    },
    "target_naik": "progres 52,5% → 67,5% (intraday T7/T8, crypto T2/T7/T8/T9)",
    "catatan_agen": "Rincian jenis token per agen tidak tercatat; biaya agen ditampilkan sebagai rentang (semua cache-baca s.d. semua output)."
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "dorong ke-2 (pemilik: 'push semaksimal mungkin')",
+   "agen": [
+    {
+     "nama": "FX edge baru 2019/2023",
+     "token": 196147,
+     "hasil": "gagal (±3.150 varian); 2019 positif pertama kali di WF tapi T8 turun"
+    },
+    {
+     "nama": "XAU edge baru 2018-21",
+     "token": 178740,
+     "hasil": "edge baru PDR (+ di 2018-21) ditemukan, T1 belum tertutup (2019, 2021)"
+    }
+   ],
+   "token_agen": 374887,
+   "target_naik": "crypto K3* terkonfirmasi PIT (T1,T3-T8)"
   }
  ],
  "tarif": {
