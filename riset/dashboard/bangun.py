@@ -97,13 +97,15 @@ for b in BOTS:
         lm["T2"] = bool(st.get("t2")); lm["T9"] = lm["T9"] and bool(st.get("t9")); lm["T8"] = lm["T8"] and bool(st.get("revenge_susulan"))
         lm["T10"] = (st.get("skill") or {}).get("tahap", 0) >= 3
         if sum(lm.values()) > sum(lt.values()): lt = lm; terbaik = dict(nama=vm.get("nama"))
-    p = round(100 * sum(lt.values()) / 10, 1); persen.append(p)
+    # pemilik 3 Des 2026: milestone 2026 = T1-T9 WAJIB; T10 (skill SNR) = add-on, tidak dihitung ke progres
+    WAJIB = [f"T{i}" for i in range(1, 10)]
+    p = round(100 * sum(lt[k] for k in WAJIB) / 9, 1); persen.append(p)
     data["bot"][b] = dict(status=st, rapor=rapor(b), massal=ring, riwayat=riw, n_varian_total=nv, n_penantang=len(pen),
                           penantang_nama=list(pen)[-10:], harian=harian(b), laporan=laporan(b), lolos_juara=lj, lolos_terbaik=lt,
                           terbaik_nama=(terbaik or {}).get("nama"), persen=p)
-awal = M.get("awal_lolos", {}); a0 = sum(awal.get(b, 0) for b in BOTS); n_now = sum(sum(data["bot"][b]["lolos_terbaik"].values()) for b in BOTS)
-data["ringkas"] = dict(lolos=n_now, lolos_awal=a0, lolos_maks=10 * len(BOTS),
-                       kemajuan=round(100 * max(n_now - a0, 0) / max(10 * len(BOTS) - a0, 1), 1),varian_total=tot_var, penantang_total=tot_pen, persen=round(sum(persen) / len(persen), 1) if persen else 0,
+awal = M.get("awal_lolos", {}); a0 = sum(awal.get(b, 0) for b in BOTS); n_now = sum(sum(v for k, v in data["bot"][b]["lolos_terbaik"].items() if k != "T10") for b in BOTS)
+data["ringkas"] = dict(lolos=n_now, lolos_awal=a0, lolos_maks=9 * len(BOTS),
+                       kemajuan=round(100 * max(n_now - a0, 0) / max(9 * len(BOTS) - a0, 1), 1),varian_total=tot_var, penantang_total=tot_pen, persen=round(sum(persen) / len(persen), 1) if persen else 0,
                        blocker_menunggu=sum(1 for b in BOTS for x in data["bot"][b]["status"].get("blocker", []) if x.get("status") == "menunggu")
                        + sum(1 for x in M.get("blocker", []) if x.get("status") == "menunggu"))
 # ---- kurikulum skill: kecepatan & proyeksi (KURIKULUM_SKILL.md, 26 Nov 2026)

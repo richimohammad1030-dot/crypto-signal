@@ -33,6 +33,10 @@ boleh memotong profit selama T5 tetap lolos. Target & gerbang TIDAK dilonggarkan
 (keluarga ACAK baru: intraday IM011/IM012, crypto CM013, XAU & FX T7-keluar). Urutan serangan: T7 (manajemen keluar) → T1 → T10 (SNR
 sebagai titik keluar/TP parsial di atas lapisan T7) → T2/T9 (monitor edge + WF).
 
+**Keputusan pemilik 3 Des 2026 (T10):** T10 (skill SNR) = **add-on**, dilonggarkan untuk milestone 2026: tidak wajib dan tidak dihitung ke progres.
+**T1-T9 WAJIB lolos untuk keempat bot** (tidak dilonggarkan). Riset skill tetap boleh berjalan sebagai pekerjaan sampingan berprioritas rendah.
+Akibatnya intraday & crypto swing (versi milestone di bayangan) sudah memenuhi milestone; tenaga dialihkan ke FX lalu XAU.
+
 "Mencapai milestone" pada 31 Des = tiap bot punya versi (juara atau penantang) yang lolos T1-T10 di backtest + walk-forward
 dan sudah berjalan di bayangan. Pemasangan live tetap lewat persetujuan pemilik (uji maju 6 minggu boleh dipersingkat oleh
 pemilik setelah membaca bukti).
