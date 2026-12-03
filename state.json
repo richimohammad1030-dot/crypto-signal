@@ -143,20 +143,20 @@
    "pend": [
     -1,
     7.972,
-    8.911055797988777
+    9.135444519115929
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.779,
-    "ext": 5.975,
-    "trend": 0.543,
-    "dist": 3.22,
-    "mom20": 16.55,
+    "slpct": 14.594,
+    "ext": 1.843,
+    "trend": 0.538,
+    "dist": 5.439,
+    "mom20": 11.779,
     "rank": 9,
     "btc": 1,
-    "skor": 0,
-    "fund": 8.605504166666667e-06
+    "skor": 1,
+    "fund": 9.534056944444445e-06
    }
   },
   "ADA": {
@@ -184,17 +184,17 @@
   "NEAR": {
    "pend": [
     1,
-    3.639,
-    2.9372595762740876
+    3.557,
+    2.651046640929931
    ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 19.284,
-    "ext": 0.29,
-    "trend": 0.348,
-    "dist": 6.065,
-    "mom20": -12.577,
+    "slpct": 25.47,
+    "ext": 3.749,
+    "trend": 0.334,
+    "dist": 0.362,
+    "mom20": 0.171,
     "rank": 11,
     "btc": -1,
     "skor": -1
@@ -235,20 +235,20 @@
    "pend": [
     -1,
     37.42,
-    41.39643255323571
+    42.46808647836749
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.626,
-    "ext": 6.886,
-    "trend": 0.565,
-    "dist": 4.024,
-    "mom20": 19.862,
+    "slpct": 13.49,
+    "ext": 3.268,
+    "trend": 0.593,
+    "dist": 5.135,
+    "mom20": 17.542,
     "rank": 14,
     "btc": 1,
-    "skor": 0,
-    "fund": 3.2283e-06
+    "skor": 1,
+    "fund": 3.0635097222222224e-06
    }
   },
   "UNI": {
@@ -533,11 +533,7 @@
    }
   },
   "SKY": {
-   "pend": [
-    1,
-    0.05881,
-    0.05239870453379742
-   ],
+   "pend": null,
    "pos": null,
    "conv": "LOW",
    "feat": {
@@ -567,19 +563,23 @@
    }
   },
   "ICP": {
-   "pend": null,
+   "pend": [
+    -1,
+    1.755,
+    2.086184449311256
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.879,
-    "ext": 2.164,
-    "trend": 1.446,
-    "dist": 4.986,
-    "mom20": 17.443,
+    "slpct": 18.871,
+    "ext": 0.974,
+    "trend": 0.622,
+    "dist": 4.251,
+    "mom20": 26.326,
     "rank": 33,
     "btc": 1,
-    "skor": 1,
-    "fund": 1.1582054794520581e-07
+    "skor": 0,
+    "fund": 1.0521348611111112e-05
    }
   },
   "ARB": {
@@ -739,11 +739,7 @@
    }
   },
   "INJ": {
-   "pend": [
-    -1,
-    5.555,
-    6.678357256079893
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -759,19 +755,23 @@
    }
   },
   "AERO": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.3425,
+    0.41179288753894444
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 6.826,
-    "ext": 9.055,
-    "trend": 3.763,
-    "dist": 2.234,
-    "mom20": 32.909,
+    "slpct": 20.232,
+    "ext": 1.694,
+    "trend": 0.737,
+    "dist": 3.96,
+    "mom20": 21.072,
     "rank": 45,
     "btc": 1,
     "skor": 0,
-    "fund": 4.229536986301371e-06
+    "fund": 3.3236583333333337e-06
    }
   },
   "ZRO": {
@@ -826,7 +826,7 @@
    }
   }
  },
- "last_ts": 1796302800,
+ "last_ts": 1796310000,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -840,12 +840,18 @@
    "ADAUSDT",
    "ETHUSDT",
    "LTCUSDT",
-   "ASTERUSDT"
+   "ASTERUSDT",
+   "ICPUSDT",
+   "AEROUSDT"
   ],
   "upd": {
    "SKYUSDT": [
     0.05891,
     0.053749103585448973
+   ],
+   "NEARUSDT": [
+    3.639,
+    2.9372595762740876
    ]
   },
   "cancel": [
@@ -863,6 +869,14 @@
    ],
    [
     "PUMPUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "SKYUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "INJUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1346,7 +1360,7 @@
    0.571
   ]
  ],
- "digest_key": "2026-12-03-2",
+ "digest_key": "2026-12-04-0",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1383,23 +1397,11 @@
     "sym": "AVAXUSDT",
     "d": -1
    },
-   "INJ": {
-    "id": "swing-INJ",
-    "t": 1796169835,
-    "sym": "INJUSDT",
-    "d": -1
-   },
    "BTC": {
     "id": "swing-BTC",
     "t": 1796212996,
     "sym": "BTCUSDT",
     "d": -1
-   },
-   "SKY": {
-    "id": "swing-SKY",
-    "t": 1796227387,
-    "sym": "SKYUSDT",
-    "d": 1
    },
    "LINK": {
     "id": "swing-LINK",
@@ -1430,14 +1432,26 @@
     "t": 1796285046,
     "sym": "ASTERUSDT",
     "d": -1
+   },
+   "ICP": {
+    "id": "swing-ICP",
+    "t": 1796313835,
+    "sym": "ICPUSDT",
+    "d": -1
+   },
+   "AERO": {
+    "id": "swing-AERO",
+    "t": 1796313835,
+    "sym": "AEROUSDT",
+    "d": -1
    }
   },
-  "t": 1796306575
+  "t": 1796313835
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.432,
   "n": 53,
-  "t": 1796306575
+  "t": 1796313782
  }
 }
