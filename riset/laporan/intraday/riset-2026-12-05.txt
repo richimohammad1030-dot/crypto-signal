@@ -1,0 +1,81 @@
+<b>RISET INTRADAY</b>
+Sabtu 5 Des 2026 · riset biasa
+────────────────────
+
+<b>Alarm</b>
+────────────────────
+<pre>
+B7 pengunduh awal bulan: menunggu
+Mesin malam IM011-IM013 GAGAL:
+ kunci cache bentrok -> DIPERBAIKI,
+ jalan lagi malam ini
+</pre>
+
+<b>Kesehatan &amp; penyebab SL</b>
+────────────────────
+<pre>
+7 hari: 0 trade tutup, 0 SL
+Live = replay 18/18 identik
+Hanya-replay SKY 17 Nov &amp; MORPHO
+24 Nov TERJELASKAN: funding Binance
+(+) dipakai replay, live pakai
+Hyperliquid (-) -> B-short lewat.
+Dampak kecil (+0,27R), usulan B9
+</pre>
+
+<b>Live vs bayangan</b>
+────────────────────
+<pre>
+live 18 tr +5,86R
+replay 21 tr +6,16R
+I-51 revenge: 0 trade sejak 3 Des
+SZ1.5 (I-56) masuk bayangan 4 Des
+</pre>
+
+<b>Milestone</b>
+────────────────────
+<pre>
+Versi juara v3 + I-51 (bayangan)
+T1-T9 lolos nominal
+Catatan: stres PIT 2025 -0,6R
+-> SZ1.5 butuh auditor independen
+T10 SNR (add-on): belum
+</pre>
+
+<b>Riset T10 (add-on)</b>
+────────────────────
+<pre>
+SNR putaran 7: level hari/minggu/
+swing D1 sebagai konteks rezim
+168 varian, WF P_rasio 0,49
+(stres 0,65) -> GAGAL
+Efek minggu searah tahap 1, swing
+D1 kebalikannya -> tidak konsisten
+7 cara SNR gagal; IM014 dipetakan
+gratis di saringan malam
+</pre>
+
+<b>Penantang malam</b>
+────────────────────
+<pre>
+10 penantang = IM010 revenge &amp;
+IM009 SNR: sudah diuji WF 2-3 Des
+-> tidak ada yang baru
+</pre>
+
+<b>Usulan (pasang / tidak)</b>
+────────────────────
+<pre>
+1. B9 samakan sumber funding
+   B-short live vs backtest
+2. Audit SZ1.5 (CAPEX)
+3. B7 masih menunggu
+</pre>
+
+<b>Biaya vs hasil</b>
+────────────────────
+<pre>
+OPEX 1 sesi ±45 mnt, tanpa agen
+T1-T9 dijaga; mesin malam pulih;
+2 selisih live terjelaskan
+</pre>

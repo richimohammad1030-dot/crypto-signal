@@ -122,6 +122,10 @@ memilihnya. **Sabtu 5 Des:** (1) SNR sebagai TP/keluar (TP B dipotong sebelum le
 (2) bila tetap gagal: pakai data konfirmasi TIDAK boleh (belum lolos WF) — laporkan dataran apa adanya. Catatan: data riset WAJIB ditambal
 `eksperimen/isi_celah_bulan.py` selama arsip bulanan bulan lalu belum terbit (I-50).
 
+**5 Des 2026 (`eksperimen/skill_snr_rezim_2026-12-05.py`):** SNR putaran 7 = level hari/minggu/SWING-D1 sebagai KONTEKS REZIM (close H1 di atas high /
+di bawah low + pad) → bobot trade melawan/searah (IM014). WF P_rasio 0,492 (stres 0,649) → GAGAL; arah efek minggu (searah lebih baik) berlawanan dengan
+SWING-D1 → tidak konsisten. 7 cara pakai SNR gagal. T10 = add-on: sesi rutin cukup membaca IM011-IM014 dari saringan malam. Kolom SZ1.5 (I-56) di bayangan.py.
+
 ## PROGRAM UTAMA (pemilik, 6 Nov 2026): OPTIMASI — untung lebih besar tanpa merusak "semua tahun positif"
 **UPDATE 11 Nov 2026:** vonis data 2018-2019 (belum pernah dilihat) → 2019 minus → arah sekarang NAIKKAN EDGE PER TRADE (lihat
 ARAH UTAMA di atas). Jalur 1-5 di bawah tetap menjadi daftar ide, tetapi ukuran suksesnya R/trade & variansi tahunan.

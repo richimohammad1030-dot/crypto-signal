@@ -230,7 +230,7 @@ def _swing_d1(M, n=3):
     return SW
 
 def _periode(M):
-    if "lv" in _CACHE: return _CACHE["lv"]
+    if "lv4" in _CACHE: return _CACHE["lv4"]
     LV = {}
     for c, G in M.H1.items():
         d_ = G["T"] // 86400; w_ = (d_ + 3) // 7; tab = []
@@ -242,7 +242,7 @@ def _periode(M):
                 if cnt[k] >= need: hi[int(kk)], lo[int(kk)] = float(mx[k]), float(mn[k])
             tab += [hi, lo]
         LV[c] = tab
-    _CACHE["lv"] = LV
+    _CACHE["lv4"] = LV
     return LV
 
 def _level_fn(M, jenis, n, umur):
@@ -359,3 +359,55 @@ def IM013_ACAK_snr_keluar(M, n=40):
         base = [dict(t0=o["t_fill"], t1=o["t_exit"], r=_lapis_keluar(M, o, lvf, mode, b, k, p, 0.5, buf), w=1.0, strat=o["m"], koin=o["c"]) for o in tr]
         nm = f"IM013 ACAK snr-keluar {mode}{'' if mode == 'F' else ' ' + jenis + f' n{sn} u{umur}'} b{b} k{k} p{p} buf{buf} +I51"
         yield nm, sorted(base + rv, key=lambda x: x["t1"])
+
+# ============================================================== skill SNR tahap 2 putaran 7 (5 Des 2026, T10 add-on)
+# DEFINISI BARU (rencana direktur 3 Des): SNR TIMEFRAME TINGGI sebagai KONTEKS REZIM, bukan filter level dekat entry.
+# Rezim SNR koin saat order = +1 bila close H1 terakhir > level atas + pad ATR H1 (sudah TEMBUS naik), -1 bila < level bawah - pad,
+# 0 di dalam range. Level: high/low HARI sebelumnya, MINGGU sebelumnya, atau SWING-D1 terakhir yang sudah terkonfirmasi (n candle
+# kanan). Pelajaran tahap 1: tembusan level D1/W1 lebih sering LANJUT -> trade yang MELAWAN rezim tembus dikecilkan, yang SEARAH
+# boleh diperbesar. Bobot pasca-trade w > 0 (slot tidak berubah = tepat); w = 0 hanya saringan kasar. Paket wajib revenge I-51 tanpa bobot.
+def _swing_hl(M, n):
+    key = f"swhl{n}"
+    if key in _CACHE: return _CACHE[key]
+    out = {}
+    for c, G in M.H1.items():
+        d_ = G["T"] // 86400; u, inv = np.unique(d_, return_inverse=True); cnt = np.bincount(inv)
+        mx = np.full(len(u), -np.inf); mn = np.full(len(u), np.inf); np.maximum.at(mx, inv, G["H"]); np.minimum.at(mn, inv, G["L"])
+        ok = cnt >= 20; u, mx, mn = u[ok], mx[ok], mn[ok]; th, ph, tl, pl = [], [], [], []
+        for i in range(n, len(u) - n):
+            t_on = int(u[i + n]) * 86400 + 86400                  # aktif setelah n candle D1 kanan selesai
+            if mx[i] == mx[i - n:i + n + 1].max(): th.append(t_on); ph.append(mx[i])
+            if mn[i] == mn[i - n:i + n + 1].min(): tl.append(t_on); pl.append(mn[i])
+        out[c] = (np.array(th, np.int64), np.array(ph), np.array(tl, np.int64), np.array(pl))
+    _CACHE[key] = out
+    return out
+
+def _rezim_snr(M, o, jenis, n, pad):
+    G = M.H1[o["c"]]; k = _bis.bisect_right(G["T"], o["t"] - 3600) - 1
+    if k < 50: return 0
+    cl, a, t = float(G["C"][k]), float(G["A"][k]), int(G["T"][k]) + 3600
+    if jenis == "swing":
+        th, ph, tl, pl = _swing_hl(M, n)[o["c"]]; i = np.searchsorted(th, t, "right") - 1; j = np.searchsorted(tl, t, "right") - 1
+        hi = ph[i] if i >= 0 else None; lo = pl[j] if j >= 0 else None
+    else:
+        # hari/minggu dari candle H1 TERAKHIR yang sudah close (T[k]): order B jam 00 UTC dibanding hari/minggu SEBELUM yang baru
+        # selesai (hari yang baru selesai memuat candle itu sendiri -> close tidak mungkin di atas high-nya; temuan cek 5 Des)
+        dh, dl, wh, wl = _periode(M)[o["c"]]; d_ = int(G["T"][k]) // 86400; w_ = (d_ + 3) // 7
+        hi, lo = (dh.get(d_ - 1), dl.get(d_ - 1)) if jenis == "hari" else (wh.get(w_ - 1), wl.get(w_ - 1))
+    if hi is not None and cl > hi + pad * a: return 1
+    if lo is not None and cl < lo - pad * a: return -1
+    return 0
+
+def IM014_ACAK_snr_rezim(M, n=60):
+    import random
+    rng = random.Random(getattr(M, "benih", 1) + 14); tr = _trade_lengkap(M); rv = _rev_i51(M, tr); RZ = {}
+    for _ in range(n):
+        jenis, sn, pad = rng.choice(("hari", "minggu", "swing")), rng.choice((2, 3, 5)), rng.choice((0.0, 0.25, 0.5))
+        mod = rng.choice(("A", "B", "AB")); wl, ws = rng.choice((0.0, 0.25, 0.5, 1.0)), rng.choice((1.0, 1.25, 1.5))
+        if wl == 1.0 and ws == 1.0: continue
+        kk = (jenis, sn if jenis == "swing" else 0, pad)
+        if kk not in RZ: RZ[kk] = {id(o): _rezim_snr(M, o, jenis, sn, pad) for o in tr}
+        z = RZ[kk]
+        f = lambda o, z=z, mod=mod, wl=wl, ws=ws: (1.0 if o["m"] not in mod else (wl if z[id(o)] == -o["d"] else (ws if z[id(o)] == o["d"] else 1.0)))
+        nm = f"IM014 ACAK snr-rezim {jenis}{' n' + str(sn) if jenis == 'swing' else ''} pad{pad:g} {mod} lawan{wl:g} searah{ws:g} +I51"
+        yield nm, sorted(_ke_inti(tr, f) + rv, key=lambda x: x["t1"])

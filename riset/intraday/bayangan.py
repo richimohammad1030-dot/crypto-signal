@@ -11,6 +11,10 @@ Bayangan (maks 3 kandidat, ATURAN_BERSAMA E.3): (I-25 GAGAL konfirmasi 2018-2019
   I-51 kandidat (sejak 3 Des 2026 00 UTC, ATURAN J revenge; menggantikan kolom I-25 yang gagal): setelah trade juara modul A
        kena SL -> market LONG searah di open 15m berikutnya, SL 1,0 ATR H1 (saat order), TP 1,0R, tutup paksa 8 jam, risiko 1%,
        slot sendiri CAP 1 (tidak memakan slot juara). Pilihan walk-forward sesi 3 Des (eksperimen/sesi_2026-12-03.py). Kolom I51.
+  SZ1.5 kandidat BERSYARAT (sejak 4 Des 2026 00 UTC, I-56, klaim CAPEX 4 Des menunggu auditor independen): versi milestone (juara + I-51)
+       dengan ukuran 0,5x bila biaya/R ex-ante > 1,5 x MED (MED = 0,0204R, median order 2020-21; eksperimen/capex_2026-12-04b.py):
+       A cr = (taker+maker) x limit / (A_SL x ATR15m), B cr = (taker+maker) x limit / (B_SL x ATR H1), revenge cr = 2 x taker x close / r0.
+       Bobot pasca-trade (slot tidak berubah). Kolom MS = milestone (juara + I51) sejak tanggal sama, kolom SZ = SZ1.5.
 Penilaian strategi hanya dari akumulasi >= 4-8 minggu (intraday: >= 60 trade sebelum usulan).
 Pemakaian: python riset/intraday/bayangan.py <repo> <data_dir>"""
 import bisect, calendar, collections, datetime as dt, json, os, sys, time
@@ -22,7 +26,7 @@ import backtest_intraday as bi, signal_bot as sb
 LIVE_START = calendar.timegm((2026, 10, 30, 9, 0, 0))      # juara v3 live 30 Okt 16:00 WIB
 MULAI = {"I-25 bobot dispersi": calendar.timegm((2026, 11, 6, 0, 0, 0)), "I-35": calendar.timegm((2026, 11, 20, 0, 0, 0)),
          "I-36": calendar.timegm((2026, 11, 21, 0, 0, 0)),
-         "I-51": calendar.timegm((2026, 12, 3, 0, 0, 0))}
+         "I-51": calendar.timegm((2026, 12, 3, 0, 0, 0)), "SZ1.5": calendar.timegm((2026, 12, 4, 0, 0, 0))}
 now = time.time()
 P, sent, ref = bi.run(REPO, DATA)
 H1, M15 = bi.load(DATA, sb.COINS)
@@ -105,9 +109,24 @@ def rev_i51(trades, slm=1.0, tpm=1.0, hold_jam=8):
             j = min(i + hold_jam * 4, n) - 1; px, cx = C[j], P["TAKER"]
             if j == n - 1 and int(T[j]) + 900 > now - 900: continue      # masih terbuka -> belum dihitung
         pnl = (px - fill) - (P["TAKER"] + cx) / 100 * fill - bi.funding_cost(D, int(T[i]), int(T[j]), 1) * fill
-        out.append(dict(t=int(o["t_exit"]), t_exit=int(T[j]) + 900, R=float(pnl / r0), c=o["c"])); bebas = int(T[j]) + 900
+        out.append(dict(t=int(o["t_exit"]), t_exit=int(T[j]) + 900, R=float(pnl / r0), c=o["c"],
+                        cr=2 * P["TAKER"] / 100 * float(C[i - 1]) / r0)); bebas = int(T[j]) + 900
     return out
 I51 = [o for o in rev_i51(ref) if o["t"] >= MULAI["I-51"] and o["t_exit"] < now]
+# ---- SZ1.5 (I-56): ukuran 0,5x bila biaya/R ex-ante > 1,5 x MED
+MED_CR = 0.02040185864312666
+def cr_juara(o):
+    D = M15[o["c"]]
+    if o["m"] == "A":
+        i = int(np.searchsorted(D["T"], o["t"] - 900)); r0 = P["A_SL"] * float(D["A"][i])
+    else:
+        k = D["h1"].get(int(o["t"]) - 3600)
+        if k is None: return 0.0
+        r0 = P["B_SL"] * float(H1[o["c"]]["A"][k])
+    return (P["TAKER"] + P["MAKER"]) / 100 * float(o["entry"]) / r0
+w_sz = lambda cr: 0.5 if cr > 1.5 * MED_CR else 1.0
+SZ_J = [(o, w_sz(cr_juara(o))) for o in ref if o["t"] >= MULAI["SZ1.5"] and o["t_exit"] < now]
+SZ_R = [(o, w_sz(o["cr"])) for o in I51 if o["t"] >= MULAI["SZ1.5"]]
 w_raw = lambda o: float(np.clip(drel(o["t"]), 0.5, 2.0))
 norm = np.mean([w_raw(o) for o in ref if o["t"] < bi.IS_END])
 
@@ -137,4 +156,7 @@ for mu, cols, tgl in (("I-35", ("I35a", "I35b"), "20 Nov"), ("I-36", ("I36",), "
     print(f"Kandidat {mu} sejak {tgl} (data baru saja): juara {len(uj)} trade {sum(o['R'] for o in uj):+.2f}R · "
           + " · ".join(f"{nm} {len(I35[nm])} trade {sum(o['R'] for o in I35[nm]):+.2f}R" for nm in cols))
 print(f"Kandidat I-51 revenge A sejak 3 Des (ATURAN J): {len(I51)} trade {sum(o['R'] for o in I51):+.2f}R (tambahan di atas juara, slot sendiri)")
+ms = [o["R"] for o, _ in SZ_J + SZ_R]; sz = [o["R"] * w for o, w in SZ_J + SZ_R]
+print(f"Kandidat SZ1.5 bersyarat (I-56) sejak 4 Des: milestone {len(ms)} trade {sum(ms):+.2f}R · SZ1.5 {sum(sz):+.2f}R "
+      f"({sum(1 for _, w in SZ_J + SZ_R if w < 1)} trade 0,5x) · menunggu auditor independen")
 print("Kandidat: naik uji-maju bila >= 6 minggu & lebih baik dari juara; gagal bila 8 minggu tidak lebih baik")

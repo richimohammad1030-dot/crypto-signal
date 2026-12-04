@@ -4,13 +4,13 @@
  "t2": true,
  "t9": true,
  "keyakinan": 85,
- "fokus": "Juara v3 + monitor T2 live. Versi milestone juara + I-51 revenge A (bayangan) lolos T1-T9; live I-51 hanya bila uji maju + P ≥ 0,90. Celah tersisa: T10 SNR (Sabtu 5 Des). DATA: celah November (B7).",
+ "fokus": "Juara v3 + monitor T2 live. Versi milestone juara + I-51 revenge A (bayangan) lolos T1-T9 nominal; margin stres PIT tipis (2025 −0,6R) → SZ1.5 (I-56) di bayangan, menunggu auditor. T10 add-on: 7 cara SNR gagal. DATA: celah November (B7), sumber funding live≠replay (B9).",
  "skill": {
   "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
   "tahap": 2,
-  "putaran": "6 (gagal)",
-  "status": "3 Des: putaran 6 SNR sebagai SUMBER SINYAL (ikut tembus, I-55) negatif 128/128 varian → gagal. 6 cara pakai SNR gagal (I-30..I-55). Belum lulus tahap 2.",
-  "berikutnya": "Putaran 7: SNR timeframe tinggi (H4/D1) sebagai KONTEKS rezim (jarak/posisi terhadap level D1) menggantikan/menambah filter reg; WF penuh, gerbang 0,90",
+  "putaran": "7 (gagal)",
+  "status": "5 Des: putaran 7 SNR timeframe tinggi sebagai KONTEKS REZIM (I-57, IM014) WF P_rasio 0,492 (stres 0,649) → gagal. 7 cara pakai SNR gagal (I-30..I-57). Belum lulus tahap 2.",
+  "berikutnya": "T10 add-on berprioritas rendah: biarkan saringan malam memetakan IM011-IM014 (gratis); sesi rutin hanya menilai bila ada varian WF ≥ 0,90",
   "batas": "2026-12-31"
  },
  "item": [
@@ -52,11 +52,26 @@
   {
    "minggu": "2026-12-07",
    "teks": "Skill SNR tahap 2 putaran 3: SNR sebagai TP/keluar + swing H4/D1 bobot",
-   "status": "belum"
+   "status": "selesai"
   },
   {
    "minggu": "2026-11-30",
    "teks": "Revenge (ATURAN J) I-51: revenge setelah SL modul A → kandidat, bayangan sejak 3 Des; menunggu B8",
+   "status": "jalan"
+  },
+  {
+   "minggu": "2026-11-30",
+   "teks": "Mesin malam IM011-IM013 gagal (kunci cache lv bentrok) → diperbaiki 5 Des",
+   "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-07",
+   "teks": "SNR putaran 7 (konteks rezim H4/D1, I-57): gagal WF P 0,49; IM014 ke saringan malam",
+   "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-07",
+   "teks": "SZ1.5 (I-56) margin stres: bayangan sejak 4 Des, menunggu auditor independen",
    "status": "jalan"
   }
  ],
@@ -100,11 +115,27 @@
    "detail": "I-51 revenge setelah SL modul A: WF 2022-26 R/thn 26,8 vs 25,9, DD 15,2 vs 15,8R, PF sama, runtun sama, 0 tahun minus; P_rasio 0,669 (stres 0,642) — lebih baik di semua ukuran tetapi < 0,90 karena efek kecil (±13 trade/thn). Usul: untuk komponen WAJIB ATURAN J pakai gerbang netral (P ≥ 0,5 dan tidak ada target T1-T9 memburuk), sama dengan monitor T2 (B3). Bila disetujui: pasang I-51 di intraday_bot.py (risiko 1%, slot sendiri) → T8 intraday lolos; tetap dibayangi. · 3 Des: DITOLAK pemilik (target/gerbang tidak dilonggarkan). I-51 tetap bayangan; live hanya lewat P ≥ 0,90 + uji maju.",
    "sejak": "2026-12-03",
    "status": "dibatalkan"
+  },
+  {
+   "id": "B9",
+   "bot": "intraday",
+   "judul": "Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures)",
+   "detail": "5 Des: hanya-replay SKY 17 Nov & MORPHO 24 Nov = funding Binance positif (replay short) tetapi HL negatif (live lewati). Aturan live ≠ yang diuji. fapi.binance.com 451 dari cloud. Opsi: (a) bot ambil funding Binance dari data-api/arsip bila terjangkau; (b) riset memakai HL saat tersedia (ubah backtest = juara, perlu pemilik). Dampak 5 minggu kecil (+0,27R). Bot live tidak diubah.",
+   "sejak": "2026-12-05",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-12-03",
+ "sesi_terakhir": "2026-12-05",
  "_catatan": "Status intraday untuk dashboard. Diperbarui sesi riset intraday (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
+  {
+   "penyebab": "SL live 7 hari (harian 4 Des + cek ulang 5 Des setelah tambal data)",
+   "jumlah": 0,
+   "analisis": "0 trade tutup 7 hari, 0 SL. Hanya-replay SKY 17 Nov (SL −1,03R) berkategori DATA: sumber funding beda (I-58), bukan celah strategi.",
+   "mitigasi": "Usulan B9 (samakan sumber funding)",
+   "uji": "funding 72 jam dihitung ulang: Binance +4,1e-5 vs HL −1,4e-5 (SKY); MORPHO +3,7e-5 vs −3,2e-5",
+   "status": "dianalisis"
+  },
   {
    "penyebab": "SL B-long (kategori SL terbesar backtest: 553 dari 824 SL juara PIT, 33% trade B-long kena SL)",
    "jumlah": 553,
@@ -156,7 +187,7 @@
    "t1": "2026-11-11",
    "t2": null,
    "t3": null,
-   "catatan": "Satu-satunya skill aktif. T10: tidak ditutup sebelum 31 Des. Tahap 2: I-30/I-35/I-36/I-39/I-43/I-47 belum ≥ 0,90 WF (terbaik I-36 0,825). 2 Des dataran IM009 replay PIT: filter 0,089, bobot 0,383 (pasca-hoc w0,5 0,91-0,94). I-35/I-36 di bayangan. 3 Des I-54 (SNR acuan keluar di atas milestone) WF P 0,52 vs fixed-R, 0,64 vs milestone → gagal."
+   "catatan": "Satu-satunya skill aktif. T10: tidak ditutup sebelum 31 Des. Tahap 2: I-30/I-35/I-36/I-39/I-43/I-47 belum ≥ 0,90 WF (terbaik I-36 0,825). 2 Des dataran IM009 replay PIT: filter 0,089, bobot 0,383 (pasca-hoc w0,5 0,91-0,94). I-35/I-36 di bayangan. 3 Des I-54 (SNR acuan keluar di atas milestone) WF P 0,52 vs fixed-R, 0,64 vs milestone → gagal. 5 Des I-57 (SNR H4/D1 konteks rezim, bobot) WF P 0,49 (stres 0,65) → gagal."
   },
   {
    "no": 2,
@@ -314,5 +345,14 @@
    "ringkas": "Tereproduksi persis (PIT PF 1,28, WR 63,1%, DD 15,2R harian / 15,4R per trade = 14,8% komp, runtun 9, 0 tahun minus). Tidak ada look-ahead di gen_REV/rev_i51. Catatan: WF 'lebih baik' hanya pada subset pemicu A (P_rasio 0,669); WF semua hipotesis P 0,199; revenge sendiri minus di 2025/2026 (syarat pra-daftar 'positif di tahun uji' tidak terpenuhi). Stres -0,03R: 2025 -0,6R dan DD 21,5% (T1/T6 tidak tahan stres). T1-T9 nominal tetap lolos (juara saja sudah lolos).",
    "file": "riset/AUDIT_2026-12-03.md"
   }
- }
+ },
+ "biaya": [
+  {
+   "tanggal": "2026-12-05",
+   "jenis": "OPEX",
+   "durasi_menit": 45,
+   "token": "tidak terukur",
+   "target": "T1-T9 tetap (tidak naik/turun); T10 add-on tetap belum (putaran 7 gagal); perbaikan mesin malam (IM011-IM013) + B9 terjelaskan"
+  }
+ ]
 }

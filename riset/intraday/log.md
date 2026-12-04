@@ -445,3 +445,19 @@ ukuran = R×0,5 untuk order A/B/revenge cr > q×MED, revenge I-51 dari posisi ya
 - Vonis: **KLAIM — butuh auditor independen** (SZ1.5), dengan 5 catatan di atas; tidak dihitung milestone sebelum audit (ATURAN 2).
 - Langkah berikut: auditor independen (kode, look-ahead cr ex-ante, konsistensi bot live, stres) + uji maju bayangan SZ1.5; jangan setel q di antara 1,5-2,0.
 - Bot live, bayangan.py, status.json tidak diubah.
+
+## 5 Des 2026 (Sabtu, sesi rutin terjadwal) · jaga milestone + perbaiki mesin malam + SNR putaran 7 (I-57) GAGAL
+- ALARM: (1) B7 menunggu pemilik (tidak berubah); (2) MESIN MALAM IM011/IM012/IM013 GAGAL "not enough values to unpack" → SEBAB: kunci cache
+  `_CACHE["lv"]` dipakai dua struktur berbeda (IM008/IM009 menyimpan 2 pasang, `_periode` IM011-IM013 4 nilai) → `_periode` pindah ke kunci `lv4`.
+  Diuji lokal setelah IM009: IM011/IM012/IM013 jalan (n=1). Malam ini ketiganya ikut saringan lagi.
+- Kesehatan (data diunduh ulang + `isi_celah_bulan.py`, arsip Nov masih belum lengkap 5 Des): 7 hari 0 trade live, 0 SL. Kesetaraan setelah tambal:
+  **live 18/18 identik**, hanya-replay 3: ATOM 26 Nov (I-45), **SKY 17 Nov & MORPHO 24 Nov kini TERJELASKAN** = sumber funding beda (I-58): replay
+  memakai funding Binance (+), live Hyperliquid (−) → live melewati B-short. ETH B-short 2 Des "hanya replay" di harian 4 Des = artefak celah data
+  (hilang setelah tambal). Usulan B9.
+- Bayangan (data ditambal): replay juara 21 trade +6,16R vs live 18 +5,86R; I-35a/b & I-36 = juara (+3,90R); I-51 0 trade (tidak ada SL modul A sejak 3 Des).
+  Ditambah kolom SZ1.5 (I-56, kandidat bersyarat, sejak 4 Des): 0 trade sejauh ini; cek historis 42% trade 0,5× (sama dgn CAPEX).
+- Versi milestone (juara v3 + I-51): nominal T1-T9 tetap lolos (bot list 2024+: PF 1,24, DD 12,9%, 0 tahun minus, stres 0 minus). Catatan PIT
+  stres (audit 3 Des: 2025 −0,6R, DD 20,0%) tetap terbuka → perbaikan SZ1.5 menunggu auditor independen (sesi terjadwal dilarang membuat agen).
+- Penantang massal 4 Des: 10 penantang = IM010 revenge 'lanjut' (sudah dicakup WF 162 varian 3 Des → I-51; varian AB OOS runtun 11 = T7 gagal) dan
+  IM009 monPF (sudah P 0,09/0,38 di replay PIT 2 Des) → tidak ada yang baru untuk WF.
+- T10 (add-on) SNR putaran 7 (I-57, keluarga IM014 di saringan malam): GAGAL, WF P_rasio 0,492 (stres 0,649). Lihat ide.md.
