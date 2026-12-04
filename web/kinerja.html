@@ -13,96 +13,138 @@
 </head>
 <body data-hal="kinerja">
 <main class="hal">
-
 <div class="kepala-hal"><div class="alis">Laporan audit historis</div><h1>Rekam jejak kinerja</h1>
 <p>Hasil seluruh sinyal sejak setiap sistem berjalan live, dinyatakan dalam satuan R (1R = besar risiko per transaksi). Angka dihitung otomatis dari catatan transaksi setiap sistem, tanpa intervensi manual, dan dapat diakses tanpa akun.</p></div>
-<div class="tab" role="tablist" id="tab"></div>
-<div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman.</div>
-<section class="papan sel" id="ringkas" style="margin-top:14px"></section>
-<section class="papan" id="banding-wadah" style="margin-top:20px"><div class="papan-kepala"><h2>Komparasi per sistem</h2><span class="alis">Satuan R-multiple</span></div><div class="sel" id="banding"></div></section>
-<section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Kurva ekuitas (R kumulatif)</h2><span class="alis" id="n"></span></div><div class="kurva" id="kurva"></div></section>
-<section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Ringkasan per bulan</h2></div><div class="gulir"><table class="tabel" id="bulan"></table></div></section>
-<section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Transaksi</h2><span class="alis" id="trade-n"></span></div>
-  <div class="saring">
-    <input id="cari" type="search" placeholder="Cari instrumen…" oninput="tHal=1;gambarTrade()" aria-label="Cari instrumen">
-    <div class="tab" id="f-hasil"></div>
-    <div class="tab" id="f-masa"></div>
-  </div>
-  <div class="gulir"><table class="tabel" id="trade"></table></div>
-  <div id="lebih" style="padding:12px 16px;border-top:1px solid var(--garis);display:none"><button class="tautan" onclick="tHal++;gambarTrade()">Tampilkan lebih banyak →</button></div>
-</section>
 
+<div class="toolbar" id="toolbar">
+  <div class="dd" id="dd-sis"><button class="dd-btn" onclick="buka_dd('dd-sis', event)"><span class="alis">Sistem</span><b id="lbl-sis">Semua</b><i>▾</i></button>
+    <div class="dd-menu" id="m-sis"></div></div>
+  <div class="dd" id="dd-masa"><button class="dd-btn" onclick="buka_dd('dd-masa', event)"><span class="alis">Periode</span><b id="lbl-masa">Semua waktu</b><i>▾</i></button>
+    <div class="dd-menu" id="m-masa"></div></div>
+  <div class="dd" id="dd-hasil"><button class="dd-btn" onclick="buka_dd('dd-hasil', event)"><span class="alis">Hasil</span><b id="lbl-hasil">Semua</b><i>▾</i></button>
+    <div class="dd-menu" id="m-hasil"></div></div>
+  <label class="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+    <input id="cari" type="search" placeholder="Cari instrumen" oninput="tHal=1;gambarTrade()" aria-label="Cari instrumen"></label>
+  <button class="reset" id="reset" onclick="resetFilter()">Reset</button>
+</div>
+<div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman.</div>
+
+<section class="papan sel" id="ringkas" style="margin-top:16px"></section>
+<section class="papan" id="banding-wadah" style="margin-top:20px"><div class="papan-kepala"><h2>Per sistem</h2><span class="alis">Satuan R-multiple</span></div><div class="sel" id="banding"></div></section>
+<section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Kurva ekuitas</h2><span class="alis" id="n"></span></div><div class="kurva" id="kurva"></div></section>
+
+<div class="kisi" style="margin-top:20px;gap:20px;grid-template-columns:minmax(0,1fr)" id="dua">
+<section class="papan"><div class="papan-kepala"><h2>Per bulan</h2></div><div id="bulan"></div></section>
+<section class="papan"><div class="papan-kepala"><h2>Transaksi</h2><span class="alis" id="trade-n"></span></div>
+  <div id="trade"></div>
+  <div id="lebih" style="padding:12px 18px;border-top:1px solid var(--garis);display:none"><button class="tautan" onclick="tHal++;gambarTrade()">Tampilkan lebih banyak →</button></div>
+</section>
+</div>
 </main>
 <script>
+var q = new URLSearchParams(location.search), chart = null, TR = [];
+var SIS = {}; URUT.forEach(function (b) { SIS[b] = !BOT[q.get("bot")] || q.get("bot") === b; });
+var MASA = "semua", HASIL = {profit: true, loss: true}, tHal = 1, TPER = 15;
+var OPS_MASA = [["7", "7 hari terakhir"], ["30", "30 hari terakhir"], ["90", "90 hari terakhir"], ["semua", "Semua waktu"]];
 
-var q = new URLSearchParams(location.search), bot = BOT[q.get("bot")] ? q.get("bot") : "semua", chart = null, TR = [];
-function gambarTab() {
-  $("tab").innerHTML = ["semua"].concat(URUT).map(function (b) {
-    return '<button role="tab" class="bot-' + b + '" aria-selected="' + (b === bot) + '" onclick="ganti(\'' + b + '\')">' + (b === "semua" ? "Semua sistem" : '<span class="tanda"></span>' + BOT[b].nama) + '</button>';
-  }).join("");
+/* ---- dropdown filter ---- */
+function buka_dd(id, e) {
+  e.stopPropagation();
+  document.querySelectorAll(".dd").forEach(function (d) { if (d.id !== id) d.classList.remove("buka"); });
+  $(id).classList.toggle("buka");
 }
-function ganti(b) { bot = b; tHal = 1; history.replaceState(null, "", "?bot=" + b); gambarTab(); gambar(); }
-function kotak(j, v, k) { return '<div><div class="alis">' + j + '</div><div class="besar" style="margin-top:8px"><b class="' + (k || "") + '">' + v + '</b></div></div>'; }
+document.addEventListener("click", function (e) { if (!e.target.closest(".dd-menu")) document.querySelectorAll(".dd").forEach(function (d) { d.classList.remove("buka"); }); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll(".dd").forEach(function (d) { d.classList.remove("buka"); }); });
+function cek(nama, nilai, label, on, extra) {
+  return '<label class="opsi"><input type="checkbox" ' + (on ? "checked" : "") + ' onchange="' + nama + '(\'' + nilai + '\', this.checked)">' + (extra || "") + '<span>' + label + '</span></label>';
+}
+function menu() {
+  $("m-sis").innerHTML = URUT.map(function (b) { return cek("setSis", b, BOT[b].nama, SIS[b], '<span class="tanda bot-' + b + '"></span>'); }).join("") +
+    '<div class="menu-kaki"><button class="tautan" onclick="semuaSis(true)">Pilih semua</button><button class="tautan" onclick="semuaSis(false)">Kosongkan</button></div>';
+  $("m-masa").innerHTML = OPS_MASA.map(function (o) {
+    return '<label class="opsi"><input type="radio" name="masa" ' + (MASA === o[0] ? "checked" : "") + ' onchange="setMasa(\'' + o[0] + '\')"><span>' + o[1] + '</span></label>';
+  }).join("");
+  $("m-hasil").innerHTML = cek("setHasil", "profit", "Profit", HASIL.profit) + cek("setHasil", "loss", "Loss / impas", HASIL.loss) +
+    '<div class="menu-kaki redup kecil">Berlaku untuk daftar transaksi</div>';
+  var n = URUT.filter(function (b) { return SIS[b]; });
+  $("lbl-sis").textContent = n.length === 4 ? "Semua" : n.length === 0 ? "Tidak ada" : n.length === 1 ? BOT[n[0]].nama : n.length + " sistem";
+  $("lbl-masa").textContent = OPS_MASA.filter(function (o) { return o[0] === MASA; })[0][1].replace(" terakhir", "");
+  $("lbl-hasil").textContent = HASIL.profit && HASIL.loss ? "Semua" : HASIL.profit ? "Profit" : HASIL.loss ? "Loss" : "Tidak ada";
+  var aktif = n.length < 4 || MASA !== "semua" || !(HASIL.profit && HASIL.loss) || ($("cari").value || "").trim();
+  $("reset").style.visibility = aktif ? "visible" : "hidden";
+  ["dd-sis", "dd-masa", "dd-hasil"].forEach(function (id, i) {
+    $(id).classList.toggle("terisi", [n.length < 4, MASA !== "semua", !(HASIL.profit && HASIL.loss)][i]);
+  });
+}
+function setSis(b, v) { SIS[b] = v; tHal = 1; gambar(); }
+function semuaSis(v) { URUT.forEach(function (b) { SIS[b] = v; }); tHal = 1; gambar(); }
+function setMasa(v) { MASA = v; tHal = 1; gambar(); }
+function setHasil(k, v) { HASIL[k] = v; tHal = 1; menu(); gambarTrade(); }
+function resetFilter() { semuaSis(true); MASA = "semua"; HASIL = {profit: true, loss: true}; $("cari").value = ""; gambar(); }
+
+/* ---- data ---- */
+function terpilih() {
+  var batas = MASA === "semua" ? 0 : Date.now() / 1000 - (+MASA) * 86400;
+  return TR.filter(function (x) { return SIS[x.bot] && x.t1 >= batas; });
+}
+function kotak(j, v, k, sub) { return '<div><div class="alis">' + j + '</div><div class="besar" style="margin-top:8px"><b class="' + (k || "") + '">' + v + '</b></div>' + (sub ? '<div class="kecil redup" style="margin-top:4px">' + sub + '</div>' : "") + '</div>'; }
 function gambar() {
-  var t = bot === "semua" ? TR : TR.filter(function (x) { return x.bot === bot; });
-  var s = statistik(t);
-  $("ringkas").innerHTML = kotak("Hasil total", fR(s.tot, 1), s.tot >= 0 ? "naik" : "turun") + kotak("Win rate", fPct(s.wr)) + kotak("Profit factor", fPF(s.pf)) + kotak("Drawdown maks", s.dd ? "-" + s.dd.toFixed(1) + "R" : "0R", "turun");
-  $("banding-wadah").style.display = bot === "semua" ? "" : "none";
-  $("banding").innerHTML = URUT.map(function (b) {
-    var x = statistik(TR.filter(function (y) { return y.bot === b; }));
+  menu();
+  var t = terpilih(), s = statistik(t);
+  $("ringkas").innerHTML = kotak("Hasil total", fR(s.tot, 1), s.tot >= 0 ? "naik" : "turun", s.n + " transaksi") +
+    kotak("Win rate", fPct(s.wr), "", "rata-rata " + fR(s.rata) + " / trade") + kotak("Profit factor", fPF(s.pf)) +
+    kotak("Drawdown maks", s.dd ? "-" + s.dd.toFixed(1) + "R" : "0R", "turun", "beruntun kalah terpanjang " + s.runtun);
+  var dipilih = URUT.filter(function (b) { return SIS[b]; });
+  $("banding-wadah").style.display = dipilih.length > 1 ? "" : "none";
+  $("banding").style.setProperty("--n", dipilih.length || 1);
+  $("banding").innerHTML = dipilih.map(function (b) {
+    var x = statistik(t.filter(function (y) { return y.bot === b; }));
     return '<div class="bot-' + b + '"><div class="mono kecil" style="font-weight:700;display:flex;gap:8px;align-items:center"><span class="tanda"></span>' + BOT[b].nama + '</div>' +
       '<div class="besar" style="margin-top:8px"><b class="' + (x.tot >= 0 ? "naik" : "turun") + '">' + fR(x.tot, 1) + '</b></div>' +
       '<div class="mono kecil redup" style="margin-top:4px">WR ' + fPct(x.wr) + ' · PF ' + fPF(x.pf) + ' · ' + x.n + ' trade</div></div>';
   }).join("");
-  $("n").textContent = s.n + " trade · kekalahan beruntun terpanjang " + s.runtun + " · rata-rata " + fR(s.rata) + " per trade";
-  // kurva
+  $("n").textContent = s.n + " transaksi";
   if (chart) { chart.remove(); chart = null; }
+  $("kurva").innerHTML = "";
   if (window.LightweightCharts && t.length) {
-    chart = LightweightCharts.createChart($("kurva"), {autoSize: true, layout: {background: {type: "solid", color: "transparent"}, textColor: warna("--redup")},
+    chart = LightweightCharts.createChart($("kurva"), {autoSize: true, layout: {background: {type: "solid", color: "transparent"}, textColor: warna("--redup"), fontFamily: "IBM Plex Mono, monospace", fontSize: 11},
       grid: {vertLines: {visible: false}, horzLines: {color: warna("--garis") + "55"}}, rightPriceScale: {borderVisible: false}, timeScale: {borderVisible: false}});
     var ser = chart.addAreaSeries({lineColor: warna("--naik"), topColor: warna("--naik") + "38", bottomColor: warna("--naik") + "00", lineWidth: 2,
       priceFormat: {type: "custom", formatter: function (v) { return fR(v, 1); }}});
     var tot = 0, last = 0, d = [];
     t.forEach(function (x) { tot += x.R; var tm = Math.max(x.t1, last + 1); last = tm; d.push({time: tm, value: +tot.toFixed(3)}); });
     ser.setData(d); chart.timeScale().fitContent();
-  } else $("kurva").innerHTML = '<div class="kosong">Belum ada transaksi.</div>';
-  // per bulan
+  } else $("kurva").innerHTML = '<div class="kosong">Tidak ada transaksi pada filter ini.</div>';
+  // per bulan (baris ringkas dengan bar hasil)
   var B = {};
   t.forEach(function (x) { var k = new Date(x.t1 * 1000 + 7 * 3600e3).toISOString().slice(0, 7); (B[k] = B[k] || []).push(x); });
-  var ks = Object.keys(B).sort().reverse();
-  $("bulan").innerHTML = '<tr><th>Bulan</th><th>Trade</th><th>Win rate</th><th>PF</th><th>Hasil</th></tr>' + (ks.length ? ks.map(function (k) {
-    var s = statistik(B[k]); var nm = new Date(k + "-01T00:00:00").toLocaleDateString("id-ID", {month: "long", year: "numeric"});
-    return '<tr><td>' + nm + '</td><td>' + s.n + '</td><td>' + fPct(s.wr) + '</td><td>' + fPF(s.pf) + '</td><td class="' + (s.tot >= 0 ? "naik" : "turun") + '">' + fR(s.tot, 1) + '</td></tr>';
-  }).join("") : '<tr><td colspan="5" class="redup">Belum ada data.</td></tr>');
+  var ks = Object.keys(B).sort().reverse(), maks = Math.max.apply(null, ks.map(function (k) { return Math.abs(statistik(B[k]).tot); }).concat([1]));
+  $("bulan").innerHTML = ks.length ? ks.map(function (k) {
+    var x = statistik(B[k]), nm = new Date(k + "-01T00:00:00").toLocaleDateString("id-ID", {month: "long", year: "numeric"});
+    return '<div class="baris-b"><div><b>' + nm + '</b><div class="kecil redup mono">' + x.n + ' trade · WR ' + fPct(x.wr) + ' · PF ' + fPF(x.pf) + '</div></div>' +
+      '<div class="bar-b"><i class="' + (x.tot >= 0 ? "pos" : "neg") + '" style="width:' + Math.max(3, Math.abs(x.tot) / maks * 100) + '%"></i></div>' +
+      '<b class="mono ' + (x.tot >= 0 ? "naik" : "turun") + '">' + fR(x.tot, 1) + '</b></div>';
+  }).join("") : '<div class="kosong">Belum ada data.</div>';
   gambarTrade();
 }
-var fHasil = "semua", fMasa = "semua", tHal = 1, TPER = 20;
 function simbol(x) { return x.bot === "xau" ? "XAUUSD" : (x.bot === "swing" || x.bot === "intraday") && !/USDT$/.test(x.sym) ? x.sym + "USDT" : x.sym; }
-function pilihan(id, daftar, aktif, fn) {
-  $(id).innerHTML = daftar.map(function (o) { return '<button aria-selected="' + (o[0] === aktif) + '" onclick="' + fn + '(\'' + o[0] + '\')">' + o[1] + '</button>'; }).join("");
-}
-function setHasil(v) { fHasil = v; tHal = 1; gambarTrade(); }
-function setMasa(v) { fMasa = v; tHal = 1; gambarTrade(); }
 function gambarTrade() {
-  pilihan("f-hasil", [["semua", "Semua"], ["profit", "Profit"], ["loss", "Loss"]], fHasil, "setHasil");
-  pilihan("f-masa", [["7", "7 hari"], ["30", "30 hari"], ["semua", "Semua waktu"]], fMasa, "setMasa");
-  var kata = ($("cari").value || "").trim().toUpperCase(), batas = fMasa === "semua" ? 0 : Date.now() / 1000 - (+fMasa) * 86400;
-  var t = (bot === "semua" ? TR : TR.filter(function (x) { return x.bot === bot; })).filter(function (x) {
-    return (fHasil === "semua" || (fHasil === "profit" ? x.R > 0 : x.R <= 0)) && x.t1 >= batas && (!kata || simbol(x).indexOf(kata) >= 0);
-  }).slice().reverse();
+  var kata = ($("cari").value || "").trim().toUpperCase();
+  var t = terpilih().filter(function (x) { return (x.R > 0 ? HASIL.profit : HASIL.loss) && (!kata || simbol(x).indexOf(kata) >= 0); }).slice().reverse();
   var s = statistik(t.slice().reverse());
   $("trade-n").textContent = t.length + " transaksi · " + fR(s.tot, 1);
   var tampil = t.slice(0, tHal * TPER);
-  $("trade").innerHTML = '<tr><th>Instrumen</th><th>Sistem</th><th>Selesai</th><th>Hasil</th></tr>' + (tampil.length ? tampil.map(function (x) {
-    return '<tr><td>' + esc(simbol(x)) + '</td><td style="font-family:var(--f-teks)"><span class="bot-' + x.bot + '" style="display:inline-flex;gap:6px;align-items:center"><span class="tanda"></span>' + BOT[x.bot].nama + '</span></td><td>' + waktu(x.t1) + '</td><td class="' + (x.R >= 0 ? "naik" : "turun") + '">' + fR(x.R) + '</td></tr>';
-  }).join("") : '<tr><td colspan="4" class="redup" style="text-align:center;font-family:var(--f-angka);font-weight:500">Tidak ada transaksi yang cocok dengan filter.</td></tr>');
+  $("trade").innerHTML = tampil.length ? tampil.map(function (x) {
+    return '<div class="baris-t bot-' + x.bot + '"><span class="tanda"></span><div><b>' + esc(simbol(x)) + '</b><div class="kecil redup">' + BOT[x.bot].nama + ' · ' + waktu(x.t1) + '</div></div>' +
+      '<span class="hasil ' + (x.R > 0 ? "pos" : "neg") + '">' + fR(x.R) + '</span></div>';
+  }).join("") : '<div class="kosong">Tidak ada transaksi yang cocok dengan filter.</div>';
   $("lebih").style.display = t.length > tampil.length ? "" : "none";
+  menu();
 }
-gambarTab();
 Promise.all(URUT.map(function (b) { return riwayat(b).then(function (t) { t.forEach(function (x) { x.bot = b; }); return t; }).catch(function () { $("galat").style.display = "block"; return []; }); }))
   .then(function (a) { TR = [].concat.apply([], a).sort(function (x, y) { return x.t1 - y.t1; }); gambar(); });
+menu();
 document.addEventListener("tema", gambar);
-
 </script>
 </body>
 </html>
