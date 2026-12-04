@@ -21,7 +21,7 @@
   <div class="tab" role="tablist" id="tab"></div>
   <div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman beberapa saat lagi.</div>
   <div class="papan tata-sinyal" style="margin-top:14px">
-    <div class="daftar" id="daftar"><div class="kosong">Memuat…</div></div>
+    <div class="daftar" id="daftar"><div class="grup">Berjalan</div><div class="kosong">Memuat…</div></div>
     <section class="detail" id="detail" aria-live="polite"><div class="kosong">Pilih sinyal di daftar.</div></section>
   </div>
   <p class="catatan">Harga pada chart dapat sedikit berbeda dari broker Anda. Selalu konfirmasi level harga di platform trading sebelum mengeksekusi order.</p>
@@ -29,7 +29,8 @@
 <script>
 var q = new URLSearchParams(location.search);
 var bot = BOT[q.get("bot")] ? q.get("bot") : "xau";
-var DATA = [], pilih = q.get("id"), chart = null;
+var DATA = [], VIEW = [], pilih = q.get("id"), chart = null, tampil = null;
+var SELESAI = ["tp", "sl", "be"];   // kadaluarsa / batal / terisi tidak ditampilkan
 
 function gambarTab() {
   $("gabung").innerHTML = tombolTG(bot, "Gabung " + (TG[bot].indexOf("callmyxau") > 0 ? "@callmyxau" : "@callcoinbybot"));
@@ -41,74 +42,148 @@ function ganti(b) {
   bot = b; pilih = null; tampil = null; history.replaceState(null, "", "?bot=" + b); q = new URLSearchParams(location.search); gambarTab(); muat();
 }
 function muat() {
-  $("daftar").innerHTML = '<div class="kosong">Memuat…</div>';
-  supa("bot_signals?bot=eq." + bot + "&select=id,symbol,side,tf,entry,sl,tp,status,conviction,meta,created_at,updated_at,closed_at&order=created_at.desc&limit=100")
-    .then(function (rows) { $("galat").style.display = "none"; DATA = rows; daftar(); })
+  supa("bot_signals?bot=eq." + bot + "&status=in.(pending,aktif,tp,sl,be)&select=id,symbol,side,tf,entry,sl,tp,status,conviction,meta,created_at,updated_at,closed_at&order=created_at.desc&limit=150")
+    .then(function (rows) { $("galat").style.display = "none"; DATA = rows; susun(); daftar(); })
     .catch(function () { $("galat").style.display = "block"; $("daftar").innerHTML = ""; });
 }
-function aktif(r) { return ["pending", "aktif"].indexOf(r.status) >= 0; }
 function arah(r) { return /^BUY/.test(r.side || "") ? 1 : /^SELL/.test(r.side || "") ? -1 : (r.meta && r.meta.arah) || 0; }
-function daftar() {
-  var a = DATA.filter(aktif), s = DATA.filter(function (r) { return !aktif(r); });
-  if (!DATA.length) {
-    $("daftar").innerHTML = '<div class="kosong">Belum ada sinyal ' + BOT[bot].nama + ' dalam 14 hari terakhir.</div>';
-    $("detail").innerHTML = '<div class="kosong">' + esc(BOT[bot].ket) + '</div>'; return;
-  }
-  var kartu = function (r) {
-    var d = arah(r);
-    return '<button class="item bot-' + bot + '" aria-pressed="' + (r.id === pilih) + '" onclick="buka(\'' + r.id + '\')">' +
-      '<div class="b1"><span class="sym">' + esc(r.symbol) + '</span>' + chipStatus(r.status) + '</div>' +
-      '<div class="b1"><span class="sisi ' + (d > 0 ? "naik" : "turun") + '">' + esc(r.side || "") + '</span><span class="kecil redup angka">' + f(+r.entry) + '</span></div>' +
-      '<div class="kecil redup">' + waktu(r.created_at) + (r.meta && r.meta.R != null ? ' · <b class="' + (r.meta.R >= 0 ? "naik" : "turun") + '">' + fR(r.meta.R) + '</b>' : "") + '</div></button>';
-  };
-  $("daftar").innerHTML = (a.length ? '<div class="grup">Berjalan (' + a.length + ')</div>' + a.map(kartu).join("") : '<div class="grup">Berjalan</div><div class="kosong">Saat ini tidak ada sinyal yang berjalan.</div>') +
-    (s.length ? '<div class="grup">Selesai · 14 hari terakhir</div>' + s.map(kartu).join("") : "");
-  if (!pilih || !DATA.some(function (r) { return r.id === pilih; })) pilih = (a[0] || s[0]).id;
-  var r = DATA.filter(function (x) { return x.id === pilih; })[0];
-  if (r.updated_at !== tampil) buka(pilih); else tandai();
+function jalan(v) { return v.status === "pending" || v.status === "aktif"; }
+
+/* Satukan order 2 arah (BUY & SELL pending pada simbol & waktu rilis yang sama) menjadi satu item. */
+function susun() {
+  var pakai = {}, out = [];
+  var pend = DATA.filter(function (r) { return r.status === "pending"; });
+  pend.forEach(function (r) {
+    if (pakai[r.id]) return;
+    var t = Date.parse(r.created_at), d = arah(r);
+    var pas = pend.filter(function (x) { return !pakai[x.id] && x.id !== r.id && x.symbol === r.symbol && arah(x) === -d && Math.abs(Date.parse(x.created_at) - t) < 6e5; })[0];
+    if (pas) {
+      var kaki = d > 0 ? [r, pas] : [pas, r]; pakai[r.id] = pakai[pas.id] = 1;
+      out.push({id: "g-" + kaki[0].id, grup: true, kaki: kaki, symbol: r.symbol, tf: r.tf, status: "pending", conviction: r.conviction || pas.conviction,
+                created_at: kaki[0].created_at, updated_at: [r.updated_at, pas.updated_at].sort().pop(), closed_at: null, meta: {}});
+    }
+  });
+  DATA.forEach(function (r) {
+    if (pakai[r.id]) return;
+    if (jalan(r) || SELESAI.indexOf(r.status) >= 0) out.push(Object.assign({kaki: [r]}, r));
+  });
+  var bobot = {aktif: 0, pending: 1};
+  var A = out.filter(jalan).sort(function (a, b) { return (bobot[a.status] - bobot[b.status]) || (Date.parse(b.created_at) - Date.parse(a.created_at)); });
+  var S = out.filter(function (v) { return !jalan(v); }).sort(function (a, b) { return Date.parse(b.closed_at || b.updated_at) - Date.parse(a.closed_at || a.updated_at); });
+  VIEW = A.concat(S);
 }
-var tampil = null;
-function tandai() { document.querySelectorAll(".item").forEach(function (el) { el.setAttribute("aria-pressed", el.getAttribute("onclick").indexOf("'" + pilih + "'") >= 0); }); }
+function cariView(id) {
+  return VIEW.filter(function (v) { return v.id === id || v.kaki.some(function (k) { return k.id === id; }); })[0];
+}
+var KONV = {HIGH: ["High", "--naik"], MEDIUM: ["Medium", "--waspada"], LOW: ["Low", "--turun"]};
+function chipKonv(c, pendek) {
+  var k = KONV[c]; if (!k) return "";
+  return '<span class="chip" style="color:var(' + k[1] + ')" title="' + k[0] + ' Conviction"><span class="t"></span>' + k[0] + (pendek ? "" : " Conviction") + '</span>';
+}
+function sisiTeks(v) {
+  if (v.grup) return '<span class="naik">' + esc(v.kaki[0].side) + '</span> <span class="redup">/</span> <span class="turun">' + esc(v.kaki[1].side) + '</span>';
+  return '<span class="' + (arah(v) > 0 ? "naik" : "turun") + '">' + esc(v.side || "") + '</span>';
+}
+function kartu(v) {
+  var R = v.meta && v.meta.R;
+  var harga = v.grup ? f(+v.kaki[0].entry) + ' / ' + f(+v.kaki[1].entry) : f(+v.entry);
+  return '<button class="item bot-' + bot + '" data-id="' + esc(v.id) + '" aria-pressed="' + (v.id === pilih) + '" onclick="buka(\'' + v.id + '\')">' +
+    '<div class="b1"><span class="sym">' + esc(v.symbol) + (v.grup ? ' <span class="chip" style="margin-left:4px">2 arah</span>' : "") + '</span>' +
+    '<span style="display:flex;gap:4px">' + chipKonv(v.conviction, true) + chipStatus(v.status) + '</span></div>' +
+    '<div class="b1"><span class="sisi">' + sisiTeks(v) + '</span><span class="kecil redup angka">' + harga + '</span></div>' +
+    '<div class="b1"><span class="kecil redup mono">' + waktu(v.created_at) + '</span>' +
+    (R != null ? '<b class="mono kecil ' + (R >= 0 ? "naik" : "turun") + '">' + fR(R) + '</b>' : "") + '</div></button>';
+}
+function daftar() {
+  var A = VIEW.filter(jalan), S = VIEW.filter(function (v) { return !jalan(v); });
+  if (!VIEW.length) {
+    $("daftar").innerHTML = '<div class="grup">Berjalan</div><div class="kosong">Belum ada sinyal ' + BOT[bot].nama + ' saat ini.</div>';
+    $("detail").innerHTML = '<div class="kosong" style="padding:60px 20px">' + esc(BOT[bot].ket) + '</div>'; return;
+  }
+  $("daftar").innerHTML = '<div class="grup">Berjalan · ' + A.length + '</div>' +
+    (A.length ? A.map(kartu).join("") : '<div class="kosong">Saat ini tidak ada sinyal yang berjalan.</div>') +
+    (S.length ? '<div class="grup">Selesai · 14 hari terakhir · ' + S.length + '</div>' + S.map(kartu).join("") : "");
+  var v = pilih && cariView(pilih); if (!v) v = A[0] || S[0]; pilih = v.id;
+  if (v.updated_at !== tampil) buka(pilih); else tandai();
+}
+function tandai() { document.querySelectorAll(".item").forEach(function (el) { el.setAttribute("aria-pressed", el.dataset.id === pilih); }); }
+
+function sel(lbl, val, kls) { return '<div><span>' + lbl + '</span><b class="' + (kls || "") + '">' + val + '</b></div>'; }
+function rasio(k) { var e = +k.entry, s = +k.sl, t = k.tp != null ? +k.tp : NaN; return isFinite(t) && Math.abs(e - s) ? "1 : " + (Math.abs(t - e) / Math.abs(e - s)).toFixed(2) : "–"; }
 function buka(id) {
-  pilih = id; tandai();
-  if (q.get("bot") === bot) history.replaceState(null, "", "?bot=" + bot + "&id=" + encodeURIComponent(id));
-  var r = DATA.filter(function (x) { return x.id === id; })[0]; if (!r) return;
-  tampil = r.updated_at;
-  var d = arah(r), tpl = (r.meta && r.meta.tp_label) || "TP";
-  $("detail").innerHTML = '<div class="kp bot-' + bot + '"><div><h2>' + esc(r.symbol) + '<span class="sisi-chip ' + (d > 0 ? "naik" : "turun") + '">' + esc(r.side || "") + '</span></h2>' +
-    '<div class="kecil redup mono" style="margin-top:4px">' + BOT[bot].lengkap + ' · TF ' + esc(r.tf || "") + ' · rilis ' + waktu(r.created_at) + '</div></div>' +
-    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (r.conviction ? '<span class="chip">Kualitas setup: ' + esc(KUALITAS[r.conviction] || r.conviction) + '</span>' : "") + chipStatus(r.status) + '</div></div>' +
-    '<div class="level"><div style="--c:var(--b-fx)"><span>Entry</span><b>' + f(+r.entry) + '</b></div><div style="--c:var(--turun)"><span>Stop loss (1R)</span><b class="turun">' + f(+r.sl) + '</b></div>' +
-    '<div style="--c:var(--naik)"><span>' + esc(tpl) + '</span><b class="naik">' + (r.tp != null ? f(+r.tp) : "Tutup 23:00") + '</b></div></div>' + rrBar(r) +
+  var v = cariView(id); if (!v) return;
+  pilih = v.id; tandai(); tampil = v.updated_at;
+  if (q.get("bot") === bot) history.replaceState(null, "", "?bot=" + bot + "&id=" + encodeURIComponent(v.id));
+  var kepala = '<div class="kp bot-' + bot + '"><div><h2>' + esc(v.symbol) + '<span class="sisi-chip">' + (v.grup ? "2 ARAH" : sisiTeks(v)) + '</span></h2>' +
+    '<div class="kecil redup mono" style="margin-top:4px">' + BOT[bot].lengkap + ' · TF ' + esc(v.tf || "") + ' · rilis ' + waktu(v.created_at) + '</div></div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + chipKonv(v.conviction) + chipStatus(v.status) +
+    (v.meta && v.meta.R != null ? '<span class="chip ' + (v.meta.R >= 0 ? "naik" : "turun") + '">' + fR(v.meta.R) + '</span>' : "") + '</div></div>';
+  var level;
+  if (v.grup) {
+    level = '<div class="gulir" style="margin-top:18px;border:1px solid var(--garis);border-radius:4px"><table class="tabel"><tr><th>Order</th><th>Entry</th><th>Stop loss</th><th>Target</th><th>Rasio</th></tr>' +
+      v.kaki.map(function (k) {
+        return '<tr><td class="' + (arah(k) > 0 ? "naik" : "turun") + '">' + esc(k.side) + '</td><td>' + f(+k.entry) + '</td><td class="turun">' + f(+k.sl) + '</td><td class="naik">' + (k.tp != null ? f(+k.tp) : "Tutup harian") + '</td><td>' + rasio(k) + '</td></tr>';
+      }).join("") + '</table></div>' +
+      '<p class="kecil" style="margin:10px 0 0;color:var(--tinta2)">🔗 Pasang kedua order. Jika salah satu terisi, <b>batalkan</b> order lainnya.</p>';
+  } else {
+    var tpl = (v.meta && v.meta.tp_label) || "Target";
+    level = '<div class="level">' + sel("Entry", f(+v.entry)) + sel("Stop loss (1R)", f(+v.sl), "turun") +
+      sel(tpl, v.tp != null ? f(+v.tp) : "Tutup harian", "naik") + '</div>' + rrBar(v);
+  }
+  $("detail").innerHTML = kepala + level +
     '<div class="grafik" id="grafik"><div class="kosong">Memuat chart…</div></div>' +
     '<div class="analisa"><h3>Catatan analisa</h3><ul id="analisa"><li>Memuat…</li></ul></div>' +
-    '<p class="catatan">Diperbarui ' + waktu(r.updated_at) + (r.closed_at ? ' · selesai ' + waktu(r.closed_at) + ' · diarsipkan 14 hari setelah selesai' : "") + '</p>';
-  supa("bot_signals?id=eq." + encodeURIComponent(id) + "&select=candles,analisa").then(function (x) {
-    x = x[0] || {};
-    $("analisa").innerHTML = (x.analisa || "Analisa belum tersedia untuk sinyal ini.").split("\n").map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
-    grafik(r, x.candles || []);
+    '<p class="catatan">Diperbarui ' + waktu(v.updated_at) + (v.closed_at ? ' · selesai ' + waktu(v.closed_at) : "") + '</p>';
+  var ids = v.kaki.map(function (k) { return encodeURIComponent(k.id); }).join(",");
+  supa("bot_signals?id=in.(" + ids + ")&select=id,candles,analisa").then(function (x) {
+    var urut = v.kaki.map(function (k) { return x.filter(function (y) { return y.id === k.id; })[0] || {}; });
+    $("analisa").innerHTML = gabungAnalisa(v, urut).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
+    var c = urut.map(function (u) { return u.candles || []; }).sort(function (a, b) { return b.length - a.length; })[0] || [];
+    grafik(v, c);
   }).catch(function () { $("grafik").innerHTML = '<div class="kosong">Chart gagal dimuat.</div>'; });
 }
-function grafik(r, c) {
+function gabungAnalisa(v, urut) {
+  var L = urut.map(function (u) { return (u.analisa || "").split("\n").filter(Boolean); });
+  if (!v.grup) return L[0].length ? L[0] : ["Analisa belum tersedia untuk sinyal ini."];
+  var out = [];
+  L[0].forEach(function (l) { if (L[1].indexOf(l) >= 0) out.push(l); });
+  v.kaki.forEach(function (k, i) { L[i].forEach(function (l) { if (L[1 - i].indexOf(l) < 0) out.push(k.side + " · " + l); }); });
+  return out.length ? out : ["Analisa belum tersedia untuk sinyal ini."];
+}
+function grafik(v, c) {
   var el = $("grafik"); el.innerHTML = "";
   if (chart) { chart.remove(); chart = null; }
   if (!c.length || !window.LightweightCharts) { el.innerHTML = '<div class="kosong">Data candle belum tersedia.</div>'; return; }
-  var W = LightweightCharts;
-  chart = W.createChart(el, {autoSize: true,
-    layout: {background: {type: "solid", color: "transparent"}, textColor: warna("--redup"), fontFamily: "IBM Plex Mono, ui-monospace, monospace"},
+  // kumpulkan garis level; garis di harga yang sama digabung labelnya
+  var G = {};
+  var tambah = function (p, w, lbl, gaya) {
+    if (p == null || !isFinite(+p)) return; var k = (+p).toFixed(8);
+    if (G[k]) { G[k].lbl += " · " + lbl; return; } G[k] = {p: +p, w: w, lbl: lbl, gaya: gaya};
+  };
+  v.kaki.forEach(function (k) {
+    var pre = v.grup ? (arah(k) > 0 ? "BUY " : "SELL ") : "";
+    tambah(k.entry, warna("--b-fx"), pre + "Entry", 0); tambah(k.sl, warna("--turun"), pre + "SL", 2);
+    tambah(k.tp, warna("--naik"), pre + (v.grup ? "TP" : ((k.meta && k.meta.tp_label) || "TP")), 2);
+  });
+  var lv = Object.keys(G).map(function (k) { return G[k].p; });
+  var p0 = +v.kaki[0].entry;
+  chart = LightweightCharts.createChart(el, {autoSize: true,
+    layout: {background: {type: "solid", color: "transparent"}, textColor: warna("--redup"), fontFamily: "IBM Plex Mono, ui-monospace, monospace", fontSize: 11},
     grid: {vertLines: {color: warna("--garis") + "55"}, horzLines: {color: warna("--garis") + "55"}},
-    rightPriceScale: {borderColor: warna("--garis")}, timeScale: {borderColor: warna("--garis"), timeVisible: true, secondsVisible: false},
+    rightPriceScale: {borderColor: warna("--garis"), scaleMargins: {top: 0.08, bottom: 0.08}},
+    timeScale: {borderColor: warna("--garis"), timeVisible: true, secondsVisible: false, rightOffset: 4},
+    crosshair: {mode: 0}, handleScroll: true, handleScale: true,
     localization: {locale: "id-ID", timeFormatter: function (t) { return waktu(t - 7 * 3600); }}});
   var s = chart.addCandlestickSeries({upColor: warna("--naik"), downColor: warna("--turun"), borderVisible: false,
-    wickUpColor: warna("--naik"), wickDownColor: warna("--turun"), autoscaleInfoProvider: function (asli) {
-      var x = asli(), lv = [+r.entry, +r.sl, r.tp != null ? +r.tp : NaN].filter(isFinite);
-      if (!x || !x.priceRange || !lv.length) return x;
+    wickUpColor: warna("--naik"), wickDownColor: warna("--turun"), lastValueVisible: true, priceLineVisible: false,
+    autoscaleInfoProvider: function (asli) {
+      var x = asli(); if (!x || !x.priceRange || !lv.length) return x;
       x.priceRange.minValue = Math.min(x.priceRange.minValue, Math.min.apply(null, lv));
-      x.priceRange.maxValue = Math.max(x.priceRange.maxValue, Math.max.apply(null, lv)); return x; }, priceFormat: {type: "price", precision: presisi(+r.entry), minMove: Math.pow(10, -presisi(+r.entry))}});
+      x.priceRange.maxValue = Math.max(x.priceRange.maxValue, Math.max.apply(null, lv)); return x; },
+    priceFormat: {type: "price", precision: presisi(p0), minMove: Math.pow(10, -presisi(p0))}});
   var off = 7 * 3600;  // tampil dalam WIB
   s.setData(c.map(function (k) { return {time: k[0] + off, open: k[1], high: k[2], low: k[3], close: k[4]}; }));
-  var garis = function (p, w, j, gaya) { if (p != null && isFinite(p)) s.createPriceLine({price: +p, color: w, lineWidth: 2, lineStyle: gaya, axisLabelVisible: true, title: j}); };
-  garis(r.entry, warna("--b-fx"), "Entry", 0); garis(r.sl, warna("--turun"), "SL", 2); garis(r.tp, warna("--naik"), (r.meta && r.meta.tp_label) || "TP", 2);
+  Object.keys(G).forEach(function (k) { var g = G[k]; s.createPriceLine({price: g.p, color: g.w, lineWidth: g.gaya ? 1 : 2, lineStyle: g.gaya, axisLabelVisible: true, title: g.lbl}); });
   chart.timeScale().fitContent();
 }
 function rrBar(r) {
@@ -116,11 +191,11 @@ function rrBar(r) {
   if (!isFinite(e) || !isFinite(sl) || tp == null || !isFinite(tp)) return "";
   var risk = Math.abs(e - sl), rew = Math.abs(tp - e); if (!risk) return "";
   var pr = Math.round(risk / (risk + rew) * 100);
-  return '<div class="rr"><div class="baris"><span>Proporsi risiko vs imbal hasil</span><span>Rasio 1 : ' + (rew / risk).toFixed(2) + '</span></div>' +
+  return '<div class="rr"><div class="baris"><span>Risiko vs imbal hasil</span><span>Rasio 1 : ' + (rew / risk).toFixed(2) + '</span></div>' +
     '<div class="batang"><i style="width:' + pr + '%;background:var(--turun)"></i><i style="width:' + (100 - pr) + '%;background:var(--naik)"></i></div></div>';
 }
 function presisi(v) { var a = Math.abs(v); return a >= 1000 ? 2 : a >= 100 ? 2 : a >= 10 ? 3 : a >= 1 ? 4 : a >= 0.01 ? 5 : 7; }
-document.addEventListener("tema", function () { var r = DATA.filter(function (x) { return x.id === pilih; })[0]; if (r) buka(r.id); });
+document.addEventListener("tema", function () { tampil = null; if (pilih) buka(pilih); });
 gambarTab(); muat();
 setInterval(function () { if (!document.hidden) muat(); }, 120000);
 </script>
