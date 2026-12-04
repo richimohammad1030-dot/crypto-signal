@@ -154,10 +154,15 @@
      "nama": "Bank ide edge FX/XAU (literatur)",
      "token": 98247,
      "hasil": "F020-F025 & X022-X026 untuk saringan malam (FIX-USD, Tokyo fix, XAG lead-lag)"
+    },
+    {
+     "nama": "Auditor independen intraday SZ1.5",
+     "token": 92452,
+     "hasil": "LOLOS-DENGAN-CATATAN sebagai pengurangan risiko, belum milestone: DD tanpa posisi terbuka, sizing 0,5x belum di bot, SZ2.0 gagal stres"
     }
    ],
-   "token_agen": 429824,
-   "target_naik": "intraday: margin stres membaik (klaim bersyarat, menunggu audit)"
+   "token_agen": 522276,
+   "target_naik": "tidak ada yang sah; intraday SZ1.5 lolos-dengan-catatan (bukan milestone)"
   }
  ],
  "tarif": {
