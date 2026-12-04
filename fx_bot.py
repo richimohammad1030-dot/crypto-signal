@@ -303,7 +303,7 @@ def run():
     # 4) sinyal SUSULAN (15:00 WIB)
     if r["orders"]["SUS"]:
         send(f"SIG|SUS|{d}", T.signal("SINYAL SUSULAN · 15:00", d * 86400 + 8 * 3600, r["orders"]["SUS"], now_px, conv, "23:00 WIB",
-             ["🔁 Pengganti order UTAMA yang tidak terisi (level minggu lalu dipasang ulang)"], risk))
+             ["🔁 Pengganti order UTAMA yang tidak terisi"], risk))
     # 5) LANJUT (market setelah TP)
     for pair, lst in r["orders"]["B3"].items():
         for o in lst:

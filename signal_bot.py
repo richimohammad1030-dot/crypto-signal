@@ -502,10 +502,10 @@ def main():
     lama = (state.get("monitor") or {}).get("faktor", 1.0)
     state["monitor"] = {"faktor": faktor, "pf": round(pf_mon, 3) if pf_mon is not None else None, "n": n_mon, "t": int(time.time())}
     if faktor != lama:                  # beri tahu channel & pemilik hanya saat status berubah
-        teks = ("🔵 <b>SWING</b> · 🛡️ <b>Monitor edge " + ("AKTIF" if faktor < 1 else "NORMAL") + "</b>\n"
-                + (f"Profit factor 365 hari terakhir {pf_mon:.2f} (< {MON_PF:g}, {n_mon} trade). Sementara gunakan "
-                   f"{faktor * 100:.0f}% dari risiko biasa per trade sampai edge pulih." if faktor < 1 else
-                   "Edge pulih. Risiko per trade kembali normal (100%)."))
+        teks = ("🔵 <b>SWING</b> · 🛡️ <b>Pengaman risiko " + ("AKTIF" if faktor < 1 else "NORMAL") + "</b>\n"
+                + (f"Kinerja jangka panjang sedang melemah. Sementara gunakan {faktor * 100:.0f}% dari risiko biasa per trade "
+                   "sampai kinerja pulih." if faktor < 1 else
+                   "Kinerja pulih. Risiko per trade kembali normal (100%)."))
         tg_send(teks, chat=state.get("channel_id")); tg_send(teks)
     risk_eff = risk_pct * faktor        # hanya ukuran posisi; rekap tetap memakai risiko biasa
     base_notify = make_notifier(ev, risk_eff, modal, priv)

@@ -73,7 +73,7 @@ def signal(name, t, orders, now_px, conv, berlaku, catatan, risk):
     if langsung: L.append("⚠️ Harga sudah melewati level: " + ", ".join(langsung) + " → langsung terisi di harga pasar.")
     L += [LINE,
           "🔗 Pair dengan 2 order = <b>OCO</b>: satu terisi → batalkan pasangannya"]
-    if satu: L.append(f"ℹ️ {', '.join(satu)}: hanya 1 order karena level sisi lain sudah tertembus kemarin (tidak berlaku)")
+    if satu: L.append(f"ℹ️ {', '.join(satu)}: hanya 1 order hari ini (sisi lain tidak berlaku)")
     L += catatan + [f"⏰ Berlaku s.d. <b>{berlaku}</b> · semua ditutup <b>23:00 WIB</b>",
                     f"⚖️ Risiko saran {_rp(risk)}% modal per order", LEGEND]
     return "\n".join(L)

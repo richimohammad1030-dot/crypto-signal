@@ -165,7 +165,7 @@ def h1_info_fn(G, btc, o_px_fn):
 # ======================================================================= pesan Telegram
 LINE = "────────────────────"
 TAG = "🟠 <b>INTRADAY</b>"
-MOD = {"A": "Dip 15m", "B": "Sinyal pagi"}
+MOD = {"A": "Sinyal sesi", "B": "Sinyal pagi"}   # label publik tanpa nama strategi (pemilik, 4 Des 2026)
 
 BULAN = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 
@@ -218,7 +218,7 @@ def build_messages(ev, s, now, fmt, prices):
             L += ["", "<b>⚡ TUTUP SEKARANG (market)</b>", "Tutup posisi di harga pasar dan hapus SL/TP-nya."]
             rows = []
             for _, o, t, _ in manual:
-                why = "target tercapai (RSI pulih)" if o["why"] == "RSI" else "batas waktu hold"
+                why = "target tercapai" if o["why"] == "RSI" else "batas waktu hold"
                 rows += [f"{o['c']}USDT  {side(o)}", f"   Harga : {fmt(o['exit'])}", f"   Hasil : {o['R_gross']:+.2f}R", f"   Alasan: {why}", ""]
             L.append(pre(rows[:-1]))
         if auto:
@@ -370,14 +370,14 @@ def main():
     lama = s.get("monitor", {}).get("faktor", 1.0)
     s["monitor"] = {"faktor": faktor, "pf": round(pf_mon, 3) if pf_mon is not None else None, "n": n_mon, "t": int(now)}
     if faktor != lama:                  # beri tahu channel & pemilik hanya saat status berubah
-        teks = (f"{TAG} · 🛡️ <b>Monitor edge {'AKTIF' if faktor < 1 else 'NORMAL'}</b>\n"
-                + (f"Profit factor 365 hari terakhir {pf_mon:.2f} (< {MON_PF:g}, {n_mon} trade). Sementara gunakan "
-                   f"{faktor * 100:.0f}% dari risiko biasa per trade sampai edge pulih." if faktor < 1 else
-                   "Edge pulih. Risiko per trade kembali normal (100%)."))
+        teks = (f"{TAG} · 🛡️ <b>Pengaman risiko {'AKTIF' if faktor < 1 else 'NORMAL'}</b>\n"
+                + (f"Kinerja jangka panjang sedang melemah. Sementara gunakan {faktor * 100:.0f}% dari risiko biasa per trade "
+                   "sampai kinerja pulih." if faktor < 1 else
+                   "Kinerja pulih. Risiko per trade kembali normal (100%)."))
         sb.tg_send(teks, chat=target); sb.tg_send(teks)
     for msg in build_messages(ev, s, now, sb.fmt, prices):
         if faktor < 1 and "SINYAL BARU" in msg:
-            msg += f"\n🛡️ Monitor edge aktif: gunakan {faktor * 100:.0f}% dari risiko biasa."
+            msg += f"\n🛡️ Pengaman risiko aktif: gunakan {faktor * 100:.0f}% dari risiko biasa."
         sb.tg_send(msg, chat=target, markup=web.markup("intraday"))
     # 5 Nov 2026 (permintaan pemilik): ringkasan rutin 2 jam DIHAPUS agar tidak terasa spam.
     # Channel hanya menerima pesan saat ada kejadian (sinyal baru, terisi, tutup, batal) + rekap mingguan/bulanan.
