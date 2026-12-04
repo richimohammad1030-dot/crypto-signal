@@ -76,5 +76,29 @@
   "P_semua": 0.707,
   "P_oos": 0.597,
   "siap": false
+ },
+ "IM010 ACAK revenge lanjut AB sl2 tp1 h4": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.807,
+  "P_oos": 0.346,
+  "siap": false
+ },
+ "IM009 ACAK snr dua B1 x1 w0 monPF 365h<0.9": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.881,
+  "P_oos": 0.944,
+  "siap": false
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp1.5 h8": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.649,
+  "P_oos": 0.235,
+  "siap": false
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp0.75 h12": {
+  "tanggal": "2026-12-04",
+  "P_semua": 0.706,
+  "P_oos": 0.249,
+  "siap": false
  }
 }

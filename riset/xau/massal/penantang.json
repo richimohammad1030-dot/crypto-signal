@@ -1188,5 +1188,95 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.8 w_rez0.5 mon_hari365 mon_amb1 mon_w0 mon_n30 oco_hari180 oco_amb1.5 oco_n8": {
+  "sejak": "2026-12-04",
+  "is_": 0.613566616062726,
+  "oos": 1.7012133673732968,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.4 k0.2 mon(540, 0.8, 0.5) kombo1.25": {
+  "sejak": "2026-12-04",
+  "is_": 0.5747928092787756,
+  "oos": 1.8496788422995207,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.3 mon(365, 0.9, 0.0) kombo1.0": {
+  "sejak": "2026-12-04",
+  "is_": 0.5274174607894613,
+  "oos": 1.857241221521687,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.5 k0.15 mon(120, 1.0, 0.5) kombo1.5": {
+  "sejak": "2026-12-04",
+  "is_": 0.4997941872117538,
+  "oos": 1.6289312915995613,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.75 rezim(1, 0) kunci(4, 0.5, 0.1)": {
+  "sejak": "2026-12-04",
+  "is_": 0.4727573510960993,
+  "oos": 2.1856562725580884,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N4 b0.75 k0.2 monNone kombo1.0": {
+  "sejak": "2026-12-04",
+  "is_": 0.46632499423105045,
+  "oos": 1.6460937382709848,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 VCEw1.0 rezim(0, 0) kunci(3, 0.75, 0.2)": {
+  "sejak": "2026-12-04",
+  "is_": 0.46527553772606084,
+  "oos": 1.6192409530641825,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N3 b0.75 k0.15 monNone kombo1.0": {
+  "sejak": "2026-12-04",
+  "is_": 0.44494467101404994,
+  "oos": 1.651125233788772,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.75 rezim(1, 1) kunci(4, 0.75, 0.2)": {
+  "sejak": "2026-12-04",
+  "is_": 0.42620357530500635,
+  "oos": 2.1275546474506717,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0 rezim(1, 1) kunci(3, 0.75, 0.2)": {
+  "sejak": "2026-12-04",
+  "is_": 0.3923083534632717,
+  "oos": 2.152612335493282,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }

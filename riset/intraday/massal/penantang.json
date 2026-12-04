@@ -117,5 +117,40 @@
   "oos": 2.139324798912124,
   "minus": [],
   "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut AB sl2 tp1 h4": {
+  "sejak": "2026-12-04",
+  "is_": 5.223428581934517,
+  "oos": 2.0192637262817397,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM009 ACAK snr dua B1 x1 w0 monPF 365h<0.9": {
+  "sejak": "2026-12-04",
+  "is_": 4.778908586072748,
+  "oos": 2.9887009586379794,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp1.5 h8": {
+  "sejak": "2026-12-04",
+  "is_": 4.706319911952181,
+  "oos": 2.0470406084599064,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp0.75 h12": {
+  "sejak": "2026-12-04",
+  "is_": 4.681805808037177,
+  "oos": 2.095603774182857,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl1.5 tp3 h12": {
+  "sejak": "2026-12-04",
+  "is_": 4.6553702330958115,
+  "oos": 1.9213475671027014,
+  "minus": [],
+  "status": "penantang"
  }
 }
