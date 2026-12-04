@@ -38,7 +38,9 @@
     <div class="dd-menu kanan" id="m-trx">
       <label class="cari" style="margin:4px 4px 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
         <input id="cari" type="search" placeholder="Cari instrumen" oninput="tHal=1;gambarTrade()" aria-label="Cari instrumen"></label>
-      <div class="alis" style="padding:6px 10px 2px">Hasil</div>
+      <div class="alis" style="padding:6px 10px 2px">Sistem</div>
+      <div id="m-tsis"></div>
+      <div class="alis" style="padding:8px 10px 2px;border-top:1px solid var(--garis);margin-top:4px">Hasil</div>
       <div id="m-hasil"></div>
       <div class="menu-kaki"><button class="tautan" onclick="resetTrx()">Reset filter transaksi</button></div>
     </div></div></div></div>
@@ -50,7 +52,8 @@
 <script>
 var q = new URLSearchParams(location.search), chart = null, TR = [];
 var SIS = {}; URUT.forEach(function (b) { SIS[b] = !BOT[q.get("bot")] || q.get("bot") === b; });
-var MASA = "semua", HASIL = {profit: true, loss: true}, tHal = 1, TPER = 15;
+var MASA = "semua", HASIL = {profit: true, loss: true}, TSIS = {}, tHal = 1, TPER = 15;
+URUT.forEach(function (b) { TSIS[b] = true; });
 var OPS_MASA = [["7", "7 hari terakhir"], ["30", "30 hari terakhir"], ["90", "90 hari terakhir"], ["semua", "Semua waktu"]];
 
 /* ---- dropdown filter ---- */
@@ -71,19 +74,24 @@ function menu() {
     return '<label class="opsi"><input type="radio" name="masa" ' + (MASA === o[0] ? "checked" : "") + ' onchange="setMasa(\'' + o[0] + '\')"><span>' + o[1] + '</span></label>';
   }).join("");
   $("m-hasil").innerHTML = cek("setHasil", "profit", "Profit", HASIL.profit) + cek("setHasil", "loss", "Loss / impas", HASIL.loss);
+  $("m-tsis").innerHTML = URUT.filter(function (b) { return SIS[b]; }).map(function (b) {
+    return cek("setTsis", b, BOT[b].nama, TSIS[b], '<span class="tanda bot-' + b + '"></span>');
+  }).join("") || '<div class="kecil redup" style="padding:6px 10px">Pilih sistem di filter atas.</div>';
   var n = URUT.filter(function (b) { return SIS[b]; });
   $("lbl-sis").textContent = n.length === 4 ? "Semua" : n.length === 0 ? "Tidak ada" : n.length === 1 ? BOT[n[0]].nama : n.length + " sistem";
   $("lbl-masa").textContent = OPS_MASA.filter(function (o) { return o[0] === MASA; })[0][1].replace(" terakhir", "");
   $("reset").style.visibility = n.length < 4 || MASA !== "semua" ? "visible" : "hidden";
   $("dd-sis").classList.toggle("terisi", n.length < 4); $("dd-masa").classList.toggle("terisi", MASA !== "semua");
-  $("dd-trx").classList.toggle("terisi", !(HASIL.profit && HASIL.loss) || !!($("cari").value || "").trim());
+  $("dd-trx").classList.toggle("terisi", !(HASIL.profit && HASIL.loss) || !!($("cari").value || "").trim() ||
+    URUT.some(function (b) { return SIS[b] && !TSIS[b]; }));
 }
 function setSis(b, v) { SIS[b] = v; tHal = 1; gambar(); }
 function semuaSis(v) { URUT.forEach(function (b) { SIS[b] = v; }); tHal = 1; gambar(); }
 function setMasa(v) { MASA = v; tHal = 1; gambar(); }
 function setHasil(k, v) { HASIL[k] = v; tHal = 1; menu(); gambarTrade(); }
 function resetFilter() { semuaSis(true); MASA = "semua"; gambar(); }
-function resetTrx() { HASIL = {profit: true, loss: true}; $("cari").value = ""; tHal = 1; gambarTrade(); }
+function setTsis(b, v) { TSIS[b] = v; tHal = 1; menu(); gambarTrade(); }
+function resetTrx() { URUT.forEach(function (b) { TSIS[b] = true; }); HASIL = {profit: true, loss: true}; $("cari").value = ""; tHal = 1; gambarTrade(); }
 
 /* ---- data ---- */
 function terpilih() {
@@ -133,7 +141,7 @@ function gambar() {
 function simbol(x) { return x.bot === "xau" ? "XAUUSD" : (x.bot === "swing" || x.bot === "intraday") && !/USDT$/.test(x.sym) ? x.sym + "USDT" : x.sym; }
 function gambarTrade() {
   var kata = ($("cari").value || "").trim().toUpperCase();
-  var t = terpilih().filter(function (x) { return (x.R > 0 ? HASIL.profit : HASIL.loss) && (!kata || simbol(x).indexOf(kata) >= 0); }).slice().reverse();
+  var t = terpilih().filter(function (x) { return TSIS[x.bot] && (x.R > 0 ? HASIL.profit : HASIL.loss) && (!kata || simbol(x).indexOf(kata) >= 0); }).slice().reverse();
   var s = statistik(t.slice().reverse());
   $("trade-n").textContent = t.length + " transaksi · " + fR(s.tot, 1);
   var tampil = t.slice(0, tHal * TPER);
