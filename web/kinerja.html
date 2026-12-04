@@ -21,10 +21,6 @@
     <div class="dd-menu" id="m-sis"></div></div>
   <div class="dd" id="dd-masa"><button class="dd-btn" onclick="buka_dd('dd-masa', event)"><span class="alis">Periode</span><b id="lbl-masa">Semua waktu</b><i>▾</i></button>
     <div class="dd-menu" id="m-masa"></div></div>
-  <div class="dd" id="dd-hasil"><button class="dd-btn" onclick="buka_dd('dd-hasil', event)"><span class="alis">Hasil</span><b id="lbl-hasil">Semua</b><i>▾</i></button>
-    <div class="dd-menu" id="m-hasil"></div></div>
-  <label class="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
-    <input id="cari" type="search" placeholder="Cari instrumen" oninput="tHal=1;gambarTrade()" aria-label="Cari instrumen"></label>
   <button class="reset" id="reset" onclick="resetFilter()">Reset</button>
 </div>
 <div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman.</div>
@@ -35,7 +31,17 @@
 
 <div class="kisi" style="margin-top:20px;gap:20px;grid-template-columns:minmax(0,1fr)" id="dua">
 <section class="papan"><div class="papan-kepala"><h2>Per bulan</h2></div><div id="bulan"></div></section>
-<section class="papan"><div class="papan-kepala"><h2>Transaksi</h2><span class="alis" id="trade-n"></span></div>
+<section class="papan"><div class="papan-kepala"><h2>Transaksi</h2>
+  <div style="display:flex;align-items:center;gap:10px"><span class="alis" id="trade-n"></span>
+  <div class="dd" id="dd-trx"><button class="ikon-filter" onclick="buka_dd('dd-trx', event)" aria-label="Filter transaksi" title="Filter transaksi">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="titik-aktif"></span></button>
+    <div class="dd-menu kanan" id="m-trx">
+      <label class="cari" style="margin:4px 4px 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+        <input id="cari" type="search" placeholder="Cari instrumen" oninput="tHal=1;gambarTrade()" aria-label="Cari instrumen"></label>
+      <div class="alis" style="padding:6px 10px 2px">Hasil</div>
+      <div id="m-hasil"></div>
+      <div class="menu-kaki"><button class="tautan" onclick="resetTrx()">Reset filter transaksi</button></div>
+    </div></div></div></div>
   <div id="trade"></div>
   <div id="lebih" style="padding:12px 18px;border-top:1px solid var(--garis);display:none"><button class="tautan" onclick="tHal++;gambarTrade()">Tampilkan lebih banyak →</button></div>
 </section>
@@ -64,23 +70,20 @@ function menu() {
   $("m-masa").innerHTML = OPS_MASA.map(function (o) {
     return '<label class="opsi"><input type="radio" name="masa" ' + (MASA === o[0] ? "checked" : "") + ' onchange="setMasa(\'' + o[0] + '\')"><span>' + o[1] + '</span></label>';
   }).join("");
-  $("m-hasil").innerHTML = cek("setHasil", "profit", "Profit", HASIL.profit) + cek("setHasil", "loss", "Loss / impas", HASIL.loss) +
-    '<div class="menu-kaki redup kecil">Berlaku untuk daftar transaksi</div>';
+  $("m-hasil").innerHTML = cek("setHasil", "profit", "Profit", HASIL.profit) + cek("setHasil", "loss", "Loss / impas", HASIL.loss);
   var n = URUT.filter(function (b) { return SIS[b]; });
   $("lbl-sis").textContent = n.length === 4 ? "Semua" : n.length === 0 ? "Tidak ada" : n.length === 1 ? BOT[n[0]].nama : n.length + " sistem";
   $("lbl-masa").textContent = OPS_MASA.filter(function (o) { return o[0] === MASA; })[0][1].replace(" terakhir", "");
-  $("lbl-hasil").textContent = HASIL.profit && HASIL.loss ? "Semua" : HASIL.profit ? "Profit" : HASIL.loss ? "Loss" : "Tidak ada";
-  var aktif = n.length < 4 || MASA !== "semua" || !(HASIL.profit && HASIL.loss) || ($("cari").value || "").trim();
-  $("reset").style.visibility = aktif ? "visible" : "hidden";
-  ["dd-sis", "dd-masa", "dd-hasil"].forEach(function (id, i) {
-    $(id).classList.toggle("terisi", [n.length < 4, MASA !== "semua", !(HASIL.profit && HASIL.loss)][i]);
-  });
+  $("reset").style.visibility = n.length < 4 || MASA !== "semua" ? "visible" : "hidden";
+  $("dd-sis").classList.toggle("terisi", n.length < 4); $("dd-masa").classList.toggle("terisi", MASA !== "semua");
+  $("dd-trx").classList.toggle("terisi", !(HASIL.profit && HASIL.loss) || !!($("cari").value || "").trim());
 }
 function setSis(b, v) { SIS[b] = v; tHal = 1; gambar(); }
 function semuaSis(v) { URUT.forEach(function (b) { SIS[b] = v; }); tHal = 1; gambar(); }
 function setMasa(v) { MASA = v; tHal = 1; gambar(); }
 function setHasil(k, v) { HASIL[k] = v; tHal = 1; menu(); gambarTrade(); }
-function resetFilter() { semuaSis(true); MASA = "semua"; HASIL = {profit: true, loss: true}; $("cari").value = ""; gambar(); }
+function resetFilter() { semuaSis(true); MASA = "semua"; gambar(); }
+function resetTrx() { HASIL = {profit: true, loss: true}; $("cari").value = ""; tHal = 1; gambarTrade(); }
 
 /* ---- data ---- */
 function terpilih() {

@@ -244,3 +244,10 @@ h3{font:700 16px/1.35 var(--f-teks)}
 .hasil{font:700 13px var(--f-angka);padding:4px 9px;border-radius:4px;min-width:72px;text-align:right}
 .hasil.pos{color:var(--naik);background:color-mix(in srgb,var(--naik) 12%,transparent)}
 .hasil.neg{color:var(--turun);background:color-mix(in srgb,var(--turun) 10%,transparent)}
+.dd-menu.kanan{left:auto;right:0}
+.ikon-filter{position:relative;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--garis);border-radius:4px;background:var(--lantai);cursor:pointer;color:var(--tinta2)}
+.ikon-filter svg{width:15px;height:15px}
+.ikon-filter .titik-aktif{display:none;position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--b-fx);border:2px solid var(--lantai)}
+.dd.terisi .ikon-filter{border-color:var(--tinta);color:var(--tinta)}
+.dd.terisi .ikon-filter .titik-aktif{display:block}
+.dd-menu .cari{flex:none}
