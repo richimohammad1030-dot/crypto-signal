@@ -107,6 +107,29 @@
    ],
    "token_agen": 582403,
    "target_naik": "tidak ada; audit menurunkan crypto (temuan penting sebelum live)"
+  },
+  {
+   "tanggal": "2026-12-04",
+   "jenis": "CAPEX Jumat sore (pemilik menawarkan sisa token mingguan, 15:39 WIB)",
+   "agen": [
+    {
+     "nama": "Crypto K4 pra-daftar risiko 0,85%",
+     "token": 123898,
+     "hasil": "T1-T8 lolos nominal & stres (DD stres 18,5%), GAGAL T9 (OOS 2024-26 35,5 R/thn < 42,7)"
+    },
+    {
+     "nama": "Intraday margin stres (saring biaya/R, bobot revenge)",
+     "token": 142517,
+     "hasil": "gagal: q1,5 lolos stres tapi T8 4,6/mgg < 5; WF P 0,18"
+    },
+    {
+     "nama": "FX & XAU tangga risiko YTD (T1)",
+     "token": 146637,
+     "hasil": "gagal: tahun minus tetap, T5 turun; hipotesis ditutup"
+    }
+   ],
+   "token_agen": 413052,
+   "target_naik": "tidak ada; crypto K4@0,85% kini hanya gagal T9"
   }
  ],
  "tarif": {

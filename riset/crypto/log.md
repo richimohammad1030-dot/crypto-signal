@@ -334,3 +334,24 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
 - Penantang malam (CM013/CM014, lapis pasca-proses): BUKAN bukti milestone. Padanan mesinnya (b0,5-0,75 k0,05-0,2 f0,625 jeda-bayangan) runtun IS 11-14
   (lapis: 7-8) → saringan malam keluarga lapis terlalu optimis untuk T7. Usulan: keluarga malam berikutnya memakai `eksperimen/k4.py` (mesin).
 - T10 SNR tidak dikerjakan (add-on). Total ide crypto diuji: ±35 (+#113); varian dinilai sesi ini 169 + 6 (h1/PIT).
+
+## 4 Des 2026 (CAPEX sore) · K4 PRA-DAFTAR @ risiko 0,85% · live-konsisten, data penuh + WF + stres −0,03R
+- CAPEX disetujui pemilik (Jumat 4 Des). Pra-daftar DITULIS SEBELUM uji: `eksperimen/capex_2026-12-04_pradaftar.md` (satu konfigurasi:
+  K4 = b0.15_k0.1_f0.25_cek_none + revenge K2; skala risiko **0,85%** dipilih ex-ante dari DD stres PIT 21,4% pagi ini, batas 20/21,4 = 0,935;
+  aturan WF = gerbang latih 2020-21/-23/-25 + uji 2022-23/2024-25/2026; T9 = OOS 2024-26 PF > 1,1 DAN R/thn ≥ 0,7 × R/thn 2020-23 daftar bot).
+  Tidak ada skala/konfigurasi lain yang diuji (varian dinilai: 1 + juara pembanding).
+- Data diunduh ulang (data.binance.vision, 08:42-08:55 UTC): daftar bot 50 koin + PIT 226 koin, `lengkapi_celah.py` (bug Nov 2026). Replay
+  identik dengan pagi (bot n 4119 +362,0R; PIT n 4175 +319,9R). Skrip `eksperimen/capex_2026-12-04.py`, keluaran `eksperimen/hasil_capex_2026-12-04.log`.
+- **PIT 2022-26 @0,85% (utama)**: WR 66,9%, PF 1,51, +34,0%/thn, DD 12,9%, runtun 10, 0 minus, 11,4 trade/mgg.
+  Stres −0,03R: WR 61,5%, PF 1,26, +18,9%/thn, **DD 18,5%** (T6 ✅, sesuai perkiraan ex-ante ±18,2%), runtun 10, 0 minus (2025 hanya +2,0%).
+  Jendela uji: 22-23 PF 1,56 / stres 1,32 · 24-25 PF 1,40 / stres 1,15 · 2026 PF 1,63 / stres 1,37 → semua OK. P_rasio vs juara 0,70 (stres 0,22).
+- Daftar bot 2022-26 @0,85%: PF 1,59, +39,3%/thn, DD 11,2%, runtun 9; stres PF 1,33, DD 13,6%, runtun 9. Gerbang latih 3/3 LOLOS. P_rasio 0,60 (stres 0,08).
+- **T9 GAGAL (aturan pra-daftar)**: OOS 2024-26 R/thn PIT 35,5 (bot 40,7) < 0,7 × 61,0 (2020-23 daftar bot) = 42,7. Penyebab utama: edge per trade
+  menurun sejak 2024 (R/thn OOS = 0,58× periode 2020-23; tanpa 2% trade terbaik PF 0,92 → profit bergantung pada ekor). Skala risiko tidak bisa
+  memperbaiki T9 (satuan R). (Info, BUKAN vonis: terhadap PIT 2022-26 sendiri rasio 0,89.)
+- **VONIS: GAGAL (T9)**. T1, T3-T7 lolos nominal & stres (T6 kini lolos berkat 0,85%; T7 = 10 tepat di batas), T2 WF lolos, T8 11,4/mgg + K2.
+  Catatan jujur tetap: K4 dipilih setelah melihat 2022-26 dan PIT sudah dipakai pagi ini → angka ini bukan OOS independen.
+- Usulan berikutnya (konkret): T9 hanya bisa dibuktikan di data BARU → pra-daftar sekarang uji maju bayangan K4@0,85% sejak 4 Des dengan
+  ekspektasi PIT OOS ±0,06R/trade (35,5 R/thn ÷ ±590 trade/thn) dan ambang tertulis; paralel, keluarga malam di mesin k4.py yang menyerang
+  penurunan R/trade 2024+ (mis. monitor edge PF 12 bln disimulasikan DI DALAM mesin) — dinilai dengan aturan pra-daftar yang sama.
+  Perubahan risiko 1% → 0,85% = usulan untuk pemilik (ATURAN E.5), tidak dipasang.

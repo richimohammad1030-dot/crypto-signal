@@ -387,3 +387,36 @@ dikunci di docstring sebelum run), keluaran `eksperimen/hasil_skill_snr_keluar_2
   + I-51), smoke-test OK (daftar bot, 43 dtk untuk 5 varian).
 - Tidak ada kandidat baru → bayangan.py tidak diubah. Bot live tidak diubah.
 - **SNR putaran 6** (`eksperimen/skill_snr_sinyal_2026-12-03.py`, sesi dorong prioritas 1): SNR sebagai sumber sinyal (ikut tembus) → modul sendiri negatif 128/128 varian, WF selalu menolak → GAGAL. Total cara pakai SNR yang gagal di intraday: 6 (pantul, filter, bobot, TP/SL, acuan keluar, sinyal tembus). Sisa ruang yang belum dicoba: SNR timeframe tinggi (H4/D1) sebagai konteks rezim (mis. jarak ke level D1 sebagai pengganti filter rezim reg) — diserahkan ke sesi rutin. Laporan jujur ke pemilik: T10 intraday berisiko tidak tercapai per 31 Des.
+
+## 4 Des 2026 (CAPEX sore) · agen riset CAPEX — perbesar margin stres −0,03R versi milestone (juara v3 + I-51) · GAGAL
+Disetujui pemilik (Jumat 4 Des). Pra-daftar ditulis SEBELUM data/hasil: `eksperimen/capex_2026-12-04_pradaftar.md`. Skrip
+`eksperimen/capex_2026-12-04.py` (replay penuh PIT 227 koin seperti sesi_2026-12-03.py; saringan dipasang DI DALAM generator order →
+live-konsisten: kunci per koin & slot ikut berubah, revenge I-51 dari posisi yang benar-benar diambil). Log `eksperimen/hasil_capex_2026-12-04.log`.
+Data /tmp/data unduhan baru 4 Des (data.binance.vision), celah Nov ditambal `isi_celah_bulan.py` (172 file). Tahun = tahun WIB waktu keluar (konvensi audit).
+- Reproduksi dasar (off-w1,0 = versi milestone): n 3.075 · WR 63,2% · PF 1,285 · 41,1%/thn · DD 15,2R/14,8% · runtun 9 · 0 tahun minus;
+  stres −0,03R: PF 1,18 · 2025 **−0,6R** · DD 21,5R/**20,0%** — sama dengan AUDIT 3 Des.
+- Hipotesis (biaya/R ex-ante = fee pp ÷ SL%, ambang = q × median order 2020-21 = 0,0204R): H1 saring semua modul, H2 bobot revenge w 0,5/1,0,
+  H3 saring hanya B; q 1,5/2,0/2,5 → 14 varian.
+
+| Varian | Nominal T1 T3 T4 T5 T6 T7 T8 | Stres T1 (2025) | Stres DD R / % | trade/mgg min | revenge n |
+|---|---|---|---|---|---|
+| milestone off-w1,0 | ✅✅✅✅✅✅✅ | ❌ −0,6 | 21,5 / 20,0 ❌ | 5,9 | 91 |
+| off-w0,5 | ✅ semua | ❌ −0,5 | 21,4 / 20,2 ❌ | 5,9 | 91 |
+| H1 q1,5 (w1/w0,5) | T8 ❌ | ✅ +8,8 | 17,4 / 16,7-17,2 ✅ | **4,6 ❌** | 19 |
+| H3 q1,5 (w1/w0,5) | T8 ❌ | ✅ +8,7 | 17,0-17,7 / 16,9-17,5 ✅ | **4,6 ❌** | 91 |
+| H1 q2,0 | T1 ❌ (2025 −6,9..−7,4) T6 ❌ 22R | ❌ −16,3 | 29-30 / 26,5 ❌ | 5,6 | 53 |
+| H3 q2,0 | T1 ❌ (2025 −7,9) T6 ❌ 23R | ❌ −17,4 | 30 / 27,3 ❌ | 5,6 | 92 |
+| H1 q2,5 | ✅ semua | ✅ +0,0/+0,5 (tipis) | 21,4-21,5 / 20,0-20,1 ❌ | 5,8 | 80 |
+| H3 q2,5 | identik milestone (tidak ada order B di atas 2,5×) | ❌ | ❌ | 5,9 | 91 |
+T3/T4/T5/T7 lolos di semua varian nominal & stres (PF stres ≥ 1,18, WR ≥ 62%, runtun ≤ 10).
+- **WF** (skor = tahun minus stres, lalu rasio stres): ≤2021 & ≤2023 memilih **milestone (off-w1,0)**; ≤2025 memilih q1,5 (H3 di SEMUA, H1 di H1+H2).
+  Uji 2022-26: P_rasio **0,177** (stres 0,21) SEMUA · 0,181 (stres 0,221) H1+H2 · 0,177 (0,21) H3+H2; uji 2026 +22,3R vs milestone +36,1R; stres 2025 tetap −0,6R.
+- **Vonis: GAGAL — tidak ada KLAIM.** Satu-satunya titik yang lolos stres (q1,5) melanggar T8 (4,6 trade/mgg < 5 pada 2022) dan
+  tetangganya q2,0 justru merusak (2025 −7R nominal) → bukan dataran, efek slot/urutan (kacau), bukan edge biaya. q1,5 juga memindahkan
+  R antar tahun (2020 44 → 26, 2022 37 → 11, 2024 29 → 47, 2025 9 → 16) = menambal, bukan menaikkan edge (ARAH UTAMA). H2 (bobot revenge) netral.
+- Sebab: stres −0,03R datar per trade → saringan biaya tinggi menaikkan R/trade sisa, tetapi order yang dilewati membebaskan slot (CAP)
+  untuk order lain yang tidak lebih baik; hasil per tahun ditentukan oleh rantai slot, bukan biaya.
+- Langkah berikut (usulan): (1) margin stres dari sisi EKSEKUSI, bukan seleksi sinyal: keluar TP maker/limit masuk lebih dalam — model stres
+  per biaya nyata (bukan datar) supaya trade ber-SL lebar tidak ikut dihukum; (2) uji saringan biaya bersama CAP/PEND tetap dengan prioritas
+  peringkat biaya/R terendah (bukan buang) agar T8 terjaga; (3) pra-daftar baru, bukan menyetel q di antara 1,5-2,0 (dilarang: pasca-hoc).
+- Bot live & bayangan.py tidak diubah. status.json tidak diubah (tidak ada klaim).

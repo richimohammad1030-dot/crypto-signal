@@ -116,3 +116,19 @@
   fetch Setra/Dukascopy 7 major dan MENU tidak bisa memuat lapisan/monitor — pair baru perlu perluasan alat bayangan.
   Keluarga malam baru F019_ACAK_pair_tambah (60 varian/malam). Arah berikut: frekuensi BER-EDGE dari major sendiri (mis. SUSULAN
   kedua di level lain / UTAMA maks 3 posisi bila pair bebas — batas pemilik, perlu persetujuan).
+
+## 4 Des 2026 (CAPEX sore) tangga risiko YTD
+- Pra-daftar SEBELUM jalan: `eksperimen/capex_2026-12-04_pradaftar.md`. Skrip `eksperimen/tangga_ytd_fx_2026-12-04.py`, hasil
+  `eksperimen/hasil_tangga_ytd_fx_2026-12-04.txt/.json`. Mesin dasar = #27 KOREKSI (b0,75/k0,4 + 50% @1,5R + rng5 SUSULAN + monitor PF
+  pair w0,5), H1 Dukascopy 7 pair (M5 tidak dipakai: waktu). Tangga live-konsisten: pengali dari P&L YTD trade yang sudah tutup
+  sebelum entry; grid 16 (mulai 0,4/0,6 × b 2/4R × f 3/5R × ukur bayangan/nyata) + dasar; WF berjangkar, skor stres 0,03R (stres
+  dikali pengali tangga).
+- Data penuh: 0/16 varian tangga tanpa tahun minus, bahkan nominal. 2019 tetap minus (−1,1..−3,7% vs dasar −2,8%); semua varian
+  menurunkan %/thn ke 6,4-9,9% (T5 ❌) dan di stres 0,03 menambah tahun minus baru (2018, 2021, 2023, 2025). Sebab: tangga
+  "beli mahal" — tahun yang untung awal lalu rugi akhir (2018/2021/2023) kini rugi dengan risiko penuh setelah menang kecil
+  dengan risiko rendah; tahun tanpa edge (2019) tetap minus karena skala tidak mengubah tanda.
+- WF: keempat jendela memilih DASAR (tangga tidak pernah terpilih). Stitch 2019-26 (= dasar): WR 48% PF 1,30 11,3%/thn DD 14,3%
+  runtun 9 2,96/mgg, minus 2019 (−2,8%); stres 0,03: PF 1,20 7,9%/thn DD 16,0%, minus 2019 (−6,1%). P_rasio vs juara 2019+ 0,62
+  (stres 0,54) · 2023+ 0,91 (stres 0,91).
+- Vonis: GAGAL. Tangga YTD hanya memindahkan masalah ke T5 (dan T1 tahun lain di stres). Hipotesis ditutup; tidak ada versi
+  milestone, MENU & bot live tidak diubah.

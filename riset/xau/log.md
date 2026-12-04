@@ -816,3 +816,15 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   tidak mungkin dipilih jujur). `versi_milestone` tidak diisi, bayangan tidak diubah. Keluarga X021_ACAK_modul2_rezim (40 varian/malam)
   di bank; uji asap 6 varian OK (7 dtk).
 - Total ide XAU diuji: 80 (+#112; varian sesi ini 6 mandiri, 216 × 3 WF grid + 12 × 3 WF admisi).
+
+## 4 Des 2026 (CAPEX sore) tangga risiko YTD
+- Pra-daftar `eksperimen/capex_2026-12-04_pradaftar.md` (ditulis sesudah hasil FX, sebelum XAU dijalankan). Skrip
+  `eksperimen/tangga_ytd_xau_2026-12-04.py` (memakai `tangga()` FX yang sama), hasil `eksperimen/hasil_tangga_ytd_xau_2026-12-04.txt/.json`.
+  Mesin dasar #112 final (v2 + revenge + ID w1 + K6=0 + kunci #109b @0,65); grid 16 tangga + dasar; WF anchored jendela #112, skor
+  stres 0,03R × pengali.
+- 2015-26: 0/16 varian tangga tanpa tahun minus (nominal). Tangga mengubah tahun tipis dasar (2019 +0,7, 2021 +0,1) menjadi minus
+  (mis. 2021 −2,3..−5,2%) dan menurunkan %/thn ke 9,4-14,4%; di stres semua varian gagal T1 & T5 (7,0-9,6%/thn).
+- WF: ≤2017 memilih tangga m0,4 b2 f5 nyata, ≤2019/21/23 memilih dasar. Disambung 2018-26 @0,65: PF 1,22 WR 47% +13,7%/thn DD 14,6%
+  runtun 7 5,3/mg minus [2018 −1,7, 2019 −2,9]; stres PF 1,14 +8,6%/thn DD 19,5% minus [2018, 2019, 2021]. P_rasio 2018+ 0,88
+  (stres 0,95). Catatan: mesin dasar #112 dipilih ≤2023, jadi jendela uji 2018-23 terkontaminasi (2021 +0,1 = tepi IS).
+- Vonis: GAGAL (T1 nominal & stres, T5 stres, T9 < 0,90 nominal). Tangga ditutup untuk XAU; bayangan/live tidak diubah.

@@ -1,0 +1,73 @@
+# CAPEX 4 Des 2026 sore — keluaran mentah capex_2026-12-04.py (pra-daftar: capex_2026-12-04_pradaftar.md)
+# replay: k4_mesin_2026-12-04.py bot/pit 'b0.15_k0.1_f0.25_cek_none' (+ TANPA_REVENGE b0_k0 = juara); data unduh 08:42-08:55 UTC + lengkapi_celah
+koin 226
+b0.15_k0.1_f0.25_cek_none        n  4175 rev  32 lock  3027 virt    0 R   +319.9    47s
+koin 226
+b0.0_k0.0_f0.25_cek_none         n  2456 rev   0 lock     0 virt    0 R   +445.9    45s
+SELESAI
+#### K4 b0.15_k0.1_f0.25_cek_none + K2 @ risiko 0.85% · stres -0.03R/trade
+
+== DAFTAR BOT: gerbang latih WF (nominal, T1,T3-T7) ==
+  latih 2020-2021: n  1144 WR 68.0% PF 2.01  +57.3%/thn DD   6.6% runtun  6 10.9/mgg minus - [134567] -> LOLOS
+  latih 2020-2023: n  2280 WR 67.5% PF 1.88  +51.8%/thn DD   9.2% runtun  9 10.9/mgg minus - [134567] -> LOLOS
+  latih 2020-2025: n  3497 WR 68.1% PF 1.75  +46.0%/thn DD  10.6% runtun  9 11.1/mgg minus - [134567] -> LOLOS
+  GERBANG LATIH: LOLOS
+
+== DAFTAR BOT: jendela uji WF ==
+  uji 2022-2023: n  1136 WR 67.0% PF 1.75  +46.5%/thn DD   9.2% runtun  9 11.0/mgg minus - [134567]
+              stres n  1136 WR 61.9% PF 1.48  +31.9%/thn DD  10.5% runtun  9 11.0/mgg minus - [134567] -> OK
+  uji 2024-2025: n  1217 WR 69.2% PF 1.52  +34.4%/thn DD  10.6% runtun  9 11.7/mgg minus - [134567]
+              stres n  1217 WR 64.4% PF 1.27  +18.9%/thn DD  12.8% runtun  9 11.7/mgg minus - [134567] -> OK
+  uji 2026-2026: n   614 WR 66.0% PF 1.45  +34.9%/thn DD  11.2% runtun  5 12.8/mgg minus - [134567]
+              stres n   614 WR 60.3% PF 1.21  +17.9%/thn DD  13.6% runtun  6 12.8/mgg minus - [134567] -> OK
+
+== DAFTAR BOT: sambungan uji 2022-26 (KLAIM) ==
+  2022-26                        n  2967 WR 67.7% PF 1.59  +39.3%/thn DD  11.2% runtun  9 11.6/mgg minus - [134567]
+    stres -0,03R                 n  2967 WR 62.6% PF 1.33  +23.9%/thn DD  13.6% runtun  9 11.6/mgg minus - [134567]
+    tanpa 2% terbaik             n  2908 WR 67.0% PF 0.99   -0.6%/thn DD  28.3% runtun  9 11.3/mgg minus [2023, 2026] [..4..7]
+    per tahun % (nominal)        {2022: 29.2, 2023: 63.0, 2024: 38.6, 2025: 30.3, 2026: 32.2}
+    per tahun % (stres)          {2022: 15.1, 2023: 48.1, 2024: 22.7, 2025: 15.1, 2026: 16.5}
+  OOS 2024-26                    n  1831 WR 68.1% PF 1.50  +34.6%/thn DD  11.2% runtun  9 12.0/mgg minus - [134567]
+    stres -0,03R                 n  1831 WR 63.0% PF 1.25  +18.6%/thn DD  13.6% runtun  9 12.0/mgg minus - [134567]
+    tanpa 2% terbaik             n  1794 WR 67.4% PF 0.92   -5.3%/thn DD  29.5% runtun  9 11.8/mgg minus [2026] [..4..7]
+    per tahun % (nominal)        {2024: 38.6, 2025: 30.3, 2026: 32.2}
+    per tahun % (stres)          {2024: 22.7, 2025: 15.1, 2026: 16.5}
+  T9: OOS R/thn 40.7 vs 0,7 x pembanding 2020-23 daftar bot 61.0 -> 42.7; PF OOS 1.50 -> GAGAL
+  P_rasio 2022+ vs juara 0.600 (stres 0.077)
+  semua 2020-26 (daftar bot)     n  4111 WR 67.8% PF 1.70  +44.5%/thn DD  11.2% runtun  9 11.4/mgg minus - [134567]
+    stres -0,03R                 n  4111 WR 62.8% PF 1.43  +29.4%/thn DD  13.6% runtun  9 11.4/mgg minus - [134567]
+    tanpa 2% terbaik             n  4029 WR 67.1% PF 1.05   +3.3%/thn DD  25.7% runtun  9 11.1/mgg minus [2026] [..4..7]
+    per tahun % (nominal)        {2020: 73.2, 2021: 42.2, 2022: 29.2, 2023: 63.0, 2024: 38.6, 2025: 30.3, 2026: 32.2}
+    per tahun % (stres)          {2020: 59.8, 2021: 26.4, 2022: 15.1, 2023: 48.1, 2024: 22.7, 2025: 15.1, 2026: 16.5}
+
+== PIT: jendela uji WF ==
+  uji 2022-2023: n  1205 WR 66.0% PF 1.56  +39.7%/thn DD  12.6% runtun 10 11.6/mgg minus - [134567]
+              stres n  1205 WR 60.6% PF 1.32  +24.3%/thn DD  18.5% runtun 10 11.6/mgg minus - [134567] -> OK
+  uji 2024-2025: n  1182 WR 67.9% PF 1.40  +25.1%/thn DD   9.2% runtun 10 11.3/mgg minus - [134567]
+              stres n  1182 WR 62.9% PF 1.15  +10.0%/thn DD  12.2% runtun 10 11.3/mgg minus - [134567] -> OK
+  uji 2026-2026: n   547 WR 66.7% PF 1.63  +41.3%/thn DD  12.9% runtun  6 11.4/mgg minus - [134567]
+              stres n   547 WR 60.7% PF 1.37  +26.2%/thn DD  14.8% runtun  8 11.4/mgg minus - [134567] -> OK
+
+== PIT: sambungan uji 2022-26 (KLAIM) ==
+  2022-26                        n  2934 WR 66.9% PF 1.51  +34.0%/thn DD  12.9% runtun 10 11.4/mgg minus - [134567]
+    stres -0,03R                 n  2934 WR 61.5% PF 1.26  +18.9%/thn DD  18.5% runtun 10 11.4/mgg minus - [134567]
+    tanpa 2% terbaik             n  2875 WR 66.2% PF 0.92   -5.5%/thn DD  38.6% runtun 10 11.2/mgg minus [2023, 2025, 2026] [..4..7]
+    per tahun % (nominal)        {2022: 21.5, 2023: 57.8, 2024: 33.6, 2025: 16.6, 2026: 38.1}
+    per tahun % (stres)          {2022: 5.9, 2023: 42.7, 2024: 18.1, 2025: 2.0, 2026: 24.1}
+  OOS 2024-26                    n  1729 WR 67.5% PF 1.47  +30.2%/thn DD  12.9% runtun 10 11.3/mgg minus - [134567]
+    stres -0,03R                 n  1729 WR 62.2% PF 1.22  +15.1%/thn DD  14.8% runtun 10 11.3/mgg minus - [134567]
+    tanpa 2% terbaik             n  1694 WR 66.8% PF 0.88   -7.5%/thn DD  28.3% runtun 10 11.1/mgg minus [2024, 2025, 2026] [..4..7]
+    per tahun % (nominal)        {2024: 33.6, 2025: 16.6, 2026: 38.1}
+    per tahun % (stres)          {2024: 18.1, 2025: 2.0, 2026: 24.1}
+  T9: OOS R/thn 35.5 vs 0,7 x pembanding 2020-23 daftar bot 61.0 -> 42.7; PF OOS 1.47 -> GAGAL
+  P_rasio 2022+ vs juara 0.700 (stres 0.221)
+
+== VONIS (semesta utama: PIT 2022-26) ==
+  T1: nominal ✅ · stres ✅
+  T3: nominal ✅ · stres ✅
+  T4: nominal ✅ · stres ✅
+  T5: nominal ✅ · stres ✅
+  T6: nominal ✅ · stres ✅
+  T7: nominal ✅ · stres ✅
+  T2 (WF gerbang latih + jendela uji): ✅  ·  T8 11.4 trade/mgg (K2 ikut)  ·  T9 ❌
+VONIS: GAGAL

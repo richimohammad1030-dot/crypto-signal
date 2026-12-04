@@ -1,0 +1,14 @@
+{
+ "pilih": [
+  "tangga m0.4 b2 f5 nyata",
+  "DASAR #112",
+  "DASAR #112",
+  "DASAR #112"
+ ],
+ "WF tangga @0,65": "n 2482 PF 1.22 WR 47% +13.7%/thn DD 14.6% (23.4R) runtun 7 5.3/mg minus [2018, 2019] lama [] lolos 6/7 gagal ['T1']",
+ "WF tangga stres": "n 2482 PF 1.14 WR 46% +8.6%/thn DD 19.5% (32.5R) runtun 7 5.3/mg minus [2018, 2019, 2021] lama [] lolos 5/7 gagal ['T1', 'T5']",
+ "juara @0,5": "n 2531 PF 1.18 WR 46% +9.0%/thn DD 10.9% (22.7R) runtun 10 5.4/mg minus [2018, 2021] lama [] lolos 5/7 gagal ['T1', 'T5']",
+ "juara stres": "n 2531 PF 1.09 WR 44% +4.8%/thn DD 19.9% (42.4R) runtun 10 5.4/mg minus [2018, 2019, 2021] lama [] lolos 4/7 gagal ['T1', 'T3', 'T5']",
+ "P": 0.876,
+ "P_stres": 0.952
+}
