@@ -10,7 +10,7 @@ Env:
   BOT_PUSH_TOKEN  token tulis (GitHub secret). Kosong -> tidak ada yang dikirim.
   WEB_URL         alamat web, mis. https://mytradepro.pages.dev. Kosong -> tombol tidak dipasang.
 """
-import json, os, time, urllib.request
+import hashlib, json, os, time, urllib.request
 
 SUPA_URL = "https://nhbyarsjourxjxtigmrb.supabase.co"
 SUPA_KEY = "sb_publishable_aHGGKQv3cCWOJVWjdeIGMQ_NlyjAxLR"     # kunci publik (aman di repo); penulisan tetap butuh token
@@ -127,7 +127,8 @@ def sync(state, bot, items, hist=None, ri=6, sym_hist=lambda s: s, ti=3):
         rows, now = [], int(time.time())
         for slot, r in items.items():
             if slot not in ids:
-                ids[slot] = {"id": f"{bot}-{slot}".replace(" ", "")[:120], "t": int(r.get("t") or now),
+                ids[slot] = {"id": f"{bot}-" + hashlib.sha1(f"{bot}|{slot}".encode()).hexdigest()[:12],   # id publik tanpa kode internal
+                             "t": int(r.get("t") or now),
                              "sym": r["symbol"], "d": r.get("d")}
             row = {k: v for k, v in r.items() if k not in ("d", "t")}
             row.update(id=ids[slot]["id"], bot=bot, batch=bot)
