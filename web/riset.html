@@ -21,8 +21,9 @@
     <div class="mesin" id="sistem"></div>
   </section>
   <section class="papan" style="margin-top:20px">
-    <div class="papan-kepala"><h2 id="judul-standar">Standar kualitas</h2><span class="alis">Lolos data historis &amp; data terbaru</span></div>
-    <div class="mesin" id="standar"></div>
+    <div class="papan-kepala"><h2 id="judul-standar">Standar kualitas</h2><span class="alis">Patokan sebelum sebuah versi dirilis</span></div>
+    <div class="sel" id="standar" style="--n:5"></div>
+    <div class="kecil redup" style="padding:12px 20px;border-top:1px solid var(--garis)">Ditambah standar pendukung lain, seperti ketahanan terhadap perubahan kondisi pasar dan pengujian pada data baru.</div>
   </section>
   <section class="papan" style="margin-top:20px">
     <div class="papan-kepala"><h2>Linimasa</h2></div>
@@ -45,9 +46,14 @@ var STANDAR = [];
 var CADANGAN = {"judul": "Pengembangan 2026", "tenggat": "2026-12-31", "rilis": {"xau": "live", "fx": "uji_maju", "swing": "live", "intraday": "live"}, "standar": [["T1", "Konsisten setiap tahun", "Tidak ada tahun kalender yang merugi setelah biaya."], ["T2", "Adaptif terhadap kondisi pasar", "Tetap layak ketika karakter pasar berubah, dengan pengaman risiko otomatis."], ["T3", "Profit factor di atas 1,1", "Total profit minimal 1,1 kali total kerugian."], ["T4", "Win rate minimal 40%", "Proporsi trade yang berakhir profit."], ["T5", "Pertumbuhan minimal 10% per tahun", "Dihitung pada tingkat risiko yang digunakan live."], ["T6", "Drawdown maksimal 20%", "Penurunan ekuitas terdalam dari puncak."], ["T7", "Maksimal 10 kekalahan beruntun", "Menjaga ketahanan modal dan psikologis."], ["T8", "Frekuensi peluang memadai", "Jumlah peluang per minggu sesuai standar tiap sistem."], ["T9", "Teruji pada data baru", "Kinerja di luar periode pengembangan sejalan dengan hasil historis."], ["T10", "Analisa teknikal lanjutan", "Tahap awal pengembangan, sebagai persiapan peningkatan pada 2027."]], "linimasa": [["24 Nov 2026", "Program pengembangan dimulai", "Seluruh sistem diukur terhadap 10 standar kualitas."], ["Desember 2026", "Pengujian & penyempurnaan berkelanjutan", "Versi kandidat diuji setiap hari; hanya yang lolos standar yang dirilis."], ["31 Des 2026", "Evaluasi akhir tahun", "Penilaian akhir pencapaian standar setiap sistem."], ["2027", "Peningkatan tahap berikutnya", "Penerapan analisa teknikal lanjutan secara bertahap pada sistem live."]]};   // dipakai bila data.json belum memuat "publik"
 function gambarPublik(P) {
   STANDAR = P.standar || [];
-  $("judul-standar").textContent = STANDAR.length + " standar kualitas";
-  $("standar").innerHTML = STANDAR.map(function (x, i) {
-    return '<div class="kartu-bot" style="flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:12px;padding:16px 20px"><span class="chip">' + esc(x[0]) + '</span><div><b style="font-size:14.5px">' + esc(x[1]) + '</b><div class="kecil sek" style="margin-top:2px">' + esc(x[2]) + '</div></div></div>';
+  $("standar").innerHTML = [
+    ["0", "tahun merugi", "Konsisten setiap tahun kalender"],
+    ["≥ 40%", "win rate", "Proporsi trade yang berakhir profit"],
+    ["≤ 20%", "drawdown", "Penurunan ekuitas terdalam"],
+    ["> 1,1", "profit factor", "Profit dibanding kerugian"],
+    ["≥ 10%", "pertumbuhan / tahun", "Pada risiko yang digunakan live"]
+  ].map(function (x) {
+    return '<div><div class="besar"><b>' + x[0] + '</b></div><div class="mono kecil" style="font-weight:600;margin-top:4px">' + x[1] + '</div><div class="kecil redup" style="margin-top:2px">' + x[2] + '</div></div>';
   }).join("");
   $("linimasa").innerHTML = (P.linimasa || []).map(function (x) {
     return '<div class="log"><time>' + esc(x[0]) + '</time><div><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p></div></div>';
