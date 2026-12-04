@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kinerja · MyTradePro</title>
-<meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
 <link rel="stylesheet" href="style.css">
 <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -14,14 +14,17 @@
 <body data-hal="kinerja">
 <main class="hal">
 
-<h1>Rekam jejak kinerja</h1>
-<p class="redup" style="margin:6px 0 16px">Hasil seluruh sinyal sejak setiap sistem berjalan live, dinyatakan dalam satuan R (1R = besar risiko per trade). Angka dihitung otomatis dari catatan transaksi setiap sistem dan dapat diakses tanpa akun.</p>
+<div class="kepala-hal"><div class="alis">Laporan audit historis</div><h1>Rekam jejak kinerja</h1>
+<p>Hasil seluruh sinyal sejak setiap sistem berjalan live, dinyatakan dalam satuan R (1R = besar risiko per transaksi). Angka dihitung otomatis dari catatan transaksi setiap sistem, tanpa intervensi manual, dan dapat diakses tanpa akun.</p></div>
 <div class="tab" role="tablist" id="tab"></div>
 <div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman.</div>
-<section class="bagian kisi k4" id="ringkas" style="margin-top:14px"></section>
-<section class="bagian pelat"><div class="judul" style="display:flex;justify-content:space-between"><h2>Kurva ekuitas (R kumulatif)</h2><span class="kecil redup" id="n"></span></div><div class="kurva" id="kurva"></div></section>
-<section class="bagian pelat"><h2>Per bulan</h2><div class="gulir" style="margin-top:10px"><table class="tabel" id="bulan"></table></div></section>
-<section class="bagian pelat"><h2>Transaksi terakhir</h2><div class="gulir" style="margin-top:10px"><table class="tabel" id="trade"></table></div></section>
+<section class="papan sel" id="ringkas" style="margin-top:14px"></section>
+<section class="papan" id="banding-wadah" style="margin-top:20px"><div class="papan-kepala"><h2>Komparasi per sistem</h2><span class="alis">Satuan R-multiple</span></div><div class="sel" id="banding"></div></section>
+<section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Kurva ekuitas (R kumulatif)</h2><span class="alis" id="n"></span></div><div class="kurva" id="kurva"></div></section>
+<div class="kisi k2" style="margin-top:20px;gap:20px;align-items:start">
+<section class="papan"><div class="papan-kepala"><h2>Ringkasan per bulan</h2></div><div class="gulir"><table class="tabel" id="bulan"></table></div></section>
+<section class="papan"><div class="papan-kepala"><h2>Transaksi terakhir</h2></div><div class="gulir"><table class="tabel" id="trade"></table></div></section>
+</div>
 
 </main>
 <script>
@@ -33,18 +36,25 @@ function gambarTab() {
   }).join("");
 }
 function ganti(b) { bot = b; history.replaceState(null, "", "?bot=" + b); gambarTab(); gambar(); }
-function kotak(j, v, k) { return '<div class="pelat"><div class="kecil redup">' + j + '</div><div class="besar" style="margin-top:6px"><b class="' + (k || "") + '">' + v + '</b></div></div>'; }
+function kotak(j, v, k) { return '<div><div class="alis">' + j + '</div><div class="besar" style="margin-top:8px"><b class="' + (k || "") + '">' + v + '</b></div></div>'; }
 function gambar() {
   var t = bot === "semua" ? TR : TR.filter(function (x) { return x.bot === bot; });
   var s = statistik(t);
   $("ringkas").innerHTML = kotak("Hasil total", fR(s.tot, 1), s.tot >= 0 ? "naik" : "turun") + kotak("Win rate", fPct(s.wr)) + kotak("Profit factor", fPF(s.pf)) + kotak("Drawdown maks", s.dd ? "-" + s.dd.toFixed(1) + "R" : "0R", "turun");
+  $("banding-wadah").style.display = bot === "semua" ? "" : "none";
+  $("banding").innerHTML = URUT.map(function (b) {
+    var x = statistik(TR.filter(function (y) { return y.bot === b; }));
+    return '<div class="bot-' + b + '"><div class="mono kecil" style="font-weight:700;display:flex;gap:8px;align-items:center"><span class="tanda"></span>' + BOT[b].nama + '</div>' +
+      '<div class="besar" style="margin-top:8px"><b class="' + (x.tot >= 0 ? "naik" : "turun") + '">' + fR(x.tot, 1) + '</b></div>' +
+      '<div class="mono kecil redup" style="margin-top:4px">WR ' + fPct(x.wr) + ' · PF ' + fPF(x.pf) + ' · ' + x.n + ' trade</div></div>';
+  }).join("");
   $("n").textContent = s.n + " trade · kekalahan beruntun terpanjang " + s.runtun + " · rata-rata " + fR(s.rata) + " per trade";
   // kurva
   if (chart) { chart.remove(); chart = null; }
   if (window.LightweightCharts && t.length) {
     chart = LightweightCharts.createChart($("kurva"), {autoSize: true, layout: {background: {type: "solid", color: "transparent"}, textColor: warna("--redup")},
       grid: {vertLines: {visible: false}, horzLines: {color: warna("--garis") + "55"}}, rightPriceScale: {borderVisible: false}, timeScale: {borderVisible: false}});
-    var ser = chart.addAreaSeries({lineColor: warna("--b-fx"), topColor: warna("--b-fx") + "55", bottomColor: warna("--b-fx") + "05", lineWidth: 2,
+    var ser = chart.addAreaSeries({lineColor: warna("--naik"), topColor: warna("--naik") + "38", bottomColor: warna("--naik") + "00", lineWidth: 2,
       priceFormat: {type: "custom", formatter: function (v) { return fR(v, 1); }}});
     var tot = 0, last = 0, d = [];
     t.forEach(function (x) { tot += x.R; var tm = Math.max(x.t1, last + 1); last = tm; d.push({time: tm, value: +tot.toFixed(3)}); });

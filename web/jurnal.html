@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jurnal Saya · MyTradePro</title>
-<meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
 <link rel="stylesheet" href="style.css">
 <script src="app.js"></script>
@@ -13,11 +13,10 @@
 <body data-hal="jurnal">
 <main class="hal">
 
-<span class="pita">⏳ Segera hadir</span>
-<h1 style="margin-top:12px">Jurnal Saya</h1>
-<p class="redup" style="margin:6px 0 18px;max-width:62ch">Pantau kinerja akun trading Anda secara real-time: ekuitas, drawdown, win rate, dan statistik transaksi dalam satu dasbor. Fitur ini sedang disiapkan dan akan segera tersedia.</p>
-<div class="segera">
-  <section class="pelat">
+<div class="kepala-hal"><span class="pita">● Segera hadir · sinkronisasi read-only</span><h1 style="margin-top:12px">Jurnal Saya</h1>
+<p>Pantau kinerja akun trading Anda secara real-time: ekuitas, drawdown, win rate, dan statistik transaksi dalam satu dasbor. Fitur ini sedang disiapkan dan akan segera tersedia.</p></div>
+<div class="papan segera">
+  <section>
     <h2>Hubungkan akun</h2>
     <p class="kecil redup" style="margin:6px 0 0">Pendaftaran akun akan dibuka saat fitur ini diluncurkan.</p>
     <form class="form-mati" aria-disabled="true" onsubmit="return false">
@@ -28,15 +27,15 @@
       <button class="tombol utama" disabled>Mulai tracking</button>
     </form>
   </section>
-  <section class="pelat">
-    <h2>Cara kerja</h2>
+  <section>
+    <h2>Cara kerja &amp; keamanan</h2>
     <ol class="langkah">
       <li><span>Masuk menggunakan akun MyTradePro Anda.</span></li>
       <li><span>Masukkan nomor login, server, dan <b>investor password</b> MT5, atau API key Binance <b>read-only</b>. Password utama tidak pernah diminta.</span></li>
       <li><span>Riwayat transaksi dan posisi tersinkron otomatis. Seluruh kredensial disimpan dalam bentuk terenkripsi.</span></li>
       <li><span>Pantau ekuitas, drawdown, win rate, dan statistik transaksi secara real-time. Jurnal dapat dibagikan melalui tautan.</span></li>
     </ol>
-    <div class="mock" style="margin-top:16px" aria-hidden="true">
+    <div class="mock" style="margin-top:18px" aria-hidden="true"><div class="alis" style="margin-bottom:8px">Simulasi dasbor akun</div>
       <div class="metrik"><div><b>+12,4%</b><span>Gain</span></div><div><b>-4,1%</b><span>Drawdown</span></div><div><b>58%</b><span>Win rate</span></div></div>
       <p class="kecil redup" style="margin:10px 0 0">Contoh tampilan, bukan data nyata.</p>
     </div>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MyTradePro · Sinyal Trading Sistematis</title>
-<meta name="theme-color" content="#171b26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
 <link rel="stylesheet" href="style.css">
 <script src="app.js"></script>
@@ -13,69 +13,119 @@
 <body data-hal="beranda">
 <main class="hal">
 <section class="hero">
-  <span class="chip"><span class="t" style="color:var(--baik)"></span>4 sistem aktif</span>
-  <h1 style="margin-top:12px">Sinyal trading sistematis untuk emas, forex, dan kripto.</h1>
-  <p>MyTradePro menyajikan sinyal dari sistem trading berbasis aturan yang terukur: level entry, stop loss, dan target yang jelas, analisa chart pada setiap sinyal, serta rekam jejak kinerja yang terbuka untuk publik.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-    <a class="tombol utama" href="sinyal.html">Lihat sinyal aktif</a>
-    <a class="tombol" href="kinerja.html">Rekam jejak kinerja</a>
+  <span class="chip"><span class="t" style="color:var(--naik)"></span>4 SISTEM BERBASIS ATURAN · TANPA DISKRESI EMOSIONAL</span>
+  <h1>Sinyal trading sistematis untuk emas, forex, dan kripto.</h1>
+  <p>MyTradePro menjalankan empat sistem trading berbasis aturan baku. Setiap sinyal dipublikasikan lengkap dengan level entry, stop loss, target, dan analisa chart, serta rekam jejaknya dapat diaudit secara terbuka.</p>
+  <div class="aksi">
+    <a class="tombol utama" href="sinyal.html">Buka sinyal &amp; analisa →</a>
+    <a class="tombol" href="kinerja.html">Audit kinerja historis</a>
   </div>
-  <div class="garis-bot"><i class="bot-xau"></i><i class="bot-fx"></i><i class="bot-swing"></i><i class="bot-intraday"></i></div>
+</section>
+
+<section class="bagian papan">
+  <div class="sel" id="angka">
+    <div><div class="alis">Hasil sejak live</div><div class="besar" style="margin-top:8px"><b id="a-tot">…</b></div><div class="kecil redup" id="a-n" style="margin-top:4px">Seluruh sistem</div></div>
+    <div><div class="alis">Win rate gabungan</div><div class="besar" style="margin-top:8px"><b id="a-wr">…</b></div><div class="kecil redup" id="a-pf" style="margin-top:4px">Profit factor –</div></div>
+    <div><div class="alis">Sinyal berjalan</div><div class="besar" style="margin-top:8px"><b id="a-akt">…</b></div><div class="kecil redup" id="segar" style="margin-top:4px">Diperbarui otomatis</div></div>
+    <div><div class="alis">Pengembangan 2026</div><div class="besar" style="margin-top:8px"><b id="persen">…</b></div><div class="rel" style="margin-top:10px"><i id="relm"></i></div></div>
+  </div>
+</section>
+<div class="galat" id="galat">Sebagian data belum dapat dimuat. Silakan muat ulang halaman.</div>
+
+<section class="bagian">
+  <div class="kepala-bag">
+    <div><div class="alis">01 // Protokol eksekusi</div><h2>Cara setiap sinyal dihasilkan</h2></div>
+    <span class="alis">Pilih tahapan untuk detail</span>
+  </div>
+  <div class="papan protokol">
+    <div class="daftar-tahap" role="tablist" id="tahap"></div>
+    <div class="tahap-isi" id="tahap-isi"></div>
+  </div>
 </section>
 
 <section class="bagian">
-  <div class="judul"><h2>Sistem trading</h2><span class="kecil redup" id="segar"></span></div>
-  <div class="kisi k2" id="bot"></div>
-  <div class="galat" id="galat">Sebagian data belum dapat dimuat. Silakan muat ulang halaman.</div>
+  <div class="kepala-bag">
+    <div><div class="alis">02 // Cakupan instrumen</div><h2>Empat sistem trading aktif</h2></div>
+    <span class="alis">Pilih sistem untuk melihat sinyalnya</span>
+  </div>
+  <div class="papan mesin" id="bot"></div>
 </section>
 
-<a class="bagian pelat" href="riset.html" style="display:block;text-decoration:none">
-  <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap">
-    <h2 id="judul-pg">Pengembangan 2026</h2><span class="chip" id="tenggat-pg">Tenggat 31 Desember 2026</span>
+<section class="bagian">
+  <div class="kepala-bag">
+    <div><div class="alis">03 // Transparansi</div><h2>Distribusi, pengembangan, dan catatan rilis</h2></div>
   </div>
-  <p class="redup" style="margin:8px 0 0;max-width:72ch">Setiap sistem terus dikembangkan dan diuji ulang menuju standar kualitas akhir 2026, sebagai fondasi peningkatan pada 2027.</p>
-  <div style="display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap">
-    <div class="besar"><b id="persen">–</b></div>
-    <div style="flex:1;min-width:200px"><div class="kecil redup" id="ms">Progres keseluruhan</div><div class="rel"><i id="relm"></i></div></div>
-    <span class="kecil">Lihat detail →</span>
-  </div>
-</a>
-
-<section class="bagian kisi k2">
-  <div class="pelat">
-    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Pembaruan terbaru</h2><a class="kecil" href="changelog.html">Semua catatan</a></div>
-    <div id="log" style="margin-top:8px"><div class="kosong">Memuat…</div></div>
-  </div>
-  <div class="pelat">
-    <h2>Channel Telegram</h2>
-    <div style="display:grid;gap:18px;margin-top:12px">
-      <div style="display:grid;gap:10px;justify-items:start"><div><b>XAU &amp; Forex</b><div class="kecil redup">Sinyal XAU/USD dan Forex Major beserta pembaruan posisi.</div></div>
-        <a class="tombol tg" href="https://t.me/callmyxau" target="_blank" rel="noopener"><script>document.write(IKON_TG)</script>Gabung @callmyxau</a></div>
-      <div style="display:grid;gap:10px;justify-items:start"><div><b>Crypto</b><div class="kecil redup">Sinyal Crypto Swing dan Crypto Intraday untuk pasar futures.</div></div>
-        <a class="tombol tg" href="https://t.me/callcoinbybot" target="_blank" rel="noopener"><script>document.write(IKON_TG)</script>Gabung @callcoinbybot</a></div>
-      <p class="kecil redup" style="margin:0">Setiap pesan sinyal dilengkapi tautan “📊 Chart &amp; analisa” ke halaman ini.</p>
+  <div class="papan trio">
+    <div>
+      <div><div class="alis">Distribusi real-time</div><h3>Channel Telegram resmi</h3>
+        <p>Setiap sinyal dikirim otomatis ke channel sesuai kelas aset, lengkap dengan tautan ke chart dan analisa di situs ini.</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="tombol tg" href="https://t.me/callmyxau" target="_blank" rel="noopener">@callmyxau · XAU &amp; Forex</a>
+        <a class="tombol tg" href="https://t.me/callcoinbybot" target="_blank" rel="noopener">@callcoinbybot · Crypto</a>
+      </div>
+    </div>
+    <div>
+      <div><div class="alis" id="tenggat-pg">Tenggat 31 Desember 2026</div><h3 id="judul-pg">Pengembangan 2026</h3>
+        <p>Seluruh sistem diuji berkala terhadap standar kualitas kuantitatif sebelum versi pembaruan dirilis ke publik.</p>
+        <p class="mono kecil" id="ms" style="color:var(--tinta)"></p></div>
+      <a class="tautan" href="riset.html">Lihat standar pengujian →</a>
+    </div>
+    <div>
+      <div><div class="alis">Catatan rilis</div><h3>Pembaruan terbaru</h3>
+        <div id="log" style="margin-top:10px"><div class="kosong">Memuat…</div></div></div>
+      <a class="tautan" href="changelog.html">Buka seluruh changelog →</a>
     </div>
   </div>
 </section>
 </main>
 <script>
+var TAHAP = [
+  ["01", "Aturan baku, bukan opini", "Analisa terukur",
+   "Setiap sinyal dihasilkan oleh aturan tertulis yang sama setiap hari. Tidak ada tebakan, tidak ada keputusan emosional, dan hasilnya dapat diuji ulang kapan saja."],
+  ["02", "Hanya saat kondisi mendukung", "Seleksi kondisi pasar",
+   "Sinyal hanya diterbitkan ketika kondisi pasar memenuhi kriteria sistem. Ketika tidak, sistem memilih menunggu, karena tidak trading juga merupakan keputusan."],
+  ["03", "Entry, stop loss & target sejak awal", "Risiko dikunci sebelum entry",
+   "Level entry, stop loss, dan target ditetapkan sebelum posisi terbuka. Hasil diukur dalam satuan R (besar risiko per transaksi), sehingga rasio imbal hasil selalu terukur."],
+  ["04", "Batas posisi & penyelesaian otomatis", "Pengaman eksposur",
+   "Jumlah posisi dibatasi, sistem intraday menyelesaikan seluruh posisi di hari yang sama, dan ukuran risiko otomatis dikurangi ketika kinerja melemah."]
+];
+var pilihTahap = 0;
+function gambarTahap() {
+  $("tahap").innerHTML = TAHAP.map(function (t, i) {
+    return '<button class="tahap" role="tab" aria-selected="' + (i === pilihTahap) + '" onclick="pilihTahap=' + i + ';gambarTahap()"><span class="no">' + t[0] + '</span><span><b>' + t[2] + '</b><small>' + t[1] + '</small></span></button>';
+  }).join("");
+  var t = TAHAP[pilihTahap];
+  $("tahap-isi").innerHTML = '<div><div class="alis">Tahap ' + t[0] + ' / 04</div><h3>' + t[2] + '</h3><p>' + t[3] + '</p></div>' +
+    '<div class="tahap-kaki"><span class="alis">Parameter risiko: terkunci sebelum entry</span><span class="alis">Satuan ukur: R-multiple</span></div>';
+}
+gambarTahap();
 
 function kartu(b, st, akt) {
-  return '<a class="kartu-bot bot-' + b + '" href="sinyal.html?bot=' + b + '"><div class="kp"><div><h3>' + BOT[b].lengkap + '</h3><div class="kecil redup">' + BOT[b].kanal + '</div></div>' +
-    '<span class="chip">' + (akt == null ? "…" : akt + " sinyal berjalan") + '</span></div>' +
-    '<div class="kecil redup" style="color:var(--tinta2)">' + BOT[b].ket + '</div>' +
-    '<div class="metrik"><div><b class="' + (st && st.tot >= 0 ? "naik" : "turun") + '">' + (st ? fR(st.tot, 1) : "…") + '</b><span>Hasil sejak live</span></div>' +
-    '<div><b>' + (st ? fPct(st.wr) : "…") + '</b><span>Win rate</span></div><div><b>' + (st ? fPF(st.pf) : "…") + '</b><span>Profit factor</span></div></div></a>';
+  return '<a class="kartu-bot bot-' + b + '" href="sinyal.html?bot=' + b + '"><div>' +
+    '<div class="kp"><span class="kode"><span class="tanda"></span>' + BOT[b].kode + ' · ' + BOT[b].tf + '</span><span class="chip">' + BOT[b].horizon + '</span></div>' +
+    '<h3 style="margin-top:12px">' + BOT[b].lengkap + '</h3><p>' + BOT[b].ket + '</p></div>' +
+    '<div class="metrik"><div><b class="' + (st && st.tot >= 0 ? "naik" : "turun") + '">' + (st ? fR(st.tot, 1) : "…") + '</b><span>Hasil live</span></div>' +
+    '<div><b>' + (st ? fPct(st.wr) : "…") + '</b><span>Win rate</span></div><div><b>' + (st ? fPF(st.pf) : "…") + '</b><span>Profit factor</span></div></div>' +
+    '<div class="kaki-k"><span>' + BOT[b].cakupan + (akt != null ? ' · ' + akt + ' berjalan' : "") + '</span><b style="color:var(--tinta)">Sinyal →</b></div></a>';
 }
-var S = {}, A = {};
-function gambar() { $("bot").innerHTML = URUT.map(function (b) { return kartu(b, S[b], A[b]); }).join(""); }
+var S = {}, A = {}, TR = {};
+function gambar() {
+  $("bot").innerHTML = URUT.map(function (b) { return kartu(b, S[b], A[b]); }).join("");
+  var semua = [].concat.apply([], URUT.map(function (b) { return TR[b] || []; }));
+  if (URUT.every(function (b) { return TR[b]; })) {
+    var g = statistik(semua.sort(function (x, y) { return x.t1 - y.t1; }));
+    $("a-tot").textContent = fR(g.tot, 1); $("a-tot").className = g.tot >= 0 ? "naik" : "turun";
+    $("a-n").textContent = g.n + " transaksi · 4 sistem";
+    $("a-wr").textContent = fPct(g.wr); $("a-pf").textContent = "Profit factor " + fPF(g.pf);
+  }
+}
 gambar();
 URUT.forEach(function (b) {
-  riwayat(b).then(function (t) { S[b] = statistik(t); gambar(); }).catch(function () { $("galat").style.display = "block"; });
+  riwayat(b).then(function (t) { TR[b] = t; S[b] = statistik(t); gambar(); }).catch(function () { TR[b] = []; $("galat").style.display = "block"; });
 });
 supa("bot_signals?select=bot&status=in.(pending,aktif)").then(function (r) {
   URUT.forEach(function (b) { A[b] = 0; }); r.forEach(function (x) { A[x.bot] = (A[x.bot] || 0) + 1; }); gambar();
-  $("segar").textContent = "Diperbarui " + waktu(Date.now());
+  $("a-akt").textContent = r.length; $("segar").textContent = "Per " + waktu(Date.now());
 }).catch(function () { $("galat").style.display = "block"; });
 mentah("docs/data.json").then(function (d) {
   var P = d.publik || {}, ids = (P.standar || []).map(function (x) { return x[0]; }); if (!ids.length) ids = ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10"];
@@ -83,12 +133,14 @@ mentah("docs/data.json").then(function (d) {
   var p = Math.round(n / (ids.length * 4) * 100);
   if (P.judul) $("judul-pg").textContent = P.judul;
   if (P.tenggat) $("tenggat-pg").textContent = "Tenggat " + new Date(P.tenggat + "T00:00:00").toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric"});
-  $("persen").textContent = p + "%"; $("ms").textContent = "Progres standar kualitas seluruh sistem";
+  $("persen").textContent = p + "%"; $("ms").textContent = n + " dari " + (ids.length * 4) + " standar terpenuhi";
   setTimeout(function () { $("relm").style.width = p + "%"; }, 100);
 }).catch(function () {});
-supa("bot_changelog?select=bot,tanggal,judul&order=tanggal.desc,id.desc&limit=4").then(function (r) {
+supa("bot_changelog?select=id,bot,tanggal,judul&order=tanggal.desc,id.desc&limit=3").then(function (r) {
   $("log").innerHTML = r.length ? r.map(function (x) {
-    return '<div class="log" style="grid-template-columns:64px 1fr;padding:10px 0"><time>' + new Date(x.tanggal).toLocaleDateString("id-ID", {day: "numeric", month: "short"}) + '</time><div class="bot-' + x.bot + '">' + (BOT[x.bot] ? '<span class="tanda"></span> ' : "") + esc(x.judul) + '</div></div>';
+    return '<div class="bot-' + x.bot + '" style="padding:8px 0;border-top:1px solid var(--garis)"><div class="alis">' +
+      new Date(x.tanggal).toLocaleDateString("id-ID", {day: "numeric", month: "short", year: "numeric"}) + ' · ' + (BOT[x.bot] ? BOT[x.bot].nama : "Umum") + '</div>' +
+      '<div style="font-weight:600;font-size:14px;margin-top:3px">' + esc(x.judul) + '</div></div>';
   }).join("") : '<div class="kosong">Belum ada catatan.</div>';
 }).catch(function () { $("log").innerHTML = '<div class="kosong">Gagal memuat.</div>'; });
 </script>
