@@ -1,0 +1,45 @@
+koin dimuat 227
+order A 1716 · B 43219 · median biaya/R order 2020-21 = 0.0204 (p75 0.0278 p90 0.0342) (2s)
+  off selesai · trade 0,5x 0 (2s)
+  PR selesai · trade 0,5x 0 (2s)
+  SZ1.5 selesai · trade 0,5x 1301 (2s)
+  SZ2.0 selesai · trade 0,5x 342 (3s)
+  PR+SZ1.5 selesai · trade 0,5x 546 (3s)
+  PR+SZ2.0 selesai · trade 0,5x 112 (3s)
+
+######## TABEL PENUH 2020-26 (tahun WIB keluar) · nominal | stres -0,03R
+off-w1.0     NOM n 3075 WR 63.2 PF 1.285 %/th 41.1 DD 15.2R/15.4Rt/14.8% runtun 9 mgg_min 5.9 minus [] th {2020: 43.9, 2021: 95.3, 2022: 36.6, 2023: 25.7, 2024: 29.0, 2025: 9.3, 2026: 36.1}
+             STR WR 62.8 PF 1.183 %/th 27.3 DD 21.5R/21.5Rt/20.0% runtun 9 minus [2025] th {2020: 30.3, 2021: 70.6, 2022: 27.7, 2023: 15.2, 2024: 13.7, 2025: -0.6, 2026: 26.7}
+             T nom ✔✔✔✔✔✔✔ · T stres ✘✔✔✔✘✔✔ (T1 T3 T4 T5 T6 T7 T8) · revenge n 91 th {2020: 6.6, 2021: 2.0, 2022: 1.0, 2023: 0.8, 2024: 3.7, 2025: -0.1, 2026: -1.1}
+PR-w1.0      NOM n 3010 WR 61.8 PF 1.237 %/th 34.2 DD 15.6R/16.3Rt/15.1% runtun 9 mgg_min 5.8 minus [] th {2020: 44.9, 2021: 58.2, 2022: 2.6, 2023: 39.4, 2024: 39.1, 2025: 22.3, 2026: 23.3}
+             STR WR 61.3 PF 1.139 %/th 20.8 DD 17.1R/17.7Rt/16.4% runtun 9 minus [2022] th {2020: 31.8, 2021: 34.2, 2022: -6.2, 2023: 28.7, 2024: 23.9, 2025: 12.7, 2026: 14.4}
+             T nom ✔✔✔✔✔✔✔ · T stres ✘✔✔✔✔✔✔ (T1 T3 T4 T5 T6 T7 T8) · revenge n 93 th {2020: 5.5, 2021: 3.0, 2022: 1.0, 2023: -0.2, 2024: 3.7, 2025: -0.1, 2026: -0.1}
+SZ1.5-w1.0   NOM n 3075 WR 63.2 PF 1.315 %/th 34.5 DD 11.7R/12.3Rt/11.8% runtun 9 mgg_min 5.9 minus [] th {2020: 36.7, 2021: 88.3, 2022: 19.3, 2023: 14.4, 2024: 33.3, 2025: 12.9, 2026: 26.9}
+             STR WR 62.7 PF 1.181 %/th 20.8 DD 14.0R/14.7Rt/13.8% runtun 9 minus [] th {2020: 23.1, 2021: 63.6, 2022: 10.4, 2023: 4.0, 2024: 18.0, 2025: 3.0, 2026: 17.5}
+             T nom ✔✔✔✔✔✔✔ · T stres ✔✔✔✔✔✔✔ (T1 T3 T4 T5 T6 T7 T8) · revenge n 91 th {2020: 3.3, 2021: 1.0, 2022: 0.5, 2023: 0.4, 2024: 2.3, 2025: -0.0, 2026: -1.1}
+SZ2.0-w1.0   NOM n 3075 WR 63.2 PF 1.282 %/th 38.3 DD 14.0R/14.7Rt/13.8% runtun 9 mgg_min 5.9 minus [] th {2020: 39.7, 2021: 93.7, 2022: 32.1, 2023: 22.9, 2024: 29.5, 2025: 6.1, 2026: 33.1}
+             STR WR 62.8 PF 1.175 %/th 24.6 DD 19.8R/19.8Rt/18.6% runtun 9 minus [2025] th {2020: 26.1, 2021: 69.0, 2022: 23.3, 2023: 12.5, 2024: 14.1, 2025: -3.8, 2026: 23.7}
+             T nom ✔✔✔✔✔✔✔ · T stres ✘✔✔✔✔✔✔ (T1 T3 T4 T5 T6 T7 T8) · revenge n 91 th {2020: 4.3, 2021: 2.7, 2022: 0.5, 2023: 0.9, 2024: 3.3, 2025: 0.5, 2026: -1.1}
+PR+SZ1.5-w1.0 NOM n 3010 WR 61.8 PF 1.252 %/th 32.4 DD 15.7R/16.1Rt/15.0% runtun 9 mgg_min 5.8 minus [] th {2020: 38.7, 2021: 57.3, 2022: 7.0, 2023: 36.0, 2024: 40.0, 2025: 21.0, 2026: 17.8}
+             STR WR 61.3 PF 1.142 %/th 19.0 DD 17.2R/17.6Rt/16.3% runtun 9 minus [2022] th {2020: 25.5, 2021: 33.3, 2022: -1.9, 2023: 25.4, 2024: 24.9, 2025: 11.4, 2026: 8.9}
+             T nom ✔✔✔✔✔✔✔ · T stres ✘✔✔✔✔✔✔ (T1 T3 T4 T5 T6 T7 T8) · revenge n 93 th {2020: 3.3, 2021: 2.0, 2022: 0.5, 2023: -0.6, 2024: 1.8, 2025: -0.0, 2026: -0.0}
+PR+SZ2.0-w1.0 NOM n 3010 WR 61.8 PF 1.242 %/th 34.1 DD 16.4R/17.1Rt/15.8% runtun 9 mgg_min 5.8 minus [] th {2020: 43.0, 2021: 58.8, 2022: 5.2, 2023: 40.9, 2024: 37.7, 2025: 20.3, 2026: 22.9}
+             STR WR 61.3 PF 1.142 %/th 20.6 DD 17.9R/18.5Rt/17.0% runtun 9 minus [2022] th {2020: 29.9, 2021: 34.8, 2022: -3.6, 2023: 30.2, 2024: 22.6, 2025: 10.7, 2026: 14.0}
+             T nom ✔✔✔✔✔✔✔ · T stres ✘✔✔✔✔✔✔ (T1 T3 T4 T5 T6 T7 T8) · revenge n 93 th {2020: 4.7, 2021: 3.7, 2022: 0.5, 2023: -0.1, 2024: 2.9, 2025: 0.5, 2026: -0.0}
+
+######## WALK-FORWARD SEMUA (6 varian) (6 varian; skor stres)
+  pilih<=2021: SZ1.5-w1.0 (0 minus, rasio 3.508) · off-w1.0 (0 minus, rasio 3.272) · SZ2.0-w1.0 (0 minus, rasio 3.009) · PR-w1.0 (0 minus, rasio 1.931) | milestone peringkat 2/6 -> PILIH SZ1.5-w1.0
+  pilih<=2023: off-w1.0 (0 minus, rasio 2.332) · SZ2.0-w1.0 (0 minus, rasio 2.070) · SZ1.5-w1.0 (0 minus, rasio 2.045) · PR-w1.0 (1 minus, rasio 1.295) | milestone peringkat 1/6 -> PILIH off-w1.0
+  pilih<=2025: SZ1.5-w1.0 (0 minus, rasio 1.452) · off-w1.0 (1 minus, rasio 1.216) · PR-w1.0 (1 minus, rasio 1.216) · SZ2.0-w1.0 (1 minus, rasio 1.186) | milestone peringkat 2/6 -> PILIH SZ1.5-w1.0
+  UJI 2022-26 NOM pen PF 1.195 DD 15.2R/14.8% th {2020: 0.0, 2021: 0.0, 2022: 19.3, 2023: 14.4, 2024: 29.0, 2025: 9.3, 2026: 26.9} | milestone PF 1.231 DD 15.2R/14.8%
+  UJI 2022-26 STR pen PF 1.085 DD 21.5R/20.0% th {2020: 0.0, 2021: 0.0, 2022: 10.4, 2023: 4.0, 2024: 13.7, 2025: -0.6, 2026: 17.5} | milestone PF 1.135 DD 21.5R/20.0% th {2020: 0.0, 2021: 0.0, 2022: 27.7, 2023: 15.2, 2024: 13.7, 2025: -0.6, 2026: 26.7}
+  P_rasio 0.023 (P_R 0.0) · STRES P_rasio 0.002 · pen {'R_thn': 20.18, 'DD': 15.21, 'rasio': 6.51} ms {'R_thn': 27.89, 'DD': 15.21, 'rasio': 8.99}
+
+######## WALK-FORWARD PR saja (2 varian; skor stres)
+  pilih<=2021: off-w1.0 (0 minus, rasio 3.272) · PR-w1.0 (0 minus, rasio 1.931) | milestone peringkat 1/2 -> PILIH off-w1.0
+  pilih<=2023: off-w1.0 (0 minus, rasio 2.332) · PR-w1.0 (1 minus, rasio 1.295) | milestone peringkat 1/2 -> PILIH off-w1.0
+  pilih<=2025: off-w1.0 (1 minus, rasio 1.216) · PR-w1.0 (1 minus, rasio 1.216) | milestone peringkat 1/2 -> PILIH off-w1.0
+  UJI 2022-26 NOM pen PF 1.231 DD 15.2R/14.8% th {2020: 0.0, 2021: 0.0, 2022: 36.6, 2023: 25.7, 2024: 29.0, 2025: 9.3, 2026: 36.1} | milestone PF 1.231 DD 15.2R/14.8%
+  UJI 2022-26 STR pen PF 1.135 DD 21.5R/20.0% th {2020: 0.0, 2021: 0.0, 2022: 27.7, 2023: 15.2, 2024: 13.7, 2025: -0.6, 2026: 26.7} | milestone PF 1.135 DD 21.5R/20.0% th {2020: 0.0, 2021: 0.0, 2022: 27.7, 2023: 15.2, 2024: 13.7, 2025: -0.6, 2026: 26.7}
+  P_rasio 0.5 (P_R 0.5) · STRES P_rasio 0.5 · pen {'R_thn': 27.89, 'DD': 15.21, 'rasio': 8.99} ms {'R_thn': 27.89, 'DD': 15.21, 'rasio': 8.99}
+SELESAI (0.1 mnt)

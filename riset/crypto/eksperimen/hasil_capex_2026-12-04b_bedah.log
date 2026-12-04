@@ -1,0 +1,123 @@
+
+######## DAFTAR BOT · n 4119 · R total +362.0
+
+  per modul: R/thn 60.9 -> 40.5 (d -20.4); lama 4.01 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  revenge K2                   3       7  +0.180  -0.011    +0.6    -0.1   +0.7   -1.4   -0.7
+  utama                      565     616  +0.107  +0.066   +60.2   +40.5   +5.4  -25.1  -19.7
+
+  per sisi: R/thn 60.9 -> 40.5 (d -20.4); lama 4.01 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  long                       354     325  +0.121  +0.098   +42.8   +31.7   -3.6   -7.5  -11.1
+  short                      214     298  +0.084  +0.029   +18.0    +8.7   +7.1  -16.4   -9.3
+
+  per keluar: R/thn 60.9 -> 40.5 (d -20.4); lama 4.01 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  SL lain (-0,5..0,5R)        12      11  +0.301  +0.299    +3.7    +3.4   -0.3   -0.0   -0.3
+  SL penuh                    45      59  -0.833  -0.857   -37.2   -50.7  -12.2   -1.4  -13.6
+  TP/trail >=0,5R             52      51  +1.874  +1.727   +97.6   +87.6   -2.6   -7.5  -10.0
+  kunci (<0,5R)              405     450  +0.050  +0.049   +20.2   +22.2   +2.2   -0.2   +2.0
+  stagnan                     55      52  -0.430  -0.422   -23.4   -22.0   +1.1   +0.4   +1.5
+
+  per sisi_keluar: R/thn 60.9 -> 40.5 (d -20.4); lama 4.01 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  long/SL lain (-0,5..0,5R)       7       7  +0.309  +0.328    +2.2    +2.3   +0.1   +0.1   +0.2
+  long/SL penuh               28      32  -0.828  -0.851   -22.9   -27.5   -3.9   -0.7   -4.6
+  long/TP/trail >=0,5R        30      30  +2.208  +1.891   +65.5   +56.6   +0.7   -9.5   -8.8
+  long/kunci (<0,5R)         257     228  +0.050  +0.050   +12.7   +11.3   -1.4   +0.0   -1.4
+  long/stagnan                33      27  -0.438  -0.412   -14.6   -11.1   +2.8   +0.7   +3.6
+  short/SL lain (-0,5..0,5R)       5       4  +0.289  +0.247    +1.5    +1.0   -0.3   -0.2   -0.5
+  short/SL penuh              17      27  -0.842  -0.864   -14.3   -23.2   -8.4   -0.6   -9.0
+  short/TP/trail >=0,5R       22      21  +1.433  +1.492   +32.1   +31.0   -2.4   +1.2   -1.2
+  short/kunci (<0,5R)        148     221  +0.050  +0.049    +7.5   +10.9   +3.7   -0.3   +3.4
+  short/stagnan               21      25  -0.416  -0.433    -8.8   -10.9   -1.7   -0.4   -2.1
+
+  per tahun: n, R/trade, R, WR, rata menang, rata kalah, % R dari 2% trade terbaik
+  2019: n    8 R/tr -0.158 R    -1.3 WR 62.5% menang +0.080 kalah -0.554 top2%   +0.1R long 100%  TP>=0,5R  0.0%
+  2020: n  526 R/tr +0.163 R   +85.7 WR 68.8% menang +0.407 kalah -0.376 top2%  +50.0R long  73%  TP>=0,5R 10.8%
+  2021: n  618 R/tr +0.081 R   +50.1 WR 67.3% menang +0.295 kalah -0.360 top2%  +51.2R long  70%  TP>=0,5R  6.8%
+  2022: n  551 R/tr +0.062 R   +34.3 WR 69.3% menang +0.263 kalah -0.392 top2%  +25.5R long  46%  TP>=0,5R  9.6%
+  2023: n  586 R/tr +0.127 R   +74.2 WR 64.8% menang +0.401 kalah -0.379 top2%  +69.1R long  60%  TP>=0,5R  9.7%
+  2024: n  622 R/tr +0.073 R   +45.4 WR 67.7% menang +0.296 kalah -0.395 top2%  +42.8R long  60%  TP>=0,5R  9.0%
+  2025: n  595 R/tr +0.060 R   +35.7 WR 70.8% menang +0.265 kalah -0.437 top2%  +41.4R long  44%  TP>=0,5R  8.4%
+  2026: n  613 R/tr +0.062 R   +37.8 WR 65.9% menang +0.301 kalah -0.402 top2%  +47.1R long  52%  TP>=0,5R  7.0%
+
+  rezim (info T9, definisi TIDAK diubah): R/thn per tahun kalender
+   2019:  -25.4 R/thn
+   2020:  +84.4 R/thn
+   2021:  +49.4 R/thn
+   2022:  +34.7 R/thn
+   2023:  +73.8 R/thn
+   2024:  +45.4 R/thn
+   2025:  +35.7 R/thn
+   2026:  +41.2 R/thn
+   2020-2023:  +60.9 R/thn  (n/thn 568, R/tr +0.107)
+   2021-2023:  +52.7 R/thn  (n/thn 583, R/tr +0.090)
+   2022-2023:  +54.5 R/thn  (n/thn 571, R/tr +0.095)
+   2020-2021:  +67.4 R/thn  (n/thn 568, R/tr +0.119)
+   2024-2026:  +40.5 R/thn  (n/thn 623, R/tr +0.065)
+
+######## PIT · n 4175 · R total +319.9
+
+  per modul: R/thn 54.1 -> 35.3 (d -18.8); lama 3.99 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  revenge K2                   4       6  +0.303  -0.053    +1.1    -0.3   +0.6   -2.1   -1.4
+  utama                      609     582  +0.087  +0.061   +53.0   +35.7   -2.3  -15.0  -17.3
+
+  per sisi: R/thn 54.1 -> 35.3 (d -18.8); lama 3.99 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  long                       374     300  +0.103  +0.092   +38.6   +27.7   -7.6   -3.3  -10.9
+  short                      239     288  +0.065  +0.027   +15.5    +7.7   +3.2  -11.0   -7.9
+
+  per keluar: R/thn 54.1 -> 35.3 (d -18.8); lama 3.99 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  SL lain (-0,5..0,5R)        16      14  +0.234  +0.269    +3.6    +3.7   -0.4   +0.5   +0.0
+  SL penuh                    47      53  -0.851  -0.851   -39.7   -45.2   -5.5   +0.0   -5.5
+  TP/trail >=0,5R             53      44  +1.770  +1.779   +93.5   +77.5  -16.4   +0.4  -16.0
+  kunci (<0,5R)              439     431  +0.047  +0.046   +20.7   +19.8   -0.4   -0.5   -0.9
+  stagnan                     59      47  -0.408  -0.435   -24.1   -20.4   +4.9   -1.3   +3.6
+
+  per peringkat: R/thn 54.1 -> 35.3 (d -18.8); lama 3.99 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  1-10                       318     295  +0.104  +0.110   +33.0   +32.4   -2.4   +1.8   -0.5
+  11-25                      170     170  +0.098  +0.036   +16.7    +6.2   +0.1  -10.6  -10.5
+  26-50                      112     117  +0.023  -0.038    +2.5    -4.4   +0.1   -7.0   -6.9
+  >50                         13       6  +0.143  +0.197    +1.9    +1.1   -1.1   +0.3   -0.8
+
+  per sisi_keluar: R/thn 54.1 -> 35.3 (d -18.8); lama 3.99 / 2.94 thn
+  grup                   n/thn A n/thn B  R/tr A  R/tr B R/thn A R/thn B  dFrek  dMutu  d tot
+  long/SL lain (-0,5..0,5R)      11       7  +0.237  +0.257    +2.5    +1.8   -0.8   +0.1   -0.7
+  long/SL penuh               27      27  -0.842  -0.839   -22.8   -22.8   -0.1   +0.1   -0.0
+  long/TP/trail >=0,5R        30      25  +2.018  +2.025   +60.1   +49.6  -10.7   +0.2  -10.5
+  long/kunci (<0,5R)         270     217  +0.050  +0.044   +13.6    +9.5   -2.7   -1.4   -4.1
+  long/stagnan                36      24  -0.413  -0.439   -14.9   -10.5   +5.1   -0.6   +4.4
+  short/SL lain (-0,5..0,5R)       5       6  +0.229  +0.282    +1.1    +1.8   +0.3   +0.3   +0.7
+  short/SL penuh              20      26  -0.864  -0.864   -16.9   -22.3   -5.5   +0.0   -5.5
+  short/TP/trail >=0,5R       23      19  +1.449  +1.464   +33.4   +27.9   -5.8   +0.3   -5.5
+  short/kunci (<0,5R)        169     213  +0.042  +0.048    +7.1   +10.3   +1.9   +1.3   +3.2
+  short/stagnan               23      23  -0.399  -0.432    -9.2   -10.0   -0.0   -0.8   -0.8
+
+  per tahun: n, R/trade, R, WR, rata menang, rata kalah, % R dari 2% trade terbaik
+  2020: n  597 R/tr +0.159 R   +95.1 WR 70.4% menang +0.367 kalah -0.333 top2%  +58.6R long  73%  TP>=0,5R  9.0%
+  2021: n  644 R/tr +0.043 R   +27.6 WR 67.1% menang +0.231 kalah -0.341 top2%  +33.1R long  68%  TP>=0,5R  7.0%
+  2022: n  614 R/tr +0.041 R   +25.3 WR 67.8% menang +0.253 kalah -0.403 top2%  +28.2R long  43%  TP>=0,5R  9.0%
+  2023: n  592 R/tr +0.115 R   +68.0 WR 64.2% menang +0.404 kalah -0.403 top2%  +68.1R long  60%  TP>=0,5R  9.6%
+  2024: n  608 R/tr +0.065 R   +39.5 WR 67.8% menang +0.281 kalah -0.388 top2%  +42.4R long  58%  TP>=0,5R  8.1%
+  2025: n  575 R/tr +0.034 R   +19.7 WR 68.0% menang +0.237 kalah -0.397 top2%  +33.4R long  44%  TP>=0,5R  7.0%
+  2026: n  545 R/tr +0.082 R   +44.7 WR 66.6% menang +0.319 kalah -0.390 top2%  +48.6R long  50%  TP>=0,5R  7.2%
+
+  rezim (info T9, definisi TIDAK diubah): R/thn per tahun kalender
+   2020:  +95.9 R/thn
+   2021:  +27.0 R/thn
+   2022:  +25.4 R/thn
+   2023:  +67.8 R/thn
+   2024:  +39.0 R/thn
+   2025:  +19.7 R/thn
+   2026:  +48.5 R/thn
+   2020-2023:  +54.1 R/thn  (n/thn 613, R/tr +0.088)
+   2021-2023:  +40.0 R/thn  (n/thn 612, R/tr +0.065)
+   2022-2023:  +46.7 R/thn  (n/thn 603, R/tr +0.077)
+   2020-2021:  +61.5 R/thn  (n/thn 622, R/tr +0.099)
+   2024-2026:  +35.3 R/thn  (n/thn 588, R/tr +0.060)
+
+  BTC % per tahun (rezim): {2019: -12.0, 2020: 303.0, 2021: 59.0, 2022: -65.0, 2023: 156.0, 2024: 120.0, 2025: -7.0, 2026: -42.0}

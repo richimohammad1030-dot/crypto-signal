@@ -130,6 +130,34 @@
    ],
    "token_agen": 413052,
    "target_naik": "tidak ada; crypto K4@0,85% kini hanya gagal T9"
+  },
+  {
+   "tanggal": "2026-12-04",
+   "jenis": "CAPEX Jumat sore putaran 2 (pemilik: manfaatkan sisa token)",
+   "agen": [
+    {
+     "nama": "Intraday ukuran 0,5x untuk order biaya/R tinggi (SZ1.5)",
+     "token": 96859,
+     "hasil": "KLAIM BERSYARAT: T1-T8 lolos nominal & stres (2025 +5,9R, DD 13,4%), WF 3/3; butuh audit"
+    },
+    {
+     "nama": "Crypto bedah edge 2024+ (T9)",
+     "token": 115387,
+     "hasil": "penurunan = R/trade koin peringkat 11-50; V1/V2 gagal T9 & bias"
+    },
+    {
+     "nama": "Auditor independen crypto K4@0,85%",
+     "token": 119331,
+     "hasil": "GAGAL (T9); 3 bug: DD tanpa rugi mengambang, K2/K4 belum di bot live, kunci bisa pasang SL di atas harga"
+    },
+    {
+     "nama": "Bank ide edge FX/XAU (literatur)",
+     "token": 98247,
+     "hasil": "F020-F025 & X022-X026 untuk saringan malam (FIX-USD, Tokyo fix, XAG lead-lag)"
+    }
+   ],
+   "token_agen": 429824,
+   "target_naik": "intraday: margin stres membaik (klaim bersyarat, menunggu audit)"
   }
  ],
  "tarif": {

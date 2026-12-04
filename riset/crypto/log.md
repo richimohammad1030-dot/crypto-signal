@@ -355,3 +355,31 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
   ekspektasi PIT OOS ±0,06R/trade (35,5 R/thn ÷ ±590 trade/thn) dan ambang tertulis; paralel, keluarga malam di mesin k4.py yang menyerang
   penurunan R/trade 2024+ (mis. monitor edge PF 12 bln disimulasikan DI DALAM mesin) — dinilai dengan aturan pra-daftar yang sama.
   Perubahan risiko 1% → 0,85% = usulan untuk pemilik (ATURAN E.5), tidak dipasang.
+
+## 4 Des 2026 (CAPEX sore b) · BEDAH penurunan T9 K4 + pra-daftar 2 perubahan · live-konsisten + WF + stres −0,03R
+- Skrip/hasil: `eksperimen/capex_2026-12-04b_bedah.py` → `hasil_capex_2026-12-04b_bedah.log`; pra-daftar `eksperimen/capex_2026-12-04b_pradaftar.md`
+  (09:28 UTC, sebelum uji); uji `hasil_capex_2026-12-04b.log` (skrip `capex_2026-12-04.py` tanpa perubahan). Data /tmp/data dipakai ulang.
+  K4 bot dijalankan ulang (identik byte); K4 PIT + juara memakai CSV CAPEX siang di /tmp/cx_crypto (n 4175, +319,9R = sama log) karena
+  run PIT pertama terbunuh OOM (memori dibagi dengan agen lain).
+- **BEDAH (tanpa memilih parameter)**, dekomposisi dR/thn = frekuensi + mutu (R/trade):
+  - Daftar bot 60,9 → 40,5 R/thn (−20,4): modul utama −19,7 (mutu −25,1, frekuensi +5,4); revenge K2 −0,7 (kecil). Long −11,1, short −9,3
+    (short: lebih sering 214→298/thn tapi R/trade 0,084→0,029). Per keluar: SL penuh lebih sering 45→59/thn (−13,6), TP/trail long lebih
+    kecil 2,21→1,89R (−8,8); kunci +2,0, stagnan +1,5 (bukan penyebab).
+  - PIT 54,1 → 35,3 (−18,8): utama −17,3 (mutu −15,0); TP/trail ≥0,5R LEBIH JARANG 53→44/thn (−16,0, R/trade sama 1,77); SL penuh −5,5.
+    **Peringkat koin**: 1-10 stabil (R/tr 0,104→0,110, −0,5 R/thn); 11-25 −10,5 (0,098→0,036) dan 26-50 −6,9 (0,023→−0,038) → ±93% penurunan
+    PIT ada di koin peringkat 11-50. Short R/trade 0,065→0,027 (−7,9).
+  - Ringkas: penurunan = **R/trade turun (bukan frekuensi)**, terkonsentrasi di koin peringkat 11-50 & sisi short; pemenang besar makin jarang.
+- **Rezim (info, definisi T9 TIDAK diubah)**: R/thn per tahun PIT 2020 +95,9 (BTC +303%) · 2021 +27,0 · 2022 +25,4 · 2023 +67,8 · 2024 +39,0 ·
+  2025 +19,7 · 2026 +48,5. Daftar bot 2020 +84,4. Pembanding 2020-23 dibesarkan oleh 2020 (bull): tanpa 2020, bot 2021-23 = 52,7 → 0,7× = 36,9
+  (OOS bot 40,5 akan lolos, PIT 35,3 = 0,96× ambang). Jadi T9 gagal SEBAGIAN karena 2020 luar biasa, tetapi R/trade OOS tetap < 2021-23
+  bot (0,065 vs 0,090). Keputusan definisi = pemilik.
+- **Uji pra-daftar** (aturan = capex_2026-12-04_pradaftar.md; semesta utama PIT):
+  - V1 K4+bay3: bot T9 LOLOS tipis (40,0 vs 39,7) tetapi **PIT T9 GAGAL** 36,5 < 0,7×56,7 = 39,7; PIT stres T7 GAGAL (runtun 12).
+    PIT 2022-26 PF 1,59 (stres 1,33), DD 11,0% (stres 15,1%). P_rasio vs K4 PIT 0,90 (stres 0,96), vs juara 0,84 (stres 0,45).
+  - V2 K4+jam3h48: **GAGAL** T9 (PIT 32,4 < 37,1; bot 35,6 < 37,1). P_rasio vs K4 PIT 0,58.
+- **VONIS: GAGAL (T9)** untuk K4, V1, V2. Tidak ada klaim.
+  BIAS (jujur): V1/V2 dipilih setelah melihat bedah yang memuat OOS 2024-26 dan sudah ada di grid pagi (K4 'none' dipilih dari grid itu) →
+  P_rasio V1 vs K4 0,90 TIDAK bisa diklaim; paling jauh catatan untuk bayangan. Perubahan ke-3 (filter koin peringkat 11-50 / short) tidak
+  diuji (butuh kode mesin baru; juga akan dipilih dari OOS = bias).
+- Usulan: (1) pemilik memutuskan apakah pembanding T9 memakai 2020-23 penuh (rezim 2020); (2) uji maju bayangan K4 (+V1 sebagai
+  pembanding bayangan) dengan ekspektasi ±0,06R/trade; (3) hipotesis struktural untuk data BARU: edge hanya bertahan di koin top-10.

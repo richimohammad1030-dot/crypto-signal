@@ -420,3 +420,28 @@ T3/T4/T5/T7 lolos di semua varian nominal & stres (PF stres ≥ 1,18, WR ≥ 62%
   per biaya nyata (bukan datar) supaya trade ber-SL lebar tidak ikut dihukum; (2) uji saringan biaya bersama CAP/PEND tetap dengan prioritas
   peringkat biaya/R terendah (bukan buang) agar T8 terjaga; (3) pra-daftar baru, bukan menyetel q di antara 1,5-2,0 (dilarang: pasca-hoc).
 - Bot live & bayangan.py tidak diubah. status.json tidak diubah (tidak ada klaim).
+
+## 4 Des 2026 (CAPEX sore b) · agen riset CAPEX putaran 2 — PRIORITAS biaya/R & ukuran 0,5× (bukan buang) · KLAIM BERSYARAT — butuh auditor independen
+Disetujui pemilik (Jumat 4 Des). Pra-daftar SEBELUM replay: `eksperimen/capex_2026-12-04b_pradaftar.md` (6 varian, MED 0,0204R, WF sama putaran 1).
+Skrip `eksperimen/capex_2026-12-04b.py` (turunan capex_2026-12-04.py; prioritas = urutan event (t, biaya/R, peringkat) di portfolio();
+ukuran = R×0,5 untuk order A/B/revenge cr > q×MED, revenge I-51 dari posisi yang benar-benar diambil). Log `hasil_capex_2026-12-04b.log`
+(stres −0,03R × ukuran) dan `hasil_capex_2026-12-04b_datar.log` (sekunder: stres datar −0,03R penuh walau 0,5×). Reproduksi milestone identik putaran 1.
+
+| Varian | Nominal T1-T8 | %/thn | Stres 2025 | Stres minus | Stres DD R / % | mgg_min | trade 0,5× |
+|---|---|---|---|---|---|---|---|
+| off (milestone) | ✅ | 41,1 | −0,6 | 2025 | 21,5 / 20,0 ❌ | 5,9 | 0 |
+| PR prioritas | ✅ | 34,2 | +12,7 | **2022 −6,2** | 17,1 / 16,4 | 5,8 | 0 |
+| **SZ1.5** | ✅ PF 1,315 DD 11,7R/11,8% | 34,5 | **+5,9** (datar +3,0) | – | **13,6 / 13,4** (datar 14,0/13,8) | 5,9 | 1.301 |
+| SZ2.0 | ✅ | 38,3 | **−3,0** (datar −3,8) | 2025 | 19,3 / 18,1 | 5,9 | 342 |
+| PR+SZ1.5 | ✅ | 32,4 | +12,7 | 2022 −0,8 | 17,1 / 16,2 | 5,8 | 546 |
+| PR+SZ2.0 | ✅ | 34,1 | +10,9 | 2022 −3,4 | 17,8 / 17,0 | 5,8 | 112 |
+- **Prioritas biaya/R (hipotesis utama): GAGAL** — memindahkan R antar tahun lagi (2021 95→58, 2022 37→3; stres 2022 −6,2R). WF PR-vs-milestone memilih milestone 3/3.
+- **SZ1.5 lolos semua kriteria pra-daftar**: nominal T1-T8 + stres (0 tahun minus, DD 13,4% < 20%, T8 5,9/mgg), juga di stres datar.
+  WF (6 varian) memilih SZ1.5 di 3/3 jendela; uji 2022-26 stres: 0 tahun minus, DD 13,6R/13,4% vs milestone 21,5R/20,0%; P_rasio nominal 0,697 · stres 0,732.
+- **Catatan (untuk auditor, alasan "bersyarat")**: (1) ini PENGURANGAN RISIKO, bukan edge baru: 42% trade (1.301) di 0,5×, R/thn uji 21,8 vs 27,9 (P_R 0,02),
+  %/thn 41→34,5; (2) tetangga SZ2.0 TIDAK lolos stres 2025 (−3,0, lebih buruk dari milestone) → dataran q lemah/tidak monoton;
+  (3) WF stres datar memilih milestone di jendela ≤2023 (P_rasio 0,023) → hasil peka terhadap model stres; (4) ukuran 0,5% risiko perlu cek
+  ukuran minimum order Binance di koin kecil; (5) stres proporsional (−0,03×ukuran) adalah asumsi pra-daftar yang harus diperiksa auditor.
+- Vonis: **KLAIM — butuh auditor independen** (SZ1.5), dengan 5 catatan di atas; tidak dihitung milestone sebelum audit (ATURAN 2).
+- Langkah berikut: auditor independen (kode, look-ahead cr ex-ante, konsistensi bot live, stres) + uji maju bayangan SZ1.5; jangan setel q di antara 1,5-2,0.
+- Bot live, bayangan.py, status.json tidak diubah.
