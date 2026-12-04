@@ -19,6 +19,6 @@ Tujuan: setiap pemakaian token Claude milik pemilik TERCATAT dan DIKETAHUI pemil
 ## Ringkas biaya (diperbarui tiap sesi)
 | Pos | Rincian | Token |
 |---|---|---|
-| OPEX/minggu | 7 sesi terjadwal: XAU 2×, crypto 2×, intraday 2×, FX 1× (durasi terakhir 10-40 menit/sesi) | belum terukur per sesi (mulai dicatat) |
+| OPEX/minggu | 7 sesi terjadwal: XAU 2×, crypto 2×, intraday 2×, FX 1× + Auditor Kelayakan Automation 1× (sejak 4 Des) (durasi terakhir 10-40 menit/sesi) | belum terukur per sesi (mulai dicatat) |
 | CAPEX 3 Des 2026 | sesi dorong milestone (pemilik) + 5 agen riset sekali jalan (XAU ×2, FX ×2, SNR ×1) — semua SUDAH selesai | agen: 877.110; sesi utama: tidak terukur langsung |
 | Gratis | GitHub Actions (saringan malam ±600-900 varian/malam, rutinitas harian, dashboard, 4 bot sinyal) | 0 |
