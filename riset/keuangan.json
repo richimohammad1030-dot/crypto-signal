@@ -626,12 +626,5 @@
   }
  ],
  "proyek_mulai": "2026-10-17",
- "jadwal": [
-  {
-   "nama": "Auditor Kelayakan Automation",
-   "jadwal": "Kamis 14:31 WIB",
-   "jenis": "OPEX",
-   "sejak": "2026-12-04"
-  }
- ]
+ "jadwal": []
 }

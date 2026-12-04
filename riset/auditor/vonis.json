@@ -1,1 +1,288 @@
-{"_catatan": "Vonis Auditor Kelayakan Automation (riset/auditor/PROSEDUR.md). Diisi tiap sesi Kamis.", "tanggal": null, "bot": {}}
+{
+ "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
+ "tanggal": "2026-12-04 14:25 WIB",
+ "bot": {
+  "xau": {
+   "nama": "XAU (emas)",
+   "vonis": "BELUM",
+   "butir": {
+    "A1": {
+     "status": "gagal",
+     "bukti": "versi live gagal T1, T2, T5, T7, T9",
+     "tindakan": "riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen"
+    },
+    "A2": {
+     "status": "ok",
+     "bukti": "revenge/susulan aktif di live",
+     "tindakan": ""
+    },
+    "A3": {
+     "status": "belum",
+     "bukti": "belum ada hasil stres −0,03R teraudit untuk versi live",
+     "tindakan": "manajer: laporkan stres −0,03R versi live/milestone + audit independen"
+    },
+    "B4": {
+     "status": "gagal",
+     "bukti": "uji maju baru 0.7/6 mgg, 6/30 trade (±9.1/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 11 Jan 2027)"
+    },
+    "B5": {
+     "status": "ok",
+     "bukti": "live -3.28R vs ekspektasi +0.33R (z -1.61)",
+     "tindakan": ""
+    },
+    "B6": {
+     "status": "ok",
+     "bukti": "live = replay",
+     "tindakan": ""
+    },
+    "C7": {
+     "status": "ok",
+     "bukti": "data bersih (pengawas)",
+     "tindakan": ""
+    },
+    "C8": {
+     "status": "ok",
+     "bukti": "bot jalan normal",
+     "tindakan": ""
+    },
+    "C9": {
+     "status": "ok",
+     "bukti": "tanpa blocker menunggu",
+     "tindakan": ""
+    },
+    "D10": {
+     "status": "gagal",
+     "bukti": "kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada (pemilik menunggu VPS untuk 4 bot + MT5)",
+     "tindakan": "siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json"
+    },
+    "D11": {
+     "status": "belum",
+     "bukti": "ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi",
+     "tindakan": "verifikasi dengan saldo akun (akun Exness (belum ditetapkan)) dan isi infrastruktur.json"
+    }
+   },
+   "celah": [
+    "A1",
+    "A3",
+    "B4",
+    "D10",
+    "D11"
+   ],
+   "perkiraan": "setelah celah A1, A3 ditambal; uji maju paling cepat 11 Jan 2027"
+  },
+  "fx": {
+   "nama": "FX major",
+   "vonis": "BELUM",
+   "butir": {
+    "A1": {
+     "status": "gagal",
+     "bukti": "versi live gagal T1, T2, T6, T7, T9",
+     "tindakan": "riset manajer bot: tutup T1, T2, T6, T7, T9 lalu minta audit independen"
+    },
+    "A2": {
+     "status": "ok",
+     "bukti": "revenge/susulan aktif di live",
+     "tindakan": ""
+    },
+    "A3": {
+     "status": "belum",
+     "bukti": "belum ada hasil stres −0,03R teraudit untuk versi live",
+     "tindakan": "manajer: laporkan stres −0,03R versi live/milestone + audit independen"
+    },
+    "B4": {
+     "status": "gagal",
+     "bukti": "uji maju baru 0.7/6 mgg, 2/30 trade (±3.0/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 07 Feb 2027)"
+    },
+    "B5": {
+     "status": "belum",
+     "bukti": "baru 2 trade live sejak versi ini",
+     "tindakan": "tunggu ≥ 5 trade"
+    },
+    "B6": {
+     "status": "gagal",
+     "bukti": "replay harian BEDA/GAGAL",
+     "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/fx.md)"
+    },
+    "C7": {
+     "status": "ok",
+     "bukti": "data bersih (pengawas)",
+     "tindakan": ""
+    },
+    "C8": {
+     "status": "ok",
+     "bukti": "bot jalan normal",
+     "tindakan": ""
+    },
+    "C9": {
+     "status": "ok",
+     "bukti": "tanpa blocker menunggu",
+     "tindakan": ""
+    },
+    "D10": {
+     "status": "gagal",
+     "bukti": "kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada",
+     "tindakan": "siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json"
+    },
+    "D11": {
+     "status": "belum",
+     "bukti": "ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi",
+     "tindakan": "verifikasi dengan saldo akun (akun Exness (belum ditetapkan)) dan isi infrastruktur.json"
+    }
+   },
+   "celah": [
+    "A1",
+    "A3",
+    "B4",
+    "B5",
+    "B6",
+    "D10",
+    "D11"
+   ],
+   "perkiraan": "setelah celah A1, A3, B5, B6 ditambal; uji maju paling cepat 07 Feb 2027"
+  },
+  "crypto": {
+   "nama": "Crypto swing",
+   "vonis": "BELUM",
+   "butir": {
+    "A1": {
+     "status": "gagal",
+     "bukti": "versi live gagal T7, T9",
+     "tindakan": "riset manajer bot: tutup T7, T9 lalu minta audit independen"
+    },
+    "A2": {
+     "status": "gagal",
+     "bukti": "live belum punya revenge/susulan (ATURAN J)",
+     "tindakan": "pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan)"
+    },
+    "A3": {
+     "status": "belum",
+     "bukti": "belum ada hasil stres −0,03R teraudit untuk versi live",
+     "tindakan": "manajer: laporkan stres −0,03R versi live/milestone + audit independen"
+    },
+    "B4": {
+     "status": "gagal",
+     "bukti": "uji maju baru 5.9/6 mgg, 46/30 trade (±7.7/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 05 Dec 2026)"
+    },
+    "B5": {
+     "status": "ok",
+     "bukti": "live +12.41R vs ekspektasi +13.13R (z -0.10)",
+     "tindakan": ""
+    },
+    "B6": {
+     "status": "gagal",
+     "bukti": "replay harian BEDA/GAGAL",
+     "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/crypto.md)"
+    },
+    "C7": {
+     "status": "ok",
+     "bukti": "data bersih (pengawas)",
+     "tindakan": ""
+    },
+    "C8": {
+     "status": "ok",
+     "bukti": "bot jalan normal",
+     "tindakan": ""
+    },
+    "C9": {
+     "status": "gagal",
+     "bukti": "1 blocker menunggu: Perbaikan teknis unduh_crypto.py (file bersama riset/)",
+     "tindakan": "jawab blocker di chat project Trading Bot"
+    },
+    "D10": {
+     "status": "gagal",
+     "bukti": "kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada (GitHub Actions diblokir Binance; Oracle ditolak) — project doc claude/eksekutor-binance.md",
+     "tindakan": "siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json"
+    },
+    "D11": {
+     "status": "belum",
+     "bukti": "ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi",
+     "tindakan": "verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json"
+    }
+   },
+   "celah": [
+    "A1",
+    "A2",
+    "A3",
+    "B4",
+    "B6",
+    "C9",
+    "D10",
+    "D11"
+   ],
+   "perkiraan": "setelah celah A1, A2, A3, B6, C9 ditambal; uji maju paling cepat 05 Dec 2026"
+  },
+  "intraday": {
+   "nama": "Crypto intraday",
+   "vonis": "BELUM",
+   "butir": {
+    "A1": {
+     "status": "ok",
+     "bukti": "T1-T9 versi live lolos (saringan malam)",
+     "tindakan": ""
+    },
+    "A2": {
+     "status": "gagal",
+     "bukti": "live belum punya revenge/susulan (ATURAN J)",
+     "tindakan": "pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan)"
+    },
+    "A3": {
+     "status": "ok",
+     "bukti": "stres −0,03R tercantum di versi milestone teraudit",
+     "tindakan": ""
+    },
+    "B4": {
+     "status": "gagal",
+     "bukti": "uji maju baru 5.0/6 mgg, 20/30 trade (±4.0/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 22 Dec 2026)"
+    },
+    "B5": {
+     "status": "ok",
+     "bukti": "live +7.16R vs ekspektasi +2.20R (z +1.38)",
+     "tindakan": ""
+    },
+    "B6": {
+     "status": "gagal",
+     "bukti": "replay harian BEDA/GAGAL",
+     "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/intraday.md)"
+    },
+    "C7": {
+     "status": "ok",
+     "bukti": "data bersih (pengawas)",
+     "tindakan": ""
+    },
+    "C8": {
+     "status": "ok",
+     "bukti": "bot jalan normal",
+     "tindakan": ""
+    },
+    "C9": {
+     "status": "gagal",
+     "bukti": "1 blocker menunggu: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu)",
+     "tindakan": "jawab blocker di chat project Trading Bot"
+    },
+    "D10": {
+     "status": "gagal",
+     "bukti": "kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada — project doc claude/eksekutor-binance.md",
+     "tindakan": "siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json"
+    },
+    "D11": {
+     "status": "belum",
+     "bukti": "ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi",
+     "tindakan": "verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json"
+    }
+   },
+   "celah": [
+    "A2",
+    "B4",
+    "B6",
+    "C9",
+    "D10",
+    "D11"
+   ],
+   "perkiraan": "setelah celah A2, B6, C9 ditambal; uji maju paling cepat 22 Dec 2026"
+  }
+ }
+}

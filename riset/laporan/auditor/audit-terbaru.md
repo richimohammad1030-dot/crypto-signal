@@ -1,0 +1,68 @@
+# Audit kelayakan automation trading · 04 Dec 2026 14:25 WIB
+
+| Bot | Vonis | Celah | Perkiraan |
+|---|---|---|---|
+| XAU (emas) | BELUM | A1, A3, B4, D10, D11 | setelah celah A1, A3 ditambal; uji maju paling cepat 11 Jan 2027 |
+| FX major | BELUM | A1, A3, B4, B5, B6, D10, D11 | setelah celah A1, A3, B5, B6 ditambal; uji maju paling cepat 07 Feb 2027 |
+| Crypto swing | BELUM | A1, A2, A3, B4, B6, C9, D10, D11 | setelah celah A1, A2, A3, B6, C9 ditambal; uji maju paling cepat 05 Dec 2026 |
+| Crypto intraday | BELUM | A2, B4, B6, C9, D10, D11 | setelah celah A2, B6, C9 ditambal; uji maju paling cepat 22 Dec 2026 |
+
+## XAU (emas) — BELUM
+| Butir | Status | Bukti | Tindakan |
+|---|---|---|---|
+| A1 | ❌ | versi live gagal T1, T2, T5, T7, T9 | riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen |
+| A2 | ✅ | revenge/susulan aktif di live |  |
+| A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
+| B4 | ❌ | uji maju baru 0.7/6 mgg, 6/30 trade (±9.1/mgg) | tunggu uji maju (perkiraan 11 Jan 2027) |
+| B5 | ✅ | live -3.28R vs ekspektasi +0.33R (z -1.61) |  |
+| B6 | ✅ | live = replay |  |
+| C7 | ✅ | data bersih (pengawas) |  |
+| C8 | ✅ | bot jalan normal |  |
+| C9 | ✅ | tanpa blocker menunggu |  |
+| D10 | ❌ | kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada (pemilik menunggu VPS untuk 4 bot + MT5) | siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json |
+| D11 | ⏳ | ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi | verifikasi dengan saldo akun (akun Exness (belum ditetapkan)) dan isi infrastruktur.json |
+
+## FX major — BELUM
+| Butir | Status | Bukti | Tindakan |
+|---|---|---|---|
+| A1 | ❌ | versi live gagal T1, T2, T6, T7, T9 | riset manajer bot: tutup T1, T2, T6, T7, T9 lalu minta audit independen |
+| A2 | ✅ | revenge/susulan aktif di live |  |
+| A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
+| B4 | ❌ | uji maju baru 0.7/6 mgg, 2/30 trade (±3.0/mgg) | tunggu uji maju (perkiraan 07 Feb 2027) |
+| B5 | ⏳ | baru 2 trade live sejak versi ini | tunggu ≥ 5 trade |
+| B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/fx.md) |
+| C7 | ✅ | data bersih (pengawas) |  |
+| C8 | ✅ | bot jalan normal |  |
+| C9 | ✅ | tanpa blocker menunggu |  |
+| D10 | ❌ | kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada | siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json |
+| D11 | ⏳ | ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi | verifikasi dengan saldo akun (akun Exness (belum ditetapkan)) dan isi infrastruktur.json |
+
+## Crypto swing — BELUM
+| Butir | Status | Bukti | Tindakan |
+|---|---|---|---|
+| A1 | ❌ | versi live gagal T7, T9 | riset manajer bot: tutup T7, T9 lalu minta audit independen |
+| A2 | ❌ | live belum punya revenge/susulan (ATURAN J) | pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan) |
+| A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
+| B4 | ❌ | uji maju baru 5.9/6 mgg, 46/30 trade (±7.7/mgg) | tunggu uji maju (perkiraan 05 Dec 2026) |
+| B5 | ✅ | live +12.41R vs ekspektasi +13.13R (z -0.10) |  |
+| B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/crypto.md) |
+| C7 | ✅ | data bersih (pengawas) |  |
+| C8 | ✅ | bot jalan normal |  |
+| C9 | ❌ | 1 blocker menunggu: Perbaikan teknis unduh_crypto.py (file bersama riset/) | jawab blocker di chat project Trading Bot |
+| D10 | ❌ | kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada (GitHub Actions diblokir Binance; Oracle ditolak) — project doc claude/eksekutor-binance.md | siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json |
+| D11 | ⏳ | ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi | verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json |
+
+## Crypto intraday — BELUM
+| Butir | Status | Bukti | Tindakan |
+|---|---|---|---|
+| A1 | ✅ | T1-T9 versi live lolos (saringan malam) |  |
+| A2 | ❌ | live belum punya revenge/susulan (ATURAN J) | pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan) |
+| A3 | ✅ | stres −0,03R tercantum di versi milestone teraudit |  |
+| B4 | ❌ | uji maju baru 5.0/6 mgg, 20/30 trade (±4.0/mgg) | tunggu uji maju (perkiraan 22 Dec 2026) |
+| B5 | ✅ | live +7.16R vs ekspektasi +2.20R (z +1.38) |  |
+| B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/intraday.md) |
+| C7 | ✅ | data bersih (pengawas) |  |
+| C8 | ✅ | bot jalan normal |  |
+| C9 | ❌ | 1 blocker menunggu: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) | jawab blocker di chat project Trading Bot |
+| D10 | ❌ | kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada — project doc claude/eksekutor-binance.md | siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json |
+| D11 | ⏳ | ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi | verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json |

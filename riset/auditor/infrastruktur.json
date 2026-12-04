@@ -1,0 +1,15 @@
+{
+ "_catatan": "Fakta infrastruktur eksekusi untuk auditor (riset/auditor/auditor.py). Diperbarui pemilik atau sesi riset saat ada perubahan (VPS disewa, EA/eksekutor diuji, saldo berubah). Status 4 Des 2026.",
+ "xau": {"jenis": "MT5 EA Exness", "eksekutor": null, "eksekutor_teruji": false, "tempat_jalan_siap": false,
+         "catatan_tempat": "VPS Windows belum ada (pemilik menunggu VPS untuk 4 bot + MT5)", "saldo": "akun Exness (belum ditetapkan)",
+         "revenge_susulan_live": true, "ukuran_minimum_ok": null, "pengaman_ok": null},
+ "fx": {"jenis": "MT5 EA Exness", "eksekutor": null, "eksekutor_teruji": false, "tempat_jalan_siap": false,
+        "catatan_tempat": "VPS Windows belum ada", "saldo": "akun Exness (belum ditetapkan)",
+        "revenge_susulan_live": true, "ukuran_minimum_ok": null, "pengaman_ok": null},
+ "crypto": {"jenis": "eksekutor Binance", "eksekutor": "eksekutor/eksekutor.py", "eksekutor_teruji": true, "tempat_jalan_siap": false,
+            "catatan_tempat": "VPS belum ada (GitHub Actions diblokir Binance; Oracle ditolak) — project doc claude/eksekutor-binance.md",
+            "saldo": "±$12 Binance", "revenge_susulan_live": false, "ukuran_minimum_ok": null, "pengaman_ok": null},
+ "intraday": {"jenis": "eksekutor Binance", "eksekutor": "eksekutor/eksekutor.py", "eksekutor_teruji": true, "tempat_jalan_siap": false,
+              "catatan_tempat": "VPS belum ada — project doc claude/eksekutor-binance.md", "saldo": "±$12 Binance",
+              "revenge_susulan_live": false, "ukuran_minimum_ok": null, "pengaman_ok": null}
+}

@@ -7,7 +7,7 @@
 | **Manajer bot** | 4 tugas terjadwal: XAU (Sen & Kam), crypto (Sel & Jum), FX (Rab & Min), intraday (Sab) | riset harian per bot sesuai prioritas direktur | OPEX |
 | **Karyawan malam** | GitHub Actions: saringan malam, rutinitas harian, dashboard | menguji ratusan varian per malam | Rp0 |
 | **Auditor independen** | agen terpisah (CAPEX) | WAJIB memeriksa setiap klaim "lolos T1-T9" sebelum dihitung milestone: kode, look-ahead, konsistensi dengan bot live, stres −0,03R | CAPEX |
-| **Auditor Kelayakan Automation** | Claude, tugas terjadwal Kamis 14:31 WIB (direkrut pemilik 4 Des 2026) | menilai independen KAPAN tiap bot layak automation trading (11 butir: edge teraudit, uji maju vs ekspektasi, replay, data, operasi, infrastruktur eksekusi, ukuran minimum broker, pengaman); vonis + perkiraan tanggal ke Telegram pemilik (`riset/auditor/`) | OPEX (1 sesi/minggu) |
+| **Auditor Kelayakan Automation** | KODE `riset/auditor/auditor.py` di workflow Rutinitas Harian, tiap malam (direkrut pemilik 4 Des 2026) | menilai independen KAPAN tiap bot layak automation trading (11 butir: edge teraudit, uji maju vs ekspektasi, replay, data, operasi, infrastruktur eksekusi, ukuran minimum broker, pengaman); LAYAK → kabar 🚀; BELUM → titik lemah/celah + tindakan + perkiraan tanggal ke Telegram pemilik (Kamis & saat berubah) | Rp0 |
 | **Keuangan** | `riset/KEUANGAN.md`, `keuangan.json`, tab Biaya | mencatat OPEX/CAPEX, biaya vs hasil | Rp0 |
 
 ## Aturan kerja
