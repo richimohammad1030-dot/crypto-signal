@@ -82,8 +82,8 @@
 var TAHAP = [
   ["01", "Aturan baku, bukan opini", "Analisa terukur",
    "Setiap sinyal dihasilkan oleh aturan tertulis yang sama setiap hari. Tidak ada tebakan, tidak ada keputusan emosional, dan hasilnya dapat diuji ulang kapan saja."],
-  ["02", "Hanya saat kondisi mendukung", "Seleksi kondisi pasar",
-   "Sinyal hanya diterbitkan ketika kondisi pasar memenuhi kriteria sistem. Ketika tidak, sistem memilih menunggu, karena tidak trading juga merupakan keputusan."],
+  ["02", "Syarat masuk & batas waktu jelas", "Seleksi kondisi pasar",
+   "Setiap sinyal memiliki syarat masuk dan batas waktu. Jika kondisi pasar tidak lagi sesuai sebelum order terisi, order otomatis dibatalkan atau kadaluarsa, sehingga posisi tidak dibuka pada kondisi yang sudah usang."],
   ["03", "Entry, stop loss & target sejak awal", "Risiko dikunci sebelum entry",
    "Level entry, stop loss, dan target ditetapkan sebelum posisi terbuka. Hasil diukur dalam satuan R (besar risiko per transaksi), sehingga rasio imbal hasil selalu terukur."],
   ["04", "Batas posisi & penyelesaian otomatis", "Pengaman eksposur",
@@ -102,13 +102,14 @@ gambarTahap();
 
 function kartu(b, st, akt) {
   return '<a class="kartu-bot bot-' + b + '" href="sinyal.html?bot=' + b + '"><div>' +
-    '<div class="kp"><span class="kode"><span class="tanda"></span>' + BOT[b].kode + ' · ' + BOT[b].tf + '</span><span class="chip">' + BOT[b].horizon + '</span></div>' +
+    '<div class="kp"><span class="kode"><span class="tanda"></span>' + BOT[b].kode + ' · ' + BOT[b].tf + '</span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">' +
+    (LBL[RILIS[b]] ? '<span class="chip" style="color:var(--waspada)"><span class="t"></span>' + LBL[RILIS[b]] + '</span>' : "") + '<span class="chip">' + BOT[b].horizon + '</span></span></div>' +
     '<h3 style="margin-top:12px">' + BOT[b].lengkap + '</h3><p>' + BOT[b].ket + '</p></div>' +
     '<div class="metrik"><div><b class="' + (st && st.tot >= 0 ? "naik" : "turun") + '">' + (st ? fR(st.tot, 1) : "…") + '</b><span>Hasil live</span></div>' +
     '<div><b>' + (st ? fPct(st.wr) : "…") + '</b><span>Win rate</span></div><div><b>' + (st ? fPF(st.pf) : "…") + '</b><span>Profit factor</span></div></div>' +
     '<div class="kaki-k"><span>' + BOT[b].cakupan + (akt != null ? ' · ' + akt + ' berjalan' : "") + '</span><b style="color:var(--tinta)">Sinyal →</b></div></a>';
 }
-var S = {}, A = {}, TR = {};
+var S = {}, A = {}, TR = {}, RILIS = {}, LBL = {uji_maju: "Uji maju", bayangan: "Uji bayangan", jeda: "Dijeda"};
 function gambar() {
   $("bot").innerHTML = URUT.map(function (b) { return kartu(b, S[b], A[b]); }).join("");
   var semua = [].concat.apply([], URUT.map(function (b) { return TR[b] || []; }));
@@ -128,7 +129,7 @@ supa("bot_signals?select=bot&status=in.(pending,aktif)").then(function (r) {
   $("a-akt").textContent = r.length; $("segar").textContent = "Per " + waktu(Date.now());
 }).catch(function () { $("galat").style.display = "block"; });
 mentah("docs/data.json").then(function (d) {
-  var P = d.publik || {}, ids = (P.standar || []).map(function (x) { return x[0]; }); if (!ids.length) ids = ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10"];
+  var P = d.publik || {}; RILIS = P.rilis || {}; gambar(); var ids = (P.standar || []).map(function (x) { return x[0]; }); if (!ids.length) ids = ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10"];
   var n = 0; URUT.forEach(function (b) { var k = b === "swing" ? "crypto" : b, L = (d.bot && d.bot[k] && d.bot[k].lolos_terbaik) || {}; ids.forEach(function (t) { if (L[t]) n++; }); });
   var p = Math.round(n / (ids.length * 4) * 100);
   if (P.judul) $("judul-pg").textContent = P.judul;

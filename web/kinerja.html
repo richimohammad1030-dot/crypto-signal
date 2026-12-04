@@ -21,10 +21,16 @@
 <section class="papan sel" id="ringkas" style="margin-top:14px"></section>
 <section class="papan" id="banding-wadah" style="margin-top:20px"><div class="papan-kepala"><h2>Komparasi per sistem</h2><span class="alis">Satuan R-multiple</span></div><div class="sel" id="banding"></div></section>
 <section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Kurva ekuitas (R kumulatif)</h2><span class="alis" id="n"></span></div><div class="kurva" id="kurva"></div></section>
-<div class="kisi k2" style="margin-top:20px;gap:20px;align-items:start">
-<section class="papan"><div class="papan-kepala"><h2>Ringkasan per bulan</h2></div><div class="gulir"><table class="tabel" id="bulan"></table></div></section>
-<section class="papan"><div class="papan-kepala"><h2>Transaksi terakhir</h2></div><div class="gulir"><table class="tabel" id="trade"></table></div></section>
-</div>
+<section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Ringkasan per bulan</h2></div><div class="gulir"><table class="tabel" id="bulan"></table></div></section>
+<section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Transaksi</h2><span class="alis" id="trade-n"></span></div>
+  <div class="saring">
+    <input id="cari" type="search" placeholder="Cari instrumen…" oninput="tHal=1;gambarTrade()" aria-label="Cari instrumen">
+    <div class="tab" id="f-hasil"></div>
+    <div class="tab" id="f-masa"></div>
+  </div>
+  <div class="gulir"><table class="tabel" id="trade"></table></div>
+  <div id="lebih" style="padding:12px 16px;border-top:1px solid var(--garis);display:none"><button class="tautan" onclick="tHal++;gambarTrade()">Tampilkan lebih banyak →</button></div>
+</section>
 
 </main>
 <script>
@@ -35,7 +41,7 @@ function gambarTab() {
     return '<button role="tab" class="bot-' + b + '" aria-selected="' + (b === bot) + '" onclick="ganti(\'' + b + '\')">' + (b === "semua" ? "Semua sistem" : '<span class="tanda"></span>' + BOT[b].nama) + '</button>';
   }).join("");
 }
-function ganti(b) { bot = b; history.replaceState(null, "", "?bot=" + b); gambarTab(); gambar(); }
+function ganti(b) { bot = b; tHal = 1; history.replaceState(null, "", "?bot=" + b); gambarTab(); gambar(); }
 function kotak(j, v, k) { return '<div><div class="alis">' + j + '</div><div class="besar" style="margin-top:8px"><b class="' + (k || "") + '">' + v + '</b></div></div>'; }
 function gambar() {
   var t = bot === "semua" ? TR : TR.filter(function (x) { return x.bot === bot; });
@@ -68,9 +74,29 @@ function gambar() {
     var s = statistik(B[k]); var nm = new Date(k + "-01T00:00:00").toLocaleDateString("id-ID", {month: "long", year: "numeric"});
     return '<tr><td>' + nm + '</td><td>' + s.n + '</td><td>' + fPct(s.wr) + '</td><td>' + fPF(s.pf) + '</td><td class="' + (s.tot >= 0 ? "naik" : "turun") + '">' + fR(s.tot, 1) + '</td></tr>';
   }).join("") : '<tr><td colspan="5" class="redup">Belum ada data.</td></tr>');
-  $("trade").innerHTML = '<tr><th>Instrumen</th><th>Sistem</th><th>Selesai</th><th>Hasil</th></tr>' + t.slice(-25).reverse().map(function (x) {
-    return '<tr><td>' + esc(x.sym) + '</td><td style="text-align:right;font-family:var(--f-teks)">' + BOT[x.bot].nama + '</td><td>' + waktu(x.t1) + '</td><td class="' + (x.R >= 0 ? "naik" : "turun") + '">' + fR(x.R) + '</td></tr>';
-  }).join("");
+  gambarTrade();
+}
+var fHasil = "semua", fMasa = "semua", tHal = 1, TPER = 20;
+function simbol(x) { return x.bot === "xau" ? "XAUUSD" : (x.bot === "swing" || x.bot === "intraday") && !/USDT$/.test(x.sym) ? x.sym + "USDT" : x.sym; }
+function pilihan(id, daftar, aktif, fn) {
+  $(id).innerHTML = daftar.map(function (o) { return '<button aria-selected="' + (o[0] === aktif) + '" onclick="' + fn + '(\'' + o[0] + '\')">' + o[1] + '</button>'; }).join("");
+}
+function setHasil(v) { fHasil = v; tHal = 1; gambarTrade(); }
+function setMasa(v) { fMasa = v; tHal = 1; gambarTrade(); }
+function gambarTrade() {
+  pilihan("f-hasil", [["semua", "Semua"], ["profit", "Profit"], ["loss", "Loss"]], fHasil, "setHasil");
+  pilihan("f-masa", [["7", "7 hari"], ["30", "30 hari"], ["semua", "Semua waktu"]], fMasa, "setMasa");
+  var kata = ($("cari").value || "").trim().toUpperCase(), batas = fMasa === "semua" ? 0 : Date.now() / 1000 - (+fMasa) * 86400;
+  var t = (bot === "semua" ? TR : TR.filter(function (x) { return x.bot === bot; })).filter(function (x) {
+    return (fHasil === "semua" || (fHasil === "profit" ? x.R > 0 : x.R <= 0)) && x.t1 >= batas && (!kata || simbol(x).indexOf(kata) >= 0);
+  }).slice().reverse();
+  var s = statistik(t.slice().reverse());
+  $("trade-n").textContent = t.length + " transaksi · " + fR(s.tot, 1);
+  var tampil = t.slice(0, tHal * TPER);
+  $("trade").innerHTML = '<tr><th>Instrumen</th><th>Sistem</th><th>Selesai</th><th>Hasil</th></tr>' + (tampil.length ? tampil.map(function (x) {
+    return '<tr><td>' + esc(simbol(x)) + '</td><td style="font-family:var(--f-teks)"><span class="bot-' + x.bot + '" style="display:inline-flex;gap:6px;align-items:center"><span class="tanda"></span>' + BOT[x.bot].nama + '</span></td><td>' + waktu(x.t1) + '</td><td class="' + (x.R >= 0 ? "naik" : "turun") + '">' + fR(x.R) + '</td></tr>';
+  }).join("") : '<tr><td colspan="4" class="redup" style="text-align:center;font-family:var(--f-angka);font-weight:500">Tidak ada transaksi yang cocok dengan filter.</td></tr>');
+  $("lebih").style.display = t.length > tampil.length ? "" : "none";
 }
 gambarTab();
 Promise.all(URUT.map(function (b) { return riwayat(b).then(function (t) { t.forEach(function (x) { x.bot = b; }); return t; }).catch(function () { $("galat").style.display = "block"; return []; }); }))
