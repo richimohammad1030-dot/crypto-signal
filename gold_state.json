@@ -1,5 +1,5 @@
 {
- "last_ts": 1796374800,
+ "last_ts": 1796382000,
  "pend": null,
  "pos": {
   "d": -1,
@@ -365,7 +365,10 @@
   "1794922200|Retail Sales m/m",
   "1795028400|FOMC Meeting Minutes",
   "1795613400|Core PCE Price Index m/m",
-  "1795613400|Prelim GDP q/q"
+  "1795613400|Prelim GDP q/q",
+  "1796391000|Average Hourly Earnings m/m",
+  "1796391000|Non-Farm Employment Change",
+  "1796391000|Unemployment Rate"
  ],
  "recap_month": "2026-11-01T00:00:00+07:00",
  "c07": {
@@ -815,6 +818,6 @@
     "d": -1
    }
   },
-  "t": 1796378718
+  "t": 1796385919
  }
 }
