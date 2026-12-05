@@ -215,5 +215,54 @@
   "oos": 2.312359925124463,
   "minus": [],
   "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n3 u30 bNone k0.2 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-05",
+  "is_": 4.766335772159855,
+  "oos": 2.412066899297523,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 AB lawan0.5 searah1.25 +I51": {
+  "sejak": "2026-12-05",
+  "is_": 4.7508932576896985,
+  "oos": 2.4882711127798354,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar F bNone k0.1 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-05",
+  "is_": 4.726510860045256,
+  "oos": 2.3392620875852765,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0 A lawan0.25 searah1.25 +I51": {
+  "sejak": "2026-12-05",
+  "is_": 4.723604181272286,
+  "oos": 2.4156731229159294,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 A lawan0.5 searah1.25 +I51": {
+  "sejak": "2026-12-05",
+  "is_": 4.717523520213184,
+  "oos": 2.4262873905644735,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0.25 A lawan0.5 searah1.25 +I51": {
+  "sejak": "2026-12-05",
+  "is_": 4.708550466975152,
+  "oos": 2.4347906571484605,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n3 u120 b0.5 k0.1 p1.0 buf0.25 +I51": {
+  "sejak": "2026-12-05",
+  "is_": 4.682082385068341,
+  "oos": 1.9770640050911377,
+  "minus": [],
+  "status": "penantang"
  }
 }

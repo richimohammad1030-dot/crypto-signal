@@ -1362,5 +1362,80 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X020 ACAK pdr2 s1.25 tp3.0 jam7 buf0.25 w0.75 kunciNone": {
+  "sejak": "2026-12-05",
+  "is_": 0.49970705290977946,
+  "oos": 2.2764867824018213,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.7 k6_q0.8 w_rez0.5 mon_hari180 mon_amb0.9 mon_w0.25 mon_n20 oco_hari270 oco_amb1.3 oco_n12": {
+  "sejak": "2026-12-05",
+  "is_": 0.40625220408231016,
+  "oos": 2.4625696347983452,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.5 mr_q0.7 k6_q0.7 w_rez0 mon_hari540 mon_amb1.1 mon_w0.25 mon_n15 oco_hari540 oco_amb1.1 oco_n8": {
+  "sejak": "2026-12-05",
+  "is_": 0.36262959119540095,
+  "oos": 1.9576665466865415,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N8 b0.5 k0.1 mon(540, 0.8, 0.25) kombo1.25": {
+  "sejak": "2026-12-05",
+  "is_": 0.6002484309857588,
+  "oos": 1.8407145000447287,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.75 rezim(1, 0) kunci(4, 0.75, 0.2)": {
+  "sejak": "2026-12-05",
+  "is_": 0.5950025031284707,
+  "oos": 1.7735509422383344,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.15 mon(540, 0.8, 0.5) kombo1.25": {
+  "sejak": "2026-12-05",
+  "is_": 0.5579311915373905,
+  "oos": 1.9075471620365998,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.5 k0.3 monNone kombo1.0": {
+  "sejak": "2026-12-05",
+  "is_": 0.4917017754887676,
+  "oos": 1.9825206823929098,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+VCEw1.0 rezim(1, 0) kunci(3, 0.5, 0.2)": {
+  "sejak": "2026-12-05",
+  "is_": 0.4113984175125891,
+  "oos": 2.175245803636056,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.5 mr_q0.8 k6_q0.7 w_rez0.5 mon_hari365 mon_amb1 mon_w0 mon_n30 oco_hari270 oco_amb1.3 oco_n20": {
+  "sejak": "2026-12-05",
+  "is_": 0.38948075536807825,
+  "oos": 1.641958038065048,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }

@@ -1156,5 +1156,87 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F012 ACAK snr1/1.25 SUS+N3 rng5 bawah q0.15 w0 SUS+N3 vol atas q0.7 w0.5 monPF pair 730h<1.1": {
+  "sejak": "2026-12-05",
+  "is_": 1.5921243501375728,
+  "oos": 0.4000598855719472,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p1.5 f0.33 rng5:lewat biaya:w0.5 mon:pair+modul": {
+  "sejak": "2026-12-05",
+  "is_": 1.258190374094435,
+  "oos": 0.8915242479379129,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 SUS er5 atas q0.8 w0 monPF pair 180h<0.9": {
+  "sejak": "2026-12-05",
+  "is_": 1.1813345624459068,
+  "oos": 0.6340223247208213,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F019 ACAK pair+GBPJPY+EURGBP K1 sus:- rng51 monPF0.5": {
+  "sejak": "2026-12-05",
+  "is_": 0.9965117590339632,
+  "oos": 0.5622219272714795,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p2.0 f0.5 rng5:w0.5 biaya:w0.5 mon:pair": {
+  "sejak": "2026-12-05",
+  "is_": 0.97354752866737,
+  "oos": 0.5500205431970558,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 pNone f0.0 rng5:w0.5 biaya:w0.5 mon:modul": {
+  "sejak": "2026-12-05",
+  "is_": 0.8802509803043016,
+  "oos": 0.596126645938088,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F018 ACAK saklar O1 biaya>0.12 w0.0 vol<None w0.0 N3+SUS+B3": {
+  "sejak": "2026-12-05",
+  "is_": 0.8740751423284484,
+  "oos": 0.4178186218570019,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 N3 er5 bawah q0.2 w0 jeda7": {
+  "sejak": "2026-12-05",
+  "is_": 0.8680269737446757,
+  "oos": 0.5329826654813058,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p1.0 f0.5 rng5:lewat biaya:- mon:-": {
+  "sejak": "2026-12-05",
+  "is_": 0.7780676883829211,
+  "oos": 0.8145520337571339,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b0.75 k0.3 p1.5 f0.5 rng5:w0.5 biaya:w0.5 mon:-": {
+  "sejak": "2026-12-05",
+  "is_": 0.7079412215132751,
+  "oos": 0.6843289721493159,
+  "minus": [],
+  "status": "penantang"
  }
 }

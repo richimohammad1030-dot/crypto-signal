@@ -115,8 +115,8 @@
  },
  "IM014 ACAK snr-rezim hari pad0.25 A lawan0.25 searah1.5 +I51": {
   "tanggal": "2026-12-05",
-  "P_semua": 0.975,
-  "P_oos": 0.968,
+  "P_semua": 0.959,
+  "P_oos": 0.954,
   "siap": true
  },
  "IM011 ACAK snr-tp dua n4 u60 b0.1 f0.3 long +I51": {
@@ -124,5 +124,29 @@
   "P_semua": 0.815,
   "P_oos": 0.756,
   "siap": false
+ },
+ "IM013 ACAK snr-keluar B dua n3 u30 bNone k0.2 p0.5 buf0.25 +I51": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.759,
+  "P_oos": 0.462,
+  "siap": false
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 AB lawan0.5 searah1.25 +I51": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.862,
+  "P_oos": 0.852,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar F bNone k0.1 p0.5 buf0.1 +I51": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.69,
+  "P_oos": 0.427,
+  "siap": false
+ },
+ "IM014 ACAK snr-rezim hari pad0 A lawan0.25 searah1.25 +I51": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.924,
+  "P_oos": 0.922,
+  "siap": true
  }
 }

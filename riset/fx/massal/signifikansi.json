@@ -292,5 +292,35 @@
   "P_semua": 0.766,
   "P_oos": 0.665,
   "siap": false
+ },
+ "F012 ACAK snr1/1.25 SUS+N3 rng5 bawah q0.15 w0 SUS+N3 vol atas q0.7 w0.5 monPF pair 730h<1.1": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.875,
+  "P_oos": 0.45,
+  "siap": false
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p1.5 f0.33 rng5:lewat biaya:w0.5 mon:pair+modul": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.804,
+  "P_oos": 0.907,
+  "siap": false
+ },
+ "F012 ACAK snr0.5/1.5 SUS er5 atas q0.8 w0 monPF pair 180h<0.9": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.899,
+  "P_oos": 0.731,
+  "siap": false
+ },
+ "F019 ACAK pair+GBPJPY+EURGBP K1 sus:- rng51 monPF0.5": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.415,
+  "P_oos": 0.674,
+  "siap": false
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p2.0 f0.5 rng5:w0.5 biaya:w0.5 mon:pair": {
+  "tanggal": "2026-12-05",
+  "P_semua": 0.629,
+  "P_oos": 0.654,
+  "siap": false
  }
 }

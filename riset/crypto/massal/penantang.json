@@ -96,5 +96,61 @@
   "oos": 3.4064176513776783,
   "minus": [],
   "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.1 p1.5 f0.5 jeda3": {
+  "sejak": "2026-12-05",
+  "is_": 5.298714782376065,
+  "oos": 3.10763733543278,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b1.0 k0.2 p0.5 f0.5 jeda2": {
+  "sejak": "2026-12-05",
+  "is_": 5.133316163598768,
+  "oos": 4.026029494812748,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.05 p1.0 f0.33 jeda2": {
+  "sejak": "2026-12-05",
+  "is_": 4.823868185446148,
+  "oos": 3.556875483841316,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar C ALL b0.5 k0.1 p0.75 d0.0 buf0.25 jeda4": {
+  "sejak": "2026-12-05",
+  "is_": 4.564563798822383,
+  "oos": 3.0430883480841473,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.05 p0.5 f0.33 jeda2": {
+  "sejak": "2026-12-05",
+  "is_": 4.075884314057954,
+  "oos": 3.1719169031455854,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.75 k0.2 p0.5 f0.33 jeda2": {
+  "sejak": "2026-12-05",
+  "is_": 3.97995686132776,
+  "oos": 3.542351393823578,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.05 p1.5 f0.5 jeda2": {
+  "sejak": "2026-12-05",
+  "is_": 3.796263020024393,
+  "oos": 3.2956845535842647,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.75 k0.1 p0.75 f0.5 jeda2": {
+  "sejak": "2026-12-05",
+  "is_": 3.5838194287087934,
+  "oos": 4.427605442334589,
+  "minus": [],
+  "status": "penantang"
  }
 }
