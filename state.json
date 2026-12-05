@@ -888,7 +888,7 @@
    }
   }
  },
- "last_ts": 1796482800,
+ "last_ts": 1796490000,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -896,10 +896,8 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-11-23T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-05",
-  "new": [
-   "BNBUSDT"
-  ],
+  "date": "2026-12-06",
+  "new": [],
   "upd": {},
   "cancel": []
  },
@@ -1480,12 +1478,12 @@
     "d": -1
    }
   },
-  "t": 1796486725
+  "t": 1796493792
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.383,
   "n": 54,
-  "t": 1796486578
+  "t": 1796493792
  }
 }
