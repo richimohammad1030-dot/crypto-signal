@@ -101,5 +101,30 @@
   "rank": 37,
   "btc": -1,
   "skor": 0
+ },
+ {
+  "waktu_tutup_wib": "2026-12-05 05:00",
+  "sym": "NEARUSDT",
+  "d": 1,
+  "t0": 1796335200,
+  "t1": 1796421600,
+  "entry": 3.557,
+  "exit": 2.997,
+  "R": -0.606,
+  "alasan": "kena SL",
+  "label": "LOW",
+  "mfe": 0.002,
+  "mae": -0.819,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 26.001,
+  "ext": 1.452,
+  "trend": 0.391,
+  "dist": 2.483,
+  "mom20": -7.809,
+  "rank": 11,
+  "btc": -1,
+  "skor": -1
  }
 ]
