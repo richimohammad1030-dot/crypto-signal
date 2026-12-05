@@ -1,23 +1,26 @@
-🛰 <b>PENGAWAS HARIAN</b> · Sat 05 Dec 07:09 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Sun 06 Dec 06:26 WIB
 
-🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.025, selisih median $7.18 · live: minggu lalu -3.92R · minggu ini -3.48R · saringan malam: 479 varian · sesi riset terakhir 2026-12-03
-🔴 BARU DATA: Setra XAU menyimpang dari Dukascopy (korelasi 0.02, selisih $7.18)
+🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi -0.021, selisih median $47.01 · live: minggu lalu -3.92R · minggu ini -3.48R · saringan malam: 484 varian · sesi riset terakhir 2026-12-03
+• DATA: Setra XAU menyimpang dari Dukascopy (korelasi -0.02, selisih $47.01)
+🔴 BARU DATA: Setra XAU bolong 4 hari bursa (diisi Dukascopy oleh #97): 16 Nov, 23 Nov, 27 Nov, 30 Nov
 • KINERJA: MR rugi 2 minggu berturut-turut (-0.41R, -1.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
+🔴 BARU PENANTANG SIAP (1, P ≥ 0,90): X021 ACAK modul2 IDw0.75 rezim(1, 0) kunci(4, 0.75, 0.2) → sesi berikutnya WAJIB walk-forward + bayangan
 
-🟠 <b>FX</b> · live: minggu lalu -0.01R · minggu ini -0.52R · saringan malam: 483 varian · sesi riset terakhir 2026-11-29
-🔴 BARU DATA: USDJPY kurang candle di 1 hari bursa
-🔴 BARU DATA: AUDUSD kurang candle di 1 hari bursa
-🔴 BARU DATA: USDCAD kurang candle di 1 hari bursa
-🔴 BARU DATA: NZDUSD kurang candle di 1 hari bursa
-🔴 BARU PENANTANG SIAP (1, P ≥ 0,90): F012 ACAK snr0.5/1.5 N3 er5 atas q0.7 w0 B3 mom20 atas q0.8 w0 monPF p → sesi berikutnya WAJIB walk-forward + bayangan
-🔴 BARU SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task
+🟠 <b>FX</b> · live: minggu lalu -0.01R · minggu ini -0.52R · saringan malam: 484 varian · sesi riset terakhir 2026-12-06
+• DATA: USDJPY kurang candle di 1 hari bursa
+• DATA: AUDUSD kurang candle di 1 hari bursa
+• DATA: USDCAD kurang candle di 1 hari bursa
+• DATA: NZDUSD kurang candle di 1 hari bursa
+🔴 BARU BLOCKER menunggu jawaban Anda: Mesin BE FX bisa menghasilkan R &lt; −1 (riset_putaran4._exit_be) (id fx-be-bug) — jawab di chat project Trading Bot
+🔴 BARU BLOCKER menunggu jawaban Anda: Replay harian BEDA palsu: harian_fx.py fetch() tanpa fx_cache.json (id fx-harian-cache) — jawab di chat project Trading Bot
+• PENANTANG SIAP (3, P ≥ 0,90): F012 ACAK snr0.5/1.5 N3 er5 atas q0.7 w0 B3 mom20 atas q0.8 w0 monPF p → sesi berikutnya WAJIB walk-forward + bayangan
 
-🟠 <b>Crypto swing</b> · live: minggu lalu +12.72R · minggu ini -1.60R · saringan malam: 257 varian · sesi riset terakhir 2026-12-04
-🔴 BARU BLOCKER menunggu jawaban Anda: Perbaikan teknis unduh_crypto.py (file bersama riset/) (id B4) — jawab di chat project Trading Bot
+🟠 <b>Crypto swing</b> · live: minggu lalu +12.72R · minggu ini -2.21R · saringan malam: 170 varian · sesi riset terakhir 2026-12-04
+• BLOCKER menunggu jawaban Anda: Perbaikan teknis unduh_crypto.py (file bersama riset/) (id B4) — jawab di chat project Trading Bot
 
-🟠 <b>Crypto intraday</b> · live: minggu lalu +1.94R · minggu ini +0.00R · saringan malam: 354 varian · sesi riset terakhir 2026-12-05
+🟠 <b>Crypto intraday</b> · live: minggu lalu +1.94R · minggu ini +0.66R · saringan malam: 547 varian · sesi riset terakhir 2026-12-05
 • BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot
-🔴 BARU BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot
-• MESIN MALAM: keluarga gagal → IM011_ACAK_snr_tp: ValueError: not enough values to unpack (expected 4, got 2); IM012_ACAK_snr_revenge: ValueError: not enough values to unpack (expected 4, got
+• BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot
+🔴 BARU PENANTANG SIAP (4, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0 A lawan1 searah1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
 
 🚀 Layak automation: belum ada

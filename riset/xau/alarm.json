@@ -1,13 +1,15 @@
 {
  "tanggal": "2026-12-05",
  "alarm": [
-  "DATA: Setra XAU menyimpang dari Dukascopy (korelasi 0.02, selisih $7.18)",
-  "KINERJA: MR rugi 2 minggu berturut-turut (-0.41R, -1.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
+  "DATA: Setra XAU menyimpang dari Dukascopy (korelasi -0.02, selisih $47.01)",
+  "DATA: Setra XAU bolong 4 hari bursa (diisi Dukascopy oleh #97): 16 Nov, 23 Nov, 27 Nov, 30 Nov",
+  "KINERJA: MR rugi 2 minggu berturut-turut (-0.41R, -1.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
+  "PENANTANG SIAP (1, P ≥ 0,90): X021 ACAK modul2 IDw0.75 rezim(1, 0) kunci(4, 0.75, 0.2) → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
-  "data Setra vs Dukascopy 21 hari: korelasi 0.025, selisih median $7.18",
+  "data Setra vs Dukascopy 21 hari: korelasi -0.021, selisih median $47.01",
   "live: minggu lalu -3.92R · minggu ini -3.48R",
-  "saringan malam: 479 varian",
+  "saringan malam: 484 varian",
   "sesi riset terakhir 2026-12-03"
  ]
 }

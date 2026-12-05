@@ -5,12 +5,13 @@
   "DATA: AUDUSD kurang candle di 1 hari bursa",
   "DATA: USDCAD kurang candle di 1 hari bursa",
   "DATA: NZDUSD kurang candle di 1 hari bursa",
-  "PENANTANG SIAP (1, P ≥ 0,90): F012 ACAK snr0.5/1.5 N3 er5 atas q0.7 w0 B3 mom20 atas q0.8 w0 monPF p → sesi berikutnya WAJIB walk-forward + bayangan",
-  "SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task"
+  "BLOCKER menunggu jawaban Anda: Mesin BE FX bisa menghasilkan R < −1 (riset_putaran4._exit_be) (id fx-be-bug) — jawab di chat project Trading Bot",
+  "BLOCKER menunggu jawaban Anda: Replay harian BEDA palsu: harian_fx.py fetch() tanpa fx_cache.json (id fx-harian-cache) — jawab di chat project Trading Bot",
+  "PENANTANG SIAP (3, P ≥ 0,90): F012 ACAK snr0.5/1.5 N3 er5 atas q0.7 w0 B3 mom20 atas q0.8 w0 monPF p → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
   "live: minggu lalu -0.01R · minggu ini -0.52R",
-  "saringan malam: 483 varian",
-  "sesi riset terakhir 2026-11-29"
+  "saringan malam: 484 varian",
+  "sesi riset terakhir 2026-12-06"
  ]
 }
