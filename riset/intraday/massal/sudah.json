@@ -5,8 +5,12 @@
  "IM004_param": "2026-12-03",
  "IM005_jeda_beruntun": "2026-12-03",
  "IM006_monitor_modul": "2026-12-03",
- "IM007_struktur_bobot": "2026-11-28",
- "IM008_snr_bobot": "2026-11-28",
- "IM009_ACAK_snr": "2026-12-04",
- "IM010_ACAK_tindaklanjut": "2026-12-04"
+ "IM007_struktur_bobot": "2026-12-05",
+ "IM008_snr_bobot": "2026-12-05",
+ "IM009_ACAK_snr": "2026-12-05",
+ "IM010_ACAK_tindaklanjut": "2026-12-05",
+ "IM011_ACAK_snr_tp": "2026-12-05",
+ "IM012_ACAK_snr_revenge": "2026-12-05",
+ "IM013_ACAK_snr_keluar": "2026-12-05",
+ "IM014_ACAK_snr_rezim": "2026-12-05"
 }
