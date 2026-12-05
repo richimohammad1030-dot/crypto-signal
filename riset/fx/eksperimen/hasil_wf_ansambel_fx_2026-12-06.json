@@ -1,0 +1,113 @@
+{
+ "ANSAMBEL": {
+  "lolos": {
+   "T1": false,
+   "T2": false,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": false,
+   "T8": true,
+   "T9": false
+  },
+  "wf": {
+   "wr": 0.45,
+   "pf": 1.333,
+   "persen": 11.9,
+   "dd": 13.6,
+   "runtun": 11,
+   "mgg": 3.17,
+   "minus": [
+    2019
+   ],
+   "thn": {
+    "2019": -2.1,
+    "2020": 12.3,
+    "2021": 9.0,
+    "2022": 27.7,
+    "2023": 1.4,
+    "2024": 16.5,
+    "2025": 4.2,
+    "2026": 25.2
+   }
+  },
+  "P": {
+   "2019+": 0.78,
+   "2019+ stres": 0.565,
+   "2023+": 0.922,
+   "2023+ stres": 0.88
+  },
+  "stres": {
+   "pf": 1.145,
+   "minus": [
+    2019,
+    2023,
+    2025
+   ]
+  },
+  "akhir": [
+   "b1.0 k0.5 p1.5 f0.5 rng5:lewat biaya:w0.5 mon:modul",
+   "b1.0 k0.5 p1.5 f0.33 rng5:lewat biaya:w0.5 mon:modul",
+   "b1.0 k0.5 p1.5 f0.33 rng5:lewat biaya:w0.5 mon:pair",
+   "b1.0 k0.4 p1.5 f0.33 rng5:lewat biaya:w0.5 mon:pair",
+   "b1.0 k0.5 p1.5 f0.5 rng5:lewat biaya:- mon:modul",
+   "b1.0 k0.5 p2.0 f0.5 rng5:lewat biaya:w0.5 mon:modul",
+   "b1.0 k0.5 p1.5 f0.5 rng5:lewat biaya:- mon:pair",
+   "b1.0 k0.5 p2.0 f0.5 rng5:lewat biaya:w0.5 mon:pair",
+   "b1.0 k0.5 p1.5 f0.33 rng5:lewat biaya:- mon:modul",
+   "b1.0 k0.5 p2.0 f0.5 rng5:lewat biaya:- mon:modul"
+  ]
+ },
+ "ARGMAX": {
+  "lolos": {
+   "T1": false,
+   "T2": false,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": false,
+   "T8": false,
+   "T9": false
+  },
+  "wf": {
+   "wr": 0.452,
+   "pf": 1.343,
+   "persen": 12.1,
+   "dd": 12.7,
+   "runtun": 11,
+   "mgg": 2.96,
+   "minus": [
+    2019
+   ],
+   "thn": {
+    "2019": -3.5,
+    "2020": 17.5,
+    "2021": 7.8,
+    "2022": 24.7,
+    "2023": 4.1,
+    "2024": 15.9,
+    "2025": 3.0,
+    "2026": 25.9
+   }
+  },
+  "P": {
+   "2019+": 0.773,
+   "2019+ stres": 0.656,
+   "2023+": 0.914,
+   "2023+ stres": 0.878
+  },
+  "stres": {
+   "pf": 1.163,
+   "minus": [
+    2019,
+    2023,
+    2025
+   ]
+  },
+  "akhir": [
+   "b1.0 k0.5 p1.5 f0.5 rng5:lewat biaya:w0.5 mon:modul"
+  ]
+ }
+}

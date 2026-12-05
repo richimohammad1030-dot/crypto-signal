@@ -3,15 +3,16 @@
  "risiko": 0.75,
  "t2": false,
  "t9": null,
- "keyakinan": 45,
- "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF. 3 Des d: 5 pair cross (EURJPY GBPJPY EURGBP AUDJPY EURCHF) dengan mesin sama TIDAK punya edge (PF bersih 0,54-1,06; kotor tanpa spread 0,80-1,28) → menambah pair tidak menyelesaikan konflik T1 vs T8; WF 420 varian gagal (T8 1,9-2,8/mgg, minus 2019/2023/2025). Kandidat terbaik tetap #27. Celah: T1 2019/2023 + T8 butuh sumber frekuensi BER-EDGE (bukan pair tambahan). F016-F019 ACAK malam.",
+ "keyakinan": 47,
+ "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF. 6 Des: WF ANSAMBEL top-10 (810 varian F017+monitor wajib, T8>=3 syarat keras) = kemajuan T8 di WF (3,17/mgg ✅) + T3-T6 ✅; sisa T1 2019 −2,1% (SUSULAN 2019 −5,1R), T7 runtun 11, T9 P 2019+ 0,78 · 2023+ 0,92. Ansambel SEMUA (pasca-hoc) tanpa tahun minus nominal tetapi stres 0,03 minus 4 tahun, P 2019+ 0,55. Penantang F012 'siap' gagal WF (2023 −8,3%). Temuan mesin: bug BE (riset_putaran4._exit_be) bisa memberi R < −1 (7 trade, −7R; live NZDUSD −3,32R) → usulan perbaikan ke pemilik.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
   "putaran": "sesi 2/3 (putaran 2+3 gagal)",
   "status": "Tahap 1 LULUS 27 Nov. Tahap 2: put.1 bobot zona di jalur TP P 0,80-0,84 (27 Nov); put.2 konfluensi zona di level PWH/PWL: IS bagus, OOS lebih buruk (P_rasio OOS 0,17) GAGAL; put.3 jarak zona sebagai bobot risiko (F012): P_rasio penuh 0,88, OOS 0,64, WF 0,57, M5 rasio sama, SL & pemenang dipotong sama rata (78%/74%) = hanya menurunkan risiko, GAGAL.",
   "berikutnya": "Sesi 6 Des (sesi 3/3 tahap 2): definisi baru wajib — SL/TP di level pada data M5, level H4/D1 swing sebagai TP LANJUT, atau konfluensi SNR + struktur (BOS) — sebagai keluarga keluarga_usulan.py",
-  "batas": "2026-12-31"
+  "batas": "2026-12-31",
+  "status_6des": "Tidak dikerjakan 6 Des (T10 = add-on, keputusan pemilik 3 Des; sesi FX diprioritaskan ke T1-T9)."
  },
  "item": [
   {
@@ -53,6 +54,11 @@
    "minggu": "2026-12-01",
    "teks": "3 Des (d): pair tambahan (5 cross, data fx-data) × saklar biaya SUSULAN (lewat/SL lebar) × lapisan #27 × rng5 + monitor pair 0,5× — WF 420 varian: GAGAL (cross tanpa edge setelah spread; T8 < 3/mgg, minus 2019/2023/2025, P 2019+ 0,46); F019 ACAK malam",
    "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-08",
+   "teks": "6 Des: WF ansambel top-10 (810 varian) — T8 ✅ di WF untuk pertama kali bersama T3-T6; T1 2019/T7/T9 gagal; F012 siap gagal WF; F020 FIX-USD & F026 ACAK ansambel ke malam; bug BE mesin dilaporkan",
+   "status": "selesai"
   }
  ],
  "blocker": [
@@ -63,9 +69,25 @@
    "detail": "Selesai 29 Nov: fx_bot.py memakai Dukascopy BID (file repo forex_major/data + fx_cache.json + M1 harian / tick per jam), sumber sama dengan backtest. Korelasi Setra vs Dukascopy ≈ 0 di semua lag → trade FX live sebelum 30 Nov tidak andal; uji maju & T9 dihitung ulang sejak 30 Nov. Pengaman: tidak kirim sinyal bila data tertinggal > 3 jam.",
    "sejak": "2026-11-29",
    "status": "selesai"
+  },
+  {
+   "id": "fx-be-bug",
+   "bot": "fx",
+   "judul": "Mesin BE FX bisa menghasilkan R < −1 (riset_putaran4._exit_be)",
+   "detail": "7 trade UTAMA backtest −1,4..−3,25R (−7R) + live NZDUSD 27 Nov −3,32R. Perlu perbaikan file mesin (izin pemilik).",
+   "sejak": "2026-12-06",
+   "status": "menunggu"
+  },
+  {
+   "id": "fx-harian-cache",
+   "bot": "fx",
+   "judul": "Replay harian BEDA palsu: harian_fx.py fetch() tanpa fx_cache.json",
+   "detail": "Dengan file repo + fx_cache.json replay 7/8 IDENTIK (USDCHF SUS 1 Des +2,569R identik); sisa NZDUSD 27 Nov selisih 0,07R (era Setra). harian_fx.py di luar bagian MENU tidak boleh diubah sesi riset.",
+   "sejak": "2026-12-06",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-12-03",
+ "sesi_terakhir": "2026-12-06",
  "_catatan": "Status fx untuk dashboard. Diperbarui sesi riset fx (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -99,6 +121,22 @@
    "mitigasi": "blocker fx-setra-lag",
    "uji": "replay BEDA",
    "status": "dianalisis"
+  },
+  {
+   "penyebab": "Live 7 hari (s.d. 5 Des): 3 SL SUSULAN, kategori berbeda (breakout palsu GBPUSD, berbalik perlahan AUDUSD, sempat +0,85R lalu balik USDCAD)",
+   "jumlah": "3 (tidak ada kategori >= 3)",
+   "analisis": "USDCAD MFE +0,85R akan terkunci +0,4R oleh lapisan #27 (b0,75) — lapisan sudah kandidat; dua lainnya dalam pola backtest",
+   "mitigasi": "lapisan keluar #27 / ansambel (kandidat, belum live)",
+   "uji": "WF 6 Des: T6/T7 membaik, T1 2019 tetap gagal",
+   "status": "dianalisis"
+  },
+  {
+   "penyebab": "NZDUSD UTAMA 27 Nov −3,32R (R < −1 pada order ber-SL)",
+   "jumlah": "1 live · 7 backtest (−7,0R kelebihan)",
+   "analisis": "BUKAN artefak Setra saja: replay Dukascopy juga −3,25R. Bug riset_putaran4._exit_be: setelah pemicu BE, sisa candle pemicu diabaikan (SL asli tertembus di candle itu) dan candle pertama lanjutan tidak dicek gap → keluar di open candle berikutnya",
+   "mitigasi": "usulan perbaikan mesin ke pemilik (file live, tidak boleh diubah riset): bila pemicu BE & SL asli di candle sama → −1R; cek gap di candle pertama setelah BE",
+   "uji": "dampak backtest kecil (2016/2020/2024-26, tidak menyentuh 2019)",
+   "status": "usulan"
   }
  ],
  "kurikulum": [
@@ -258,6 +296,12 @@
    "tanggal": "2026-12-03",
    "jenis": "capex-agen",
    "target": "FX T8 lewat pair tambahan (EURJPY GBPJPY EURGBP AUDJPY EURCHF) + saklar biaya SUSULAN + lapisan #27 + monitor edge 0,5×; WF 420 varian; hasil: belum lolos (cross tanpa edge)"
+  },
+  {
+   "tanggal": "2026-12-06",
+   "jenis": "opex-terjadwal",
+   "durasi_menit": 60,
+   "target": "WF: T8 naik ✅ (2,96→3,17/mgg ansambel) bersama T3-T6; T1/T2/T7/T9 tetap ❌; penantang F012 siap gagal WF; 2 keluarga malam baru (F020, F026)"
   }
  ]
 }

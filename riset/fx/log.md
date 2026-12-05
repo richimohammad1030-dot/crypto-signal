@@ -132,3 +132,15 @@
   (stres 0,54) · 2023+ 0,91 (stres 0,91).
 - Vonis: GAGAL. Tangga YTD hanya memindahkan masalah ke T5 (dan T1 tahun lain di stres). Hipotesis ditutup; tidak ada versi
   milestone, MENU & bot live tidak diubah.
+
+## 6 Des 2026 · sesi terjadwal (OPEX, tanpa agen): alarm + WF ANSAMBEL
+- Replay: BEDA di harian 5 Des = palsu. Dengan file repo + `fx_cache.json` 7/8 IDENTIK; sisa NZDUSD 27 Nov selisih 0,07R (era Setra).
+  `harian_fx.py` fetch tanpa cache bot → usulan (bukan bagian MENU).
+- BUG MESIN: `riset_putaran4._exit_be` mengabaikan sisa candle pemicu BE (SL asli bisa tertembus di candle itu) dan tidak cek gap di
+  candle pertama sesudahnya → R < −1 (live NZDUSD 27 Nov −3,32R; Dukascopy −3,25R; backtest 7 trade UTAMA −7R, tidak di 2019). Usulan.
+- Alarm F012 siap: WF jujur di kolam malam asli (benih 2026120406, +250): ansambel 2023 −8,3% DD 20,3% runtun 14 P 0,72; GAGAL.
+- WF ANSAMBEL top-10 (`eksperimen/wf_ansambel_fx_2026-12-06.py`, 810 varian, monitor wajib, T8 ≥ 3 syarat keras di jendela pilih):
+  uji 2019-26 WR 45% PF 1,33 11,9%/thn DD 13,6% runtun 11 3,17/mgg, minus 2019 −2,1%; P 2019+ 0,78 · 2023+ 0,92; stres minus
+  2019/2023/2025. Argmax: 2,96/mgg, 2019 −3,5%. → T8 ✅ di WF pertama kali; T1/T7/T9 ❌. SUSULAN 2019 −5,1R, jam isi tanpa pola.
+- Pasca-hoc ansambel SEMUA 810: data penuh tanpa minus (2019 +0,2%), runtun 10, 3,48/mgg, tetapi stres 0,03 minus 4 thn, P 2019+ 0,55.
+- Keluarga malam: F020 FIX-USD (8 tetap; cek cepat tanda tidak konsisten IS/OOS), F026 ACAK ansambel (40/malam).

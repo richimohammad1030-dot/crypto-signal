@@ -1,0 +1,21 @@
+benih asli 2026120406
+500 varian; siap ada: True 269 dtk
+SIAP data penuh                                n1964 WR 43% PF 1.36 %/thn +16.7 DD 26.1% runtun 13 mgg 3.28 minus [2023] lolos 4/7 thn {2015: np.float64(15.6), 2016: np.float64(22.6), 2017: np.float64(27.3), 2018: np.float64(10.3), 2019: np.float64(7.3), 2020: np.float64(18.8), 2021: np.float64(4.6), 2022: np.float64(39.1), 2023: np.float64(-14.0), 2024: np.float64(9.2), 2025: np.float64(21.5), 2026: np.float64(29.2)}
+SIAP stres                                     n1964 WR 41% PF 1.20 %/thn +10.3 DD 30.2% runtun 15 mgg 3.28 minus [2021, 2023] lolos 4/7 thn {2015: np.float64(11.0), 2016: np.float64(15.7), 2017: np.float64(19.7), 2018: np.float64(4.4), 2019: np.float64(1.6), 2020: np.float64(13.0), 2021: np.float64(-1.5), 2022: np.float64(33.5), 2023: np.float64(-21.0), 2024: np.float64(2.3), 2025: np.float64(16.0), 2026: np.float64(23.1)}
+ANSAMBEL pilih <= 2018: 465 lolos T8; siap di peringkat 31; teratas F012 ACAK snr1/1.5 SUS rng5 atas q0.8 w0 B3 mom20 atas q0.9 w0.5 jeda6
+ANSAMBEL pilih <= 2020: 373 lolos T8; siap di peringkat 3; teratas F012 ACAK snr0.75/1.5 SUS+N3 rng5 bawah q0.15 w0 SUS+N3 rng5 bawah q0.1 w0.5
+ANSAMBEL pilih <= 2022: 348 lolos T8; siap di peringkat 7; teratas F012 ACAK snr0.75/1.5 SUS+N3 rng5 bawah q0.15 w0 SUS+N3 rng5 bawah q0.1 w0.5
+ANSAMBEL pilih <= 2024: 352 lolos T8; siap di peringkat 8; teratas F012 ACAK snr0.75/1.5 SUS+N3 rng5 atas q0.85 w0 N3 er20 bawah q0.15 w0.5 monPF pair 730h<1.0
+WF ANSAMBEL                                    n1400 WR 41% PF 1.29 %/thn +12.0 DD 20.3% runtun 14 mgg 3.39 minus [2023] lolos 4/7 thn {2019: np.float64(4.0), 2020: np.float64(14.3), 2021: np.float64(4.9), 2022: np.float64(32.0), 2023: np.float64(-8.3), 2024: np.float64(5.7), 2025: np.float64(16.0), 2026: np.float64(26.3)}
+WF ANSAMBEL stres                              n1400 WR 40% PF 1.12 %/thn +5.4 DD 27.0% runtun 18 mgg 3.39 minus [2019, 2021, 2023, 2024] lolos 2/7 thn {2019: np.float64(-2.2), 2020: np.float64(8.2), 2021: np.float64(-1.6), 2022: np.float64(25.9), 2023: np.float64(-15.8), 2024: np.float64(-1.5), 2025: np.float64(9.8), 2026: np.float64(19.7)}
+  P_rasio 2019+: 0.72
+  P_rasio 2023+: 0.717
+ARGMAX pilih <= 2018: 465 lolos T8; siap di peringkat 31; teratas F012 ACAK snr1/1.5 SUS rng5 atas q0.8 w0 B3 mom20 atas q0.9 w0.5 jeda6
+ARGMAX pilih <= 2020: 373 lolos T8; siap di peringkat 3; teratas F012 ACAK snr0.75/1.5 SUS+N3 rng5 bawah q0.15 w0 SUS+N3 rng5 bawah q0.1 w0.5
+ARGMAX pilih <= 2022: 348 lolos T8; siap di peringkat 7; teratas F012 ACAK snr0.75/1.5 SUS+N3 rng5 bawah q0.15 w0 SUS+N3 rng5 bawah q0.1 w0.5
+ARGMAX pilih <= 2024: 352 lolos T8; siap di peringkat 8; teratas F012 ACAK snr0.75/1.5 SUS+N3 rng5 atas q0.85 w0 N3 er20 bawah q0.15 w0.5 monPF pair 730h<1.0
+WF ARGMAX                                      n1169 WR 41% PF 1.29 %/thn +13.0 DD 22.5% runtun 17 mgg 2.83 minus [2023] lolos 3/7 thn {2019: np.float64(2.0), 2020: np.float64(16.6), 2021: np.float64(7.9), 2022: np.float64(35.1), 2023: np.float64(-10.6), 2024: np.float64(4.4), 2025: np.float64(20.2), 2026: np.float64(27.0)}
+WF ARGMAX stres                                n1169 WR 40% PF 1.15 %/thn +7.4 DD 26.4% runtun 17 mgg 2.83 minus [2019, 2023, 2024] lolos 2/7 thn {2019: np.float64(-2.6), 2020: np.float64(11.9), 2021: np.float64(2.3), 2022: np.float64(29.7), 2023: np.float64(-16.7), 2024: np.float64(-1.7), 2025: np.float64(14.8), 2026: np.float64(21.0)}
+  P_rasio 2019+: 0.592
+  P_rasio 2023+: 0.618
+selesai 296 dtk

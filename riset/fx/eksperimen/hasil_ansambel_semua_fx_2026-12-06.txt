@@ -1,0 +1,14 @@
+810 varian dirata-rata
+ANSAMBEL SEMUA data penuh                      n2087 WR 47% PF 1.29 %/thn +10.5 DD 13.1% runtun 10 mgg 3.48 minus [] lolos 7/7 thn {2015: np.float64(8.3), 2016: np.float64(17.8), 2017: np.float64(15.5), 2018: np.float64(1.6), 2019: np.float64(0.2), 2020: np.float64(8.3), 2021: np.float64(6.3), 2022: np.float64(25.7), 2023: np.float64(3.0), 2024: np.float64(9.8), 2025: np.float64(1.9), 2026: np.float64(22.3)}
+  IS 2015-22                                   n1350 WR 48% PF 1.32 %/thn +11.1 DD 11.1% runtun 8 mgg 3.41 minus [] lolos 7/7 thn {2015: np.float64(8.3), 2016: np.float64(17.8), 2017: np.float64(15.5), 2018: np.float64(1.6), 2019: np.float64(0.2), 2020: np.float64(8.3), 2021: np.float64(6.3), 2022: np.float64(25.7)}
+  OOS 2023+                                    n737 WR 46% PF 1.24 %/thn +9.5 DD 13.1% runtun 10 mgg 3.62 minus [] lolos 6/7 thn {2023: np.float64(3.0), 2024: np.float64(9.8), 2025: np.float64(1.9), 2026: np.float64(22.3)}
+  uji 2019+                                    n1401 WR 47% PF 1.29 %/thn +9.8 DD 13.1% runtun 10 mgg 3.40 minus [] lolos 6/7 thn {2019: np.float64(0.2), 2020: np.float64(8.3), 2021: np.float64(6.3), 2022: np.float64(25.7), 2023: np.float64(3.0), 2024: np.float64(9.8), 2025: np.float64(1.9), 2026: np.float64(22.3)}
+  data penuh stres 0,05                        n2087 WR 44% PF 1.09 %/thn +3.7 DD 19.2% runtun 11 mgg 3.48 minus [2018, 2019, 2021, 2023, 2025] lolos 3/7 thn {2015: np.float64(3.6), 2016: np.float64(10.8), 2017: np.float64(7.9), 2018: np.float64(-4.9), 2019: np.float64(-6.0), 2020: np.float64(2.2), 2021: np.float64(-0.1), 2022: np.float64(19.6), 2023: np.float64(-4.5), 2024: np.float64(2.6), 2025: np.float64(-4.4), 2026: np.float64(15.6)}
+  data penuh stres 0,03                        n2087 WR 45% PF 1.17 %/thn +6.4 DD 15.4% runtun 11 mgg 3.48 minus [2018, 2019, 2023, 2025] lolos 4/7 thn {2015: np.float64(5.5), 2016: np.float64(13.6), 2017: np.float64(11.0), 2018: np.float64(-2.3), 2019: np.float64(-3.5), 2020: np.float64(4.7), 2021: np.float64(2.5), 2022: np.float64(22.0), 2023: np.float64(-1.5), 2024: np.float64(5.5), 2025: np.float64(-1.9), 2026: np.float64(18.3)}
+juara data penuh                               n2087 WR 42% PF 1.26 %/thn +14.5 DD 24.3% runtun 14 mgg 3.48 minus [2018, 2023] lolos 4/7 thn {2015: np.float64(11.7), 2016: np.float64(22.9), 2017: np.float64(22.0), 2018: np.float64(-0.7), 2019: np.float64(2.1), 2020: np.float64(19.2), 2021: np.float64(8.7), 2022: np.float64(37.7), 2023: np.float64(-5.8), 2024: np.float64(6.6), 2025: np.float64(15.5), 2026: np.float64(26.3)}
+P_rasio 2019+: 0.551 P_R 0.05
+P_rasio 2019+ stres: 0.133 P_R 0.05
+P_rasio 2023+: 0.75 P_R 0.333
+P_rasio 2023+ stres: 0.431 P_R 0.333
+P_rasio semua: 0.658 P_R 0.019
+trade: 2099 juara: 2099

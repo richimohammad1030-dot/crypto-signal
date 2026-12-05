@@ -1,0 +1,30 @@
+🔬 RISET FX · Minggu 6 Des
+
+🛰 ALARM
+• F012 "siap" → WF jujur di kolam malam asli: GAGAL (2023 −8,3%, runtun 14, P 0,72).
+• Replay BEDA = palsu: dengan fx_cache bot 7/8 IDENTIK (USDCHF +2,57R sama). harian_fx.py tidak memakai cache → usulan.
+• Data kurang 1 hari (4 pair): tidak mengubah trade.
+
+📊 KINERJA
+Live 8 trade −0,53R (UTAMA −1,40 · SUSULAN +0,18 · LANJUT +0,69). Minggu lalu −0,01R · ini −0,52R.
+🐞 Temuan: NZDUSD 27 Nov −3,32R = BUG mesin BE (bukan cuma Setra): setelah BE terpicu, SL asli di candle yang sama diabaikan → keluar 2 jam kemudian. Di broker maks ±−1R. Backtest: 7 trade, −7R. Tanpa bug live ≈ +0,8..+1,8R. Usulan: perbaiki riset_putaran4._exit_be.
+
+🛡 SL 7 hari: 3 SUSULAN, 3 kategori beda (tidak ada ≥3). USDCAD (+0,85R lalu balik) akan terkunci +0,4R oleh lapisan #27.
+
+🎯 FOKUS: WF ANSAMBEL top-10 (810 varian, monitor edge wajib, T8≥3 syarat keras)
+Uji WF 2019-26: WR 45% PF 1,33 +11,9%/thn DD 13,6% runtun 11 3,17/mgg · minus 2019 (−2,1%) · P 2019+ 0,78 / 2023+ 0,92
+Argmax pembanding: 2,96/mgg, 2019 −3,5%.
+✅ T8 lolos di WF pertama kali bersama T3-T6. ❌ T1 2019 (SUSULAN −5,1R, tanpa pola jam) · T7 11 · T9.
+Pasca-hoc ansambel SEMUA: tanpa minus nominal (2019 +0,2%) tapi stres 0,03 minus 4 thn, P 0,55 → bukan bukti.
+
+🏦 Keluarga malam baru: F020 FIX-USD (bank CAPEX; cek cepat: arah teori memperburuk IS) · F026 ACAK ansambel (40/malam).
+MENU tidak diubah (lapisan+ansambel belum bisa dimuat bayangan).
+
+🎯 Milestone (WF ansambel): T1 ❌ 2019 · T2 ❌ · T3 ✅ 1,33 · T4 ✅ 45% · T5 ✅ 11,9% · T6 ✅ 13,6% · T7 ❌ 11 · T8 ✅ 3,17 · T9 ❌ 0,78
+versi_milestone: belum ada.
+
+📝 Usulan: (1) perbaiki bug BE mesin; (2) harian_fx pakai fx_cache; (3) ganti arah: lapisan di atas breakout habis untuk 2019 → ansambel #27 ke bayangan + edge baru bank CAPEX; rentang T1 FX = keputusan pemilik.
+
+🎓 SKILL SNR: 📕 BELUM LULUS tahap 2 (add-on, tidak dikerjakan).
+💰 Biaya vs hasil: 1 OPEX ±60 mnt, tanpa agen → T8 WF naik (2,96→3,17); T1/T2/T7/T9 tetap.
+Varian diuji ±2.130.

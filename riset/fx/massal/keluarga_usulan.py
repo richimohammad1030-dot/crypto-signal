@@ -42,7 +42,15 @@ Sesi 3 Des 2026 bagian d (riset/fx/eksperimen/pair_tambah_fx_2026-12-03d.py; kep
 F019 ACAK PAIR TAMBAHAN: 7 major + himpunan acak cross (EURJPY GBPJPY EURGBP AUDJPY EURCHF; data H1 fx-data, spread ritel konservatif
      2,0/3,2/1,6/2,0/2,2 pip) dengan mesin SAMA (UTAMA maks 2/hari; batas searah USD hanya pair ber-USD) × saklar biaya SUSULAN
      ex-ante (spread/(0,3 ATR) > C → lewat / SL dilebarkan ke s ATR; LANJUT dihitung ulang) × lapisan keluar (#27) × rng5 SUSULAN ×
-     monitor PF pair 365 h → 0,5× (T2). Celah: T8 >= 3/mgg sambil membuang SUSULAN mahal demi T1. Pair tidak ada → dilewati."""
+     monitor PF pair 365 h → 0,5× (T2). Celah: T8 >= 3/mgg sambil membuang SUSULAN mahal demi T1. Pair tidak ada → dilewati.
+Sesi 6 Des 2026 (riset/fx/eksperimen/wf_ansambel_fx_2026-12-06.py, wf_f012_siap_fx_2026-12-06.py):
+F020 FIX-USD (bank ide CAPEX 4 Des prio 1; Krohn-Mueller-Whelan 2024, J. Finance): USD menguat menjelang fix London 16:00 London
+     (22:00/23:00 WIB, DST Inggris ex-ante). Dipakai DI DALAM struktur (bukan bot baru): trade SUSULAN/LANJUT yang terisi di jendela
+     [fix-3 j, fix) dan berlawanan arah USD-menguat -> bobot w (0/0,5); kontrol terbalik (searah USD dibobot) untuk uji arah.
+     Di atas trade juara dan lapisan #27 (K1). 8 varian tetap. Cek cepat 6 Des (info): IS SUS-jendela long USD +0,02R/trade vs
+     short USD +0,16 (BERLAWANAN teori), OOS +0,10 vs +0,04 -> arah tidak konsisten; dimasukkan agar saringan malam memvonis resmi.
+F026 ACAK ANSAMBEL (kode F021-F025 dipakai bank ide CAPEX): rata-rata K (5/10/20) varian acak ruang F017 dengan monitor WAJIB (T2) = posisi dibagi K irisan dengan aturan
+     keluar masing-masing. WF 6 Des (ansambel top-10 terpilih jendela): T8 lolos 3,17/mgg & T3-T6 lolos, sisa T1 2019 -2,1%, T7 11, T9 0,78."""
 import os, sys, time, itertools
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -324,6 +332,62 @@ def F019_ACAK_pair_tambah(M, n=60):
         cro = tuple(c for c in ada if rng.random() < 0.5) or (rng.choice(ada),)
         lap, sak, rg = rng.choice(list(PT.LAPIS)), rng.choice(list(PT.SAKLAR)), rng.choice(PT.RNG5)
         yield f"F019 ACAK pair+{'+'.join(cro)} {lap} sus:{sak} rng5{rg} monPF0.5", RU.varian(cro, lap, sak, rg)
+
+
+def _fix_utc(t):
+    import calendar as _c
+    y = time.gmtime(t).tm_year
+    def ls(m):
+        d = _c.monthrange(y, m)[1]
+        while _c.weekday(y, m, d) != 6: d -= 1
+        return _c.timegm((y, m, d, 1, 0, 0))
+    return (t // 86400) * 86400 + (15 if ls(3) <= t < ls(10) else 16) * 3600
+
+
+def F020_fix_usd(M):
+    import t7_keluar_fx as T7F
+    if "t7" not in _C: _C["t7"] = (T7F.mentah(M.data), T7F.pembuat_jalur(M.data))
+    base, jalur = _C["t7"]
+    if "k1" not in _C: _C["k1"] = T7F.lapis(base, jalur, 1.0, 0.4, 1.5, 0.5)
+    for lap, src in (("O0", base), ("K1", _C["k1"])):
+        for arah, w in (("lawanUSD", 0.0), ("lawanUSD", 0.5), ("searahUSD", 0.5), ("lawanUSD+N3", 0.5)):
+            strats = ("SUS", "B3", "N3") if arah.endswith("N3") else ("SUS", "B3"); out = []
+            for x in src:
+                k = 1.0
+                if x["strat"] in strats and x.get("d"):
+                    f = _fix_utc(x["t0"])
+                    if f - 3 * 3600 <= x["t0"] < f:
+                        u = B.usd_dir(x["pair"], x["d"])
+                        if (u < 0 and arah.startswith("lawan")) or (u > 0 and arah == "searahUSD"): k = w
+                if k > 0: out.append(dict(x, r=x["r"] * k, w=x.get("w", 1.0) * k) if k != 1.0 else x)
+            yield f"F020 FIX-USD {lap} {arah} w{w}", out
+
+
+def F026_ACAK_ansambel(M, n=40):
+    import random, t7_keluar_fx as T7F
+    K2 = __import__("t1_biaya_sus_fx_2026-12-03b"); K1 = __import__("t7_kunci_ketat_fx_2026-12-03b")
+    rng = random.Random(getattr(M, "benih", 1) + 21)
+    if "t7" not in _C: _C["t7"] = (T7F.mentah(M.data), T7F.pembuat_jalur(M.data))
+    base, jalur = _C["t7"]
+    if "t17" not in _C: list(F017_ACAK_kunci_biaya(M, 1))
+    kena_rng5, kena_b = _C["t17"]; lapc = {}
+    def satu():
+        b, k = rng.choice(((None, None), (0.5, 0.3), (0.75, 0.4), (1.0, 0.4), (1.0, 0.5), (1.25, 0.5)))
+        p, f = rng.choice(((None, 0.0), (1.0, 0.5), (1.5, 0.5), (1.5, 0.33), (2.0, 0.5)))
+        rg, bi, mo = rng.choice(("-", "lewat", "w0.5")), rng.choice(("-", "w0.5", "lewat")), rng.choice(("pair", "modul", "pair+modul"))
+        key = (b, k, p, f)
+        if key not in lapc: lapc[key] = base if (b is None and p is None) else T7F.lapis(base, jalur, b, k, p, f)
+        tr = lapc[key]
+        if rg != "-": tr = K2.bobot(tr, kena_rng5, 0.0 if rg == "lewat" else 0.5)
+        if bi != "-": tr = K2.bobot(tr, kena_b, 0.0 if bi == "lewat" else 0.5)
+        return K1.monitor(tr, mo)
+    for i in range(n):
+        K = rng.choice((5, 10, 20)); acc = {}
+        for _ in range(K):
+            for x in satu():
+                kk = (x["pair"], x["t0"], x["strat"]); a = acc.setdefault(kk, dict(x, r=0.0))
+                a["r"] += x["r"] / K; a["t1"] = max(a["t1"], x["t1"])
+        yield f"F026 ACAK ansambel K{K} #{getattr(M, 'benih', 1)}-{i}", sorted(acc.values(), key=lambda z: z["t1"])
 
 
 if __name__ == "__main__":
