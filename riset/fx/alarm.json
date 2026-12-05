@@ -1,11 +1,16 @@
 {
- "tanggal": "2026-12-03",
+ "tanggal": "2026-12-05",
  "alarm": [
-  "PENANTANG SIAP (8, P ≥ 0,90): F012 ACAK snr0.25/1.5 N3 er5 atas q0.7 w0.5 SUS rng5 atas q0.85 w0 → sesi berikutnya WAJIB walk-forward + bayangan"
+  "DATA: USDJPY kurang candle di 1 hari bursa",
+  "DATA: AUDUSD kurang candle di 1 hari bursa",
+  "DATA: USDCAD kurang candle di 1 hari bursa",
+  "DATA: NZDUSD kurang candle di 1 hari bursa",
+  "PENANTANG SIAP (1, P ≥ 0,90): F012 ACAK snr0.5/1.5 N3 er5 atas q0.7 w0 B3 mom20 atas q0.8 w0 monPF p → sesi berikutnya WAJIB walk-forward + bayangan",
+  "SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task"
  ],
  "info": [
-  "live: minggu lalu -0.01R · minggu ini +1.67R",
-  "saringan malam: 613 varian",
+  "live: minggu lalu -0.01R · minggu ini -0.52R",
+  "saringan malam: 483 varian",
   "sesi riset terakhir 2026-11-29"
  ]
 }

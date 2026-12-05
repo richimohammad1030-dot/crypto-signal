@@ -1,12 +1,13 @@
 {
- "tanggal": "2026-12-03",
+ "tanggal": "2026-12-05",
  "alarm": [
   "BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot",
+  "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot",
   "MESIN MALAM: keluarga gagal → IM011_ACAK_snr_tp: ValueError: not enough values to unpack (expected 4, got 2); IM012_ACAK_snr_revenge: ValueError: not enough values to unpack (expected 4, got"
  ],
  "info": [
   "live: minggu lalu +1.94R · minggu ini +0.00R",
-  "saringan malam: 572 varian",
-  "sesi riset terakhir 2026-12-02"
+  "saringan malam: 354 varian",
+  "sesi riset terakhir 2026-12-05"
  ]
 }
