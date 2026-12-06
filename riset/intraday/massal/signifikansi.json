@@ -148,5 +148,35 @@
   "P_semua": 0.924,
   "P_oos": 0.922,
   "siap": true
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 bNone k0.2 p0.5 buf0.25 +I51": {
+  "tanggal": "2026-12-06",
+  "P_semua": 0.779,
+  "P_oos": 0.436,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar B dua n3 u30 b0.5 k0.1 p1.0 buf0.25 +I51": {
+  "tanggal": "2026-12-06",
+  "P_semua": 0.59,
+  "P_oos": 0.454,
+  "siap": false
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 A lawan0 searah1.5 +I51": {
+  "tanggal": "2026-12-06",
+  "P_semua": 0.955,
+  "P_oos": 0.947,
+  "siap": true
+ },
+ "IM014 ACAK snr-rezim hari pad0.25 A lawan1 searah1.5 +I51": {
+  "tanggal": "2026-12-06",
+  "P_semua": 0.959,
+  "P_oos": 0.954,
+  "siap": true
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp2 h12": {
+  "tanggal": "2026-12-06",
+  "P_semua": 0.62,
+  "P_oos": 0.161,
+  "siap": false
  }
 }

@@ -1437,5 +1437,91 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.5 k6_q0.9 w_rez0.5 mon_hari540 mon_amb1.1 mon_w0.5 mon_n30 oco_hari270 oco_amb9e+09 oco_n20": {
+  "sejak": "2026-12-06",
+  "is_": 0.4580147475735777,
+  "oos": 1.9816824146370096,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.7 w_rez0.75 mon_hari180 mon_amb1.1 mon_w0.5 mon_n20 oco_hari365 oco_amb1.5 oco_n8": {
+  "sejak": "2026-12-06",
+  "is_": 0.3405663122670683,
+  "oos": 1.988693245723865,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b1.0 k0.05 mon(365, 1.0, 0.0) kombo1.0": {
+  "sejak": "2026-12-06",
+  "is_": 0.6382369618120229,
+  "oos": 1.5676937174347627,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew1.0+VCEw1.0 rezim(0, 1) kunciNone": {
+  "sejak": "2026-12-06",
+  "is_": 0.5834228170277944,
+  "oos": 2.246187700141965,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.5 rezim(1, 0) kunci(4, 0.75, 0.1)": {
+  "sejak": "2026-12-06",
+  "is_": 0.5775855817359611,
+  "oos": 1.6655012044305184,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.4 k0.2 monNone kombo1.25": {
+  "sejak": "2026-12-06",
+  "is_": 0.5243152892956857,
+  "oos": 1.9826961169065223,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N4 b0.5 k0.2 mon(540, 0.8, 0.5) kombo1.25": {
+  "sejak": "2026-12-06",
+  "is_": 0.5181335415358175,
+  "oos": 1.7103360615271002,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew0.75 rezim(0, 1) kunci(4, 0.75, 0.1)": {
+  "sejak": "2026-12-06",
+  "is_": 0.5144763014434719,
+  "oos": 2.196121992348426,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X020 ACAK pdr2 s1.25 tpNone jam7 buf0.5 w0.75 kunci(4, 0.5, 0.1)": {
+  "sejak": "2026-12-06",
+  "is_": 0.510227344960962,
+  "oos": 2.4513813680097214,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.5 mr_q0.7 k6_q0.9 w_rez0.5 mon_hari365 mon_amb0.9 mon_w0 mon_n20 oco_hari540 oco_amb1.1 oco_n20": {
+  "sejak": "2026-12-06",
+  "is_": 0.49785818187663716,
+  "oos": 2.0579636438127458,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }
