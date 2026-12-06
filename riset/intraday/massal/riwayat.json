@@ -204,5 +204,16 @@
    "pf": 1.3521946836083691,
    "rasio": 2.9502311938820127
   }
+ },
+ {
+  "tanggal": "2026-12-06",
+  "n_varian": 544,
+  "n_penantang": 16,
+  "terbaik": {
+   "nama": "IM013 ACAK snr-keluar L swing n2 u30 b0.5 k0.05 p0.5 buf0.1 +I51",
+   "minus": 0,
+   "pf": 1.3493790546397582,
+   "rasio": 3.366801454113346
+  }
  }
 ]
