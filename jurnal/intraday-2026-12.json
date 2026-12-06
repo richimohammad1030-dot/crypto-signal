@@ -12,5 +12,47 @@
   "R_kotor": 0.667,
   "alasan": "TP",
   "versi": "intraday-v3"
+ },
+ {
+  "waktu_tutup_wib": "2026-12-06 19:45",
+  "sym": "BTCUSDT",
+  "modul": "B",
+  "d": -1,
+  "t0": 1796526900,
+  "t1": 1796561100,
+  "entry": 44396.95290713809,
+  "exit": 46375.48726784522,
+  "R": -1.02,
+  "R_kotor": -1.0,
+  "alasan": "SL",
+  "versi": "intraday-v3"
+ },
+ {
+  "waktu_tutup_wib": "2026-12-06 19:45",
+  "sym": "ETHUSDT",
+  "modul": "B",
+  "d": -1,
+  "t0": 1796525100,
+  "t1": 1796561100,
+  "entry": 1370.003003488886,
+  "exit": 1430.337508722215,
+  "R": -1.02,
+  "R_kotor": -1.0,
+  "alasan": "SL",
+  "versi": "intraday-v3"
+ },
+ {
+  "waktu_tutup_wib": "2026-12-06 19:45",
+  "sym": "BNBUSDT",
+  "modul": "B",
+  "d": -1,
+  "t0": 1796522400,
+  "t1": 1796561100,
+  "entry": 436.0924696326407,
+  "exit": 452.55117408160174,
+  "R": -1.024,
+  "R_kotor": -1.0,
+  "alasan": "SL",
+  "versi": "intraday-v3"
  }
 ]
