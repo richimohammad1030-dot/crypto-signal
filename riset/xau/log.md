@@ -828,3 +828,29 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   runtun 7 5,3/mg minus [2018 −1,7, 2019 −2,9]; stres PF 1,14 +8,6%/thn DD 19,5% minus [2018, 2019, 2021]. P_rasio 2018+ 0,88
   (stres 0,95). Catatan: mesin dasar #112 dipilih ≤2023, jadi jendela uji 2018-23 terkontaminasi (2021 +0,1 = tepi IS).
 - Vonis: GAGAL (T1 nominal & stres, T5 stres, T9 < 0,90 nominal). Tangga ditutup untuk XAU; bayangan/live tidak diubah.
+
+## 7 Des 2026 — Sesi rutin (Senin; mode riset biasa, sesi berikut 10 Des masih Desember)
+- Kesehatan: rutinitas harian 6 Des 05:51 WIB OK (< 36 j) dan dijalankan ulang lokal 7 Des (sama): replay IDENTIK 647/647 & 3.335/3.335.
+  Keputusan pemilik (Supabase owner_keputusan): tidak ada untuk XAU.
+- **DATA #116 (temuan utama):** riwayat API Setra (unduh_xau.py, juga endpoint `limit=`) sejak Senin 19 Okt 2026 di hari kerja = harga
+  Dukascopy 17 JAM LEBIH AWAL (median |selisih| $0,1-0,3 pada geser −17 j vs $15-100 pada geser 0; Minggu geser 0; Senin 00-16 UTC kosong
+  = gejala #97). Hakim luar: spot 3.756 USD pukul 18:57 UTC 3 Des (Nation Thailand) = Dukascopy 3.755,8, Setra 3.663 → Dukascopy benar.
+  Akibat di riset: 3 SL 'DATA' minggu lalu palsu, alarm pengawas korelasi −0,02 / selisih $47, bayangan LIVE v2 +15,24R palsu.
+  Dengan xau.json = Dukascopy: 4 SL = CELAH OCO searah tren; bayangan LIVE v2 sejak 2 Nov +11,72R (33 trade, WR 42%); live v2 sejak 30 Nov
+  = replay Dukascopy trade demi trade (entry ±0,3 USD, r0 ±0,3) kecuali revenge Senin 30 Nov 09:00 (+0,34R) yang tidak ada di live
+  (Senin pagi = jam kosong Setra; dicatat). Bot live TIDAK terdampak. Usulan B-XAU-SETRA17 (file di luar wewenang): harian.py & pengawas
+  memakai Dukascopy. Alat: `eksperimen/cek_setra_geser.py` (hasil_cek_setra_geser_2026-12-07.txt).
+- KINERJA (aturan H): live minggu 30 Nov-4 Des 7 trade −3,48R (OCO 5: −4,22R; REV 2: +0,74R), minggu lalu −3,92R (mesin lama).
+  Ekspektasi v2 ±+0,12 R/trade → +0,8R ± 6,9R (2 sd) → dalam rentang. Alarm MR rugi 2 minggu = mesin lama (MR tidak aktif di v2 sejak
+  OCO adaptif aktif). OCO 4 SL beruntun: PF OCO 365 h 1,38 / 90 h 1,34 (≥ 1,2 tetap aktif); 370 episode runtun ≥ 4 sejak 2004 → normal.
+  Mitigasi diuji #115 (X022_oco_konfirmasi, 12 varian buf/SL/impas) → 12/12 lebih buruk 2022-26 → ditolak.
+- PENANTANG SIAP X021 IDw0,75 rezim(1,0) kunci(4;0,75;0,2) (P_semua 0,901 IS): = keluarga #112 yang WF-nya P_rasio 0,71. Data 2015-26
+  @0,5: minus [2021 −0,9%], +11,6%/thn; stres −0,03: minus [2018 −0,3, 2019 −3,4, 2021 −5,0] → bukan kandidat, bayangan tidak diubah.
+- T1 sumber edge baru #114 (pra-registrasi 14 varian + aturan admisi, `eksperimen/edge_fix_xag_2026-12-07.py`): FIX London SELL
+  (L 2/3/4 j, SL 1/1,5) & PM BUY negatif di semua periode (t 2005-21 −3,6..−7,1); XAG fade (k 1/1,5/2) negatif 2018-21 (−0,06..−0,20
+  R/trade). Admisi 0/14 → tanpa WF. Info: 'emas melemah menjelang fix' tidak cukup besar melawan biaya 0,40 USD/r0.
+- Bedah 2021 juara v2: MR −7,9R, K6 −8,3R, SUS −4,0R, REV −0,2R, KOMBO +10,4R; rugi tersebar (Jun −8,4R, Agu −10,7R). K6 juga −5,8R
+  (2018) / −6,8R (2019) — konsisten dengan rezim K6=0 yang terpilih stabil di #112, tetapi K6 +22R/thn 2022-24 sehingga mematikan K6
+  tanpa sinyal ex-ante merusak OOS.
+- KEUANGAN aturan 3: 4 sesi beruntun (3 Des c/d, 4 Des, 7 Des) tanpa target naik → usul ganti arah (blocker B-XAU-ARAH).
+- Bank: + X022_oco_konfirmasi. SKILL SNR: tidak dikerjakan (prioritas T1 + data). Total ide XAU diuji: 82 (+#114, #115; #116 data).

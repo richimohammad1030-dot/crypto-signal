@@ -1,0 +1,53 @@
+2026-10-05 Mon candle  2 geser terbaik  +0 j (median $0.22) · geser 0: $0.22
+2026-10-06 Tue candle 23 geser terbaik  +0 j (median $0.26) · geser 0: $0.26
+2026-10-07 Wed candle 23 geser terbaik  +0 j (median $0.26) · geser 0: $0.26
+2026-10-08 Thu candle 23 geser terbaik  +0 j (median $0.28) · geser 0: $0.28
+2026-10-09 Fri candle 21 geser terbaik  +0 j (median $0.19) · geser 0: $0.19
+2026-10-11 Sun candle  2 geser terbaik  +0 j (median $0.85) · geser 0: $0.85
+2026-10-12 Mon candle 23 geser terbaik  +0 j (median $0.22) · geser 0: $0.22
+2026-10-13 Tue candle 23 geser terbaik  +0 j (median $0.26) · geser 0: $0.26
+2026-10-14 Wed candle 23 geser terbaik  +0 j (median $0.23) · geser 0: $0.23
+2026-10-15 Thu candle 23 geser terbaik  +0 j (median $0.23) · geser 0: $0.23
+2026-10-16 Fri candle 21 geser terbaik  +0 j (median $0.27) · geser 0: $0.27
+2026-10-18 Sun candle  2 geser terbaik  +0 j (median $0.16) · geser 0: $0.16
+2026-10-19 Mon candle  7 geser terbaik -17 j (median $0.10) · geser 0: $37.16  <- GESER
+2026-10-20 Tue candle 23 geser terbaik -17 j (median $0.11) · geser 0: $21.22  <- GESER
+2026-10-21 Wed candle 23 geser terbaik -17 j (median $0.25) · geser 0: $9.83  <- GESER
+2026-10-22 Thu candle 23 geser terbaik -17 j (median $0.27) · geser 0: $51.22  <- GESER
+2026-10-23 Fri candle 21 geser terbaik -17 j (median $0.27) · geser 0: $28.21  <- GESER
+2026-10-25 Sun candle  1 geser terbaik  +4 j (median $0.50) · geser 0: $1.36  <- GESER
+2026-10-26 Mon candle  8 geser terbaik -17 j (median $0.12) · geser 0: $13.43  <- GESER
+2026-10-27 Tue candle 23 geser terbaik -17 j (median $0.12) · geser 0: $15.43  <- GESER
+2026-10-28 Wed candle 23 geser terbaik -17 j (median $0.17) · geser 0: $20.83  <- GESER
+2026-10-29 Thu candle 23 geser terbaik -17 j (median $0.19) · geser 0: $17.74  <- GESER
+2026-10-30 Fri candle 21 geser terbaik -17 j (median $0.24) · geser 0: $43.31  <- GESER
+2026-11-01 Sun candle  1 geser terbaik  +0 j (median $0.16) · geser 0: $0.16
+2026-11-02 Mon candle  7 geser terbaik -17 j (median $0.19) · geser 0: $44.70  <- GESER
+2026-11-03 Tue candle 23 geser terbaik -17 j (median $0.26) · geser 0: $25.94  <- GESER
+2026-11-04 Wed candle 23 geser terbaik -17 j (median $0.30) · geser 0: $107.77  <- GESER
+2026-11-05 Thu candle 23 geser terbaik -17 j (median $0.26) · geser 0: $62.85  <- GESER
+2026-11-06 Fri candle 21 geser terbaik -17 j (median $0.27) · geser 0: $42.66  <- GESER
+2026-11-08 Sun candle  2 geser terbaik  +0 j (median $0.06) · geser 0: $0.06
+2026-11-09 Mon candle  7 geser terbaik -17 j (median $0.23) · geser 0: $17.77  <- GESER
+2026-11-10 Tue candle 23 geser terbaik -17 j (median $0.20) · geser 0: $34.36  <- GESER
+2026-11-11 Wed candle 23 geser terbaik -17 j (median $0.24) · geser 0: $30.85  <- GESER
+2026-11-12 Thu candle 23 geser terbaik -17 j (median $0.21) · geser 0: $72.93  <- GESER
+2026-11-13 Fri candle 21 geser terbaik -17 j (median $0.11) · geser 0: $26.31  <- GESER
+2026-11-15 Sun candle  2 geser terbaik  +0 j (median $0.16) · geser 0: $0.16
+2026-11-16 Mon candle  7 geser terbaik -17 j (median $0.11) · geser 0: $12.49  <- GESER
+2026-11-17 Tue candle 23 geser terbaik -17 j (median $0.21) · geser 0: $8.87  <- GESER
+2026-11-18 Wed candle 23 geser terbaik -17 j (median $0.29) · geser 0: $74.72  <- GESER
+2026-11-19 Thu candle 23 geser terbaik -17 j (median $0.23) · geser 0: $34.88  <- GESER
+2026-11-20 Fri candle 21 geser terbaik -17 j (median $0.18) · geser 0: $94.55  <- GESER
+2026-11-22 Sun candle  2 geser terbaik  +0 j (median $0.13) · geser 0: $0.13
+2026-11-23 Mon candle  7 geser terbaik -17 j (median $0.05) · geser 0: $37.73  <- GESER
+2026-11-24 Tue candle 23 geser terbaik -17 j (median $0.16) · geser 0: $44.47  <- GESER
+2026-11-25 Wed candle 23 geser terbaik -17 j (median $0.16) · geser 0: $68.26  <- GESER
+2026-11-26 Thu candle 23 geser terbaik -17 j (median $0.17) · geser 0: $37.60  <- GESER
+2026-11-27 Fri candle 19 geser terbaik -17 j (median $0.17) · geser 0: $75.80  <- GESER
+2026-11-29 Sun candle  1 geser terbaik  +0 j (median $0.01) · geser 0: $0.01
+2026-11-30 Mon candle  7 geser terbaik -17 j (median $0.12) · geser 0: $39.23  <- GESER
+2026-12-01 Tue candle 23 geser terbaik -17 j (median $0.15) · geser 0: $18.60  <- GESER
+2026-12-02 Wed candle 23 geser terbaik -17 j (median $0.14) · geser 0: $56.06  <- GESER
+2026-12-03 Thu candle 23 geser terbaik -17 j (median $0.19) · geser 0: $63.30  <- GESER
+2026-12-04 Fri candle 21 geser terbaik -17 j (median $0.27) · geser 0: $86.18  <- GESER

@@ -441,3 +441,18 @@ def X021_ACAK_modul2_rezim(M, n=40):
         tr = W.gabung(E, [(mt[k], w) for k, w in mo], rez, kun)
         yield (f"X021 ACAK modul2 {'+'.join(f'{k}w{w}' for k, w in mo)} rezim{rez} kunci{kun}",
                [dict({kk: x2 for kk, x2 in x.items() if kk not in ("why", "kunci")}, ip=None) for x in tr])
+
+
+# ---------------- 7 Des 2026 (sesi rutin) — mitigasi SL ATURAN G b: OCO searah tren kena SL 4x beruntun 30 Nov-3 Des ----------------
+def X022_oco_konfirmasi(M):
+    """#115 MITIGASI SL OCO (kategori CELAH 'OCO searah tren H1' 4x dalam 7 hari, 30 Nov-3 Des; 3 dari 4 kena SL <= 8 jam, 2 dalam
+    1 jam = tembusan palsu). Hipotesis: stop entry OCO tepat di tepi range 3 candle terlalu dekat -> tembusan palsu sesi Asia/awal
+    London mengisi lalu berbalik. Mitigasi diuji: entry digeser buf x ATR di luar range (konfirmasi tembus lebih jauh) {0,1 0,25 0,5}
+    x SL OCO {1,5 (live) 2,0} ATR x geser SL ke impas setelah +1R {tidak, ya}. Gerbang OCO adaptif v2 (PF 365 h >= 1,2) dihitung
+    dari OCO varian itu sendiri; revenge dihitung ulang (ATURAN J). 12 varian, pra-registrasi; WAJIB WF + P_rasio sebelum klaim.
+    Catatan: 4 SL beruntun OCO masih di dalam rentang historis (370 episode >= 4 sejak 2004; PF OCO 365 h 1,38 per 4 Des)."""
+    import xau as B, mesin_v2 as V2
+    for buf, sl, be in itertools.product((0.1, 0.25, 0.5), (1.5, 2.0), (None, 1.0)):
+        oco = [dict(x, strat="OCO") for x in m.potong(m.replay(M.D, A=M.A, buf=buf, sl_atr=sl, be_r=be))]
+        tr = V2.trades(M.D, M.A, M.F, oco=oco)
+        yield f"X022 OCO-konfirmasi buf{buf} sl{sl} be{be}", B.ke_inti(tr)

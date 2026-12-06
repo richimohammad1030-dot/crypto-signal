@@ -1,0 +1,80 @@
+<b>RISET XAU</b>
+Senin, 7 Des 2026 · riset biasa
+────────────────────
+
+<b>ALARM</b>
+────────────────────
+<pre>DATA Setra vs Duka: sebab ketemu
+Bolong Senin      : gejala sama
+MR rugi 2 mg      : mesin lama
+X021 siap         : stres minus 3
+                    thn, WF 0,71</pre>
+
+<b>KESEHATAN</b>
+────────────────────
+<pre>Replay      : IDENTIK 647/647
+Riwayat Setra sejak 19 Okt GESER
++17 jam (hari kerja). Cek harga
+berita 3 Des 18:57 UTC 3.756:
+Dukascopy 3.755,8 · Setra 3.663
+Bot live AMAN: entry/r0 = Duka
+Riset (harian/alarm/bayangan)
+salah 21 hari terakhir -> usulan</pre>
+
+<b>KINERJA &amp; PENYEBAB SL</b>
+────────────────────
+<pre>Minggu ini   7 trade  -3,48R
+Minggu lalu           -3,92R
+Ekspektasi   +0,8R &#177; 6,9R (normal)
+SL: 4x CELAH OCO searah tren
+('DATA' kemarin = palsu)
+PF OCO 365h 1,38 -> tetap aktif
+Mitigasi #115 (12 var) DITOLAK</pre>
+
+<b>LIVE VS BAYANGAN (Dukascopy)</b>
+────────────────────
+<pre>LIVE v2       33 tr  +11,72R
+#93v2+OCO     25 tr   +9,30R
+Mesin dasar   22 tr   +4,25R
+Bot sejak 30 Nov = replay v2
+(+15R di data Setra = palsu)</pre>
+
+<b>RISET T1 (edge baru 2018-21)</b>
+────────────────────
+<pre>#114 fix London SELL/PM BUY
+  8/8 negatif semua periode
+#114 perak lead-lag fade
+  6/6 negatif 2018-21
+Admisi 0/14 -> GAGAL, tanpa WF
+2021 v2: MR -7,9 K6 -8,3 SUS -4
+         KOMBO +10,4 (R)</pre>
+
+<b>MILESTONE (v2, T1 2015-26)</b>
+────────────────────
+<pre>T1 X 2018 -0,0 · 2021 -5,0%
+T2 X  T3 V 1,21  T4 V 46%
+T5 ~ 10,0% (stres 5,8%)
+T6 V 13,7%  T7 X 15 (WF 7)
+T8 V 5,3/mg  T9 X P 0,71</pre>
+
+<b>SKILL</b>
+────────────────────
+<pre>SNR tahap 2: tidak dikerjakan
+(prioritas T1 + data). Kamis.</pre>
+
+<b>USULAN (butuh pemilik)</b>
+────────────────────
+<pre>1. B-XAU-SETRA17: harian.py &amp;
+   pengawas pakai Dukascopy
+   untuk xau.json (bot tetap)
+2. B-XAU-ARAH: 4 sesi tanpa
+   target naik. Usul: berhenti
+   buru modul, fokus T2/T9 +
+   data; T1 lewat saringan malam</pre>
+Tidak ada perubahan live. Risiko 0,5%.
+
+<b>BIAYA VS HASIL</b>
+────────────────────
+<pre>OPEX ~80 mnt, tanpa agen
+Target naik: tidak ada
+Hasil: bug data riset terungkap</pre>

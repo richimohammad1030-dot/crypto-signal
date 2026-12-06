@@ -3,14 +3,14 @@
  "risiko": 0.5,
  "t2": false,
  "t9": null,
- "keyakinan": 35,
- "fokus": "v2 live (OCO adaptif aktif tiap hari). 3 Des d (#112): modul kedua multi-hari (PWR/VCE/ID/GAP/DON) + rezim MR/K6 + PDR sederhana di WF: terbaik +13,2%/thn, runtun 7, DD 14,6% @0,65, P_rasio 0,71, minus 2019 −3,5 / 2021 −5,3 (T1 gagal); stres DD 25,5%. PDR sederhana tidak lolos t ≥ 2 di jendela ≤2019. Celah: T1 2021 (v2 −5%) & 2019, T9/T2 (P < 0,90), T6 stres, T10 SNR.",
+ "keyakinan": 30,
+ "fokus": "v2 live (OCO adaptif aktif, PF OCO 365 h 1,38). 7 Des: (1) DATA #116 riwayat API Setra sejak 19 Okt 2026 bergeser +17 jam di hari kerja (dicek vs Dukascopy & harga berita) -> 3 SL 'DATA' minggu lalu & bayangan LIVE v2 +15R palsu; dengan Dukascopy semua SL = CELAH OCO dan live = replay (kecuali 1 revenge 30 Nov). Bot live tidak terdampak (entry/r0 = Dukascopy ±0,3). (2) Sumber edge baru #114: fix London (X022) & perak lead-lag (X024) negatif di 2018-21 -> gagal. (3) Mitigasi OCO #115 (buf/SL/impas) 12/12 lebih buruk 2022-26 -> ditolak. Celah tetap T1 2018/2021 (K6 & MR negatif), T2/T9, T6 stres.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
   "putaran": "4 (X014 + SNR-OCO #104)",
   "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-4 gagal; 3 Des: X014 WF P 0,26 (DD 38R), SNR-OCO WF P 0,30 (efek zona lawan nyata 2004-21, hilang 2022-26).",
-  "berikutnya": "Senin 7 Des: SNR × rezim (zona hanya saat ER20 rendah) + SNR sebagai target revenge; nilai X016 saringan malam",
+  "berikutnya": "Belum dikerjakan 7 Des (prioritas direktur T1 + temuan data). Sesi berikut: SNR × rezim (zona hanya saat ER20 rendah) + SNR sebagai target revenge",
   "batas": "2026-12-31"
  },
  "item": [
@@ -96,8 +96,8 @@
   },
   {
    "minggu": "2026-12-08",
-   "teks": "T1 2019/2021 di atas v2+PDR+kunci: nilai X020 saringan malam (WF + P_rasio); cari modul kedua yang positif 2019 (PDR −16R) & 2021",
-   "status": "belum"
+   "teks": "T1 2019/2021 di atas v2+PDR+kunci: nilai X020 saringan malam (WF + P_rasio); cari modul kedua yang positif 2019 (PDR −16R) & 2021 — 7 Des: X021 penantang siap (IDw0,75 K6=0 kunci 4/0,75/0,2) = keluarga #112: 2015+ minus [2021 −0,9%], stres minus 2018/2019/2021, WF keluarga P 0,71 -> belum; fix London & perak (#114) gagal",
+   "status": "jalan"
   },
   {
    "minggu": "2026-12-03",
@@ -106,8 +106,13 @@
   },
   {
    "minggu": "2026-12-08",
-   "teks": "T1 2021: v2 −5%/thn di 2021 tidak tertutup modul/rezim mana pun yang terpilih ≤2019 → bedah sumber rugi 2021 per hari OCO vs mesin dasar (bukan strategi) + nilai X020/X021 saringan malam",
-   "status": "belum"
+   "teks": "T1 2021: v2 −5%/thn di 2021 tidak tertutup modul/rezim mana pun yang terpilih ≤2019 → bedah sumber rugi 2021 per hari OCO vs mesin dasar (bukan strategi) + nilai X020/X021 saringan malam — 7 Des: bedah per strategi 2021: MR −7,9R, K6 −8,3R, SUS −4,0R, KOMBO +10,4R (K6 juga −5,8/−6,8 di 2018/2019); rugi tersebar per bulan (Jun −8,4, Agu −10,7), bukan satu episode",
+   "status": "jalan"
+  },
+  {
+   "minggu": "2026-12-07",
+   "teks": "DATA #116: riwayat Setra bergeser +17 j (hari kerja) sejak 19 Okt 2026 -> riset/harian.py, sebab_sl, bayangan & alarm pengawas memakai data salah untuk 21 hari terakhir; usulan: pakai Dukascopy (blocker B-XAU-SETRA17)",
+   "status": "jalan"
   }
  ],
  "blocker": [
@@ -134,9 +139,25 @@
    "detail": "Selesai 30 Nov (persetujuan pemilik 'atasi'): riwayat Setra >21 hari ternyata RUSAK (78% jam beda >$1 vs unduhan 27 Nov, korelasi vs Dukascopy 0,2), bukan hanya bolong. Bot & riset/harian.py kini: Dukascopy untuk data >21 hari + hari bursa bolong (repo riset/data, cache gold_cache.json, M1 harian), Setra hanya 21 hari terakhir (konsisten, Nov 0/439 jam beda). Replay data baru IDENTIK 489/489. Sinyal live 30 Nov tidak terdampak (data terbaru & bibit OCO dari data 27 Nov yang utuh).",
    "sejak": "2026-11-30",
    "status": "selesai"
+  },
+  {
+   "id": "B-XAU-SETRA17",
+   "bot": "xau",
+   "judul": "Riwayat Setra bergeser 17 jam sejak 19 Okt 2026 — rutinitas riset pakai Dukascopy",
+   "detail": "7 Des: riwayat API Setra (unduh_xau.py, juga endpoint limit=) di hari kerja = harga Dukascopy 17 jam lebih awal (median selisih $0,1-0,3 pada geser −17 j vs $15-100 pada geser 0; cek riset/xau/eksperimen/cek_setra_geser.py). Harga berita 3 Des 18:57 UTC spot 3.756 = Dukascopy 3.755,8, Setra 3.663. Akibat: 3 SL 'DATA' palsu, bayangan LIVE v2 +15,2R (Dukascopy: +11,7R), alarm korelasi −0,02. Bot live tidak terdampak (entry & r0 1-4 Des = Dukascopy ±0,3). USULAN (file di luar wewenang sesi XAU): riset/harian.py & riset/pengawas.py memakai Dukascopy untuk xau.json (Setra hanya pembanding + alarm geser); opsional: bot memeriksa geser riwayat Setra sebelum memakai SETRA_HARI. Butuh 'setuju' pemilik.",
+   "sejak": "2026-12-07",
+   "status": "menunggu"
+  },
+  {
+   "id": "B-XAU-ARAH",
+   "bot": "xau",
+   "judul": "Ganti arah T1 XAU (4 sesi tanpa target naik, KEUANGAN aturan 3)",
+   "detail": "Sejak 3 Des b (T7 WF tercapai) 4 sesi (3 Des c/d, 4 Des, 7 Des) tanpa target naik. 11 keluarga sumber edge 2018-21 diuji (sesi London/NY/USD, TREN, PDR, PWR/VCE/ID/GAP/DON, fix London, perak) — tidak satu pun positif stabil di 2018-21 setelah biaya kecuali PDR (2019 −16R). Usul ganti arah sesi rutin XAU: hentikan perburuan modul (biarkan X019-X022 di saringan malam gratis), alihkan ke T2/T9 (monitor + WF #109b) dan kebenaran data (#116); T1 2018/2021 tetap target, dikejar lewat saringan malam. Pemilik memutuskan arah.",
+   "sejak": "2026-12-07",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-12-03",
+ "sesi_terakhir": "2026-12-07",
  "_catatan": "Status xau untuk dashboard. Diperbarui sesi riset xau (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -170,6 +191,14 @@
    "mitigasi": "#104 SNR penghalang pada OCO (zona swing lawan di depan entry → lewati/0,5×), X016 di bank",
    "uji": "uji_1203b.py: 2004-21 penghalang −0,13 R/trade tetapi 2022-26 tidak; WF P 0,30 → gagal; tidak ada aksi live",
    "status": "diuji"
+  },
+  {
+   "penyebab": "CELAH OCO searah tren H1, 4 SL beruntun 30 Nov-3 Des (2 kena SL ≤ 1 jam)",
+   "jumlah": "4 dalam 7 hari (minggu lalu tercatat 3 sebagai DATA — palsu, #116)",
+   "analisis": "Dengan data Dukascopy keempatnya CELAH (replay = live). OCO WR historis 35-41%; 370 episode runtun ≥ 4 sejak 2004; PF OCO 365 h 1,38 (ambang aktif 1,2) → masih dalam rentang normal",
+   "mitigasi": "#115 X022 OCO-konfirmasi: entry digeser buf {0,1 0,25 0,5} ATR, SL OCO {1,5 2,0}, impas setelah +1R (12 varian, gerbang OCO adaptif & revenge dihitung ulang)",
+   "uji": "lokal 7 Des: 12/12 lebih buruk di 2022-26 (R/thn 23,8-31,1 vs 32,1); 2005-21 tak berubah (OCO tak aktif) → ditolak; keluarga tetap di bank malam",
+   "status": "ditolak"
   }
  ],
  "kurikulum": [
@@ -329,6 +358,12 @@
    "tanggal": "2026-12-03",
    "jenis": "capex-agen",
    "target": "XAU T1 2019/2021 modul kedua multi-hari + rezim MR/K6 + PDR sederhana (#112; WF P_rasio 0,71, T1 belum)"
+  },
+  {
+   "tanggal": "2026-12-07",
+   "jenis": "opex",
+   "durasi_menit": 80,
+   "target": "tidak ada target naik/turun (T1 sumber edge baru #114 gagal; temuan data #116 memperbaiki penilaian live)"
   }
  ]
 }
