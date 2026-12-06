@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-06 06:26 WIB",
+ "tanggal": "2026-12-07 06:36 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,7 +23,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.9/6 mgg, 7/30 trade (±7.8/mgg)",
+     "bukti": "uji maju baru 1.0/6 mgg, 7/30 trade (±6.7/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 11 Jan 2027)"
     },
     "B5": {
@@ -37,9 +37,9 @@
      "tindakan": ""
     },
     "C7": {
-     "status": "gagal",
-     "bukti": "DATA: Setra XAU menyimpang dari Dukascopy (korelasi -0.02, selisih $47.01)",
-     "tindakan": "perbaiki sumber data (pengawas DATA)"
+     "status": "ok",
+     "bukti": "data bersih (pengawas)",
+     "tindakan": ""
     },
     "C8": {
      "status": "ok",
@@ -47,9 +47,9 @@
      "tindakan": ""
     },
     "C9": {
-     "status": "ok",
-     "bukti": "tanpa blocker menunggu",
-     "tindakan": ""
+     "status": "gagal",
+     "bukti": "2 blocker menunggu: Riwayat Setra bergeser 17 jam sejak 19 Okt 2026 — rutinitas riset paka",
+     "tindakan": "jawab blocker di chat project Trading Bot"
     },
     "D10": {
      "status": "gagal",
@@ -66,11 +66,11 @@
     "A1",
     "A3",
     "B4",
-    "C7",
+    "C9",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, C7 ditambal; uji maju paling cepat 11 Jan 2027"
+   "perkiraan": "setelah celah A1, A3, C9 ditambal; uji maju paling cepat 11 Jan 2027"
   },
   "fx": {
    "nama": "FX major",
@@ -93,8 +93,8 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.9/6 mgg, 4/30 trade (±4.5/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 16 Jan 2027)"
+     "bukti": "uji maju baru 1.0/6 mgg, 4/30 trade (±3.8/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 23 Jan 2027)"
     },
     "B5": {
      "status": "belum",
@@ -143,7 +143,7 @@
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5, B6, C7, C9 ditambal; uji maju paling cepat 16 Jan 2027"
+   "perkiraan": "setelah celah A1, A3, B5, B6, C7, C9 ditambal; uji maju paling cepat 23 Jan 2027"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -166,7 +166,7 @@
     },
     "B4": {
      "status": "ok",
-     "bukti": "6.2 mgg, 47 trade sejak 24 Oct",
+     "bukti": "6.3 mgg, 47 trade sejak 24 Oct",
      "tindakan": ""
     },
     "B5": {
@@ -237,12 +237,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 5.2/6 mgg, 21/30 trade (±4.0/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 21 Dec 2026)"
+     "bukti": "uji maju baru 5.4/6 mgg, 24/30 trade (±4.5/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 16 Dec 2026)"
     },
     "B5": {
      "status": "ok",
-     "bukti": "live +7.82R vs ekspektasi +2.31R (z +1.50)",
+     "bukti": "live +4.75R vs ekspektasi +2.65R (z +0.54)",
      "tindakan": ""
     },
     "B6": {
@@ -284,7 +284,7 @@
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A2, B6, C9 ditambal; uji maju paling cepat 21 Dec 2026"
+   "perkiraan": "setelah celah A2, B6, C9 ditambal; uji maju paling cepat 16 Dec 2026"
   }
  }
 }
