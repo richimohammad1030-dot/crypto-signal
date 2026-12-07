@@ -411,5 +411,40 @@
   "oos": 2.251238440238021,
   "minus": [],
   "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n2 u30 b0.5 k0.1 p1.0 buf0.1 +I51": {
+  "sejak": "2026-12-08",
+  "is_": 4.886155721256297,
+  "oos": 1.9231869546382718,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 AB lawan0 searah1.5 +I51": {
+  "sejak": "2026-12-08",
+  "is_": 4.784520261254346,
+  "oos": 2.54740942345085,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A dua n2 u60 bNone k0.05 pNone buf0.1 +I51": {
+  "sejak": "2026-12-08",
+  "is_": 4.775301755172425,
+  "oos": 2.1934659773973912,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM011 ACAK snr-tp swing n4 u60 b0.1 f0.3 long +I51": {
+  "sejak": "2026-12-08",
+  "is_": 4.72608159453104,
+  "oos": 2.116569705056227,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 A lawan0.25 searah1.25 +I51": {
+  "sejak": "2026-12-08",
+  "is_": 4.717523520213184,
+  "oos": 2.307065074631379,
+  "minus": [],
+  "status": "penantang"
  }
 }

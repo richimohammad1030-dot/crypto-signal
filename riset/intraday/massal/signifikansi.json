@@ -238,5 +238,35 @@
   "P_semua": 0.688,
   "P_oos": 0.417,
   "siap": false
+ },
+ "IM013 ACAK snr-keluar B dua n2 u30 b0.5 k0.1 p1.0 buf0.1 +I51": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.624,
+  "P_oos": 0.434,
+  "siap": false
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 AB lawan0 searah1.5 +I51": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.841,
+  "P_oos": 0.859,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar A dua n2 u60 bNone k0.05 pNone buf0.1 +I51": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.889,
+  "P_oos": 0.679,
+  "siap": false
+ },
+ "IM011 ACAK snr-tp swing n4 u60 b0.1 f0.3 long +I51": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.675,
+  "P_oos": 0.578,
+  "siap": false
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 A lawan0.25 searah1.25 +I51": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.924,
+  "P_oos": 0.922,
+  "siap": true
  }
 }
