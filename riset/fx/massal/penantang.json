@@ -1379,5 +1379,79 @@
   "oos": 0.6497603095053983,
   "minus": [],
   "status": "penantang"
+ },
+ "F012 ACAK snr0.75/1.5 SUS+N3 er5 atas q0.85 w0.5 N3 rng5 bawah q0.3 w0 jeda6": {
+  "sejak": "2026-12-07",
+  "is_": 1.4852730052846728,
+  "oos": 0.6024022173739461,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026120700-17": {
+  "sejak": "2026-12-07",
+  "is_": 1.4042555379202493,
+  "oos": 0.8883263637578817,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.25 N3 mom20 atas q0.8 w0 jeda8": {
+  "sejak": "2026-12-07",
+  "is_": 1.2935237010937133,
+  "oos": 0.5178490999553227,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 pNone f0.0 rng5:lewat biaya:w0.5 mon:pair+modul": {
+  "sejak": "2026-12-07",
+  "is_": 1.2356191334137505,
+  "oos": 0.9165090517060872,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026120700-27": {
+  "sejak": "2026-12-07",
+  "is_": 1.114722107990809,
+  "oos": 0.7324382761593623,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026120700-7": {
+  "sejak": "2026-12-07",
+  "is_": 1.0974593937273494,
+  "oos": 0.704616387873084,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026120700-2": {
+  "sejak": "2026-12-07",
+  "is_": 1.0764915600994711,
+  "oos": 0.7228847720087153,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026120700-34": {
+  "sejak": "2026-12-07",
+  "is_": 1.0464729348566477,
+  "oos": 0.7141988115104885,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026120700-18": {
+  "sejak": "2026-12-07",
+  "is_": 1.0073905302635384,
+  "oos": 0.7325940945910734,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026120700-14": {
+  "sejak": "2026-12-07",
+  "is_": 1.0061191027200704,
+  "oos": 0.7041426809578194,
+  "minus": [],
+  "status": "penantang"
  }
 }

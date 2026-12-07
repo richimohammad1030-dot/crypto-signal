@@ -388,5 +388,35 @@
   "P_semua": 0.36,
   "P_oos": 0.154,
   "siap": false
+ },
+ "X019 ACAK kunci-runtun N6 b1.0 k0.15 mon(540, 0.8, 0.25) kombo1.5": {
+  "tanggal": "2026-12-07",
+  "P_semua": 0.73,
+  "P_oos": 0.119,
+  "siap": false
+ },
+ "X021 ACAK modul2 DONw1.0+IDw1.0 rezim(0, 1) kunciNone": {
+  "tanggal": "2026-12-07",
+  "P_semua": 0.503,
+  "P_oos": 0.722,
+  "siap": false
+ },
+ "X021 ACAK modul2 IDw1.0+VCEw0.5 rezim(1, 1) kunci(3, 0.75, 0.1)": {
+  "tanggal": "2026-12-07",
+  "P_semua": 0.72,
+  "P_oos": 0.629,
+  "siap": false
+ },
+ "X021 ACAK modul2 IDw1.0 rezim(1, 1) kunci(3, 0.75, 0.2)": {
+  "tanggal": "2026-12-07",
+  "P_semua": 0.727,
+  "P_oos": 0.723,
+  "siap": false
+ },
+ "X021 ACAK modul2 IDw0.75 rezim(1, 0) kunci(4, 0.75, 0.1)": {
+  "tanggal": "2026-12-07",
+  "P_semua": 0.872,
+  "P_oos": 0.818,
+  "siap": false
  }
 }
