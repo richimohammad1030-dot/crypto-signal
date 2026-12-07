@@ -383,3 +383,29 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
   diuji (butuh kode mesin baru; juga akan dipilih dari OOS = bias).
 - Usulan: (1) pemilik memutuskan apakah pembanding T9 memakai 2020-23 penuh (rezim 2020); (2) uji maju bayangan K4 (+V1 sebagai
   pembanding bayangan) dengan ekspektasi ±0,06R/trade; (3) hipotesis struktural untuk data BARU: edge hanya bertahan di koin top-10.
+
+## 8 Des 2026 · RISET (Selasa) · WF TETAP target-dulu (live-konsisten) · penantang CM013 di mesin
+- Mode: riset biasa (sesi crypto berikutnya Jumat 11 Des, masih Desember). Alarm: hanya blocker B4. Ruang Owner: B4 **DISETUJUI** pemilik
+  (#4, 4 Des) — tetapi `riset/unduh_crypto.py` di luar wilayah tulis sesi crypto → status blocker `disetujui`, implementasi oleh direktur/sesi
+  ber-wilayah riset/ (keputusan belum ditandai ditindaklanjuti). Data riset tetap ditambal `lengkapi_celah.py` (36.000 candle, 50 koin).
+- Harian (7 Des 05:57 WIB, < 36 jam, OK): kesehatan live 47 trade +11,8R vs replay 48 +11,3R (8 beda = rantai slot/HYPE). KINERJA: minggu lalu
+  −2,21R (6 trade), minggu ini 0 trade; ekspektasi ±7×0,26 = +1,8R ± 6R → dalam rentang. SL 7 hari: AAVE SELL CELAH (SELL MEDIUM BTC searah 2/12,
+  P 0,18), AERO SELL LONJAKAN 3,0 ATR; BUY LOW BTC lawan 1/3 (P 0,06, hanya 1 SL) → tidak ada kategori berulang ≥ 3 / ≥ 2 dgn P < 0,10 → aksi tidak wajib.
+  Bayangan sejak 4 Des: K4 3 trade −0,20R vs juara 1 trade −0,61R (terlalu dini).
+- Data diunduh ulang 8 Des (50 koin, s.d. 7 Des) + tambal celah. K4 replay n 4126 +362,6R (4 Des: 4119 +362,0R) → konsisten.
+- **#114 WF TETAP target-dulu (pra-daftar `eksperimen/wf_tetap_2026-12-08_pradaftar.md`, ditulis sebelum grid)**: grid 169 K4 (tanpa varian baru) di mesin
+  live-konsisten, daftar bot, risiko 1%, skor = T1,T3-T7 nominal + stres (maks 12), seri runtun/DD stres, syarat tetangga. Skrip
+  `eksperimen/wf_tetap_2026-12-08.py`, hasil `eksperimen/hasil_wf_tetap_2026-12-08.log`.
+  - W1 (latih 20-21) b0.2_k0.1_f0.625_bay3 → uji 22-23 PF 1,62, DD 12,2%, runtun 9; stres PF 1,39, runtun **14**.
+  - W2 (latih 20-23) b0.15_k0.1_f0.625_bay4 → uji 24-25 PF 1,50, DD 8,2%, runtun 10; stres PF 1,24, runtun 11.
+  - W3 (latih 20-25) b0.15_k0.1_f0.625_jam3h48 → uji 2026 PF 1,29, +24%/thn, runtun 9; stres PF **1,08**, +6,8%/thn (T3/T5 stres ❌).
+  - Sambungan 2022-26 (CAMPURAN 3 konfigurasi): WR 67,6%, PF 1,50, +37,0%/thn, DD 12,2%, runtun 10, 0 minus; stres PF 1,26, DD 14,5%, runtun 14 ❌;
+    tanpa 2% terbaik PF 1,12, 2026 minus. T9 OOS 24-26 32,8 R/thn < 0,7×48,5 = 33,9 ❌ (info tanpa 2020: ambang 30,7). P_rasio vs juara 0,39 (stres 0,05).
+  - Versi W3 sendiri 2022-26 (in-sample): PF 1,43, DD 11,9%, runtun 9; stres PF 1,19, DD 19,6%, runtun 9.
+  - **VONIS: GAGAL** (a: stres T7 & jendela 2026; c: T9). PIT TIDAK dijalankan (aturan pra-daftar). Bias: ini selektor ke-3 pada grid yang sama (skor1/skor2 4 Des).
+- **#115 Penantang malam CM013 → mesin** (pra-daftar tambahan, ditulis setelah vonis #114, sebelum uji): 4 padanan; terbaik C1 b0.75_k0.1_f0.5_bay2
+  (IS & OOS T1,T3-T7 nominal+stres; OOS PF 1,68, runtun 9, 4,4 trade/mgg). Tetangga 18 konfigurasi: 4/18 lolos (22% < 60%) — semua gagal di T7
+  (runtun 11-14) → puncak sempit, GAGAL, tidak ke PIT. Unduhan PIT dimulai lalu dihentikan (tidak dipakai; data terkunci tidak tersentuh).
+- Pelajaran: di mesin live-konsisten T7 (runtun ≤ 10) adalah kendala pengikat — keluarga kunci longgar & ketat sama-sama berayun 9-14 antar tetangga/
+  jendela; dan edge 2026 di bawah stres tipis (PF 1,08-1,22). Kenaikan target sah: 0. Varian dinilai sesi ini: 169 + 1 juara + 4 + 18 = 192.
+- T10 SNR tidak dikerjakan (add-on). MENU bayangan tidak diubah (K1 pembanding, K2, K4). Total ide crypto diuji: ±37 (+#114, #115).

@@ -1,0 +1,52 @@
+<b>RISET CRYPTO</b>
+Selasa, 8 Des 2026 · riset biasa
+────────────────────
+
+<b>🛰 ALARM</b>
+────────────────────
+B4 (perbaikan unduh_crypto.py) sudah
+DISETUJUI di Ruang Owner. File di luar
+wilayah sesi crypto -&gt; mohon direktur
+memasang. Tambalan data tetap aktif.
+
+<b>📊 KINERJA</b>
+────────────────────
+<pre>Minggu lalu  6 trade  -2,21R
+Minggu ini   0 trade   0,00R
+Sejak 24 Okt 47 trade +11,80R</pre>
+Dalam rentang ekspektasi. Kesehatan OK.
+SL: AAVE (celah, normal), AERO (lonjakan).
+Tidak ada SL berulang.
+
+<b>VERSI MILESTONE LIVE-KONSISTEN</b>
+────────────────────
+WF berlabuh, konfigurasi TETAP per
+jendela, skor target-dulu + stres
+(pra-daftar, 169 varian, mesin asli):
+<pre>Uji      PF   stres  runtun(stres)
+22-23   1,62  1,39   9 (14x)
+24-25   1,50  1,24  10 (11x)
+2026    1,29  1,08x  9 (9)
+22-26   1,50  1,26  10 (14x)</pre>
+T9: OOS 32,8 &lt; 33,9 R/thn (gagal tipis).
+VONIS: GAGAL. PIT tidak disentuh.
+Penantang malam CM013 di mesin: C1
+bagus tetapi tetangga 4/18 -&gt; puncak
+sempit, gagal.
+Pelajaran: kalah beruntun &lt;= 10 di bawah
+stres = penghalang utama; edge 2026 tipis.
+
+<b>MILESTONE (K4)</b>
+────────────────────
+<pre>T1 ok  T2 ok/WFx T3 ok  T4 ok
+T5 ok  T6 ok@0,85 T7 10 (stres 14x)
+T8 ok  T9 x       T10 -</pre>
+
+<b>USULAN</b>
+────────────────────
+1. Pasang perbaikan B4 (sudah disetujui).
+2. Tidak ada usulan live. K4 tetap
+bayangan (uji maju).
+
+Biaya vs hasil: 1 sesi OPEX ±95 mnt,
+0 target naik sah.

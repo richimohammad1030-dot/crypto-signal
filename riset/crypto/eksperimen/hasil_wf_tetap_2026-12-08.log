@@ -1,0 +1,148 @@
+#### WF TETAP target-dulu · 169 konfigurasi (daftar bot) · risiko 1.0% · stres -0.03R
+
+== W1: latih 2020-2021 → uji 2022-2023 ==
+  5 teratas latih (skor maks 12):
+   12 b0.2_k0.1_f0.625_cek_bay3      stres runtun 5 DD 12.0%
+   12 b0.2_k0.1_f0.25_cek_bay3       stres runtun 5 DD 14.2%
+   12 b0.15_k0.1_f0.625_cek_bay3     stres runtun 6 DD 10.0%
+   12 b0.15_k0.1_f0.625_cek_none     stres runtun 6 DD 11.2%
+   12 b0.15_k0.1_f0.625_cek_bay4     stres runtun 6 DD 11.6%
+  TERPILIH: b0.2_k0.1_f0.625_cek_bay3 (skor 12) · tetangga lolos: b0.15_k0.1_f0.625_cek_bay3, b0.2_k0.05_f0.625_cek_bay3, b0.2_k0.2_f0.625_cek_bay3
+  latih  : n   981 WR 70.9% PF 1.96  +58.1%/thn DD   9.0% runtun  5 9.3/mgg minus - [134567]
+  latih stres: n   981 WR 67.1% PF 1.67  +43.4%/thn DD  12.0% runtun  5 9.3/mgg minus - [134567]
+  UJI    : n   951 WR 67.3% PF 1.62  +43.3%/thn DD  12.2% runtun  9 9.1/mgg minus - [134567]
+  UJI stres: n   951 WR 63.2% PF 1.39  +29.0%/thn DD  14.5% runtun 14 9.1/mgg minus - [13456.] -> OK
+
+== W2: latih 2020-2023 → uji 2024-2025 ==
+  5 teratas latih (skor maks 12):
+   12 b0.15_k0.1_f0.625_cek_bay4     stres runtun 8 DD 11.6%
+   12 b0.15_k0.1_f0.25_cek_bay4      stres runtun 8 DD 14.0%
+   12 b0.15_k0.1_f0.625_cek_jam3h48  stres runtun 8 DD 15.8%
+   12 b0.15_k0.1_f0.25_cek_jam3h48   stres runtun 8 DD 18.2%
+   12 b0.15_k0.1_f0.625_cek_bay3     stres runtun 9 DD 10.2%
+  TERPILIH: b0.15_k0.1_f0.625_cek_bay4 (skor 12) · tetangga lolos: b0.15_k0.05_f0.625_cek_bay4, b0.2_k0.1_f0.625_cek_bay4
+  latih  : n  2174 WR 67.8% PF 1.75  +48.5%/thn DD   9.4% runtun  8 10.4/mgg minus - [134567]
+  latih stres: n  2174 WR 63.0% PF 1.46  +32.2%/thn DD  11.6% runtun  8 10.4/mgg minus - [134567]
+  UJI    : n  1164 WR 69.3% PF 1.50  +36.8%/thn DD   8.2% runtun 10 11.1/mgg minus - [134567]
+  UJI stres: n  1164 WR 64.5% PF 1.24  +19.3%/thn DD  10.3% runtun 11 11.1/mgg minus - [13456.] -> OK
+
+== W3: latih 2020-2025 → uji 2026-2026 ==
+  5 teratas latih (skor maks 12):
+   12 b0.15_k0.1_f0.625_cek_jam3h48  stres runtun 8 DD 15.8%
+   12 b0.15_k0.1_f0.25_cek_jam3h48   stres runtun 8 DD 18.2%
+   12 b0.15_k0.1_f0.625_cek_none     stres runtun 9 DD 13.2%
+   12 b0.15_k0.1_f0.25_cek_none      stres runtun 9 DD 14.9%
+   12 b0.2_k0.1_f0.625_cek_none      stres runtun 9 DD 15.5%
+  TERPILIH: b0.15_k0.1_f0.625_cek_jam3h48 (skor 12) · tetangga lolos: b0.15_k0.05_f0.625_cek_jam3h48, b0.2_k0.1_f0.625_cek_jam3h48
+  latih  : n  3242 WR 67.5% PF 1.56  +38.0%/thn DD  11.2% runtun  8 10.3/mgg minus - [134567]
+  latih stres: n  3242 WR 62.9% PF 1.30  +21.9%/thn DD  15.8% runtun  8 10.3/mgg minus - [134567]
+  UJI    : n   540 WR 64.4% PF 1.29  +24.2%/thn DD  11.9% runtun  9 11.1/mgg minus - [134567]
+  UJI stres: n   540 WR 58.7% PF 1.08   +6.8%/thn DD  14.1% runtun  9 11.1/mgg minus - [1.4.67] -> OK
+
+== SAMBUNGAN UJI 2022-26 (bukti PROSEDUR, campuran konfigurasi) ==
+  nominal  : n  2655 WR 67.6% PF 1.50  +37.0%/thn DD  12.2% runtun 10 10.3/mgg minus - [134567]
+  stres    : n  2655 WR 62.9% PF 1.26  +20.9%/thn DD  14.5% runtun 14 10.3/mgg minus - [13456.]
+  tanpa 2% : n  2602 WR 66.9% PF 1.12   +9.0%/thn DD  21.8% runtun 10 10.1/mgg minus [2026] [.34..7]
+  per tahun % nominal {2022: 28.6, 2023: 57.9, 2024: 38.5, 2025: 35.1, 2026: 22.6}
+  per tahun % stres   {2022: 14.6, 2023: 43.4, 2024: 20.3, 2025: 18.4, 2026: 6.4}
+  OOS 2024-26: n  1704 WR 67.8% PF 1.43  +32.8%/thn DD  11.9% runtun 10 11.1/mgg minus - [134567] · stres PF 1.19
+  T9: OOS R/thn 32.8 vs 0,7 × 48.5 (W2 latih 2020-23) = 33.9 -> GAGAL  · info tanpa 2020: 0,7 × 43.8 = 30.7
+  juara v2 2022-26: n  1821 WR 39.5% PF 1.67  +70.0%/thn DD  16.2% runtun 25 7.1/mgg minus - [13.56.] · stres n  1821 WR 38.3% PF 1.53  +59.0%/thn DD  18.0% runtun 25 7.1/mgg minus - [13.56.]
+  P_rasio 2022+ vs juara: 0.389 (stres 0.046)
+
+== VERSI MILESTONE = terpilih W3: b0.15_k0.1_f0.625_cek_jam3h48 (OOS sebenarnya hanya 2026) ==
+  2020-2021: n  1089 WR 68.4% PF 1.75  +48.2%/thn DD  11.2% runtun  7 10.4/mgg minus - [134567]
+            stres n  1089 WR 64.4% PF 1.46  +32.0%/thn DD  15.8% runtun  7 10.4/mgg minus - [134567]
+  2022-2023: n  1021 WR 65.1% PF 1.52  +35.5%/thn DD  10.4% runtun  8 9.9/mgg minus - [134567]
+            stres n  1021 WR 60.3% PF 1.27  +20.0%/thn DD  12.1% runtun  8 9.9/mgg minus - [134567]
+  2024-2025: n  1132 WR 68.6% PF 1.41  +30.7%/thn DD   8.0% runtun  8 10.8/mgg minus - [134567]
+            stres n  1132 WR 63.9% PF 1.17  +13.7%/thn DD  12.4% runtun  8 10.8/mgg minus - [134567]
+  2026-2026: n   540 WR 64.4% PF 1.29  +24.2%/thn DD  11.9% runtun  9 11.1/mgg minus - [134567]
+            stres n   540 WR 58.7% PF 1.08   +6.8%/thn DD  14.1% runtun  9 11.1/mgg minus - [1.4.67]
+  2022-2026: n  2693 WR 66.5% PF 1.43  +31.3%/thn DD  11.9% runtun  9 10.5/mgg minus - [134567]
+            stres n  2693 WR 61.5% PF 1.19  +14.9%/thn DD  19.6% runtun  9 10.5/mgg minus - [134567]
+
+  (a) sambungan nominal+stres+jendela: GAGAL · (b) T8 10.3 vs juara 7.1/mgg: LOLOS · (c) T9: GAGAL
+VONIS (a-c): GAGAL — tidak ada klaim
+
+#### PADANAN MESIN penantang malam CM013 (daftar bot, risiko 1%)
+koin 49
+b0.6_k0.05_f0.25_cek_bay4        n  2172 rev  22 lock   563 virt  518 R   +449.5    10s
+b0.75_k0.1_f0.5_cek_bay2         n  1534 rev   8 lock   307 virt 1090 R   +293.6    10s
+b0.6_k0.2_f0.625_cek_bay2        n  1807 rev  15 lock   622 virt 1035 R   +233.5     9s
+b0.0_k0.0_f0.625_cek_bay2        n  1156 rev   4 lock     0 virt 1307 R   +188.3     9s
+
+#### TETANGGA C1 (pra-daftar tambahan)
+b0.6_k0.05_f0.5_cek_bay2     LOLOS
+   IS  n  985 WR  53% PF 1.88 +50.1%/thn DD 10.4% runtun 10 4.7/mgg [134567] | stres n  985 WR  46% PF 1.71 +42.7%/thn DD 12.7% runtun 13 4.7/mgg [13456.]
+   OOS n  717 WR  51% PF 1.54 +33.4%/thn DD 16.1% runtun  9 4.7/mgg [134567] | stres n  717 WR  45% PF 1.40 +26.1%/thn DD 19.7% runtun 12 4.7/mgg [.3456.]
+   22-26 n 1230 WR  52% PF 1.61 +37.3%/thn DD 16.1% runtun 10 4.8/mgg [134567] | stres n 1230 WR  45% PF 1.46 +29.8%/thn DD 19.7% runtun 12 4.8/mgg [.3456.]
+b0.6_k0.05_f0.5_cek_bay3     gagal
+   IS  n 1120 WR  53% PF 1.95 +59.9%/thn DD 11.0% runtun 11 5.4/mgg [13456.] | stres n 1120 WR  46% PF 1.77 +51.6%/thn DD 12.6% runtun 13 5.4/mgg [13456.]
+   OOS n  826 WR  52% PF 1.55 +38.2%/thn DD 18.3% runtun 13 5.4/mgg [13456.] | stres n  826 WR  46% PF 1.40 +29.8%/thn DD 21.3% runtun 18 5.4/mgg [1345..]
+   22-26 n 1400 WR  52% PF 1.62 +42.6%/thn DD 18.3% runtun 13 5.4/mgg [13456.] | stres n 1400 WR  45% PF 1.47 +34.1%/thn DD 21.3% runtun 18 5.4/mgg [1345..]
+b0.6_k0.1_f0.5_cek_bay2      LOLOS
+   IS  n  985 WR  55% PF 1.89 +50.9%/thn DD 10.3% runtun 10 4.7/mgg [134567] | stres n  985 WR  55% PF 1.72 +43.5%/thn DD 11.9% runtun 10 4.7/mgg [134567]
+   OOS n  730 WR  53% PF 1.55 +34.1%/thn DD 13.9% runtun  8 4.7/mgg [134567] | stres n  730 WR  52% PF 1.41 +26.7%/thn DD 17.6% runtun  9 4.7/mgg [.34567]
+   22-26 n 1238 WR  54% PF 1.61 +37.2%/thn DD 13.9% runtun 10 4.8/mgg [134567] | stres n 1238 WR  53% PF 1.46 +29.7%/thn DD 17.6% runtun 10 4.8/mgg [.34567]
+b0.6_k0.1_f0.5_cek_bay3      gagal
+   IS  n 1127 WR  55% PF 1.95 +60.6%/thn DD 11.1% runtun 11 5.4/mgg [13456.] | stres n 1127 WR  54% PF 1.77 +52.2%/thn DD 12.1% runtun 11 5.4/mgg [13456.]
+   OOS n  840 WR  52% PF 1.44 +31.1%/thn DD 12.6% runtun 13 5.5/mgg [13456.] | stres n  840 WR  51% PF 1.30 +22.6%/thn DD 15.7% runtun 13 5.5/mgg [13456.]
+   22-26 n 1405 WR  53% PF 1.55 +38.3%/thn DD 12.6% runtun 13 5.5/mgg [13456.] | stres n 1405 WR  52% PF 1.41 +29.8%/thn DD 15.7% runtun 13 5.5/mgg [13456.]
+b0.6_k0.2_f0.5_cek_bay2      LOLOS
+   IS  n 1055 WR  55% PF 1.62 +39.3%/thn DD 10.6% runtun  9 5.1/mgg [134567] | stres n 1055 WR  55% PF 1.47 +31.4%/thn DD 12.8% runtun  9 5.1/mgg [134567]
+   OOS n  749 WR  52% PF 1.52 +32.5%/thn DD 10.2% runtun  9 4.9/mgg [134567] | stres n  749 WR  52% PF 1.38 +24.9%/thn DD 11.5% runtun  9 4.9/mgg [134567]
+   22-26 n 1257 WR  53% PF 1.50 +31.6%/thn DD 10.6% runtun  9 4.9/mgg [134567] | stres n 1257 WR  53% PF 1.36 +23.9%/thn DD 12.7% runtun  9 4.9/mgg [134567]
+b0.6_k0.2_f0.5_cek_bay3      gagal
+   IS  n 1187 WR  56% PF 1.81 +55.3%/thn DD 10.7% runtun 11 5.7/mgg [13456.] | stres n 1187 WR  56% PF 1.64 +46.4%/thn DD 11.6% runtun 11 5.7/mgg [13456.]
+   OOS n  896 WR  53% PF 1.60 +43.6%/thn DD 10.4% runtun 13 5.8/mgg [13456.] | stres n  896 WR  53% PF 1.45 +34.5%/thn DD 13.2% runtun 13 5.8/mgg [13456.]
+   22-26 n 1470 WR  54% PF 1.64 +45.9%/thn DD 10.7% runtun 13 5.7/mgg [13456.] | stres n 1470 WR  54% PF 1.48 +37.0%/thn DD 13.2% runtun 13 5.7/mgg [13456.]
+b0.75_k0.05_f0.5_cek_bay2    gagal
+   IS  n  853 WR  48% PF 1.76 +40.9%/thn DD 13.1% runtun 10 4.1/mgg [134567] | stres n  853 WR  44% PF 1.60 +34.4%/thn DD 15.8% runtun 10 4.1/mgg [134567]
+   OOS n  650 WR  48% PF 1.70 +39.8%/thn DD 10.6% runtun 12 4.2/mgg [13456.] | stres n  650 WR  45% PF 1.55 +33.2%/thn DD 11.6% runtun 12 4.2/mgg [13456.]
+   22-26 n 1078 WR  47% PF 1.57 +32.3%/thn DD 15.7% runtun 12 4.2/mgg [13456.] | stres n 1078 WR  43% PF 1.43 +25.8%/thn DD 18.9% runtun 12 4.2/mgg [13456.]
+b0.75_k0.05_f0.5_cek_bay3    gagal
+   IS  n  956 WR  48% PF 1.80 +47.6%/thn DD 15.0% runtun 10 4.6/mgg [134567] | stres n  956 WR  44% PF 1.64 +40.5%/thn DD 19.2% runtun 12 4.6/mgg [13456.]
+   OOS n  724 WR  48% PF 1.62 +38.6%/thn DD 11.3% runtun 12 4.7/mgg [13456.] | stres n  724 WR  45% PF 1.47 +31.2%/thn DD 12.8% runtun 13 4.7/mgg [13456.]
+   22-26 n 1210 WR  47% PF 1.54 +34.0%/thn DD 15.0% runtun 12 4.7/mgg [13456.] | stres n 1210 WR  43% PF 1.40 +26.6%/thn DD 19.2% runtun 13 4.7/mgg [13456.]
+b0.75_k0.1_f0.5_cek_bay2     LOLOS
+   IS  n  862 WR  50% PF 1.83 +44.8%/thn DD 13.2% runtun 10 4.1/mgg [134567] | stres n  862 WR  49% PF 1.67 +38.3%/thn DD 16.0% runtun 10 4.1/mgg [134567]
+   OOS n  669 WR  50% PF 1.68 +39.5%/thn DD 10.1% runtun  9 4.4/mgg [134567] | stres n  669 WR  49% PF 1.53 +32.7%/thn DD 11.0% runtun  9 4.4/mgg [134567]
+   22-26 n 1100 WR  49% PF 1.58 +33.2%/thn DD 13.2% runtun  9 4.3/mgg [134567] | stres n 1100 WR  48% PF 1.44 +26.5%/thn DD 16.4% runtun  9 4.3/mgg [134567]
+b0.75_k0.1_f0.5_cek_bay3     gagal
+   IS  n  973 WR  49% PF 1.83 +50.2%/thn DD 14.5% runtun 14 4.6/mgg [13456.] | stres n  973 WR  48% PF 1.67 +42.9%/thn DD 18.7% runtun 14 4.6/mgg [13456.]
+   OOS n  742 WR  48% PF 1.64 +41.1%/thn DD 10.8% runtun 12 4.8/mgg [13456.] | stres n  742 WR  47% PF 1.49 +33.5%/thn DD 12.6% runtun 12 4.8/mgg [13456.]
+   22-26 n 1230 WR  48% PF 1.59 +37.6%/thn DD 14.5% runtun 12 4.8/mgg [13456.] | stres n 1230 WR  47% PF 1.44 +30.2%/thn DD 18.7% runtun 12 4.8/mgg [13456.]
+b0.75_k0.2_f0.5_cek_bay2     gagal
+   IS  n  903 WR  50% PF 1.72 +41.3%/thn DD 10.3% runtun 12 4.3/mgg [13456.] | stres n  903 WR  49% PF 1.57 +34.5%/thn DD 12.6% runtun 12 4.3/mgg [13456.]
+   OOS n  652 WR  50% PF 1.80 +43.6%/thn DD  8.7% runtun  9 4.3/mgg [134567] | stres n  652 WR  50% PF 1.64 +36.9%/thn DD 10.3% runtun  9 4.3/mgg [134567]
+   22-26 n 1089 WR  48% PF 1.61 +34.6%/thn DD 12.3% runtun 12 4.2/mgg [13456.] | stres n 1089 WR  48% PF 1.46 +28.0%/thn DD 15.9% runtun 12 4.2/mgg [13456.]
+b0.75_k0.2_f0.5_cek_bay3     gagal
+   IS  n 1037 WR  50% PF 1.75 +48.8%/thn DD 13.2% runtun 14 5.0/mgg [13456.] | stres n 1037 WR  49% PF 1.60 +41.0%/thn DD 17.9% runtun 14 5.0/mgg [13456.]
+   OOS n  752 WR  47% PF 1.52 +35.5%/thn DD 10.3% runtun 12 4.9/mgg [13456.] | stres n  752 WR  46% PF 1.38 +27.8%/thn DD 12.1% runtun 12 4.9/mgg [13456.]
+   22-26 n 1254 WR  47% PF 1.50 +34.3%/thn DD 13.2% runtun 13 4.9/mgg [13456.] | stres n 1254 WR  46% PF 1.37 +26.6%/thn DD 17.9% runtun 13 4.9/mgg [13456.]
+b1.0_k0.05_f0.5_cek_bay2     gagal
+   IS  n  718 WR  45% PF 1.98 +44.6%/thn DD  9.0% runtun 12 3.5/mgg [13456.] | stres n  718 WR  44% PF 1.81 +39.2%/thn DD 10.5% runtun 12 3.5/mgg [13456.]
+   OOS n  525 WR  43% PF 1.57 +28.2%/thn DD  9.1% runtun 10 3.4/mgg [134567] | stres n  525 WR  42% PF 1.43 +22.8%/thn DD 10.8% runtun 11 3.4/mgg [13456.]
+   22-26 n  867 WR  43% PF 1.59 +28.1%/thn DD  9.1% runtun 11 3.4/mgg [13456.] | stres n  867 WR  42% PF 1.45 +22.9%/thn DD 10.8% runtun 11 3.4/mgg [13456.]
+b1.0_k0.05_f0.5_cek_bay3     gagal
+   IS  n  830 WR  44% PF 1.87 +47.2%/thn DD 12.7% runtun 15 4.0/mgg [13456.] | stres n  830 WR  43% PF 1.71 +41.0%/thn DD 15.4% runtun 15 4.0/mgg [13456.]
+   OOS n  614 WR  45% PF 1.81 +45.2%/thn DD 11.1% runtun 14 4.0/mgg [13456.] | stres n  614 WR  44% PF 1.66 +38.9%/thn DD 12.3% runtun 14 4.0/mgg [13456.]
+   22-26 n 1014 WR  43% PF 1.63 +35.4%/thn DD 12.7% runtun 14 3.9/mgg [13456.] | stres n 1014 WR  43% PF 1.49 +29.2%/thn DD 15.4% runtun 14 3.9/mgg [13456.]
+b1.0_k0.1_f0.5_cek_bay2      gagal
+   IS  n  720 WR  45% PF 1.97 +44.0%/thn DD 10.9% runtun 12 3.5/mgg [13456.] | stres n  720 WR  44% PF 1.80 +38.6%/thn DD 13.3% runtun 12 3.5/mgg [13456.]
+   OOS n  522 WR  44% PF 1.59 +29.2%/thn DD  8.2% runtun  8 3.4/mgg [134567] | stres n  522 WR  43% PF 1.46 +23.9%/thn DD  9.6% runtun 11 3.4/mgg [13456.]
+   22-26 n  870 WR  43% PF 1.55 +26.8%/thn DD 10.9% runtun 11 3.4/mgg [13456.] | stres n  870 WR  42% PF 1.42 +21.5%/thn DD 13.3% runtun 11 3.4/mgg [13456.]
+b1.0_k0.1_f0.5_cek_bay3      gagal
+   IS  n  820 WR  44% PF 1.91 +48.9%/thn DD 12.6% runtun 18 3.9/mgg [13456.] | stres n  820 WR  43% PF 1.75 +42.8%/thn DD 14.7% runtun 18 3.9/mgg [13456.]
+   OOS n  619 WR  45% PF 1.82 +45.6%/thn DD 10.3% runtun 14 4.1/mgg [13456.] | stres n  619 WR  44% PF 1.66 +39.2%/thn DD 11.5% runtun 14 4.1/mgg [13456.]
+   22-26 n 1002 WR  43% PF 1.65 +35.6%/thn DD 12.6% runtun 14 3.9/mgg [13456.] | stres n 1002 WR  43% PF 1.50 +29.5%/thn DD 14.7% runtun 14 3.9/mgg [13456.]
+b1.0_k0.2_f0.5_cek_bay2      gagal
+   IS  n  739 WR  46% PF 1.99 +45.7%/thn DD  9.5% runtun 11 3.6/mgg [13456.] | stres n  739 WR  45% PF 1.81 +40.1%/thn DD 11.1% runtun 11 3.6/mgg [13456.]
+   OOS n  526 WR  45% PF 1.69 +34.3%/thn DD  8.0% runtun  8 3.4/mgg [134567] | stres n  526 WR  44% PF 1.55 +28.9%/thn DD  9.2% runtun 11 3.4/mgg [13456.]
+   22-26 n  873 WR  45% PF 1.71 +34.0%/thn DD  9.5% runtun 11 3.4/mgg [13456.] | stres n  873 WR  44% PF 1.56 +28.7%/thn DD 11.1% runtun 11 3.4/mgg [13456.]
+b1.0_k0.2_f0.5_cek_bay3      gagal
+   IS  n  889 WR  46% PF 1.97 +54.6%/thn DD 10.7% runtun 15 4.3/mgg [13456.] | stres n  889 WR  45% PF 1.80 +47.9%/thn DD 12.6% runtun 15 4.3/mgg [13456.]
+   OOS n  613 WR  42% PF 1.55 +32.0%/thn DD  8.8% runtun 14 4.0/mgg [13456.] | stres n  613 WR  41% PF 1.41 +25.7%/thn DD 10.5% runtun 14 4.0/mgg [13456.]
+   22-26 n 1024 WR  42% PF 1.54 +31.0%/thn DD 10.7% runtun 14 4.0/mgg [13456.] | stres n 1024 WR  41% PF 1.40 +24.7%/thn DD 12.6% runtun 14 4.0/mgg [13456.]
+TETANGGA LOLOS 4/18 = 22% (syarat ≥ 60%)

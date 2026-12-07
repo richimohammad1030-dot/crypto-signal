@@ -3,8 +3,8 @@
  "risiko": 1.0,
  "t2": true,
  "t9": false,
- "keyakinan": 30,
- "fokus": "Versi milestone LIVE-KONSISTEN (kunci di dalam mesin, revenge hanya dari SL nyata, masuk ulang). WF TETAP (1 konfigurasi dipilih 2020-21) GAGAL T6/T7 di uji 2022-26. Kandidat K4 (kunci +0,15R→SL +0,1R di candle cek, tanpa jeda) lolos T1,T3-T8 di daftar bot (juga stres) tetapi dipilih pasca-hoc dan PIT stres DD 21,4% → bayangan K4, BELUM klaim milestone. Bug data Nov 2026 ditemukan & ditambal.",
+ "keyakinan": 25,
+ "fokus": "Versi milestone LIVE-KONSISTEN. 8 Des: WF TETAP target-dulu (pra-daftar, skor T1,T3-T7 nominal+stres, konfigurasi tetap per jendela) GAGAL: sambungan 2022-26 nominal 7/7 tetapi stres runtun 14 (T7), uji 2026 stres PF 1,08, T9 32,8<33,9 R/thn. Penantang CM013 di mesin (C1) puncak sempit (tetangga 22%). T7 = kendala pengikat di mesin; K4 tetap bayangan (uji maju). Belum ada klaim milestone.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -16,7 +16,7 @@
  "item": [
   {
    "minggu": "2026-12-08",
-   "teks": "Versi milestone live-konsisten: WF TETAP yang lolos T1-T9 + stres (K4 di bayangan sejak 4 Des)",
+   "teks": "Versi milestone live-konsisten: WF TETAP target-dulu 8 Des GAGAL (stres T7 14, T9); K4 bayangan sejak 4 Des (uji maju)",
    "status": "jalan"
   },
   {
@@ -89,12 +89,12 @@
    "id": "B4",
    "bot": "crypto",
    "judul": "Perbaikan teknis unduh_crypto.py (file bersama riset/)",
-   "detail": "4 Des: arsip bulanan Binance bulan lalu belum terbit di awal bulan, sedangkan klines_recent() hanya mengambil sejak awal bulan berjalan → seluruh Nov 2026 hilang dari data riset sejak 1 Des (kesehatan harian 'replay 9 trade vs live 46', SL live tercatat DATA, saringan malam tanpa Nov). Usulan: klines_recent mulai dari candle terakhir arsip (atau tambal celah seperti riset/crypto/eksperimen/lengkapi_celah.py). Kemungkinan sama di unduh_intraday.py & saringan malam semua bot crypto. Sesi crypto hanya boleh menulis di riset/crypto → menunggu direktur/pemilik. Sementara: sebab_sl.py & bayangan.py crypto sudah menambal sendiri.",
+   "detail": "4 Des: arsip bulanan Binance bulan lalu belum terbit di awal bulan, sedangkan klines_recent() hanya mengambil sejak awal bulan berjalan → seluruh Nov 2026 hilang dari data riset sejak 1 Des (kesehatan harian 'replay 9 trade vs live 46', SL live tercatat DATA, saringan malam tanpa Nov). Usulan: klines_recent mulai dari candle terakhir arsip (atau tambal celah seperti riset/crypto/eksperimen/lengkapi_celah.py). Kemungkinan sama di unduh_intraday.py & saringan malam semua bot crypto. Sesi crypto hanya boleh menulis di riset/crypto → menunggu direktur/pemilik. Sementara: sebab_sl.py & bayangan.py crypto sudah menambal sendiri. · 8 Des: DISETUJUI pemilik di Ruang Owner (#4, 4 Des). Belum dikerjakan: riset/unduh_crypto.py di luar wilayah tulis sesi crypto → menunggu direktur/sesi ber-wilayah riset/. Tambalan lengkapi_celah.py tetap aktif.",
    "sejak": "2026-12-04",
-   "status": "menunggu"
+   "status": "disetujui"
   }
  ],
- "sesi_terakhir": "2026-12-04",
+ "sesi_terakhir": "2026-12-08",
  "_catatan": "Status crypto untuk dashboard. Diperbarui sesi riset crypto (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -144,6 +144,14 @@
    "mitigasi": "K4: kunci +0,15R → SL +0,1R di candle cek (dataran sempit: b0,2 k0,1 stres DD 20,5%; k0,05 stres runtun 20)",
    "uji": "169 varian mesin (daftar bot) + WF tetap & bergulir + PIT sekali",
    "status": "lolos"
+  },
+  {
+   "penyebab": "SL 7 hari (1-7 Des): AAVE SELL CELAH (SELL MEDIUM BTC searah 2/12, P 0,18) · AERO SELL LONJAKAN 3,0 ATR",
+   "jumlah": "2 SL + 2 stagnan, -2,21R / 6 trade (minggu lalu); minggu ini 0 trade",
+   "analisis": "Sama dengan 4 Des (tidak ada SL baru). Tidak ada kategori ≥ 3 kali / ≥ 2 dengan P < 0,10. BUY LOW BTC lawan 1/3 P 0,06 tetapi hanya 1 SL.",
+   "mitigasi": "Tidak wajib. Mitigasi struktural (kunci di mesin) diuji ulang lewat WF tetap #114: GAGAL di stres T7.",
+   "uji": "riset/harian/crypto.md 7 Des + #114 (192 varian mesin)",
+   "status": "dianalisis"
   }
  ],
  "kurikulum": [
@@ -308,13 +316,14 @@
    "T8": true,
    "T9": false
   },
-  "status": "BELUM LOLOS milestone: WF TETAP (pra-daftar, konfigurasi dipilih 2020-21 lalu tidak diubah) gagal T6/T7 di uji 2022-26 (skor1: b0,75 k0,05 DD 20,8% runtun 13; skor2: b0,2 k0,1 f0,625 jeda-bayangan3 DD 21,3% runtun 11). K4 dipilih SETELAH melihat uji (inti keluarga b0,15 k0,1 yang mendominasi 10 teratas skor2) → angka 2022-26 bukan bukti OOS; T7 PIT tepat di batas (10); T6 PIT stres 21,4%.",
+  "status": "BELUM LOLOS milestone. 4 Des: WF TETAP (skor1/skor2) gagal T6/T7; K4 pasca-hoc, T9 gagal (CAPEX). 8 Des: WF TETAP target-dulu + stres (pra-daftar) juga GAGAL (stres runtun 14, uji 2026 stres PF 1,08, T9). K4 tetap kandidat bayangan; bukti T9 hanya dari data baru (uji maju).",
   "wf_bergulir": "pembanding prosedur (campuran 3 konfigurasi keluarga b0,15-0,2 k0,1): daftar bot 2022-26 WR 68%, PF 1,56, +42%/thn, DD 12,8%, runtun 10, 0 minus; stres runtun 14 (T7 ❌). Diterapkan ke PIT tanpa memilih: PF 1,50, DD 14,8%, runtun 8; stres DD 16,9%, runtun 10, 0 minus.",
   "audit": {
    "tanggal": "2026-12-04",
    "versi": "live-konsisten",
    "isi": "Kunci & parsial dijalankan DI DALAM signal_bot.Engine (SL baru aktif candle berikutnya, SL dicek dulu, gap → open, posisi yang keluar membebaskan slot → masuk ulang); revenge K2 hanya dari SL penuh nyata (0 revenge yatim); candle keluar ikut jalur mesin; jeda (bila ada) di dalam mesin (bayangan/jam). Biaya REAL add_costs. Refactor k4.py diverifikasi identik dengan skrip grid. Belum diaudit independen (ATURAN L).",
-   "status": "menunggu audit independen"
+   "status": "menunggu audit independen",
+   "catatan_8des": "Semua uji 8 Des memakai mesin live-konsisten yang sama (k4_mesin_2026-12-04.py); tidak ada angka lapis pasca-proses yang dipakai sebagai bukti."
   },
   "sebelumnya": {
    "nama": "K3*: v2 + K2 revenge + keluar T7 (bayangan)",
@@ -326,6 +335,17 @@
     "file": "riset/AUDIT_2026-12-03.md"
    },
    "catatan": "K3/K3* (lapis pasca-proses) dipensiunkan dari bayangan 4 Des; diganti K4."
+  },
+  "wf_tetap_2026-12-08": {
+   "pradaftar": "eksperimen/wf_tetap_2026-12-08_pradaftar.md",
+   "hasil": "eksperimen/hasil_wf_tetap_2026-12-08.log",
+   "pilih": {
+    "W1 (latih 20-21)": "b0.2_k0.1_f0.625_cek_bay3",
+    "W2 (latih 20-23)": "b0.15_k0.1_f0.625_cek_bay4",
+    "W3 (latih 20-25)": "b0.15_k0.1_f0.625_cek_jam3h48"
+   },
+   "angka": "Sambungan uji 2022-26 (CAMPURAN 3 konfigurasi, daftar bot, 1%): WR 67,6%, PF 1,50, +37,0%/thn, DD 12,2%, runtun 10, 0 minus; STRES -0,03R: PF 1,26, +20,9%/thn, DD 14,5%, runtun 14 (T7 ❌). Uji 2026 (W3) stres PF 1,08 +6,8%/thn. T9 OOS 32,8 < 33,9 R/thn. P_rasio vs juara 0,39 (stres 0,05).",
+   "vonis": "GAGAL (pra-daftar a & c). PIT tidak dijalankan. Penantang CM013 di mesin (C1 b0.75_k0.1_f0.5_bay2) gagal uji tetangga 4/18."
   }
  },
  "biaya": [
@@ -340,6 +360,13 @@
    "durasi_menit": 75,
    "token": "tidak terukur",
    "target": "Tidak ada target naik/turun yang sah: versi milestone dinilai ulang LIVE-KONSISTEN → T6 ❌ (PIT stres 21,4%), T9 ❌ (WF tetap gagal); sebelumnya T1/T7 ❌ (audit 3 Des) → kini T1/T7 ✅ di K4 (kandidat). Temuan bug data Nov 2026 (B4)."
+  },
+  {
+   "tanggal": "2026-12-08",
+   "jenis": "opex-sesi-terjadwal",
+   "durasi_menit": 95,
+   "token": "tidak terukur",
+   "target": "0 target naik/turun sah. WF tetap target-dulu (live-konsisten) GAGAL T7-stres/T9; penantang CM013 di mesin gagal tetangga. Nilai: menutup jalur 'pilih ulang parameter kunci' pada grid K4 (3 selektor gagal)."
   }
  ]
 }
