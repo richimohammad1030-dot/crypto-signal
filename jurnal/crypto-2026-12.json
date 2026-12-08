@@ -126,5 +126,31 @@
   "rank": 11,
   "btc": -1,
   "skor": -1
+ },
+ {
+  "waktu_tutup_wib": "2026-12-08 11:00",
+  "sym": "LTCUSDT",
+  "d": -1,
+  "t0": 1796414400,
+  "t1": 1796702400,
+  "entry": 37.42,
+  "exit": 35.92,
+  "R": 0.479,
+  "alasan": "kena SL",
+  "label": "LOW",
+  "mfe": 1.281,
+  "mae": -0.132,
+  "tp_sebagian": 0.25,
+  "R_tp_sebagian": 1.0,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 13.118,
+  "ext": 6.307,
+  "trend": 1.361,
+  "dist": 1.043,
+  "mom20": 16.388,
+  "rank": 14,
+  "btc": 1,
+  "skor": -1,
+  "fund": 1.4141430555555555e-06
  }
 ]
