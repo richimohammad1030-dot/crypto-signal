@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-07 06:36 WIB",
+ "tanggal": "2026-12-08 12:59 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,13 +23,13 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.0/6 mgg, 7/30 trade (±6.7/mgg)",
+     "bukti": "uji maju baru 1.2/6 mgg, 9/30 trade (±7.4/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 11 Jan 2027)"
     },
     "B5": {
-     "status": "ok",
-     "bukti": "live -3.48R vs ekspektasi +0.38R (z -1.73)",
-     "tindakan": ""
+     "status": "gagal",
+     "bukti": "live -4.38R vs ekspektasi +0.49R (z -2.03)",
+     "tindakan": "audit penyebab live di bawah ekspektasi (data, eksekusi, rezim) sebelum automation"
     },
     "B6": {
      "status": "ok",
@@ -66,11 +66,12 @@
     "A1",
     "A3",
     "B4",
+    "B5",
     "C9",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, C9 ditambal; uji maju paling cepat 11 Jan 2027"
+   "perkiraan": "setelah celah A1, A3, B5, C9 ditambal; uji maju paling cepat 11 Jan 2027"
   },
   "fx": {
    "nama": "FX major",
@@ -93,8 +94,8 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.0/6 mgg, 4/30 trade (±3.8/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 23 Jan 2027)"
+     "bukti": "uji maju baru 1.2/6 mgg, 4/30 trade (±3.3/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 02 Feb 2027)"
     },
     "B5": {
      "status": "belum",
@@ -107,9 +108,9 @@
      "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/fx.md)"
     },
     "C7": {
-     "status": "gagal",
-     "bukti": "DATA: USDJPY kurang candle di 1 hari bursa",
-     "tindakan": "perbaiki sumber data (pengawas DATA)"
+     "status": "ok",
+     "bukti": "data bersih (pengawas)",
+     "tindakan": ""
     },
     "C8": {
      "status": "ok",
@@ -138,12 +139,11 @@
     "B4",
     "B5",
     "B6",
-    "C7",
     "C9",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5, B6, C7, C9 ditambal; uji maju paling cepat 23 Jan 2027"
+   "perkiraan": "setelah celah A1, A3, B5, B6, C9 ditambal; uji maju paling cepat 02 Feb 2027"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -166,12 +166,12 @@
     },
     "B4": {
      "status": "ok",
-     "bukti": "6.3 mgg, 47 trade sejak 24 Oct",
+     "bukti": "6.5 mgg, 48 trade sejak 24 Oct",
      "tindakan": ""
     },
     "B5": {
      "status": "ok",
-     "bukti": "live +11.80R vs ekspektasi +13.41R (z -0.23)",
+     "bukti": "live +12.28R vs ekspektasi +13.70R (z -0.20)",
      "tindakan": ""
     },
     "B6": {
@@ -190,9 +190,9 @@
      "tindakan": ""
     },
     "C9": {
-     "status": "gagal",
-     "bukti": "1 blocker menunggu: Perbaikan teknis unduh_crypto.py (file bersama riset/)",
-     "tindakan": "jawab blocker di chat project Trading Bot"
+     "status": "ok",
+     "bukti": "tanpa blocker menunggu",
+     "tindakan": ""
     },
     "D10": {
      "status": "gagal",
@@ -210,11 +210,10 @@
     "A2",
     "A3",
     "B6",
-    "C9",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A2, A3, B6, C9 ditambal"
+   "perkiraan": "setelah celah A1, A2, A3, B6 ditambal"
   },
   "intraday": {
    "nama": "Crypto intraday",
@@ -237,12 +236,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 5.4/6 mgg, 24/30 trade (±4.5/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 16 Dec 2026)"
+     "bukti": "uji maju baru 5.6/6 mgg, 27/30 trade (±4.9/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 12 Dec 2026)"
     },
     "B5": {
      "status": "ok",
-     "bukti": "live +4.75R vs ekspektasi +2.65R (z +0.54)",
+     "bukti": "live +3.33R vs ekspektasi +2.98R (z +0.09)",
      "tindakan": ""
     },
     "B6": {
@@ -284,7 +283,7 @@
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A2, B6, C9 ditambal; uji maju paling cepat 16 Dec 2026"
+   "perkiraan": "setelah celah A2, B6, C9 ditambal; uji maju paling cepat 12 Dec 2026"
   }
  }
 }

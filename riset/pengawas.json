@@ -1,49 +1,43 @@
 {
- "diperbarui": "2026-12-07 06:36",
+ "diperbarui": "2026-12-08 12:59",
  "alarm": {
   "xau": [
+   "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 17 Nov",
    "BLOCKER menunggu jawaban Anda: Riwayat Setra bergeser 17 jam sejak 19 Okt 2026 — rutinitas riset pakai Dukascopy (id B-XAU-SETRA17) — jawab di chat project Trading Bot",
-   "BLOCKER menunggu jawaban Anda: Ganti arah T1 XAU (4 sesi tanpa target naik, KEUANGAN aturan 3) (id B-XAU-ARAH) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (1, P ≥ 0,90): X021 ACAK modul2 IDw0.75 rezim(1, 0) kunci(4, 0.75, 0.2) → sesi berikutnya WAJIB walk-forward + bayangan"
+   "BLOCKER menunggu jawaban Anda: Ganti arah T1 XAU (4 sesi tanpa target naik, KEUANGAN aturan 3) (id B-XAU-ARAH) — jawab di chat project Trading Bot"
   ],
   "fx": [
-   "DATA: USDJPY kurang candle di 1 hari bursa",
-   "DATA: AUDUSD kurang candle di 1 hari bursa",
-   "DATA: USDCAD kurang candle di 1 hari bursa",
-   "DATA: NZDUSD kurang candle di 1 hari bursa",
    "BLOCKER menunggu jawaban Anda: Mesin BE FX bisa menghasilkan R < −1 (riset_putaran4._exit_be) (id fx-be-bug) — jawab di chat project Trading Bot",
    "BLOCKER menunggu jawaban Anda: Replay harian BEDA palsu: harian_fx.py fetch() tanpa fx_cache.json (id fx-harian-cache) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (4, P ≥ 0,90): F012 ACAK snr0.5/1.5 N3 er5 atas q0.7 w0 B3 mom20 atas q0.8 w0 monPF p → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (2, P ≥ 0,90): F012 ACAK snr0.25/1.5 SUS+N3 vol atas q0.85 w0 SUS er5 atas q0.8 w0.5  → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
-  "crypto": [
-   "BLOCKER menunggu jawaban Anda: Perbaikan teknis unduh_crypto.py (file bersama riset/) (id B4) — jawab di chat project Trading Bot"
-  ],
+  "crypto": [],
   "intraday": [
    "BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot",
    "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (9, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0 A lawan1 searah1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (8, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0.5 A lawan0 searah1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
   ]
  },
  "info": {
   "xau": [
-   "data Setra vs Dukascopy 21 hari: korelasi 0.998, selisih median $0.17",
-   "live: minggu lalu -3.48R · minggu ini +0.00R",
-   "saringan malam: 476 varian",
+   "data Setra vs Dukascopy 21 hari: korelasi 0.998, selisih median $0.18",
+   "live: minggu lalu -3.48R · minggu ini -0.90R",
+   "saringan malam: 486 varian",
    "sesi riset terakhir 2026-12-07"
   ],
   "fx": [
    "live: minggu lalu -0.52R · minggu ini +0.00R",
-   "saringan malam: 524 varian",
+   "saringan malam: 525 varian",
    "sesi riset terakhir 2026-12-06"
   ],
   "crypto": [
-   "live: minggu lalu -2.21R · minggu ini +0.00R",
-   "saringan malam: 167 varian",
-   "sesi riset terakhir 2026-12-04"
+   "live: minggu lalu -2.21R · minggu ini +0.48R",
+   "saringan malam: 250 varian",
+   "sesi riset terakhir 2026-12-08"
   ],
   "intraday": [
-   "live: minggu lalu -2.41R · minggu ini +0.00R",
-   "saringan malam: 544 varian",
+   "live: minggu lalu -2.41R · minggu ini -1.42R",
+   "saringan malam: 547 varian",
    "sesi riset terakhir 2026-12-05"
   ]
  },
@@ -57,6 +51,7 @@
   "fx|DATA: USDJPY kurang candle di # hari bursa",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# B# mom# atas q# w# monPF p → se",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# SUS rng# atas q# w# → sesi beri",
+  "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# SUS+N# vol atas q# w# SUS er# atas q# w#  → sesi ",
   "fx|SESI RISET TERLAMBAT: laporan terakhir # hari lalu (jadwal #x/minggu) → cek scheduled task",
   "intraday|BLOCKER menunggu jawaban Anda: Intraday tetap live tanpa revenge/susulan sementara riset b",
   "intraday|BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan la",
