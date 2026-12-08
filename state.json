@@ -57,11 +57,7 @@
    }
   },
   "BNB": {
-   "pend": [
-    -1,
-    398.65,
-    441.1948512429255
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -93,19 +89,23 @@
    }
   },
   "SOL": {
-   "pend": null,
+   "pend": [
+    -1,
+    52.0,
+    58.52482040626175
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.438,
-    "ext": 6.103,
-    "trend": 3.059,
-    "dist": 2.6,
-    "mom20": 20.619,
+    "slpct": 12.548,
+    "ext": 6.06,
+    "trend": 3.26,
+    "dist": 8.999,
+    "mom20": 20.668,
     "rank": 4,
     "btc": 1,
     "skor": 1,
-    "fund": 3.916678082191781e-06
+    "fund": 4.364563888888889e-06
    }
   },
   "TRX": {
@@ -888,7 +888,7 @@
    }
   }
  },
- "last_ts": 1796691600,
+ "last_ts": 1796698800,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -897,9 +897,16 @@
  "recap_week": "2026-11-30T00:00:00+07:00",
  "day_log": {
   "date": "2026-12-08",
-  "new": [],
+  "new": [
+   "SOLUSDT"
+  ],
   "upd": {},
-  "cancel": []
+  "cancel": [
+   [
+    "BNBUSDT",
+    "funding rate tidak positif (filter SELL)"
+   ]
+  ]
  },
  "hist": [
   [
@@ -1471,19 +1478,19 @@
     "sym": "AEROUSDT",
     "d": -1
    },
-   "BNB": {
-    "id": "swing-453250889e1d",
-    "t": 1796429132,
-    "sym": "BNBUSDT",
+   "SOL": {
+    "id": "swing-4ddf9cb39e8c",
+    "t": 1796702734,
+    "sym": "SOLUSDT",
     "d": -1
    }
   },
-  "t": 1796695370
+  "t": 1796702734
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.383,
   "n": 54,
-  "t": 1796695370
+  "t": 1796702588
  }
 }
