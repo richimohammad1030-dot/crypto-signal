@@ -1829,5 +1829,84 @@
    2019
   ],
   "status": "penantang"
+ },
+ "X020 ACAK pdr2 s1.25 tp3.0 jam7 buf0.25 w1.0 kunci(6, 0.75, 0.1)": {
+  "sejak": "2026-12-09",
+  "is_": 0.40628427063543404,
+  "oos": 2.3254459941825387,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw1.0 rezim(1, 0) kunci(4, 0.75, 0.1)": {
+  "sejak": "2026-12-09",
+  "is_": 0.5826300118615054,
+  "oos": 1.6813540075720832,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.75+VCEw1.0 rezim(1, 1) kunci(4, 0.5, 0.2)": {
+  "sejak": "2026-12-09",
+  "is_": 0.5347069528545962,
+  "oos": 1.710100036701548,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.5 k0.1 monNone kombo1.25": {
+  "sejak": "2026-12-09",
+  "is_": 0.5201810837992249,
+  "oos": 1.9579303273792548,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.5+PDR-ikut-1.0-Nonew1.0 rezim(0, 1) kunci(4, 0.5, 0.2)": {
+  "sejak": "2026-12-09",
+  "is_": 0.49994945213510095,
+  "oos": 2.1591062186678576,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N4 b0.75 k0.2 monNone kombo1.25": {
+  "sejak": "2026-12-09",
+  "is_": 0.49647073848642437,
+  "oos": 1.6570692030678016,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.3 monNone kombo1.0": {
+  "sejak": "2026-12-09",
+  "is_": 0.4837107743258264,
+  "oos": 1.9848095333453482,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 VCEw0.5 rezim(1, 1) kunci(3, 0.75, 0.2)": {
+  "sejak": "2026-12-09",
+  "is_": 0.48158205927903974,
+  "oos": 1.6033489091636788,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.4 k0.1 mon(120, 0.9, 0.0) kombo1.25": {
+  "sejak": "2026-12-09",
+  "is_": 0.4693336659700297,
+  "oos": 1.5502924398893914,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
  }
 }
