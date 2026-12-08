@@ -1,0 +1,29 @@
+🔬 RISET FX · Rabu 9 Des
+
+🛰 ALARM
+• Bug BE & cache harian: DISETUJUI di Ruang Owner, tetapi file-nya (riset_putaran4.py, harian_fx.py non-MENU) terlarang untuk sesi riset → status "disetujui", perlu dipasang dari chat project/sesi pemilik.
+• F012 "siap" (P 0,95) → WF jujur di kolam malam asli: GAGAL (peringkat 84 di ≤2018; 2023 −7,2%, runtun 14, P 0,79/0,87).
+• Replay BEDA = palsu: dengan fx_cache 7/8 IDENTIK (GBPUSD & USDCHF 1 Des sama). Sisa NZDUSD 27 Nov (bug BE).
+
+📊 KINERJA
+Live 8 trade −0,53R (UTAMA −1,40 · SUSULAN +0,18 · LANJUT +0,69). Minggu lalu −0,52R · minggu ini 0 trade. Tidak ada strategi rugi 2 minggu beruntun.
+
+🛡 SL 7 hari: 2 SUSULAN (4 Des), kategori beda. USDCAD (+0,85R lalu balik) terkunci +0,4R oleh lapisan #27.
+
+🎯 FOKUS: 3 WF pra-registrasi (ansambel F026 · +jeda beruntun · LINTAS F012+F026)
+• Penantang malam F026 #…817-21 (tanpa tahun minus di data penuh) = bias seleksi: peringkat WF 172→117→60→24 dari 240; stres minus 4 thn.
+• F026 ansambel top-5: 2019 −0,3%, runtun 11, P 0,69.
+• +jeda: runtun 9 tetapi T8 2,99 (<3).
+• LINTAS 0,5/0,5: WR 45% PF 1,31 +11,8%/thn DD 15,4% 3,40/mgg · 2019 +1,8% ✅ (pertama kali di WF) · 2023 −1,9% ❌ · runtun 12 · P 2019+ 0,84 / 2023+ 0,95 (tertinggi). Stres 0,05 minus 3 thn. Ide lahir dari melihat tahun uji → bahan keluarga, bukan bukti.
+
+🏦 Keluarga malam baru: F027 ACAK lintas (40/malam: F012×m + ansambel F026, bobot 0,33-0,67, opsi jeda 6-8).
+MENU tidak diubah (ansambel belum bisa dibayangi).
+
+🎯 Milestone (WF lintas): T1 ❌ 2023 · T2 ❌ · T3 ✅ 1,31 · T4 ✅ 45% · T5 ✅ 11,8% · T6 ✅ 15,4% · T7 ❌ 12 · T8 ✅ 3,40 · T9 ❌ 0,84
+versi_milestone: belum ada.
+
+📝 Usulan: (1) pasang perbaikan bug BE + cache harian yang sudah disetujui (di luar izin sesi riset); (2) perluas alat bayangan untuk ansambel/lapisan keluar.
+
+🎓 SKILL SNR: 📕 BELUM LULUS tahap 2 (add-on, tidak dikerjakan).
+💰 Biaya vs hasil: 1 OPEX ±50 mnt, tanpa agen → 2019 positif di WF (lintas), P 2019+ 0,78→0,84; T1/T2/T7/T9 tetap ❌.
+Varian dinilai ±2.680.

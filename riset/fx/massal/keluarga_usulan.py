@@ -50,7 +50,12 @@ F020 FIX-USD (bank ide CAPEX 4 Des prio 1; Krohn-Mueller-Whelan 2024, J. Finance
      Di atas trade juara dan lapisan #27 (K1). 8 varian tetap. Cek cepat 6 Des (info): IS SUS-jendela long USD +0,02R/trade vs
      short USD +0,16 (BERLAWANAN teori), OOS +0,10 vs +0,04 -> arah tidak konsisten; dimasukkan agar saringan malam memvonis resmi.
 F026 ACAK ANSAMBEL (kode F021-F025 dipakai bank ide CAPEX): rata-rata K (5/10/20) varian acak ruang F017 dengan monitor WAJIB (T2) = posisi dibagi K irisan dengan aturan
-     keluar masing-masing. WF 6 Des (ansambel top-10 terpilih jendela): T8 lolos 3,17/mgg & T3-T6 lolos, sisa T1 2019 -2,1%, T7 11, T9 0,78."""
+     keluar masing-masing. WF 6 Des (ansambel top-10 terpilih jendela): T8 lolos 3,17/mgg & T3-T6 lolos, sisa T1 2019 -2,1%, T7 11, T9 0,78.
+Sesi 9 Des 2026 (riset/fx/eksperimen/wf_f026_fx / wf_f026_jeda_fx / wf_lintas_fx _2026-12-09.py):
+F027 ACAK LINTAS KELUARGA: R = wa x rata-rata m varian F012 (bobot SNR/rezim, uji WF 2019 +3,9% tetapi 2023 -7,2%) + (1-wa) x
+     satu ansambel F026 (lapisan keluar #27 + monitor wajib, uji WF 2019 -0,3% tetapi 2023 +3,4%), wa 0,33/0,5/0,67, m 1/3/5,
+     opsional jeda beruntun k 6/7/8 (T7). WF 9 Des (0,5/0,5 terdaftar): 2019 +1,8% (pertama kali positif di WF dengan T8 >= 3),
+     sisa 2023 -1,9%, runtun 12, P 2019+ 0,84 · 2023+ 0,95; stres minus 2019/2021/2023."""
 import os, sys, time, itertools
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -388,6 +393,25 @@ def F026_ACAK_ansambel(M, n=40):
                 kk = (x["pair"], x["t0"], x["strat"]); a = acc.setdefault(kk, dict(x, r=0.0))
                 a["r"] += x["r"] / K; a["t1"] = max(a["t1"], x["t1"])
         yield f"F026 ACAK ansambel K{K} #{getattr(M, 'benih', 1)}-{i}", sorted(acc.values(), key=lambda z: z["t1"])
+
+
+def F027_ACAK_lintas(M, n=40):
+    import random, inti as _I
+    rng = random.Random(getattr(M, "benih", 1) + 27)
+    A = list(F012_ACAK(M, 30)); Bv = list(F026_ACAK_ansambel(M, 10))
+    def campur(parts):
+        acc = {}
+        for tr, w in parts:
+            for x in tr:
+                kk = (x["pair"], x["t0"], x["strat"]); a = acc.setdefault(kk, dict(x, r=0.0))
+                a["r"] += x["r"] * w; a["t1"] = max(a["t1"], x["t1"])
+        return sorted(acc.values(), key=lambda z: z["t1"])
+    for i in range(n):
+        wa, m, jk = rng.choice((0.33, 0.5, 0.67)), rng.choice((1, 3, 5)), rng.choice((None, None, 6, 7, 8))
+        pa = rng.sample(range(len(A)), m); pb = rng.randrange(len(Bv))
+        tr = campur([(A[j][1], wa / m) for j in pa] + [(Bv[pb][1], 1 - wa)])
+        if jk: tr = _I.jeda_beruntun(tr, jk)
+        yield f"F027 ACAK lintas F012x{m} w{wa} + F026 jeda{jk or '-'} #{getattr(M, 'benih', 1)}-{i}", tr
 
 
 if __name__ == "__main__":

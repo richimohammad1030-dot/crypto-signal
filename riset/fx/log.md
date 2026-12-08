@@ -144,3 +144,13 @@
   2019/2023/2025. Argmax: 2,96/mgg, 2019 −3,5%. → T8 ✅ di WF pertama kali; T1/T7/T9 ❌. SUSULAN 2019 −5,1R, jam isi tanpa pola.
 - Pasca-hoc ansambel SEMUA 810: data penuh tanpa minus (2019 +0,2%), runtun 10, 3,48/mgg, tetapi stres 0,03 minus 4 thn, P 2019+ 0,55.
 - Keluarga malam: F020 FIX-USD (8 tetap; cek cepat tanda tidak konsisten IS/OOS), F026 ACAK ansambel (40/malam).
+
+## 9 Des 2026 · sesi terjadwal (OPEX, tanpa agen): alarm + WF F026/jeda/LINTAS
+- Ruang Owner: fx-be-bug & fx-harian-cache DISETUJUI, tetapi file terlarang untuk sesi riset → blocker `disetujui`, perlu pemasangan dari chat project.
+- Replay offline (repo + fx_cache, `eksperimen/replay_cache_fx_2026-12-09.py`): 7/8 IDENTIK; BEDA harian (GBPUSD/USDCHF SUS 1 Des) palsu.
+- Alarm F012 siap (snr0.25/1.5 SUS+N3 vol…, benih asli 2026120600): WF GAGAL (peringkat 84 di ≤2018; ansambel 2023 −7,2%, runtun 14, P 0,79/0,87).
+- (a) WF F026 (240 ansambel, 6 benih malam): penantang #2026120817-21 peringkat 172/117/60/24 = bias seleksi. ARGMAX 2019 −2,7%; ANSAMBEL5 2019 −0,3%,
+  runtun 11, 3,40/mgg, P 2019+ 0,69 · 2023+ 0,83. (b) + jeda beruntun 5-8 (1.200): ARGMAX runtun 9 tetapi 2,99/mgg; ANSAMBEL5 2019 −2,4%.
+- (c) LINTAS F012-top10 0,5 + F026-top5 0,5 (pra-registrasi; tahun gagal kedua keluarga berbeda): 2019 +1,8%, 2023 −1,9%, WR 45% PF 1,31 11,8%/thn
+  DD 15,4% runtun 12 3,40/mgg, P 2019+ 0,84 · 2023+ 0,95; stres 0,05 minus 2019/2021/2023. Kontaminasi tingkat-2 diakui. Tidak lolos.
+- Keluarga malam F027_ACAK_lintas (40/malam). MENU & versi_milestone tidak diubah. M5 tidak dijalankan (tidak ada yang lolos WF).

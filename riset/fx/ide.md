@@ -42,6 +42,9 @@ Status: `antri` · `disaring` · `diuji` · `kandidat` · `perlu-data` · `uji-m
 | 34 | ANSAMBEL top-10 (WF) ruang #27/F017 + monitor wajib, T8 ≥ 3 syarat keras | kandidat (WF gagal T1/T7/T9) | 6 Des: WF 3,17/mgg ✅ T3-T6 ✅, minus 2019 −2,1%, runtun 11, P 2019+ 0,78 · 2023+ 0,92. Ansambel SEMUA (pasca-hoc) tanpa minus nominal, stres 0,03 minus 4 thn, P 0,55. Keluarga malam F026 |
 | 35 | F020 FIX-USD (Krohn-Mueller-Whelan 2024) sebagai bobot SUSULAN/LANJUT di 3 jam sebelum fix London | disaring | 6 Des cek cepat: arah teori memperburuk IS, arah terbalik memperburuk OOS → tanda tidak konsisten; 8 varian ke malam untuk vonis |
 | 36 | Bug mesin BE: R < −1 setelah pemicu BE (riset_putaran4._exit_be) | usulan | 6 Des: 7 trade backtest −7R + live NZDUSD −3,32R; usulan perbaikan mesin ke pemilik |
+| 37 | WF jujur penantang malam F026 (ansambel acak) — seleksi ulang di jendela pilih dari 240 ansambel 6 benih | gagal | 9 Des: penantang #2026120817-21 (data penuh tanpa minus) peringkat WF 172→24 = bias seleksi; ANSAMBEL5 uji 2019 −0,3%, runtun 11, P 0,69 · 0,83. Skrip eksperimen/wf_f026_fx_2026-12-09.py |
+| 38 | F026 + JEDA beruntun k 5-8 (T7) | gagal | 9 Des: 1.200 varian WF; ARGMAX runtun 9 tetapi T8 2,99; ANSAMBEL5 runtun 11, 2019 −2,4%. Skrip wf_f026_jeda_fx_2026-12-09.py |
+| 39 | LINTAS KELUARGA F012 (bobot SNR/rezim) × F026 (lapisan keluar) 0,5/0,5 — tahun gagal berbeda saling menutup (F027 ACAK malam) | kandidat (WF gagal 2023/T7/T9) | 9 Des: WF 2019 +1,8% (pertama kali), 2023 −1,9%, runtun 12, 3,40/mgg, P 2019+ 0,84 · 2023+ 0,95; stres minus 3 thn; kontaminasi tingkat-2. Skrip wf_lintas_fx_2026-12-09.py |
 
 ## Bank ide CAPEX 4 Des 2026
 

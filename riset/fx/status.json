@@ -3,8 +3,8 @@
  "risiko": 0.75,
  "t2": false,
  "t9": null,
- "keyakinan": 47,
- "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF. 6 Des: WF ANSAMBEL top-10 (810 varian F017+monitor wajib, T8>=3 syarat keras) = kemajuan T8 di WF (3,17/mgg ✅) + T3-T6 ✅; sisa T1 2019 −2,1% (SUSULAN 2019 −5,1R), T7 runtun 11, T9 P 2019+ 0,78 · 2023+ 0,92. Ansambel SEMUA (pasca-hoc) tanpa tahun minus nominal tetapi stres 0,03 minus 4 tahun, P 2019+ 0,55. Penantang F012 'siap' gagal WF (2023 −8,3%). Temuan mesin: bug BE (riset_putaran4._exit_be) bisa memberi R < −1 (7 trade, −7R; live NZDUSD −3,32R) → usulan perbaikan ke pemilik.",
+ "keyakinan": 48,
+ "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF. 9 Des: WF LINTAS F012 0,5 + F026 0,5 = 2019 +1,8% (pertama kali positif di WF dengan T8 3,40/mgg), PF 1,31, 11,8%/thn, DD 15,4%; sisa 2023 −1,9%, runtun 12, P 2019+ 0,84 · 2023+ 0,95, stres 0,05 minus 3 thn. Penantang malam F026 #…817-21 = bias seleksi (peringkat WF 172→24). F012 siap gagal WF. Keluarga malam F027 lintas. Bug BE & cache harian disetujui pemilik, menunggu pemasangan di luar sesi riset.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -12,7 +12,8 @@
   "status": "Tahap 1 LULUS 27 Nov. Tahap 2: put.1 bobot zona di jalur TP P 0,80-0,84 (27 Nov); put.2 konfluensi zona di level PWH/PWL: IS bagus, OOS lebih buruk (P_rasio OOS 0,17) GAGAL; put.3 jarak zona sebagai bobot risiko (F012): P_rasio penuh 0,88, OOS 0,64, WF 0,57, M5 rasio sama, SL & pemenang dipotong sama rata (78%/74%) = hanya menurunkan risiko, GAGAL.",
   "berikutnya": "Sesi 6 Des (sesi 3/3 tahap 2): definisi baru wajib — SL/TP di level pada data M5, level H4/D1 swing sebagai TP LANJUT, atau konfluensi SNR + struktur (BOS) — sebagai keluarga keluarga_usulan.py",
   "batas": "2026-12-31",
-  "status_6des": "Tidak dikerjakan 6 Des (T10 = add-on, keputusan pemilik 3 Des; sesi FX diprioritaskan ke T1-T9)."
+  "status_6des": "Tidak dikerjakan 6 Des (T10 = add-on, keputusan pemilik 3 Des; sesi FX diprioritaskan ke T1-T9).",
+  "status_9des": "Tidak dikerjakan 9 Des (T10 add-on). F012 (bobot SNR) dipakai sebagai komponen ansambel lintas F027."
  },
  "item": [
   {
@@ -59,6 +60,11 @@
    "minggu": "2026-12-08",
    "teks": "6 Des: WF ansambel top-10 (810 varian) — T8 ✅ di WF untuk pertama kali bersama T3-T6; T1 2019/T7/T9 gagal; F012 siap gagal WF; F020 FIX-USD & F026 ACAK ansambel ke malam; bug BE mesin dilaporkan",
    "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-08",
+   "teks": "9 Des: WF F026 (240 ansambel) + jeda beruntun (1.200) + LINTAS F012×F026 — 2019 positif di WF pertama kali (lintas), sisa 2023/T7/T9; F012 siap gagal WF; F027 ke malam",
+   "status": "selesai"
   }
  ],
  "blocker": [
@@ -74,20 +80,28 @@
    "id": "fx-be-bug",
    "bot": "fx",
    "judul": "Mesin BE FX bisa menghasilkan R < −1 (riset_putaran4._exit_be)",
-   "detail": "7 trade UTAMA backtest −1,4..−3,25R (−7R) + live NZDUSD 27 Nov −3,32R. Perlu perbaikan file mesin (izin pemilik).",
+   "detail": "7 trade UTAMA backtest −1,4..−3,25R (−7R) + live NZDUSD 27 Nov −3,32R. Perlu perbaikan file mesin (izin pemilik). · Pemilik SETUJU (Ruang Owner id 5 & 10, 5-7 Des). Sesi riset terjadwal dilarang mengubah forex_major/riset_putaran4.py → perlu dipasang dari chat project/sesi pemilik.",
    "sejak": "2026-12-06",
-   "status": "menunggu"
+   "status": "disetujui"
   },
   {
    "id": "fx-harian-cache",
    "bot": "fx",
    "judul": "Replay harian BEDA palsu: harian_fx.py fetch() tanpa fx_cache.json",
-   "detail": "Dengan file repo + fx_cache.json replay 7/8 IDENTIK (USDCHF SUS 1 Des +2,569R identik); sisa NZDUSD 27 Nov selisih 0,07R (era Setra). harian_fx.py di luar bagian MENU tidak boleh diubah sesi riset.",
+   "detail": "Dengan file repo + fx_cache.json replay 7/8 IDENTIK (USDCHF SUS 1 Des +2,569R identik); sisa NZDUSD 27 Nov selisih 0,07R (era Setra). harian_fx.py di luar bagian MENU tidak boleh diubah sesi riset. · Pemilik SETUJU (Ruang Owner id 6, 5 Des). harian_fx.py di luar MENU terlarang untuk sesi riset → perlu dipasang dari chat project. Sementara: eksperimen/replay_cache_fx_2026-12-09.py (offline, 7/8 IDENTIK 9 Des).",
    "sejak": "2026-12-06",
+   "status": "disetujui"
+  },
+  {
+   "id": "fx-bayangan-ansambel",
+   "bot": "fx",
+   "judul": "Alat bayangan FX belum bisa memuat ansambel/lapisan keluar",
+   "detail": "MENU harian_fx.py hanya menerima UK/SK; kandidat #27/F026/F027 tidak bisa dibayangi → syarat milestone 'berjalan di bayangan' terhambat. Usulan: perluas harian_fx.py (di luar MENU, butuh izin pemilik).",
+   "sejak": "2026-12-09",
    "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-12-06",
+ "sesi_terakhir": "2026-12-09",
  "_catatan": "Status fx untuk dashboard. Diperbarui sesi riset fx (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -137,6 +151,14 @@
    "mitigasi": "usulan perbaikan mesin ke pemilik (file live, tidak boleh diubah riset): bila pemicu BE & SL asli di candle sama → −1R; cek gap di candle pertama setelah BE",
    "uji": "dampak backtest kecil (2016/2020/2024-26, tidak menyentuh 2019)",
    "status": "usulan"
+  },
+  {
+   "penyebab": "Live 7 hari (s.d. 8 Des): 2 SL SUSULAN 4 Des (berbalik perlahan AUDUSD; sempat +0,85R lalu balik USDCAD)",
+   "jumlah": "2 (tidak ada kategori >= 3)",
+   "analisis": "dalam pola backtest; USDCAD akan terkunci +0,4R oleh lapisan #27 yang ada di semua ansambel F026/F027",
+   "mitigasi": "lapisan keluar #27 di dalam F026/F027 (kandidat)",
+   "uji": "WF 9 Des lintas: 2019 +1,8% tetapi 2023 −1,9%, runtun 12",
+   "status": "dianalisis"
   }
  ],
  "kurikulum": [
@@ -302,6 +324,12 @@
    "jenis": "opex-terjadwal",
    "durasi_menit": 60,
    "target": "WF: T8 naik ✅ (2,96→3,17/mgg ansambel) bersama T3-T6; T1/T2/T7/T9 tetap ❌; penantang F012 siap gagal WF; 2 keluarga malam baru (F020, F026)"
+  },
+  {
+   "tanggal": "2026-12-09",
+   "jenis": "opex-terjadwal",
+   "durasi_menit": 50,
+   "target": "WF: T1 2019 naik (−2,1% → +1,8% lewat lintas F012×F026) & P 2019+ 0,78→0,84; T1 2023/T2/T7/T9 tetap ❌; F012 siap & penantang F026 gagal WF; F027 ke malam"
   }
  ]
 }
