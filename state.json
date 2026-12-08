@@ -92,20 +92,20 @@
    "pend": [
     -1,
     52.0,
-    58.52482040626175
+    58.03049655412437
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 12.548,
-    "ext": 6.06,
-    "trend": 3.26,
-    "dist": 8.999,
-    "mom20": 20.668,
+    "slpct": 11.597,
+    "ext": 6.122,
+    "trend": 3.483,
+    "dist": 9.936,
+    "mom20": 20.88,
     "rank": 4,
     "btc": 1,
     "skor": 1,
-    "fund": 4.364563888888889e-06
+    "fund": 4.267804166666667e-06
    }
   },
   "TRX": {
@@ -445,18 +445,23 @@
    }
   },
   "HYPE": {
-   "pend": null,
+   "pend": [
+    -1,
+    54.64,
+    62.021671529264886
+   ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "HIGH",
    "feat": {
-    "slpct": 9.866,
-    "ext": 2.123,
-    "trend": 1.02,
-    "dist": 8.652,
-    "mom20": -6.07,
+    "slpct": 13.51,
+    "ext": 3.183,
+    "trend": 1.284,
+    "dist": 4.736,
+    "mom20": 14.577,
     "rank": 6,
-    "btc": -1,
-    "skor": 1
+    "btc": 1,
+    "skor": 2,
+    "fund": 1.093167638888889e-05
    }
   },
   "GRAM": {
@@ -876,7 +881,7 @@
    }
   }
  },
- "last_ts": 1796706000,
+ "last_ts": 1796713200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -886,7 +891,8 @@
  "day_log": {
   "date": "2026-12-08",
   "new": [
-   "SOLUSDT"
+   "SOLUSDT",
+   "HYPEUSDT"
   ],
   "upd": {},
   "cancel": [
@@ -1393,7 +1399,7 @@
    0.479
   ]
  ],
- "digest_key": "2026-12-08-1",
+ "digest_key": "2026-12-08-2",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1474,14 +1480,20 @@
     "t": 1796702734,
     "sym": "SOLUSDT",
     "d": -1
+   },
+   "HYPE": {
+    "id": "swing-f893f34523d6",
+    "t": 1796717081,
+    "sym": "HYPEUSDT",
+    "d": -1
    }
   },
-  "t": 1796709794
+  "t": 1796717081
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.41,
   "n": 55,
-  "t": 1796709794
+  "t": 1796716982
  }
 }
