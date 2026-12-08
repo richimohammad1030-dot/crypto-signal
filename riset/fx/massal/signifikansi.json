@@ -442,5 +442,35 @@
   "P_semua": 0.729,
   "P_oos": 0.734,
   "siap": false
+ },
+ "F026 ACAK ansambel K5 #2026120806-25": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.828,
+  "P_oos": 0.856,
+  "siap": false
+ },
+ "F026 ACAK ansambel K5 #2026120806-3": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.757,
+  "P_oos": 0.8,
+  "siap": false
+ },
+ "F026 ACAK ansambel K10 #2026120806-30": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.762,
+  "P_oos": 0.77,
+  "siap": false
+ },
+ "F012 ACAK snr1/1 SUS+N3 er20 bawah q0.1 w0 N3 er5 atas q0.85 w0 monPF pair 365h<1.1": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.713,
+  "P_oos": 0.527,
+  "siap": false
+ },
+ "F026 ACAK ansambel K5 #2026120806-12": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.673,
+  "P_oos": 0.597,
+  "siap": false
  }
 }

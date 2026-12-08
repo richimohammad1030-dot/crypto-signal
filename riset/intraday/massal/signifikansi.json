@@ -265,8 +265,14 @@
  },
  "IM014 ACAK snr-rezim hari pad0.5 A lawan0.25 searah1.25 +I51": {
   "tanggal": "2026-12-08",
-  "P_semua": 0.924,
-  "P_oos": 0.922,
+  "P_semua": 0.925,
+  "P_oos": 0.923,
   "siap": true
+ },
+ "IM013 ACAK snr-keluar B dua n3 u60 b0.5 k0.05 p0.5 buf0.1 +I51": {
+  "tanggal": "2026-12-08",
+  "P_semua": 0.534,
+  "P_oos": 0.349,
+  "siap": false
  }
 }
