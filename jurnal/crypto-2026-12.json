@@ -152,5 +152,31 @@
   "btc": 1,
   "skor": -1,
   "fund": 1.4141430555555555e-06
+ },
+ {
+  "waktu_tutup_wib": "2026-12-09 17:00",
+  "sym": "BTCUSDT",
+  "d": -1,
+  "t0": 1796288400,
+  "t1": 1796810400,
+  "entry": 55130.0,
+  "exit": 48766.96,
+  "R": 1.143,
+  "alasan": "kena SL",
+  "label": "MEDIUM",
+  "mfe": 2.674,
+  "mae": -0.164,
+  "tp_sebagian": 0.25,
+  "R_tp_sebagian": 1.0,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 9.697,
+  "ext": 5.88,
+  "trend": 0.662,
+  "dist": 1.562,
+  "mom20": 18.107,
+  "rank": 0,
+  "btc": 1,
+  "skor": 1,
+  "fund": 8.386579166666668e-06
  }
 ]
