@@ -478,5 +478,35 @@
   "P_semua": 0.511,
   "P_oos": 0.405,
   "siap": false
+ },
+ "X021 ACAK modul2 IDw0.5 rezim(1, 0) kunci(5, 0.5, 0.1)": {
+  "tanggal": "2026-12-09",
+  "P_semua": 0.834,
+  "P_oos": 0.783,
+  "siap": false
+ },
+ "X021 ACAK modul2 IDw1.0 rezim(1, 1) kunci(4, 0.75, 0.1)": {
+  "tanggal": "2026-12-09",
+  "P_semua": 0.796,
+  "P_oos": 0.792,
+  "siap": false
+ },
+ "X021 ACAK modul2 DONw0.75+IDw1.0 rezim(0, 0) kunci(3, 0.5, 0.1)": {
+  "tanggal": "2026-12-09",
+  "P_semua": 0.534,
+  "P_oos": 0.69,
+  "siap": false
+ },
+ "X019 ACAK kunci-runtun N5 b0.5 k0.3 mon(180, 0.8, 0.5) kombo1.5": {
+  "tanggal": "2026-12-09",
+  "P_semua": 0.816,
+  "P_oos": 0.353,
+  "siap": false
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew0.75+PWRw0.5 rezim(0, 0) kunci(4, 0.5, 0.1)": {
+  "tanggal": "2026-12-09",
+  "P_semua": 0.298,
+  "P_oos": 0.429,
+  "siap": false
  }
 }

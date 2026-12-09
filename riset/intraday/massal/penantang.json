@@ -502,5 +502,47 @@
   "oos": 2.3114591738422376,
   "minus": [],
   "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0 A lawan0 searah1.25 +I51": {
+  "sejak": "2026-12-09",
+  "is_": 4.723604181272286,
+  "oos": 2.3114591738422376,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0.25 A lawan1 searah1.25 +I51": {
+  "sejak": "2026-12-09",
+  "is_": 4.708550466975152,
+  "oos": 2.329638251136246,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A dua n3 u120 bNone k0.1 pNone buf0.1 +I51": {
+  "sejak": "2026-12-09",
+  "is_": 4.705082864635922,
+  "oos": 2.349546923888574,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A swing n3 u60 bNone k0.2 pNone buf0.25 +I51": {
+  "sejak": "2026-12-09",
+  "is_": 4.678895840633457,
+  "oos": 1.9852447096724508,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar F b1.0 k0.05 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-09",
+  "is_": 4.67671509060236,
+  "oos": 2.2160889004565307,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM012 ACAK snr-revenge swing n2 u30 pad0.25 bersih": {
+  "sejak": "2026-12-09",
+  "is_": 4.67094015269954,
+  "oos": 2.190816240954004,
+  "minus": [],
+  "status": "penantang"
  }
 }
