@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-08 12:59 WIB",
+ "diperbarui": "2026-12-09 09:44 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -18,10 +18,10 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 1.2,
-   "trade": 9,
-   "R": -4.38,
-   "pf": 0.24,
+   "minggu": 1.3,
+   "trade": 11,
+   "R": -6.38,
+   "pf": 0.18,
    "tujuan": "MT5 EA (Exness)",
    "mulai": "30 Nov 2026"
   },
@@ -42,10 +42,10 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 1.2,
-   "trade": 4,
-   "R": -0.52,
-   "pf": 0.83,
+   "minggu": 1.3,
+   "trade": 6,
+   "R": -1.87,
+   "pf": 0.58,
    "tujuan": "MT5 EA (Exness)",
    "mulai": "30 Nov 2026"
   },
@@ -63,7 +63,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 6.5,
+   "minggu": 6.6,
    "trade": 48,
    "R": 12.28,
    "pf": 1.98,
@@ -81,10 +81,10 @@
    },
    "gagal_T": [],
    "T10": false,
-   "minggu": 5.6,
-   "trade": 27,
-   "R": 3.33,
-   "pf": 1.4,
+   "minggu": 5.7,
+   "trade": 28,
+   "R": 3.99,
+   "pf": 1.48,
    "tujuan": "eksekutor Binance",
    "mulai": "30 Oct 2026"
   }

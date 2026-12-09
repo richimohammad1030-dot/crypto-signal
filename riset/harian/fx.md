@@ -1,33 +1,35 @@
-# Rutinitas harian FX · Tue 08 Dec 2026 12:27 WIB
+# Rutinitas harian FX · Wed 09 Dec 2026 09:09 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (12.8 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (15.6 mnt)
 ```
-Live sejak 20 Nov 2026 · 12 hari bursa selesai · trade live tercatat 8
+Live sejak 20 Nov 2026 · 13 hari bursa selesai · trade live tercatat 10
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
-live 8 trade · replay 6 trade -> BEDA
-  BEDA ('GBPUSD', 'SUS', -1, 1796137200) live -0.9 replay None
+live 10 trade · replay 5 trade -> BEDA
+  BEDA ('AUDUSD', 'N3', -1, 1796698800) live -1.079 replay None
+  BEDA ('AUDUSD', 'SUS', -1, 1796374800) live -1.076 replay None
+  BEDA ('USDCAD', 'SUS', -1, 1796389200) live -1.11 replay None
   BEDA ('USDCHF', 'SUS', 1, 1796130000) live 2.569 replay None
-  BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.2544622411574538
+  BEDA ('USDCHF', 'SUS', 1, 1796716800) live -0.278 replay None
+  BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.254462241116328
 
 ## 2. Penyebab SL 7 hari terakhir
-- Fri 04 Dec 16:00 WIB AUDUSD SELL [SUSULAN] MFE +0.34R · 3 jam ke SL · Berbalik perlahan
-- Fri 04 Dec 20:00 WIB USDCAD SELL [SUSULAN] MFE +0.85R · 1 jam ke SL · Sempat untung >= 0,5R lalu berbalik
+Tidak ada SL penuh.
 
-Ringkas: {'Berbalik perlahan': 1, 'Sempat untung >= 0,5R lalu berbalik': 1}
+Ringkas: -
 Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingguan.
 
 ### Kesehatan live vs ekspektasi backtest
-- UTAMA: 2 trade · -0.700R/trade (backtest +0.07) · WR 50% (backtest 22%) · total -1.40R
-- SUSULAN: 5 trade · +0.036R/trade (backtest +0.12) · WR 40% (backtest 48%) · total +0.18R
+- UTAMA: 3 trade · -0.826R/trade (backtest +0.07) · WR 33% (backtest 22%) · total -2.48R
+- SUSULAN: 6 trade · -0.017R/trade (backtest +0.12) · WR 33% (backtest 48%) · total -0.10R
 - LANJUT: 1 trade · +0.692R/trade (backtest +0.14) · WR 100% (backtest 66%) · total +0.69R
-- Total: 8 trade · -0.53R · DD 3.5R (backtest DD maks 36R = batas peringatan)
+- Total: 10 trade · -1.89R · DD 4.5R (backtest DD maks 36R = batas peringatan)
 
 ## 3. Live vs bayangan (sejak live, hari yang sama)
-- LIVE (juara): 6 trade · -2.11R · WR 50%
-- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 5 trade · -2.57R · WR 20%
-- Dengan Senin: 6 trade · -2.11R · WR 50%
-- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 8 trade · -4.53R · WR 38%
-- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 6 trade · -2.11R · WR 50%
+- LIVE (juara): 5 trade · -0.82R · WR 60%
+- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 4 trade · -2.29R · WR 25%
+- Dengan Senin: 5 trade · -0.82R · WR 60%
+- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 6 trade · -2.09R · WR 50%
+- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 4 trade · +0.08R · WR 75%
 ```

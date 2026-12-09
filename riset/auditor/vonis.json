@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-08 12:59 WIB",
+ "tanggal": "2026-12-09 09:44 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,12 +23,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.2/6 mgg, 9/30 trade (±7.4/mgg)",
+     "bukti": "uji maju baru 1.3/6 mgg, 11/30 trade (±8.2/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 11 Jan 2027)"
     },
     "B5": {
      "status": "gagal",
-     "bukti": "live -4.38R vs ekspektasi +0.49R (z -2.03)",
+     "bukti": "live -6.38R vs ekspektasi +0.60R (z -2.63)",
      "tindakan": "audit penyebab live di bawah ekspektasi (data, eksekusi, rezim) sebelum automation"
     },
     "B6": {
@@ -94,13 +94,13 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.2/6 mgg, 4/30 trade (±3.3/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 02 Feb 2027)"
+     "bukti": "uji maju baru 1.3/6 mgg, 6/30 trade (±4.5/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 16 Jan 2027)"
     },
     "B5": {
-     "status": "belum",
-     "bukti": "baru 4 trade live sejak versi ini",
-     "tindakan": "tunggu ≥ 5 trade"
+     "status": "ok",
+     "bukti": "live -1.87R vs ekspektasi +0.73R (z -0.74)",
+     "tindakan": ""
     },
     "B6": {
      "status": "gagal",
@@ -108,9 +108,9 @@
      "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/fx.md)"
     },
     "C7": {
-     "status": "ok",
-     "bukti": "data bersih (pengawas)",
-     "tindakan": ""
+     "status": "gagal",
+     "bukti": "DATA: NZDUSD kurang candle di 1 hari bursa",
+     "tindakan": "perbaiki sumber data (pengawas DATA)"
     },
     "C8": {
      "status": "ok",
@@ -119,7 +119,7 @@
     },
     "C9": {
      "status": "gagal",
-     "bukti": "2 blocker menunggu: Mesin BE FX bisa menghasilkan R < −1 (riset_putaran4._exit_be)",
+     "bukti": "1 blocker menunggu: Alat bayangan FX belum bisa memuat ansambel/lapisan keluar",
      "tindakan": "jawab blocker di chat project Trading Bot"
     },
     "D10": {
@@ -137,13 +137,13 @@
     "A1",
     "A3",
     "B4",
-    "B5",
     "B6",
+    "C7",
     "C9",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5, B6, C9 ditambal; uji maju paling cepat 02 Feb 2027"
+   "perkiraan": "setelah celah A1, A3, B6, C7, C9 ditambal; uji maju paling cepat 16 Jan 2027"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -166,7 +166,7 @@
     },
     "B4": {
      "status": "ok",
-     "bukti": "6.5 mgg, 48 trade sejak 24 Oct",
+     "bukti": "6.6 mgg, 48 trade sejak 24 Oct",
      "tindakan": ""
     },
     "B5": {
@@ -236,12 +236,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 5.6/6 mgg, 27/30 trade (±4.9/mgg)",
+     "bukti": "uji maju baru 5.7/6 mgg, 28/30 trade (±4.9/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 12 Dec 2026)"
     },
     "B5": {
      "status": "ok",
-     "bukti": "live +3.33R vs ekspektasi +2.98R (z +0.09)",
+     "bukti": "live +3.99R vs ekspektasi +3.09R (z +0.21)",
      "tindakan": ""
     },
     "B6": {
