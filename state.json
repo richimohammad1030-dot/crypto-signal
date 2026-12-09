@@ -833,7 +833,7 @@
    }
   }
  },
- "last_ts": 1796828400,
+ "last_ts": 1796835600,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -841,28 +841,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-11-30T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-09",
-  "new": [
-   "BTCUSDT",
-   "ZECUSDT",
-   "BNBUSDT",
-   "TRXUSDT",
-   "NEARUSDT",
-   "XLMUSDT",
-   "LTCUSDT",
-   "UNIUSDT"
-  ],
+  "date": "2026-12-10",
+  "new": [],
   "upd": {},
-  "cancel": [
-   [
-    "HYPEUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "BTCUSDT",
-    "trend sudah tidak searah (EMA)"
-   ]
-  ]
+  "cancel": []
  },
  "hist": [
   [
@@ -1441,7 +1423,8 @@
   "1796391000|Unemployment Rate",
   "1796842800|FOMC Economic Projections",
   "1796842800|FOMC Statement",
-  "1796842800|Federal Funds Rate"
+  "1796842800|Federal Funds Rate",
+  "1796844600|FOMC Press Conference"
  ],
  "recap_month": "2026-11-01T00:00:00+07:00",
  "web": {
@@ -1507,12 +1490,12 @@
     "d": -1
    }
   },
-  "t": 1796832323
+  "t": 1796839380
  },
  "monitor": {
   "faktor": 1.0,
-  "pf": 1.475,
-  "n": 56,
-  "t": 1796832181
+  "pf": 1.566,
+  "n": 61,
+  "t": 1796839380
  }
 }
