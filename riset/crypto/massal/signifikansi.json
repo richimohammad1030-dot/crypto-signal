@@ -220,5 +220,35 @@
   "P_semua": 0.322,
   "P_oos": 0.887,
   "siap": false
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.05 p0.75 f0.5 jeda4": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.468,
+  "P_oos": 0.496,
+  "siap": false
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.1 p1.0 f0.33 jeda2": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.556,
+  "P_oos": 0.837,
+  "siap": false
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.1 p0.5 f0.5 jeda2": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.552,
+  "P_oos": 0.714,
+  "siap": false
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.05 p1.0 f0.33 jeda2": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.417,
+  "P_oos": 0.691,
+  "siap": false
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.05 p1.0 f0.33 jeda4": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.225,
+  "P_oos": 0.329,
+  "siap": false
  }
 }

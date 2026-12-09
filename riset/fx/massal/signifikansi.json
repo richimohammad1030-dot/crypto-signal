@@ -532,5 +532,35 @@
   "P_semua": 0.727,
   "P_oos": 0.642,
   "siap": false
+ },
+ "F027 ACAK lintas F012x5 w0.33 + F026 jeda- #2026120919-8": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.897,
+  "P_oos": 0.861,
+  "siap": false
+ },
+ "F027 ACAK lintas F012x3 w0.33 + F026 jeda- #2026120919-38": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.935,
+  "P_oos": 0.926,
+  "siap": true
+ },
+ "F026 ACAK ansambel K5 #2026120919-8": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.745,
+  "P_oos": 0.756,
+  "siap": false
+ },
+ "F026 ACAK ansambel K10 #2026120919-14": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.781,
+  "P_oos": 0.857,
+  "siap": false
+ },
+ "F026 ACAK ansambel K10 #2026120919-13": {
+  "tanggal": "2026-12-10",
+  "P_semua": 0.81,
+  "P_oos": 0.888,
+  "siap": false
  }
 }
