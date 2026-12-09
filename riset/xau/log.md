@@ -854,3 +854,30 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   tanpa sinyal ex-ante merusak OOS.
 - KEUANGAN aturan 3: 4 sesi beruntun (3 Des c/d, 4 Des, 7 Des) tanpa target naik → usul ganti arah (blocker B-XAU-ARAH).
 - Bank: + X022_oco_konfirmasi. SKILL SNR: tidak dikerjakan (prioritas T1 + data). Total ide XAU diuji: 82 (+#114, #115; #116 data).
+
+## 10 Des 2026 — Sesi rutin (Kamis; mode riset biasa, sesi berikut Senin 14 Des masih Desember)
+- Keputusan pemilik (Supabase owner_keputusan, 7 Des): B-XAU-ARAH SETUJU (sesi rutin berhenti memburu modul T1; fokus T2/T9 + kebenaran
+  data; T1 lewat saringan malam) -> ditindaklanjuti (id 9 ditandai). B-XAU-SETRA17 SETUJU -> perubahan riset/harian.py & pengawas.py di
+  luar wewenang sesi XAU; blocker jadi 'disetujui' (id 8 dibiarkan untuk sesi project).
+- Kesehatan: rutinitas harian 9 Des 09:09 WIB OK (< 36 j): replay IDENTIK 654/654 & 3.338/3.338. Unduh Dukascopy sesi ini GAGAL (HTTP 429,
+  proxy ws_closed) -> data Desember dari Setra. **#116 diperiksa ulang: geser 17 jam TIDAK ADA lagi** — riwayat Setra 1 Okt-30 Nov = Dukascopy
+  di 52/52 hari (median < $2 pada geser 0), entry REV live 1/3/7/9 Des = open candle Setra geser 0. Riwayat Setra rupanya sudah diperbaiki
+  penyedia; harian 9 Des (SL & bayangan) valid. Usulan B-XAU-SETRA17 tetap berguna sebagai pengaman (alarm geser).
+- KINERJA (aturan H, wajib aksi): live v2 sejak 30 Nov 12 trade −7,38R (minggu 30 Nov-4 Des −3,48R; 7-9 Des −3,90R). OCO 8 trade: 7 SL +
+  1 tutup −0,2R = 8 kalah beruntun; REV −0,56/+1,28/+0,10/−1,00. Replay (Dukascopy s.d. Nov + Setra Des) = live (+ REV 30 Nov +0,34 yang
+  tak ada di live, sudah dicatat 7 Des). Ekspektasi 2022+ OCO+REV +0,089 R/trade (sd 1,34) -> 13 trade +1,2R ± 9,7R (2 sd): live di TEPI
+  BAWAH rentang, belum di luar. Bayangan mesin dasar periode sama 7 trade +4,06R (KOMBO +3,31). PF OCO 365 h 1,39 / 90 h 1,28 -> tetap aktif.
+  Runtun >= 8 saat OCO AKTIF belum pernah terjadi 2004-Nov 2026 (runtun_oco_2026-12-10.py; di semua OCO bayangan 59 episode, 20 trade
+  sesudahnya −0,167 R/trade vs rata −0,078). Aksi diuji: #117 gerbang OCO lebih cepat (14 varian pra-registrasi, oco_gerbang_2026-12-10.py):
+  WF memilih live 4/6 jendela, disambung 2015+ P_rasio 0,64 (stres 0,63), gerbang 90/180 h memperburuk (2023 minus) -> GAGAL. Tidak ada aksi
+  live; disebut di laporan sebagai risiko yang dipantau.
+- Mitigasi SL (ATURAN G): 4 SL 7 hari = CELAH OCO (3 searah tren, 3 kena <= 1 jam). oco_sl_cepat_2026-12-10.py: SL-cepat 5,7% semua OCO,
+  naik di range >= 2 ATR (13-19%) tetapi R/trade di sana tidak konsisten; OCO LAWAN tren lebih buruk di kedua periode (−0,198/−0,025 vs
+  −0,002/+0,181). #118 sisi lawan 0,5x/0x (oco_gerbang --searah): data penuh 0,5x sedikit lebih baik 2022+ (pasca-lihat), WF memilih live
+  6/6 -> P 0,50 -> GAGAL. Keluarga X023_oco_gerbang (41 varian: gerbang x sisi lawan) ke bank malam; uji asap lokal 0 penantang (5 dtk).
+- Penantang saringan malam 9 Des: 102 penantang, signifikansi teratas X021 IDw0,5 rezim(1,0) kunci(5;0,5;0,1) P 0,834 (OOS 0,783), X021
+  DON+ID rezim(0,0) (0 minus IS, 2015-26 tanpa minus tetapi 2021 +0,2%) P 0,534 -> tidak ada 'siap' (>= 0,90), keluarga #112 sudah WF 0,71.
+  Tidak ada kandidat baru; MENU bayangan tidak diubah.
+- SKILL SNR tahap 2 putaran 5 (#119, skill_snr_t2e_2026-12-10.py): zona SWING x rezim range -> tanda selisih berbalik antar periode, GAGAL.
+  SNR tahap 2 belum lulus (6 cara pakai). T10 = add-on (pemilik 3 Des).
+- Total ide XAU diuji: 85 (+#117, #118, #119; varian 14 + 4 + 2 jenis zona).

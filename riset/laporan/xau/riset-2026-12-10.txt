@@ -1,0 +1,75 @@
+<b>RISET XAU</b>
+Kamis, 10 Des 2026 · riset biasa
+────────────────────
+
+<b>ALARM</b>
+────────────────────
+<pre>B-XAU-ARAH   : disetujui, jalan
+B-XAU-SETRA17: disetujui, ubah
+  harian.py lewat sesi project
+Live 2 mg rugi: diaudit (aksi)</pre>
+
+<b>KESEHATAN</b>
+────────────────────
+<pre>Replay      : IDENTIK 654/654
+Geser Setra 17 jam SUDAH HILANG
+Okt-Nov = Dukascopy 52/52 hari
+Entry REV Des = open Setra
+Unduh Dukascopy sesi: gagal 429</pre>
+
+<b>KINERJA</b>
+────────────────────
+<pre>30 Nov-4 Des 7 tr   -3,48R
+7-9 Des      5 tr   -3,90R
+v2 sejak 30 Nov     -7,38R
+Ekspektasi 13 tr +1,2 &#177; 9,7R
+=&gt; tepi bawah, belum di luar
+OCO 8 kalah beruntun: pertama
+kali saat OCO aktif sejak 2004
+Dasar (bayangan)  7 tr +4,06R
+PF OCO 365h 1,39 · 90h 1,28</pre>
+
+<b>AKSI &amp; PENYEBAB SL</b>
+────────────────────
+<pre>SL 7 hari: 4x CELAH OCO
+(3 kena SL dalam 1 jam)
+#117 gerbang OCO lebih cepat
+  14 varian, WF P 0,64 GAGAL
+  (90/180 h: 2023 jadi minus)
+#118 sisi OCO lawan tren
+  0,5x/0x: WF pilih live 6/6
+  P 0,50 DITOLAK
+X023 (41 var) ke bank malam
+Tidak ada perubahan live</pre>
+
+<b>PENANTANG MALAM</b>
+────────────────────
+<pre>102 penantang, P teratas 0,83
+Tidak ada siap (&gt;= 0,90)
+MENU bayangan tetap</pre>
+
+<b>MILESTONE (v2, T1 2015-26)</b>
+────────────────────
+<pre>T1 X 2018 -0,0 · 2021 -5,0%
+T2 X  T3 V 1,20  T4 V 47%
+T5 ~ 9,7% (stres 6,6%)
+T6 V 11,3%  T7 X 15 (2015+ 10)
+T8 V 5,3/mg  T9 X</pre>
+
+<b>SKILL</b>
+────────────────────
+<pre>SNR tahap 2 putaran 5:
+zona x rezim range -> tanda
+berbalik antar periode, GAGAL</pre>
+
+<b>USULAN</b>
+────────────────────
+<pre>Tidak ada usulan baru.
+Risiko tetap 0,5%.</pre>
+
+<b>BIAYA VS HASIL</b>
+────────────────────
+<pre>OPEX ~75 mnt, tanpa agen
+Target naik: tidak ada
+Hasil: 3 ide gagal, data
+#116 pulih, arah baru jalan</pre>

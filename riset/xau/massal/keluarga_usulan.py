@@ -456,3 +456,46 @@ def X022_oco_konfirmasi(M):
         oco = [dict(x, strat="OCO") for x in m.potong(m.replay(M.D, A=M.A, buf=buf, sl_atr=sl, be_r=be))]
         tr = V2.trades(M.D, M.A, M.F, oco=oco)
         yield f"X022 OCO-konfirmasi buf{buf} sl{sl} be{be}", B.ke_inti(tr)
+
+
+# ---------------- 10 Des 2026 (sesi rutin) — aksi ATURAN H + mitigasi SL ATURAN G b: OCO 7 SL + 1 kecil dari 8 trade 30 Nov-9 Des ------
+def X023_oco_gerbang(M):
+    """#117/#118 GERBANG & SISI OCO ADAPTIF (eksperimen/oco_gerbang_2026-12-10.py, oco_sl_cepat_2026-12-10.py). Live v2 rugi 2 minggu
+    (OCO 8 kalah beruntun = runtun >= 8 PERTAMA saat OCO aktif sejak 2004; 3 dari 4 SL 3-9 Des dalam 1 jam). Hipotesis: (a) gerbang
+    PF 365 h terlalu lambat -> PF {90 180 365} h x ambang {1,1 1,2 1,3}, gerbang ganda PF365 >= 1,2 & PF90 >= {0,8 1,0}, mati setelah
+    N {4 6 8} kalah bayangan beruntun; (b) sisi OCO LAWAN tren EMA200 H1 lebih buruk di 2005-21 DAN 2022-26 -> bobot lawan {1 0,5 0}.
+    Lokal WF 10 Des: (a) P_rasio 0,64 (gerbang cepat 90/180 h menambah hari OCO buruk; 2023 jadi minus), (b) WF memilih live di 6/6
+    jendela (P 0,50). Di bank untuk pemantauan malam (penilaian inti sama); revenge dihitung ulang (ATURAN J). 3x(9+2+3) = 42 varian."""
+    import bisect
+    import xau as B, mesin_v2 as V2
+    D, A = M.D, M.A; T, C = D[0], D[4]
+    if "x023" not in M._c:
+        _, base, oco, _ = V2.trades(D, A, M.F, rinci=True, rev=False)
+        E200 = m.ema(C, 200); M._c["x023"] = (base, oco, E200)
+    base, oco, E200 = M._c["x023"]
+    jam07 = sorted({int(t) for t in T if (int(t) // 3600) % 24 == 23})
+    hari = lambda x: int(T[x["ip"]] // 86400)
+    gerb = [("PF", h, a) for h in (90, 180, 365) for a in (1.1, 1.2, 1.3)] + [("DUA", 0.8), ("DUA", 1.0)] + [("RUN", n) for n in (4, 6, 8)]
+    for wl in (1.0, 0.5, 0.0):
+        oc = sorted([dict(x, w=1.0 if x["d"] == (1 if C[x["ip"]] > E200[x["ip"]] else -1) else wl) for x in oco], key=lambda x: x["t1"])
+        r = [(x["R"] - V2.BIAYA / x["r0"]) * x["w"] for x in oc]; t1s = [x["t1"] for x in oc]
+        ot = (t1s, np.cumsum([max(v, 0) for v in r]), np.cumsum([max(-v, 0) for v in r]))
+        for g in gerb:
+            if wl == 1.0 and g == ("PF", 365, 1.2): continue          # = juara live
+            ak = {}
+            for t in jam07:
+                tt = t + 3600
+                if g[0] == "PF":
+                    pf = V2._pf_jendela(*ot, tt, g[1], 8); a = pf is not None and pf >= g[2]
+                else:
+                    pf = V2._pf_jendela(*ot, tt, 365, 8); a = pf is not None and pf >= 1.2
+                    if g[0] == "DUA":
+                        p9 = V2._pf_jendela(*ot, tt, 90, 8); a = a and (p9 is None or p9 >= g[1])
+                    else:
+                        j = bisect.bisect_left(t1s, tt); n = 0
+                        while j - 1 - n >= 0 and r[j - 1 - n] < 0: n += 1
+                        a = a and n < g[1]
+                ak[t // 86400] = a
+            out = [x for x in base if not ak.get(hari(x), False)] + [x for x in oc if ak.get(hari(x), False) and x["w"] > 0]
+            out = out + V2.revenge(D, A, out); out.sort(key=lambda x: x["t0"])
+            yield f"X023 OCO-gerbang lawan{wl} {'-'.join(str(v) for v in g)}", B.ke_inti(out)

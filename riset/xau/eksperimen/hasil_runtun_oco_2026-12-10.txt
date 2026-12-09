@@ -1,0 +1,6 @@
+OCO bayangan 5900 WR 0.346 | hari OCO aktif: 401 WR saat aktif 0.401 R/trade aktif 0.152
+runtun >= 6: 148 episode (2 saat OCO aktif) · rata R/trade 20 trade sesudah -0.104 · saat aktif +0.070 (n 2) · rata semua -0.078
+    2025-06-23 sesudah 20: 13.2
+    2025-07-29 sesudah 20: -10.4
+runtun >= 8: 59 episode (0 saat OCO aktif) · rata R/trade 20 trade sesudah -0.167 · rata semua -0.078
+runtun >= 10: 27 episode (0 saat OCO aktif) · rata R/trade 20 trade sesudah -0.249 · rata semua -0.078

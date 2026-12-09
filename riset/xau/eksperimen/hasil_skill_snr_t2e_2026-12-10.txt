@@ -1,0 +1,12 @@
+
+== SWD j1,0 ==  (R/trade bersih x bobot; n)
+2005-14: RANGE lok +0.162 (n414) luar +0.176 (n287) selisih -0.015 | TREN lok +0.067 (n256) luar -0.036 (n393) selisih +0.104
+2015-21: RANGE lok +0.094 (n286) luar -0.085 (n189) selisih +0.179 | TREN lok +0.049 (n254) luar +0.116 (n226) selisih -0.067
+2022-26: RANGE lok +0.072 (n199) luar +0.131 (n175) selisih -0.059 | TREN lok +0.006 (n139) luar -0.043 (n224) selisih +0.049
+SWD: syarat lanjut WF TIDAK terpenuhi
+
+== SW j1,0 ==  (R/trade bersih x bobot; n)
+2005-14: RANGE lok +0.156 (n673) luar +0.441 (n28) selisih -0.284 | TREN lok +0.023 (n533) luar -0.082 (n116) selisih +0.105
+2015-21: RANGE lok +0.023 (n458) luar +0.009 (n17) selisih +0.014 | TREN lok +0.083 (n412) luar +0.065 (n68) selisih +0.019
+2022-26: RANGE lok +0.094 (n353) luar +0.200 (n21) selisih -0.106 | TREN lok -0.015 (n263) luar -0.050 (n100) selisih +0.035
+SW: syarat lanjut WF TIDAK terpenuhi
