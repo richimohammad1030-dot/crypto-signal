@@ -1988,5 +1988,53 @@
    2019
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.7 k6_q0.6 w_rez0.75 mon_hari540 mon_amb1.1 mon_w0.5 mon_n20 oco_hari540 oco_amb1.1 oco_n8": {
+  "sejak": "2026-12-10",
+  "is_": 0.46080607988251776,
+  "oos": 1.9366722014766413,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.25 mr_q0.8 k6_q0.9 w_rez0.75 mon_hari180 mon_amb1 mon_w0.5 mon_n20 oco_hari540 oco_amb9e+09 oco_n12": {
+  "sejak": "2026-12-10",
+  "is_": 0.31952669373369097,
+  "oos": 1.520875567792548,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.25 mr_q0.8 k6_q0.9 w_rez0.75 mon_hari180 mon_amb1 mon_w0.5 mon_n20 oco_hari270 oco_amb1.3 oco_n8": {
+  "sejak": "2026-12-10",
+  "is_": 0.31719210842312945,
+  "oos": 1.6297096615883846,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw1.0 rezim(1, 0) kunci(5, 0.5, 0.2)": {
+  "sejak": "2026-12-10",
+  "is_": 0.6846988186917864,
+  "oos": 1.9761412316247933,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.9 w_rez0.75 mon_hari365 mon_amb1 mon_w0 mon_n30 oco_hari365 oco_amb1.2 oco_n20": {
+  "sejak": "2026-12-10",
+  "is_": 0.6155539821565915,
+  "oos": 1.6825810297079327,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.5+IDw1.0 rezim(0, 0) kunci(3, 0.5, 0.1)": {
+  "sejak": "2026-12-10",
+  "is_": 0.5965042885299434,
+  "oos": 1.9376889063311957,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }
