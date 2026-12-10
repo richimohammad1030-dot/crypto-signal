@@ -592,5 +592,35 @@
   "P_semua": 0.958,
   "P_oos": 0.893,
   "siap": true
+ },
+ "F019 ACAK pair+GBPJPY+EURGBP K1 sus:lebar.45@.10 rng51 monPF0.5": {
+  "tanggal": "2026-12-11",
+  "P_semua": 0.433,
+  "P_oos": 0.517,
+  "siap": false
+ },
+ "F027 ACAK lintas F012x1 w0.67 + F026 jeda- #2026121021-39": {
+  "tanggal": "2026-12-11",
+  "P_semua": 0.939,
+  "P_oos": 0.461,
+  "siap": false
+ },
+ "F026 ACAK ansambel K10 #2026121021-39": {
+  "tanggal": "2026-12-11",
+  "P_semua": 0.816,
+  "P_oos": 0.844,
+  "siap": false
+ },
+ "F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026121021-15": {
+  "tanggal": "2026-12-11",
+  "P_semua": 0.917,
+  "P_oos": 0.803,
+  "siap": true
+ },
+ "F012 ACAK snr0.5/1 SUS er5 atas q0.8 w0 monPF pair 180h<1.1": {
+  "tanggal": "2026-12-11",
+  "P_semua": 0.791,
+  "P_oos": 0.545,
+  "siap": false
  }
 }

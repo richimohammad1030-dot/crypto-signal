@@ -2036,5 +2036,65 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+PDR-ikut-1.0-Nonew0.5 rezim(1, 1) kunci(3, 0.5, 0.1)": {
+  "sejak": "2026-12-11",
+  "is_": 0.37913916440958534,
+  "oos": 2.098108047075493,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N6 b0.6 k0.1 mon(180, 0.8, 0.5) kombo1.5": {
+  "sejak": "2026-12-11",
+  "is_": 0.5665323656923633,
+  "oos": 1.9356554730076672,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.6 k0.1 mon(180, 0.8, 0.5) kombo1.5": {
+  "sejak": "2026-12-11",
+  "is_": 0.5569352630484269,
+  "oos": 1.926073255012729,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N8 b1.0 k0.15 mon(540, 1.1, 0.5) kombo1.5": {
+  "sejak": "2026-12-11",
+  "is_": 0.5412107136084915,
+  "oos": 1.6817571477682696,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.75+IDw1.0 rezim(1, 1) kunciNone": {
+  "sejak": "2026-12-11",
+  "is_": 0.5318441082451012,
+  "oos": 2.247889394128652,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.5 mr_q0.8 k6_q0.6 w_rez0 mon_hari180 mon_amb0.9 mon_w0.5 mon_n20 oco_hari270 oco_amb1.2 oco_n8": {
+  "sejak": "2026-12-11",
+  "is_": 0.3426166715587515,
+  "oos": 1.74497199337069,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X020 ACAK pdr2 s1.0 tpNone jam10 buf0.5 w0.5 kunci(4, 0.5, 0.1)": {
+  "sejak": "2026-12-11",
+  "is_": 0.6144588686755537,
+  "oos": 1.6298417843957125,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+IDw0.75 rezim(0, 0) kunci(5, 0.5, 0.2)": {
+  "sejak": "2026-12-11",
+  "is_": 0.5716806591617934,
+  "oos": 2.597141603603538,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }

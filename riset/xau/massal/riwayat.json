@@ -292,5 +292,16 @@
    "pf": 1.2310359273984819,
    "rasio": 0.5744234781502598
   }
+ },
+ {
+  "tanggal": "2026-12-11",
+  "n_varian": 731,
+  "n_penantang": 109,
+  "terbaik": {
+   "nama": "X021 ACAK modul2 DONw1.0+PDR-ikut-1.0-Nonew0.5 rezim(1, 1) kunci(3, 0.5, 0.1)",
+   "minus": 0,
+   "pf": 1.1908456192885173,
+   "rasio": 0.5096319014614095
+  }
  }
 ]
