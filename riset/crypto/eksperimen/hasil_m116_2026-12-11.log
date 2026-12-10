@@ -1,0 +1,141 @@
+# #116 + konfirmasi K4 · 11 Des 2026 — keluaran mentah (data unduh 11 Des ±03:00 WIB, s.d. 10 Des; tambal celah 0 candle)
+
+######## mesin daftar bot (m116_mesin_2026-12-11.py)
+koin 50
+b0.15_k0.1_f0.25_cek_none__none          m116    0 n  4126 rev  35 lock  2962 virt    0 R   +371.9     8s
+b0.15_k0.1_f0.25_cek_none__mfill3        m116  256 n  4126 rev  35 lock  2962 virt    0 R   +363.3     8s
+b0.15_k0.1_f0.25_cek_none__mfill5        m116   41 n  4126 rev  35 lock  2962 virt    0 R   +370.8     8s
+b0.15_k0.1_f0.25_cek_none__mall3         m116  391 n  4126 rev  35 lock  2962 virt    0 R   +368.7     8s
+(cek: k4_mesin_2026-12-04.py asli b0.15_k0.1_f0.25_cek_none → n 4126 R +371,9, selisih R_REAL maks 0,0 = identik)
+
+######## penilaian daftar bot @0,85% (m116_nilai.py)
+#### #116 MODE RUNTUN · risiko 0.85% · stres -0.03R · 4 CSV (K4 + varian)
+juara v2 2022-26: n  1826 WR 39.7% PF 1.69  +61.3%/thn DD  13.9% runtun 25 7.1/mgg minus - [13.56.]
+            stres n  1826 WR 38.5% PF 1.55  +51.9%/thn DD  15.5% runtun 25 7.1/mgg minus - [13.56.]
+
+== b0.15_k0.1_f0.25_cek_none__mall3 ==
+  2022-26 nominal : n  2974 WR 67.8% PF 1.63  +41.4%/thn DD  11.2% runtun  9 11.6/mgg minus - [134567]
+  2022-26 stres   : n  2974 WR 62.7% PF 1.36  +26.0%/thn DD  14.5% runtun 11 11.6/mgg minus - [13456.]
+  @1% nominal     : n  2974 WR 67.8% PF 1.63  +48.7%/thn DD  13.1% runtun  9 11.6/mgg minus - [134567]
+  @1% stres       : n  2974 WR 62.7% PF 1.36  +30.6%/thn DD  16.9% runtun 11 11.6/mgg minus - [13456.]
+  tanpa 2% terbaik: n  2915 WR 67.2% PF 1.01   +0.9%/thn DD  26.8% runtun  9 11.3/mgg minus [2023, 2026] [..4..7]
+  per tahun % stres {2022: 16.4, 2023: 44.7, 2024: 24.6, 2025: 16.2, 2026: 26.2}
+  jendela 2022-2023: PF 1.73 runtun 9 | stres PF 1.46 runtun 11 DD 10.6% -> OK
+  jendela 2024-2025: PF 1.54 runtun 9 | stres PF 1.29 runtun 9 DD 12.6% -> OK
+  jendela 2026-2026: PF 1.59 runtun 6 | stres PF 1.34 runtun 6 DD 14.5% -> OK
+  T9: OOS 24-26 PF 1.56 R/thn 45.6 vs 0,7 × 58.9 = 41.2 -> LOLOS · info 0,7 × 2021-23 50.8 = 35.5
+  T8: 11.6 vs juara 7.1/mgg -> LOLOS
+  P_rasio 2022+ vs K4: 0.885 (stres 0.869) · vs juara: 0.714 (stres 0.141)
+  SYARAT: (1) T1,T3-T7 nominal+stres GAGAL · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+== b0.15_k0.1_f0.25_cek_none__mfill3 ==
+  2022-26 nominal : n  2974 WR 67.9% PF 1.62  +40.7%/thn DD  11.2% runtun  9 11.6/mgg minus - [134567]
+  2022-26 stres   : n  2974 WR 62.8% PF 1.35  +25.3%/thn DD  14.8% runtun 11 11.6/mgg minus - [13456.]
+  @1% nominal     : n  2974 WR 67.9% PF 1.62  +47.9%/thn DD  13.1% runtun  9 11.6/mgg minus - [134567]
+  @1% stres       : n  2974 WR 62.8% PF 1.35  +29.8%/thn DD  17.3% runtun 11 11.6/mgg minus - [13456.]
+  tanpa 2% terbaik: n  2915 WR 67.2% PF 1.01   +0.7%/thn DD  26.5% runtun  9 11.3/mgg minus [2023, 2026] [..4..7]
+  per tahun % stres {2022: 15.9, 2023: 48.7, 2024: 23.5, 2025: 11.4, 2026: 25.3}
+  jendela 2022-2023: PF 1.76 runtun 9 | stres PF 1.49 runtun 11 DD 10.6% -> OK
+  jendela 2024-2025: PF 1.50 runtun 8 | stres PF 1.25 runtun 8 DD 12.6% -> OK
+  jendela 2026-2026: PF 1.58 runtun 6 | stres PF 1.33 runtun 6 DD 14.8% -> OK
+  T9: OOS 24-26 PF 1.53 R/thn 42.9 vs 0,7 × 59.6 = 41.7 -> LOLOS · info 0,7 × 2021-23 52.2 = 36.6
+  T8: 11.6 vs juara 7.1/mgg -> LOLOS
+  P_rasio 2022+ vs K4: 0.743 (stres 0.663) · vs juara: 0.674 (stres 0.117)
+  SYARAT: (1) T1,T3-T7 nominal+stres GAGAL · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+== b0.15_k0.1_f0.25_cek_none__mfill5 ==
+  2022-26 nominal : n  2974 WR 67.8% PF 1.62  +40.8%/thn DD  11.2% runtun  9 11.6/mgg minus - [134567]
+  2022-26 stres   : n  2974 WR 62.7% PF 1.36  +25.4%/thn DD  13.6% runtun 11 11.6/mgg minus - [13456.]
+  @1% nominal     : n  2974 WR 67.8% PF 1.62  +48.0%/thn DD  13.1% runtun  9 11.6/mgg minus - [134567]
+  @1% stres       : n  2974 WR 62.7% PF 1.36  +29.9%/thn DD  15.8% runtun 11 11.6/mgg minus - [13456.]
+  tanpa 2% terbaik: n  2915 WR 67.1% PF 1.00   -0.1%/thn DD  27.1% runtun  9 11.3/mgg minus [2023, 2026] [..4..7]
+  per tahun % stres {2022: 15.6, 2023: 47.7, 2024: 22.4, 2025: 14.7, 2026: 24.8}
+  jendela 2022-2023: PF 1.75 runtun 9 | stres PF 1.48 runtun 11 DD 10.9% -> OK
+  jendela 2024-2025: PF 1.52 runtun 8 | stres PF 1.26 runtun 8 DD 12.8% -> OK
+  jendela 2026-2026: PF 1.57 runtun 5 | stres PF 1.32 runtun 6 DD 13.6% -> OK
+  T9: OOS 24-26 PF 1.53 R/thn 43.5 vs 0,7 × 60.9 = 42.6 -> LOLOS · info 0,7 × 2021-23 52.8 = 36.9
+  T8: 11.6 vs juara 7.1/mgg -> LOLOS
+  P_rasio 2022+ vs K4: 0.231 (stres 0.246) · vs juara: 0.618 (stres 0.095)
+  SYARAT: (1) T1,T3-T7 nominal+stres GAGAL · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+== b0.15_k0.1_f0.25_cek_none__none ==
+  2022-26 nominal : n  2974 WR 67.8% PF 1.62  +40.9%/thn DD  11.2% runtun  9 11.6/mgg minus - [134567]
+  2022-26 stres   : n  2974 WR 62.7% PF 1.36  +25.5%/thn DD  13.6% runtun  9 11.6/mgg minus - [134567]
+  @1% nominal     : n  2974 WR 67.8% PF 1.62  +48.1%/thn DD  13.1% runtun  9 11.6/mgg minus - [134567]
+  @1% stres       : n  2974 WR 62.7% PF 1.36  +30.1%/thn DD  15.8% runtun  9 11.6/mgg minus - [134567]
+  tanpa 2% terbaik: n  2915 WR 67.1% PF 1.00   +0.1%/thn DD  27.1% runtun  9 11.3/mgg minus [2023, 2026] [..4..7]
+  per tahun % stres {2022: 15.1, 2023: 48.1, 2024: 22.7, 2025: 15.1, 2026: 24.8}
+  jendela 2022-2023: PF 1.75 runtun 9 | stres PF 1.48 runtun 9 DD 10.5% -> OK
+  jendela 2024-2025: PF 1.52 runtun 9 | stres PF 1.27 runtun 9 DD 12.8% -> OK
+  jendela 2026-2026: PF 1.57 runtun 5 | stres PF 1.32 runtun 6 DD 13.6% -> OK
+  T9: OOS 24-26 PF 1.54 R/thn 43.8 vs 0,7 × 61.0 = 42.7 -> LOLOS · info 0,7 × 2021-23 52.8 = 37.0
+  T8: 11.6 vs juara 7.1/mgg -> LOLOS
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+RINGKAS: {'b0.15_k0.1_f0.25_cek_none__mall3': {'c1': False, 'c2': True, 't9': True, 't8': True}, 'b0.15_k0.1_f0.25_cek_none__mfill3': {'c1': False, 'c2': True, 't9': True, 't8': True}, 'b0.15_k0.1_f0.25_cek_none__mfill5': {'c1': False, 'c2': True, 't9': True, 't8': True}, 'b0.15_k0.1_f0.25_cek_none__none': {'c1': True, 'c2': True, 't9': True, 't8': True}}
+VONIS #116: GAGAL — tidak ada varian/ambang lain di sesi ini
+
+######## PIT (data terkunci) K4 + juara, tanpa pemilihan
+koin 227
+b0.15_k0.1_f0.25_cek_none__none          m116    0 n  4183 rev  32 lock  3030 virt    0 R   +331.7    35s
+koin 227
+b0.0_k0.0_f0.25_cek_none__none           m116    0 n  2463 rev   0 lock     0 virt    0 R   +454.6    32s
+DONE
+#### #116 MODE RUNTUN · risiko 0.85% · stres -0.03R · 1 CSV (K4 + varian)
+juara v2 2022-26: n  1742 WR 38.8% PF 1.49  +43.7%/thn DD  23.4% runtun 22 6.8/mgg minus - [13.5..]
+            stres n  1742 WR 37.8% PF 1.37  +34.7%/thn DD  27.4% runtun 22 6.8/mgg minus - [13.5..]
+
+== b0.15_k0.1_f0.25_cek_none__none ==
+  2022-26 nominal : n  2942 WR 67.0% PF 1.54  +36.0%/thn DD  12.9% runtun 10 11.4/mgg minus - [134567]
+  2022-26 stres   : n  2942 WR 61.6% PF 1.29  +20.8%/thn DD  18.5% runtun 10 11.4/mgg minus - [134567]
+  @1% nominal     : n  2942 WR 67.0% PF 1.54  +42.3%/thn DD  15.0% runtun 10 11.4/mgg minus - [134567]
+  @1% stres       : n  2942 WR 61.6% PF 1.29  +24.4%/thn DD  21.4% runtun 10 11.4/mgg minus - [1345.7]
+  tanpa 2% terbaik: n  2883 WR 66.3% PF 0.93   -4.5%/thn DD  37.5% runtun 10 11.2/mgg minus [2023, 2025, 2026] [..4..7]
+  per tahun % stres {2022: 5.9, 2023: 42.7, 2024: 18.1, 2025: 2.0, 2026: 34.0}
+  jendela 2022-2023: PF 1.56 runtun 10 | stres PF 1.32 runtun 10 DD 18.5% -> OK
+  jendela 2024-2025: PF 1.40 runtun 10 | stres PF 1.15 runtun 10 DD 12.2% -> OK
+  jendela 2026-2026: PF 1.80 runtun 6 | stres PF 1.52 runtun 8 DD 14.8% -> OK
+  T9: OOS 24-26 PF 1.53 R/thn 39.3 vs 0,7 × 54.1 = 37.9 -> LOLOS · info 0,7 × 2021-23 40.3 = 28.2
+  T8: 11.4 vs juara 6.8/mgg -> LOLOS
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+RINGKAS: {'b0.15_k0.1_f0.25_cek_none__none': {'c1': True, 'c2': True, 't9': True, 't8': True}}
+
+######## penantang malam CM013 (10 Des) → padanan mesin (info, c1_tetangga_2026-12-08.py @1%)
+b1.0_k0.05_f0.4975_cek_bay4__none;b0.6_k0.05_f0.625_cek_bay2__none;b0.6_k0.05_f0.625_cek_bay3__none;b0.75_k0.1_f0.4975_cek_bay2__none;b0.6_k0.1_f0.625_cek_bay2__none;b0.75_k0.1_f0.625_cek_bay2__none;b0.75_k0.2_f0.625_cek_bay2__none;b0.5_k0.2_f0.625_cek_bay2__none
+b0.5_k0.2_f0.625_cek_bay2__none LOLOS
+   IS  n 1180 WR  60% PF 1.78 +49.6%/thn DD 13.6% runtun  9 5.7/mgg [134567] | stres n 1180 WR  60% PF 1.60 +40.7%/thn DD 16.0% runtun  9 5.7/mgg [134567]
+   OOS n  884 WR  57% PF 1.46 +29.8%/thn DD 13.8% runtun  9 5.7/mgg [134567] | stres n  884 WR  57% PF 1.31 +20.8%/thn DD 15.1% runtun  9 5.7/mgg [134567]
+   22-26 n 1453 WR  58% PF 1.59 +37.8%/thn DD 13.8% runtun  9 5.6/mgg [134567] | stres n 1453 WR  58% PF 1.43 +28.9%/thn DD 15.1% runtun  9 5.6/mgg [134567]
+b0.6_k0.05_f0.625_cek_bay2__none LOLOS
+   IS  n  985 WR  53% PF 1.80 +45.6%/thn DD  9.8% runtun 10 4.7/mgg [134567] | stres n  985 WR  46% PF 1.63 +38.2%/thn DD 11.8% runtun 13 4.7/mgg [13456.]
+   OOS n  720 WR  51% PF 1.52 +31.9%/thn DD 14.9% runtun  9 4.7/mgg [134567] | stres n  720 WR  45% PF 1.38 +24.5%/thn DD 18.4% runtun 12 4.7/mgg [.3456.]
+   22-26 n 1233 WR  52% PF 1.57 +34.7%/thn DD 14.9% runtun 10 4.8/mgg [134567] | stres n 1233 WR  45% PF 1.42 +27.3%/thn DD 18.4% runtun 12 4.8/mgg [.3456.]
+b0.6_k0.05_f0.625_cek_bay3__none gagal
+   IS  n 1120 WR  53% PF 1.87 +54.9%/thn DD 10.3% runtun 11 5.4/mgg [13456.] | stres n 1120 WR  46% PF 1.69 +46.6%/thn DD 11.9% runtun 13 5.4/mgg [13456.]
+   OOS n  829 WR  52% PF 1.54 +37.4%/thn DD 17.4% runtun 13 5.4/mgg [13456.] | stres n  829 WR  46% PF 1.39 +29.0%/thn DD 20.5% runtun 18 5.4/mgg [1345..]
+   22-26 n 1403 WR  52% PF 1.59 +40.3%/thn DD 17.4% runtun 13 5.4/mgg [13456.] | stres n 1403 WR  46% PF 1.44 +31.8%/thn DD 20.5% runtun 18 5.4/mgg [1345..]
+b0.6_k0.1_f0.625_cek_bay2__none LOLOS
+   IS  n  985 WR  55% PF 1.81 +46.5%/thn DD  9.9% runtun 10 4.7/mgg [134567] | stres n  985 WR  55% PF 1.64 +39.1%/thn DD 11.2% runtun 10 4.7/mgg [134567]
+   OOS n  734 WR  53% PF 1.53 +32.8%/thn DD 13.0% runtun  8 4.8/mgg [134567] | stres n  734 WR  52% PF 1.39 +25.4%/thn DD 16.3% runtun  9 4.8/mgg [134567]
+   22-26 n 1242 WR  54% PF 1.57 +34.9%/thn DD 13.0% runtun 10 4.8/mgg [134567] | stres n 1242 WR  53% PF 1.42 +27.3%/thn DD 16.3% runtun 10 4.8/mgg [134567]
+b0.75_k0.1_f0.4975_cek_bay2__none LOLOS
+   IS  n  862 WR  50% PF 1.84 +44.8%/thn DD 13.2% runtun 10 4.1/mgg [134567] | stres n  862 WR  49% PF 1.67 +38.3%/thn DD 16.0% runtun 10 4.1/mgg [134567]
+   OOS n  672 WR  50% PF 1.68 +39.7%/thn DD 10.1% runtun  9 4.4/mgg [134567] | stres n  672 WR  49% PF 1.53 +32.9%/thn DD 11.0% runtun  9 4.4/mgg [134567]
+   22-26 n 1103 WR  49% PF 1.58 +33.3%/thn DD 13.2% runtun  9 4.3/mgg [134567] | stres n 1103 WR  48% PF 1.44 +26.6%/thn DD 16.4% runtun  9 4.3/mgg [134567]
+b0.75_k0.1_f0.625_cek_bay2__none LOLOS
+   IS  n  862 WR  50% PF 1.76 +40.8%/thn DD 13.2% runtun 10 4.1/mgg [134567] | stres n  862 WR  49% PF 1.60 +34.3%/thn DD 16.0% runtun 10 4.1/mgg [134567]
+   OOS n  672 WR  50% PF 1.63 +36.4%/thn DD  9.8% runtun  9 4.4/mgg [134567] | stres n  672 WR  49% PF 1.48 +29.6%/thn DD 10.7% runtun  9 4.4/mgg [134567]
+   22-26 n 1103 WR  49% PF 1.54 +30.7%/thn DD 13.2% runtun  9 4.3/mgg [134567] | stres n 1103 WR  48% PF 1.39 +24.0%/thn DD 16.4% runtun  9 4.3/mgg [134567]
+b0.75_k0.2_f0.625_cek_bay2__none gagal
+   IS  n  903 WR  50% PF 1.66 +37.8%/thn DD  9.8% runtun 12 4.3/mgg [13456.] | stres n  903 WR  49% PF 1.51 +31.0%/thn DD 12.2% runtun 12 4.3/mgg [13456.]
+   OOS n  654 WR  50% PF 1.74 +40.4%/thn DD  8.0% runtun  9 4.3/mgg [134567] | stres n  654 WR  50% PF 1.58 +33.8%/thn DD  9.4% runtun  9 4.3/mgg [134567]
+   22-26 n 1091 WR  48% PF 1.56 +31.8%/thn DD 11.8% runtun 12 4.2/mgg [13456.] | stres n 1091 WR  48% PF 1.42 +25.2%/thn DD 16.5% runtun 12 4.2/mgg [13456.]
+b1.0_k0.05_f0.4975_cek_bay4__none gagal
+   IS  n  945 WR  45% PF 2.09 +64.8%/thn DD 12.7% runtun 14 4.5/mgg [13456.] | stres n  945 WR  45% PF 1.91 +57.7%/thn DD 14.7% runtun 14 4.5/mgg [13456.]
+   OOS n  713 WR  42% PF 1.70 +46.9%/thn DD 10.5% runtun 14 4.6/mgg [13456.] | stres n  713 WR  42% PF 1.55 +39.7%/thn DD 11.6% runtun 14 4.6/mgg [13456.]
+   22-26 n 1179 WR  42% PF 1.76 +49.1%/thn DD 12.7% runtun 14 4.6/mgg [13456.] | stres n 1179 WR  42% PF 1.61 +42.0%/thn DD 14.7% runtun 14 4.6/mgg [13456.]
+TETANGGA LOLOS 5/8 = 62% (syarat ≥ 60%)
+CATATAN sesi: label "TETANGGA" berasal dari skrip 8 Des — di sini 8 konfigurasi = daftar penantang malam (BUKAN tetangga), dan
+kriteria skrip hanya NOMINAL. Dengan nominal+stres IS & OOS: 4/8 lolos T1,T3-T7 (b0.5_k0.2, b0.6_k0.1_bay2, b0.75_k0.1 f0.4975/f0.625);
+semua 4,1-5,7 trade/mgg < juara 7,1 (T8 pra-daftar ❌, jeda-bayangan membuang ±55% sinyal). Dipilih malam dengan syarat OOS → bukan bukti.

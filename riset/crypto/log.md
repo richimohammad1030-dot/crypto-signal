@@ -409,3 +409,27 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
 - Pelajaran: di mesin live-konsisten T7 (runtun ≤ 10) adalah kendala pengikat — keluarga kunci longgar & ketat sama-sama berayun 9-14 antar tetangga/
   jendela; dan edge 2026 di bawah stres tipis (PF 1,08-1,22). Kenaikan target sah: 0. Varian dinilai sesi ini: 169 + 1 juara + 4 + 18 = 192.
 - T10 SNR tidak dikerjakan (add-on). MENU bayangan tidak diubah (K1 pembanding, K2, K4). Total ide crypto diuji: ±37 (+#114, #115).
+
+## 11 Des 2026 · RISET (Jumat) · #116 mode runtun · konfirmasi ulang K4 @0,85% (data baru, PIT tanpa memilih)
+- Mode: riset biasa (sesi crypto berikutnya Selasa 15 Des, masih Desember). Alarm: kosong (alarm.json 10 Des). B4 tetap `disetujui`, menunggu
+  direktur (tambalan `lengkapi_celah.py` aktif; hari ini 0 candle perlu ditambal — arsip Nov sudah terbit).
+- Harian (10 Des 13:28 WIB, < 36 jam, OK): kesehatan live 54 trade +15,0R vs replay 55 +14,6R kotor (7 beda = rantai slot/HYPE). 7 hari: 8 trade +2,62R,
+  0 SL, 0 stagnan. Kelompok 28 hari: tidak ada yang berulang (BUY LOW BTC lawan 1/3, P 0,06, hanya 1 SL) → aksi tidak wajib.
+  Bayangan: K1 13 trade +0,10R (juara periode sama +0,82R) · K2 8 trade +2,83R (juara +2,55R) · K4 9 trade +1,06R (juara 3 trade +0,16R).
+- Data diunduh ulang 11 Des (50 koin + PIT 227 koin, s.d. 10 Des). HYPE kini cukup panjang untuk replay (koin 50, sebelumnya 49) → rantai slot berubah.
+  K4 m116_mesin identik byte dengan k4_mesin asli (n 4126, +371,9R; 8 Des +362,6R: selisih = data baru Des + HYPE).
+- **#116 mode runtun (pra-daftar `eksperimen/m116_pradaftar_2026-12-11.md`, ditulis sebelum kode jalan)**: TP 67% @ +0,4R (#91) hanya saat S ≥ ambang.
+  A fill S≥3 (256 posisi), B fill S≥5 (41), C semua posisi S≥3 (391). Daftar bot 2022-26 @0,85%: nominal sama dengan K4 (PF 1,62-1,63, runtun 9) tetapi
+  **stres runtun 11 untuk ketiganya** (K4: 9) → syarat (1) GAGAL. P_rasio vs K4 0,74 / 0,23 / 0,89. **VONIS: GAGAL**, tidak ke PIT, tidak ada ambang lain.
+  Penyebab: posisi yang ambil 67% di +0,4R lalu kena SL penuh = −0,06R (tetap kalah), dan kunci K4 sudah menangkap trade yang sempat untung.
+- **Konfirmasi ulang K4 @0,85% (versi pra-daftar 4 Des, TANPA pemilihan; data baru)**:
+  - Daftar bot 2022-26: WR 67,8%, PF 1,62, +40,9%/thn, DD 11,2%, runtun 9; stres PF 1,36, DD 13,6%, runtun 9; jendela 22-23/24-25/2026 OK (stres PF 1,48/1,27/1,32).
+    T9 OOS 24-26 43,8 R/thn ≥ 0,7 × 61,0 = 42,7 → LOLOS tipis (4 Des: 40,7).
+  - **PIT 2022-26** (data terkunci, sekali): WR 67,0%, PF 1,54, +36,0%/thn, DD 12,9%, runtun 10, 0 minus; stres PF 1,29, +20,8%/thn, DD 18,5%, runtun 10.
+    Jendela 22-23/24-25/2026 PF 1,56/1,40/1,80 (stres 1,32/1,15/1,52) OK. T8 11,4/mgg ≥ juara 6,8. Tanpa 2% terbaik PF 0,93 (bergantung ekor).
+    **T9 OOS PIT 39,3 R/thn < 42,7 → GAGAL** (4 Des 35,5; celah 7,2 → 3,4 R/thn). Info: terhadap PIT 2020-23 sendiri (54,1 → 37,9) lolos.
+  - Kenaikan berasal dari data baru (trade yang tutup 4-10 Des + HYPE), bukan seleksi; tetap terlalu sedikit untuk vonis. Tidak ada klaim milestone.
+- Penantang malam CM013 (10 Des, lapis pasca-proses → bukan bukti): 8 dipindah ke mesin (padanan seperti 8 Des): 4/8 lolos T1,T3-T7 nominal+stres IS & OOS,
+  tetapi semua 4,1-5,7 trade/mgg (< juara 7,1; jeda-bayangan membuang ±55% sinyal) dan dipilih dengan syarat OOS → tidak dinaikkan.
+- MENU bayangan tidak diubah (K1, K2, K4). T10 tidak dikerjakan (add-on). Varian dinilai: 3 (#116) + K4 ulang + 8 padanan CM013 = 12. Total ide ±38.
+- Skrip/hasil: `eksperimen/m116.py`, `m116_mesin_2026-12-11.py`, `m116_nilai.py`, `hasil_m116_2026-12-11.log`.

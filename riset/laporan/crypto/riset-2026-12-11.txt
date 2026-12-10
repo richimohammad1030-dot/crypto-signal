@@ -1,0 +1,48 @@
+<b>RISET CRYPTO</b>
+Jumat, 11 Des 2026 · riset biasa
+────────────────────
+
+<b>🛰 ALARM</b>
+────────────────────
+Tidak ada alarm. B4 (unduh_crypto.py)
+masih menunggu direktur; tambalan aktif.
+
+<b>📊 KINERJA</b>
+────────────────────
+<pre>7 hari       8 trade  +2,62R
+Sejak 24 Okt 54 trade +15,0R</pre>
+0 SL minggu ini. Kesehatan OK.
+Tidak ada SL berulang.
+
+<b>IDE BARU #116 (mode runtun)</b>
+────────────────────
+TP 67% di +0,4R hanya saat kalah
+beruntun. Hasil: runtun (stres) 9 -&gt; 11.
+VONIS: GAGAL.
+
+<b>KONFIRMASI K4 @0,85% (data baru)</b>
+────────────────────
+<pre>         PF   DD    runtun  T9
+Bot     1,62 11,2%  9 (9)  43,8 ok
+PIT     1,54 12,9% 10 (10) 39,3 x
+stres PIT PF 1,29 DD 18,5%</pre>
+Ambang T9 = 42,7. PIT naik dari 35,5
+karena data baru, bukan memilih.
+Tanpa 2% trade terbaik PF 0,93.
+
+<b>MILESTONE (K4)</b>
+────────────────────
+<pre>T1 ok  T2 ok    T3 ok  T4 ok
+T5 ok  T6 ok    T7 10 (stres 10)
+T8 ok  T9 x PIT T10 -</pre>
+
+<b>USULAN</b>
+────────────────────
+1. Pilih pembanding T9: daftar bot
+2020-23 (42,7) atau PIT sendiri
+(37,9 -&gt; K4 lolos).
+2. Pasang perbaikan B4.
+3. Tidak ada usulan live.
+
+Biaya vs hasil: ±70 mnt OPEX,
+0 target naik sah; #116 ditutup.
