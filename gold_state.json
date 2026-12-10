@@ -1,5 +1,5 @@
 {
- "last_ts": 1796893200,
+ "last_ts": 1796900400,
  "pend": {
   "buy": [
    3854.376,
@@ -442,7 +442,11 @@
   "1795613400|Prelim GDP q/q",
   "1796391000|Average Hourly Earnings m/m",
   "1796391000|Non-Farm Employment Change",
-  "1796391000|Unemployment Rate"
+  "1796391000|Unemployment Rate",
+  "1796909400|CPI m/m",
+  "1796909400|CPI y/y",
+  "1796909400|Core CPI m/m",
+  "1796909400|Core CPI y/y"
  ],
  "recap_month": "2026-11-01T00:00:00+07:00",
  "c07": {
@@ -964,6 +968,6 @@
     "d": -1
    }
   },
-  "t": 1796897118
+  "t": 1796904320
  }
 }
