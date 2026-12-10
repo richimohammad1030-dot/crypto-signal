@@ -1,13 +1,13 @@
 {
- "tanggal": "2026-12-09",
+ "tanggal": "2026-12-10",
  "alarm": [
   "BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot",
   "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot",
-  "PENANTANG SIAP (4, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0.5 A lawan1 searah1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
+  "PENANTANG SIAP (7, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0.5 A lawan0.25 searah1.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
   "live: minggu lalu -2.41R · minggu ini -0.76R",
-  "saringan malam: 540 varian",
+  "saringan malam: 763 varian",
   "sesi riset terakhir 2026-12-05"
  ]
 }
