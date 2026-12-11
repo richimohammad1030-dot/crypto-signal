@@ -1,0 +1,28 @@
+IM014 163 36s
+IM013 150 49s
+[IM013] stres 0.0: pilihan ['IM013 ACAK snr-keluar B dua n2 u30 b1.0 k0.1 p0.5 buf0.25 +I51', 'IM013 ACAK snr-keluar B dua n2 u30 b1.0 k0.1 p0.5 buf0.25 +I51', 'IM013 ACAK snr-keluar A dua n3 u30 b0.5 k0.05 pNone buf0.25 +I51']
+   milestone ({2022: 34.3, 2023: 31.2, 2024: 28.7, 2025: 18.9, 2026: 38.8}, 13.4, 151.8) 
+   pilihan   ({2022: 29.7, 2023: 27.5, 2024: 22.0, 2025: 18.3, 2026: 36.3}, 13.0, 133.8) 
+   P {'P_R_lebih_baik': 0.057, 'P_rasio_lebih_baik': 0.349}
+[IM013] stres 0.03: pilihan ['IM013 ACAK snr-keluar B dua n2 u30 b1.0 k0.1 p0.5 buf0.25 +I51', 'IM013 ACAK snr-keluar L dua n2 u30 bNone k0.1 p1.0 buf0.25 +I51', 'IM013 ACAK snr-keluar A dua n3 u30 b0.5 k0.05 pNone buf0.25 +I51']
+   milestone ({2022: 26.3, 2023: 21.4, 2024: 14.3, 2025: 8.8, 2026: 28.9}, 19.4, 99.7) 
+   pilihan   ({2022: 21.7, 2023: 17.8, 2024: 9.6, 2025: 8.7, 2026: 26.4}, 21.5, 84.2) 
+   P {'P_R_lebih_baik': 0.075, 'P_rasio_lebih_baik': 0.217}
+[IM014] stres 0.0: pilihan ['IM014 ACAK snr-rezim swing n5 pad0 A lawan0.25 searah1.5 +I51', 'IM014 ACAK snr-rezim hari pad0 A lawan0 searah1.5 +I51', 'IM014 ACAK snr-rezim minggu pad0.25 AB lawan1 searah1.5 +I51']
+   milestone ({2022: 34.3, 2023: 31.2, 2024: 28.7, 2025: 18.9, 2026: 38.8}, 13.4, 151.8) 
+   pilihan   ({2022: 33.3, 2023: 31.7, 2024: 34.0, 2025: 20.5, 2026: 51.7}, 13.5, 171.3) 
+   P {'P_R_lebih_baik': 0.986, 'P_rasio_lebih_baik': 0.635}
+[IM014] stres 0.03: pilihan ['IM014 ACAK snr-rezim swing n5 pad0 A lawan0.25 searah1.5 +I51', 'IM014 ACAK snr-rezim hari pad0 A lawan0 searah1.5 +I51', 'IM014 ACAK snr-rezim hari pad0.5 AB lawan0.25 searah1.5 +I51']
+   milestone ({2022: 26.3, 2023: 21.4, 2024: 14.3, 2025: 8.8, 2026: 28.9}, 19.4, 99.7) 
+   pilihan   ({2022: 25.3, 2023: 22.0, 2024: 19.7, 2025: 10.4, 2026: 34.7}, 18.8, 112.0) 
+   P {'P_R_lebih_baik': 0.952, 'P_rasio_lebih_baik': 0.726}
+[IM013+IM014] stres 0.0: pilihan ['IM013 ACAK snr-keluar B dua n2 u30 b1.0 k0.1 p0.5 buf0.25 +I51', 'IM014 ACAK snr-rezim hari pad0 A lawan0 searah1.5 +I51', 'IM013 ACAK snr-keluar A dua n3 u30 b0.5 k0.05 pNone buf0.25 +I51']
+   milestone ({2022: 34.3, 2023: 31.2, 2024: 28.7, 2025: 18.9, 2026: 38.8}, 13.4, 151.8) 
+   pilihan   ({2022: 29.7, 2023: 27.5, 2024: 34.0, 2025: 20.5, 2026: 36.3}, 13.5, 148.0) 
+   P {'P_R_lebih_baik': 0.341, 'P_rasio_lebih_baik': 0.538}
+[IM013+IM014] stres 0.03: pilihan ['IM013 ACAK snr-keluar B dua n2 u30 b1.0 k0.1 p0.5 buf0.25 +I51', 'IM014 ACAK snr-rezim hari pad0 A lawan0 searah1.5 +I51', 'IM014 ACAK snr-rezim hari pad0.5 AB lawan0.25 searah1.5 +I51']
+   milestone ({2022: 26.3, 2023: 21.4, 2024: 14.3, 2025: 8.8, 2026: 28.9}, 19.4, 99.7) 
+   pilihan   ({2022: 21.7, 2023: 17.8, 2024: 19.7, 2025: 10.4, 2026: 34.7}, 18.8, 104.1) 
+   P {'P_R_lebih_baik': 0.67, 'P_rasio_lebih_baik': 0.624}
+[kontrol pasca-hoc] IM014 ACAK snr-rezim hari pad0 A lawan1 searah1.5 +I51 ({2022: 34.7, 2023: 32.0, 2024: 34.0, 2025: 20.5, 2026: 41.1}, 13.5, 162.3) {'P_R_lebih_baik': 0.994, 'P_rasio_lebih_baik': 0.89}
+selesai 149s

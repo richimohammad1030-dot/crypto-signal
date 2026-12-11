@@ -461,3 +461,18 @@ ukuran = R×0,5 untuk order A/B/revenge cr > q×MED, revenge I-51 dari posisi ya
 - Penantang massal 4 Des: 10 penantang = IM010 revenge 'lanjut' (sudah dicakup WF 162 varian 3 Des → I-51; varian AB OOS runtun 11 = T7 gagal) dan
   IM009 monPF (sudah P 0,09/0,38 di replay PIT 2 Des) → tidak ada yang baru untuk WF.
 - T10 (add-on) SNR putaran 7 (I-57, keluarga IM014 di saringan malam): GAGAL, WF P_rasio 0,492 (stres 0,649). Lihat ide.md.
+
+## 12 Des 2026 (Sabtu, sesi rutin terjadwal) · ATURAN H B-short + WF penantang malam IM013/IM014 · tidak ada kandidat baru
+- ALARM: (1) B7/B9 menunggu pemilik; arsip Nov kini lengkap (data riset Nov pulih), risiko berulang 1-2 Jan. (2) PENANTANG SIAP 19 varian
+  IM013/IM014 (P sampel penuh 0,91-0,97) → WF. (3) SESI TERLAMBAT: tidak ada laporan Rabu 9 Des (sesi terlewat; dicatat, sesi tidak membuat jadwal).
+- Kesehatan (harian 11 Des 15:14 WIB, < 36 jam, OK): live = replay (beda 0; hanya-replay 3 lama: SKY/MORPHO = B9, ATOM = B5).
+- Penyebab SL 7 hari: 5 SL B-short (3 LONJAKAN pasar 6 Des 19:45 BTC/ETH/BNB; 2 CELAH 7 Des ETH/BTC isi 09:00). Pola = klaster koin besar.
+- ATURAN H (B-short rugi W49 −2,41R & W50 −0,76R; SL sama ≥ 3): audit `eksperimen/aksi_bshort_2026-12-12.py` — B-short backtest +0,065R/tr,
+  WR 63,6%, SL 31,5%; 16,8% pasangan minggu berurutan sama-sama minus; 8 trade ≤ −3,17R peluang 10,3% → dalam rentang, bukan rusak.
+  Aksi diuji: klaster (K 1-3 × w 0-0,5) + adaptif (N 2/3 × w 0/0,5): WF P_rasio 0,533 (stres 0,532) → GAGAL; B-short tidak diubah (I-59).
+- WF penantang malam `eksperimen/wf_penantang_2026-12-12.py` (aturan pilih sama dengan 5 Des): IM013 P 0,349 (stres 0,217), IM014 0,635
+  (stres 0,726; P_R 0,986 karena risiko A ×1,5), gabungan 0,538 → GAGAL. Kontrol `kontrol_a15_2026-12-12.py`: A ×1,25 tanpa SNR P 0,767
+  → keunggulan IM014 sebagian besar = ukuran A (I-60), bukan SNR.
+- Versi milestone (bot list 12 Des): 40,3%/thn, DD 12,9R, 0 tahun minus; WF 2022-26 milestone 151,8R DD 13,4R; stres −0,03R 99,7R, 0 tahun
+  minus (2025 +8,8R bot list; catatan PIT stres 2025 −0,6R tetap terbuka → SZ1.5 menunggu auditor). I-51: 0 trade (modul A belum trade sejak W44).
+- Keluarga malam baru IM015 (klaster B-short × ukuran A), smoke-test OK. bayangan.py tidak diubah (tidak ada kandidat). Bot live tidak diubah.

@@ -1,0 +1,11 @@
+trade A 745, searah rezim hari 410
+stres 0.0 A x1,5 semua: %/thn 33.6 DD 13.3 minus [] P {'P_R_lebih_baik': 0.991, 'P_rasio_lebih_baik': 0.757}
+stres 0.0 A x1,25 semua: %/thn 32.2 DD 13.0 minus [] P {'P_R_lebih_baik': 0.991, 'P_rasio_lebih_baik': 0.767}
+stres 0.0 IM014 hari pad0 A lawan1 searah1,5: %/thn 33.0 DD 13.0 minus [] P {'P_R_lebih_baik': 0.994, 'P_rasio_lebih_baik': 0.89}
+stres 0.0 milestone: %/thn 30.9 DD 12.9
+stres 0.03 A x1,5 semua: %/thn 23.0 DD 18.1 minus [] P {'P_R_lebih_baik': 0.991, 'P_rasio_lebih_baik': 0.901}
+stres 0.03 A x1,25 semua: %/thn 21.7 DD 18.1 minus [] P {'P_R_lebih_baik': 0.991, 'P_rasio_lebih_baik': 0.907}
+stres 0.03 IM014 hari pad0 A lawan1 searah1,5: %/thn 22.4 DD 17.8 minus [] P {'P_R_lebih_baik': 0.994, 'P_rasio_lebih_baik': 0.95}
+stres 0.03 milestone: %/thn 20.3 DD 18.2
+A searah 410 +0.136
+A lain 335 +0.108

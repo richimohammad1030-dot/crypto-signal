@@ -411,3 +411,23 @@ def IM014_ACAK_snr_rezim(M, n=60):
         f = lambda o, z=z, mod=mod, wl=wl, ws=ws: (1.0 if o["m"] not in mod else (wl if z[id(o)] == -o["d"] else (ws if z[id(o)] == o["d"] else 1.0)))
         nm = f"IM014 ACAK snr-rezim {jenis}{' n' + str(sn) if jenis == 'swing' else ''} pad{pad:g} {mod} lawan{wl:g} searah{ws:g} +I51"
         yield nm, sorted(_ke_inti(tr, f) + rv, key=lambda x: x["t1"])
+
+# ============================================================== sesi 12 Des 2026 (ATURAN G/H: mitigasi SL B-short klaster + kontrol ukuran A)
+# Penyebab SL live 6-7 Des: 5 SL B-short BTC/ETH/BNB terisi pada candle/jam yang sama (klaster koin besar berkorelasi) -> satu gerakan
+# pasar = beberapa SL. Uji sesi (eksperimen/aksi_bshort_2026-12-12.py): WF P_rasio 0,533 -> belum ada aksi yang lolos. Keluarga ini
+# memetakan dataran klaster (jumlah B-short terbuka saat isi, korelasi koin besar) x bobot, plus kontrol 'modul A x w' (IM014 'searah 1,5'
+# ternyata sebagian besar = risiko A dinaikkan; A x1,25 semua P_rasio 0,77 tanpa SNR). Bobot w > 0 pasca-trade = tepat; w = 0 kasar.
+def IM015_ACAK_klaster_bshort(M, n=40):
+    import random
+    rng = random.Random(getattr(M, "benih", 1) + 15); tr = _trade_lengkap(M); rv = _rev_i51(M, tr)
+    bs = sorted([o for o in tr if o["m"] != "A" and o["d"] == -1], key=lambda o: o["t_fill"])
+    besar = {"BTC", "ETH", "BNB", "SOL", "XRP"}
+    KL = {id(o): sum(1 for x in bs if x is not o and x["t_fill"] <= o["t_fill"] < x["t_exit"]) for o in bs}
+    KB = {id(o): sum(1 for x in bs if x is not o and x["c"] in besar and x["t_fill"] <= o["t_fill"] < x["t_exit"]) for o in bs}
+    seen = set()
+    for _ in range(n):
+        jenis = rng.choice(("semua", "besar")); K = rng.choice((1, 2, 3)); w = rng.choice((0.0, 0.25, 0.5, 0.75)); wa = rng.choice((1.0, 1.0, 1.25, 1.5))
+        if (jenis, K, w, wa) in seen: continue
+        seen.add((jenis, K, w, wa)); C = KL if jenis == "semua" else KB
+        f = lambda o, C=C, K=K, w=w, wa=wa: (wa if o["m"] == "A" else (w if id(o) in C and C[id(o)] >= K and (jenis == "semua" or o["c"] in besar) else 1.0))
+        yield f"IM015 ACAK klaster-bshort {jenis} K{K} w{w:g} A{wa:g} +I51", sorted(_ke_inti(tr, f) + rv, key=lambda x: x["t1"])

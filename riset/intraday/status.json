@@ -4,12 +4,12 @@
  "t2": true,
  "t9": true,
  "keyakinan": 85,
- "fokus": "Juara v3 + monitor T2 live. Versi milestone juara + I-51 revenge A (bayangan) lolos T1-T9 nominal; margin stres PIT tipis (2025 −0,6R) → SZ1.5 (I-56) di bayangan, menunggu auditor. T10 add-on: 7 cara SNR gagal. DATA: celah November (B7), sumber funding live≠replay (B9).",
+ "fokus": "Juara v3 + monitor T2 live. Versi milestone juara + I-51 revenge A (bayangan) lolos T1-T9 nominal (bot list 12 Des: 40,3%/thn, DD 12,9R, 0 tahun minus); margin stres PIT tipis → SZ1.5 (I-56) bayangan, menunggu auditor. B-short live rugi 2 minggu (W49-W50, −3,17R/8 trade) = masih dalam rentang backtest (peluang 10%); aksi klaster/adaptif WF P 0,53 → tidak diubah. T10 add-on: IM013/IM014 WF 12 Des gagal.",
  "skill": {
   "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
   "tahap": 2,
-  "putaran": "7 (gagal)",
-  "status": "5 Des: putaran 7 SNR timeframe tinggi sebagai KONTEKS REZIM (I-57, IM014) WF P_rasio 0,492 (stres 0,649) → gagal. 7 cara pakai SNR gagal (I-30..I-57). Belum lulus tahap 2.",
+  "putaran": "7 (gagal; ruang malam IM013/IM014 di-WF ulang 12 Des: gagal)",
+  "status": "12 Des: penantang malam IM013 (SNR acuan keluar) WF P_rasio 0,349 dan IM014 (SNR konteks rezim) WF 0,635 (stres 0,726) → gagal; P ≥ 0,90 malam = pasca-hoc. Kontrol: keunggulan IM014 'A searah ×1,5' sebagian besar = risiko modul A dinaikkan (A ×1,25 semua tanpa SNR P 0,77). Belum lulus tahap 2.",
   "berikutnya": "T10 add-on berprioritas rendah: biarkan saringan malam memetakan IM011-IM014 (gratis); sesi rutin hanya menilai bila ada varian WF ≥ 0,90",
   "batas": "2026-12-31"
  },
@@ -73,6 +73,16 @@
    "minggu": "2026-12-07",
    "teks": "SZ1.5 (I-56) margin stres: bayangan sejak 4 Des, menunggu auditor independen",
    "status": "jalan"
+  },
+  {
+   "minggu": "2026-12-07",
+   "teks": "ATURAN H: B-short live rugi 2 minggu + 5 SL → audit (dalam rentang) + aksi klaster/adaptif WF P 0,53 (gagal); IM015 ke saringan malam",
+   "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-07",
+   "teks": "Alarm PENANTANG SIAP (19 varian IM013/IM014): WF 12 Des gagal (P 0,35/0,64)",
+   "status": "selesai"
   }
  ],
  "blocker": [
@@ -104,7 +114,7 @@
    "id": "B7",
    "bot": "intraday",
    "judul": "Perbaiki pengunduh riset di awal bulan (celah data bulan lalu)",
-   "detail": "riset/unduh_crypto.py & riset/unduh_intraday.py: arsip bulanan Nov 2026 belum terbit 1-2 Des (404) → seluruh November hilang dari data riset/harian/saringan malam (replay 1 Des: 1 dari 18 trade). Usul: bila arsip bulanan 404, ambil bulan itu dari API (seperti riset/intraday/eksperimen/isi_celah_bulan.py); unduh_pit.py lewati snapshot CMC bulan berjalan bila belum ada; pengawas alarm bila jumlah trade replay ≪ live. File bersama di luar wilayah sesi intraday → butuh pemilik/chat project. Bot live TIDAK terdampak.",
+   "detail": "riset/unduh_crypto.py & riset/unduh_intraday.py: arsip bulanan Nov 2026 belum terbit 1-2 Des (404) → seluruh November hilang dari data riset/harian/saringan malam (replay 1 Des: 1 dari 18 trade). Usul: bila arsip bulanan 404, ambil bulan itu dari API (seperti riset/intraday/eksperimen/isi_celah_bulan.py); unduh_pit.py lewati snapshot CMC bulan berjalan bila belum ada; pengawas alarm bila jumlah trade replay ≪ live. File bersama di luar wilayah sesi intraday → butuh pemilik/chat project. Bot live TIDAK terdampak. · 12 Des: arsip Nov kini lengkap (BTC 15m Nov 2.880 candle) → data riset Nov pulih; risiko berulang 1-2 Jan 2027 tetap → masih menunggu perbaikan pengunduh.",
    "sejak": "2026-12-02",
    "status": "menunggu"
   },
@@ -125,9 +135,17 @@
    "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-12-05",
+ "sesi_terakhir": "2026-12-12",
  "_catatan": "Status intraday untuk dashboard. Diperbarui sesi riset intraday (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
+  {
+   "penyebab": "SL live 7 hari (harian 11 Des): 5 SL B-short — 3 LONJAKAN pasar 6 Des 19:45 (BTC/ETH/BNB serentak), 2 CELAH 7 Des (ETH/BTC isi candle sama 09:00, B-short searah BTC, ATR rel rendah)",
+   "jumlah": 5,
+   "analisis": "Pola bersama = KLASTER B-short koin besar terisi bersamaan. Live = replay (beda 0). Backtest bot list: B-short 473 trade +0,065R/tr, SL 31,5%; dua minggu berurutan minus 16,8% minggu; 8 trade ≤ −3,17R peluang 10,3% → dalam rentang. B-short isi saat ≥2 B-short lain terbuka masih +0,041R/tr (tidak ada edge untuk dipotong). CELAH berulang (searah/normal 4/8 vs 31%): binomial ±0,2, belum bermakna.",
+   "mitigasi": "I-59: H1 bobot klaster (K 1-3, w 0-0,5) dan H2 adaptif setelah N minggu B-short minus; keluarga malam IM015",
+   "uji": "eksperimen/aksi_bshort_2026-12-12.py WF ≤2021/≤2023/≤2025: P_rasio 0,533 (stres 0,532) → gagal; bot live tidak diubah",
+   "status": "diuji"
+  },
   {
    "penyebab": "SL live 7 hari (harian 4 Des + cek ulang 5 Des setelah tambal data)",
    "jumlah": 0,
@@ -187,7 +205,7 @@
    "t1": "2026-11-11",
    "t2": null,
    "t3": null,
-   "catatan": "Satu-satunya skill aktif. T10: tidak ditutup sebelum 31 Des. Tahap 2: I-30/I-35/I-36/I-39/I-43/I-47 belum ≥ 0,90 WF (terbaik I-36 0,825). 2 Des dataran IM009 replay PIT: filter 0,089, bobot 0,383 (pasca-hoc w0,5 0,91-0,94). I-35/I-36 di bayangan. 3 Des I-54 (SNR acuan keluar di atas milestone) WF P 0,52 vs fixed-R, 0,64 vs milestone → gagal. 5 Des I-57 (SNR H4/D1 konteks rezim, bobot) WF P 0,49 (stres 0,65) → gagal."
+   "catatan": "Satu-satunya skill aktif. T10: tidak ditutup sebelum 31 Des. Tahap 2: I-30/I-35/I-36/I-39/I-43/I-47 belum ≥ 0,90 WF (terbaik I-36 0,825). 2 Des dataran IM009 replay PIT: filter 0,089, bobot 0,383 (pasca-hoc w0,5 0,91-0,94). I-35/I-36 di bayangan. 3 Des I-54 (SNR acuan keluar di atas milestone) WF P 0,52 vs fixed-R, 0,64 vs milestone → gagal. 5 Des I-57 (SNR H4/D1 konteks rezim, bobot) WF P 0,49 (stres 0,65) → gagal. 12 Des WF ulang ruang malam (313 varian): IM013 P 0,349, IM014 P 0,635 (stres 0,726), gabungan 0,538 → gagal."
   },
   {
    "no": 2,
@@ -353,6 +371,13 @@
    "durasi_menit": 45,
    "token": "tidak terukur",
    "target": "T1-T9 tetap (tidak naik/turun); T10 add-on tetap belum (putaran 7 gagal); perbaikan mesin malam (IM011-IM013) + B9 terjelaskan"
+  },
+  {
+   "tanggal": "2026-12-12",
+   "jenis": "OPEX",
+   "durasi_menit": 40,
+   "token": "tidak terukur",
+   "target": "T1-T9 tetap (tidak naik/turun); T10 add-on tetap belum (IM013/IM014 WF gagal); ATURAN H B-short diaudit (tidak ada aksi lolos)"
   }
  ]
 }

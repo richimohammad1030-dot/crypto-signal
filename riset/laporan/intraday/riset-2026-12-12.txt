@@ -1,0 +1,74 @@
+<b>RISET INTRADAY</b>
+Sabtu 12 Des 2026 · riset biasa
+────────────────────
+
+<b>Alarm</b>
+────────────────────
+<pre>
+B7 pengunduh awal bulan: menunggu
+ (data Nov kini lengkap; risiko
+ berulang 1-2 Jan)
+B9 sumber funding: menunggu
+Penantang siap 19 (IM013/IM014)
+ -> WF sesi ini: GAGAL
+Sesi Rabu 9 Des tidak berjalan
+ -> mohon cek scheduled task
+</pre>
+
+<b>Kinerja &amp; penyebab SL</b>
+────────────────────
+<pre>
+W49 -2,41R · W50 -0,76R (B-short)
+Sejak live: 26 tr +2,69R
+Live = replay (beda 0)
+5 SL B-short 6-7 Des: klaster
+BTC/ETH/BNB terisi bersamaan
+(3 lonjakan pasar, 2 celah)
+Audit: peluang 8 trade &lt;= -3,17R
+di backtest 10% -> dalam rentang
+Aksi klaster/adaptif: WF P 0,53
+-> GAGAL, B-short tidak diubah
+IM015 ke saringan malam
+</pre>
+
+<b>Milestone</b>
+────────────────────
+<pre>
+Versi juara v3 + I-51 (bayangan)
+T1-T9 lolos nominal
+bot list: 40%/thn, DD 12,9R,
+0 tahun minus
+Catatan: stres PIT 2025 -0,6R
+-> SZ1.5 butuh auditor
+T10 SNR (add-on): belum
+</pre>
+
+<b>Penantang malam (WF)</b>
+────────────────────
+<pre>
+IM013 SNR keluar: P 0,35
+IM014 SNR rezim:  P 0,64
+gabungan:         P 0,54
+-> GAGAL (gerbang 0,90)
+Kontrol: untung IM014 sebagian
+besar dari risiko modul A x1,5,
+bukan SNR (A x1,25: P 0,77)
+Tidak ada kandidat baru
+</pre>
+
+<b>Usulan (pasang / tidak)</b>
+────────────────────
+<pre>
+1. B9 samakan sumber funding
+2. B7 perbaiki sebelum 1 Jan
+3. Audit SZ1.5 (CAPEX)
+Tidak ada perubahan strategi
+</pre>
+
+<b>Biaya vs hasil</b>
+────────────────────
+<pre>
+OPEX 1 sesi ±40 mnt, tanpa agen
+T1-T9 dijaga; B-short diaudit;
+19 penantang ditutup WF
+</pre>

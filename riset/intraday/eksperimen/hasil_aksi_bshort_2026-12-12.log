@@ -1,0 +1,28 @@
+B-short backtest bot-list: 473 trade, R/trade +0.065, WR 63.6%, SL 31.5%
+minggu ber-B-short 132; pasangan minggu berurutan dua-duanya minus 22/131 = 16.8%
+2 minggu live terakhir: 8 trade -3,17R; peluang backtest jumlah 8 trade B-short berurutan <= -3,17R: 0.103
+  B-short isi saat 0 B-short lain terbuka: n 234 R/tr +0.077 SL 32.1%
+  B-short isi saat 1 B-short lain terbuka: n 140 R/tr +0.061 SL 30.7%
+  B-short isi saat 2 B-short lain terbuka: n 99 R/tr +0.041 SL 31.3%
+milestone semua: {'persen': 40.31857073886743, 'dd': 12.857045627108654, 'minus': []}
+  H1 klaster K1 w0.0: %/thn 38.4 DD 18.6 rasio 2.06 minus []
+  H1 klaster K1 w0.25: %/thn 38.9 DD 17.2 rasio 2.26 minus []
+  H1 klaster K1 w0.5: %/thn 39.4 DD 15.8 rasio 2.50 minus []
+  H1 klaster K2 w0.0: %/thn 39.7 DD 14.9 rasio 2.67 minus []
+  H1 klaster K2 w0.25: %/thn 39.9 DD 14.4 rasio 2.77 minus []
+  H1 klaster K2 w0.5: %/thn 40.0 DD 13.9 rasio 2.89 minus []
+  H1 klaster K3 w0.0: %/thn 40.3 DD 12.9 rasio 3.14 minus []
+  H1 klaster K3 w0.25: %/thn 40.3 DD 12.9 rasio 3.14 minus []
+  H1 klaster K3 w0.5: %/thn 40.3 DD 12.9 rasio 3.14 minus []
+  H2 adaptif N2 w0.0: %/thn 40.0 DD 14.2 rasio 2.82 minus []
+  H2 adaptif N2 w0.5: %/thn 40.2 DD 13.5 rasio 2.97 minus []
+  H2 adaptif N3 w0.0: %/thn 39.7 DD 13.1 rasio 3.03 minus []
+  H2 adaptif N3 w0.5: %/thn 40.0 DD 13.0 rasio 3.08 minus []
+WF stres 0.0: pilihan ['H2 adaptif N2 w0.0', 'H2 adaptif N2 w0.0', 'H1 klaster K3 w0.0']
+  milestone ({2022: 34.3, 2023: 31.2, 2024: 28.7, 2025: 18.9, 2026: 38.8}, 13.4, 151.8)
+  pilihan   ({2022: 34.4, 2023: 29.2, 2024: 29.8, 2025: 18.1, 2026: 38.8}, 14.9, 150.3)
+  P {'P_R_lebih_baik': 0.398, 'P_rasio_lebih_baik': 0.533}
+WF stres 0.03: pilihan ['H2 adaptif N2 w0.0', 'H2 adaptif N2 w0.0', 'H1 klaster K3 w0.0']
+  milestone ({2022: 26.3, 2023: 21.4, 2024: 14.3, 2025: 8.8, 2026: 28.9}, 19.4, 99.7)
+  pilihan   ({2022: 26.8, 2023: 19.6, 2024: 15.6, 2025: 8.2, 2026: 28.9}, 19.9, 99.1)
+  P {'P_R_lebih_baik': 0.442, 'P_rasio_lebih_baik': 0.532}
