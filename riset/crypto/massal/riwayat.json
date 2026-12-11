@@ -297,5 +297,16 @@
    "pf": 1.6659975897697579,
    "rasio": 2.845588836520252
   }
+ },
+ {
+  "tanggal": "2026-12-11",
+  "n_varian": 168,
+  "n_penantang": 9,
+  "terbaik": {
+   "nama": "CM013 ACAK t7-keluar bNone k0.05 p0.5 f0.5 jeda4",
+   "minus": 0,
+   "pf": 1.741394271173133,
+   "rasio": 3.7997701433879976
+  }
  }
 ]

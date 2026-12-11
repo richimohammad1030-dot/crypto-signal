@@ -2096,5 +2096,86 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N4 b0.75 k0.1 mon(180, 1.1, 0.25) kombo1.25": {
+  "sejak": "2026-12-11",
+  "is_": 0.7491109729338817,
+  "oos": 1.6650248471657376,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.75 rezim(1, 0) kunci(5, 0.5, 0.2)": {
+  "sejak": "2026-12-11",
+  "is_": 0.6851453568430063,
+  "oos": 1.9612597319193017,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl1.75 mr_q0.5 k6_q0.7 w_rez0.25 mon_hari180 mon_amb1.1 mon_w0 mon_n20 oco_hari270 oco_amb9e+09 oco_n12": {
+  "sejak": "2026-12-11",
+  "is_": 0.6203716990971926,
+  "oos": 2.4765523911480907,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N6 b0.5 k0.1 mon(365, 0.9, 0.0) kombo1.25": {
+  "sejak": "2026-12-11",
+  "is_": 0.6058699976864605,
+  "oos": 1.7364599034936288,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.05 mon(365, 1.0, 0.25) kombo1.0": {
+  "sejak": "2026-12-11",
+  "is_": 0.5667689860842632,
+  "oos": 1.6681216170436681,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.5 rezim(1, 0) kunci(3, 0.5, 0.2)": {
+  "sejak": "2026-12-11",
+  "is_": 0.5538937492866939,
+  "oos": 1.7709077227132584,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew0.5+VCEw0.75 rezim(1, 0) kunci(3, 0.5, 0.2)": {
+  "sejak": "2026-12-11",
+  "is_": 0.5203969047489305,
+  "oos": 2.2446994062952963,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.25 mr_q0.8 k6_q0.9 w_rez0.5 mon_hari365 mon_amb1 mon_w0 mon_n30 oco_hari365 oco_amb1.2 oco_n20": {
+  "sejak": "2026-12-11",
+  "is_": 0.4813040874820815,
+  "oos": 1.629697273093147,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 VCEw1.0 rezim(1, 1) kunci(4, 0.5, 0.2)": {
+  "sejak": "2026-12-11",
+  "is_": 0.4437300135217549,
+  "oos": 1.5574658506522647,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }
