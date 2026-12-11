@@ -2045,5 +2045,85 @@
   "oos": 0.7336400666259157,
   "minus": [],
   "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.67 + F026 jeda- #2026121122-32": {
+  "sejak": "2026-12-12",
+  "is_": 1.50012252612864,
+  "oos": 0.550873387687262,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026121122-5": {
+  "sejak": "2026-12-12",
+  "is_": 1.3483842211928119,
+  "oos": 0.6359205292101179,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.5 N3 rng5 atas q0.7 w0.5 N3 mom20 atas q0.8 w0 monPF pair 180h<1.0 jeda7": {
+  "sejak": "2026-12-12",
+  "is_": 1.302137971989891,
+  "oos": 0.7583220201694124,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.67 + F026 jeda- #2026121122-38": {
+  "sejak": "2026-12-12",
+  "is_": 1.2426056139935122,
+  "oos": 1.122941799080103,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x5 w0.67 + F026 jeda- #2026121122-25": {
+  "sejak": "2026-12-12",
+  "is_": 1.134607611363299,
+  "oos": 0.5969712381315297,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026121122-3": {
+  "sejak": "2026-12-12",
+  "is_": 1.0984780942313614,
+  "oos": 0.6974683099131859,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026121122-16": {
+  "sejak": "2026-12-12",
+  "is_": 1.0856171300534507,
+  "oos": 0.7698296283868347,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.33 + F026 jeda- #2026121122-15": {
+  "sejak": "2026-12-12",
+  "is_": 1.0382749855431748,
+  "oos": 0.7045049118852897,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x5 w0.33 + F026 jeda- #2026121122-20": {
+  "sejak": "2026-12-12",
+  "is_": 1.0361731563333836,
+  "oos": 0.6031433733917638,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026121122-5": {
+  "sejak": "2026-12-12",
+  "is_": 1.0145451656814515,
+  "oos": 0.7488683041484542,
+  "minus": [],
+  "status": "penantang"
  }
 }
