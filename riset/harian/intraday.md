@@ -1,61 +1,61 @@
-# Rutinitas harian INTRADAY · Thu 10 Dec 2026 13:28 WIB
+# Rutinitas harian INTRADAY · Fri 11 Dec 2026 15:14 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
 ### Unduh 15 menit OK (1.9 mnt)
 ```
-BNB     candle 15m  243234
-BTC     candle 15m  243234
-ETH     candle 15m  243234
-XRP     candle 15m  243234
-SOL     candle 15m  221861
-TRX     candle 15m  243234
-HYPE    candle 15m    7374
-ZEC     candle 15m  243234
-DOGE    candle 15m  243234
-LINK    candle 15m  243234
-ADA     candle 15m  243234
-NEAR    candle 15m  215721
-XLM     candle 15m  243234
-BCH     candle 15m  243234
-LTC     candle 15m  243234
-UNI     candle 15m  218321
-GRAM    candle 15m   15450
-SUI     candle 15m  126410
-AVAX    candle 15m  217827
-TAO     candle 15m   93386
-HBAR    candle 15m  243234
-SHIB    candle 15m  195791
-ENA     candle 15m   94266
-AAVE    candle 15m  215633
-QNT     candle 15m  188131
-ONDO    candle 15m   58338
-ASTER   candle 15m   41258
-PUMP    candle 15m   43656
-DOT     candle 15m  221121
-WLFI    candle 15m   44614
-WLD     candle 15m  118550
-SKY     candle 15m   43098
-PEPE    candle 15m  126194
-ARB     candle 15m  130329
-ICP     candle 15m  195735
-MORPHO  candle 15m   41534
-ETC     candle 15m  243234
-JST     candle 15m  221861
-ALGO    candle 15m  243234
-POL     candle 15m   78514
-RENDER  candle 15m   83226
-JUP     candle 15m  100186
-ATOM    candle 15m  243234
-INJ     candle 15m  215053
-FIL     candle 15m  215577
-AERO    candle 15m   13978
-ZRO     candle 15m   86662
-CAKE    candle 15m  203457
-APT     candle 15m  145265
-NIGHT   candle 15m   26268
+BNB     candle 15m  243339
+ETH     candle 15m  243339
+BTC     candle 15m  243339
+SOL     candle 15m  221966
+XRP     candle 15m  243339
+TRX     candle 15m  243339
+HYPE    candle 15m    7479
+ZEC     candle 15m  243339
+DOGE    candle 15m  243339
+LINK    candle 15m  243339
+NEAR    candle 15m  215826
+ADA     candle 15m  243339
+XLM     candle 15m  243339
+BCH     candle 15m  243339
+LTC     candle 15m  243339
+UNI     candle 15m  218426
+GRAM    candle 15m   15555
+SUI     candle 15m  126515
+AVAX    candle 15m  217932
+TAO     candle 15m   93491
+HBAR    candle 15m  243339
+SHIB    candle 15m  195896
+ENA     candle 15m   94371
+AAVE    candle 15m  215738
+QNT     candle 15m  188236
+ONDO    candle 15m   58443
+ASTER   candle 15m   41363
+PUMP    candle 15m   43761
+DOT     candle 15m  221226
+WLFI    candle 15m   44719
+WLD     candle 15m  118655
+SKY     candle 15m   43203
+PEPE    candle 15m  126299
+ICP     candle 15m  195840
+MORPHO  candle 15m   41639
+ARB     candle 15m  130434
+ETC     candle 15m  243339
+JST     candle 15m  221966
+ALGO    candle 15m  243339
+POL     candle 15m   78619
+RENDER  candle 15m   83331
+JUP     candle 15m  100291
+ATOM    candle 15m  243339
+FIL     candle 15m  215682
+INJ     candle 15m  215158
+AERO    candle 15m   14083
+ZRO     candle 15m   86767
+APT     candle 15m  145370
+CAKE    candle 15m  203562
+NIGHT   candle 15m   26373
 ```
 
-### Penyebab SL 7 hari + kesetaraan OK (1.6 mnt)
+### Penyebab SL 7 hari + kesetaraan OK (1.3 mnt)
 ```
 Trade live tutup 7 hari terakhir: 8 · SL: 5 · total -3.17R
 Kesetaraan sejak 2026-10-30T09:00 UTC: live 26 trade (+2.69R) · replay 29 trade (+3.00R) · beda 0 · hanya replay 3
@@ -68,11 +68,11 @@ Kesetaraan sejak 2026-10-30T09:00 UTC: live 26 trade (+2.69R) · replay 29 trade
 - ETH B-short isi Mon 07 Dec 09:00 @ 1456.37 SL Mon 07 Dec 12:15 -1.04R → CELAH: B-short, BTC searah, ATR rel rendah, SL setelah 3.2 jam · historis kondisi sama: SL 41% dari 17 (modul 32%) → PERLU DICEK
 - BTC B-short isi Mon 07 Dec 09:00 @ 47294.3 SL Mon 07 Dec 15:45 -1.03R → CELAH: B-short, BTC searah, ATR rel rendah, SL setelah 6.8 jam · historis kondisi sama: SL 41% dari 17 (modul 32%) → PERLU DICEK
 Ringkasan penyebab SL: LONJAKAN 3, CELAH 2
-CELAH berulang 28 hari: ('B-short', 'searah', 'normal') · 4 SL dari 9 trade (44%) vs historis 31% (n 282) → BUKA IDE BARU
+CELAH berulang 28 hari: ('B-short', 'searah', 'normal') · 4 SL dari 8 trade (50%) vs historis 31% (n 282) → BUKA IDE BARU
 Tindakan: NEWS = aman; LONJAKAN = catat; DATA & CELAH = wajib dianalisa di laporan (pola berulang -> ide baru).
 ```
 
-### Bayangan OK (1.6 mnt)
+### Bayangan OK (1.3 mnt)
 ```
 Sejak 30 Oct 2026 16:00 WIB · normalisasi bobot I-25 = 1.425
 minggu    live n  live R replay n replay R  I-25 R  I35a R  I35b R   I36 R   I51 R

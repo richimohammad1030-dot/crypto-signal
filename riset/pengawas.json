@@ -1,40 +1,41 @@
 {
- "diperbarui": "2026-12-10 14:02",
+ "diperbarui": "2026-12-11 16:07",
  "alarm": {
   "xau": [
-   "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 19 Nov"
+   "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 20 Nov"
   ],
   "fx": [
    "BLOCKER menunggu jawaban Anda: Alat bayangan FX belum bisa memuat ansambel/lapisan keluar (id fx-bayangan-ansambel) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (3, P ≥ 0,90): F012 ACAK snr0.75/1.25 N3 rng5 bawah q0.3 w0 B3 rng5 atas q0.7 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (6, P ≥ 0,90): F012 ACAK snr0.75/1.25 N3 rng5 bawah q0.3 w0 B3 rng5 atas q0.7 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
   "crypto": [],
   "intraday": [
    "BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot",
    "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (7, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0.5 A lawan0.25 searah1.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (6, P ≥ 0,90): IM013 ACAK snr-keluar A dua n3 u60 bNone k0.2 pNone buf0.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan",
+   "SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task"
   ]
  },
  "info": {
   "xau": [
    "data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.17",
-   "live: minggu lalu -3.48R · minggu ini -3.90R",
-   "saringan malam: 488 varian",
+   "live: minggu lalu -3.48R · minggu ini -4.75R",
+   "saringan malam: 731 varian",
    "sesi riset terakhir 2026-12-10"
   ],
   "fx": [
-   "live: minggu lalu -0.52R · minggu ini -2.46R",
-   "saringan malam: 811 varian",
+   "live: minggu lalu -0.52R · minggu ini -2.00R",
+   "saringan malam: 708 varian",
    "sesi riset terakhir 2026-12-09"
   ],
   "crypto": [
    "live: minggu lalu -2.21R · minggu ini +3.23R",
-   "saringan malam: 310 varian",
-   "sesi riset terakhir 2026-12-08"
+   "saringan malam: 256 varian",
+   "sesi riset terakhir 2026-12-11"
   ],
   "intraday": [
    "live: minggu lalu -2.41R · minggu ini -0.76R",
-   "saringan malam: 763 varian",
+   "saringan malam: 544 varian",
    "sesi riset terakhir 2026-12-05"
   ]
  },
@@ -57,7 +58,9 @@
   "intraday|BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan la",
   "intraday|BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) de",
   "intraday|MESIN MALAM: keluarga gagal → IM#_ACAK_snr_tp: ValueError: not enough values to unpack (ex",
+  "intraday|PENANTANG SIAP (# P ≥ #): IM# ACAK snr-keluar A dua n# u# bNone k# pNone buf# +I# → sesi b",
   "intraday|PENANTANG SIAP (# P ≥ #): IM# ACAK snr-rezim hari pad# A lawan# searah# +I# → sesi berikut",
+  "intraday|SESI RISET TERLAMBAT: laporan terakhir # hari lalu (jadwal #x/minggu) → cek scheduled task",
   "xau|BLOCKER menunggu jawaban Anda: Ganti arah T# XAU (# sesi tanpa target naik# KEUANGAN atura",
   "xau|BLOCKER menunggu jawaban Anda: Riwayat Setra bergeser # jam sejak # Okt # — rutinitas rise",
   "xau|DATA: Setra XAU bolong # hari bursa (diisi Dukascopy oleh ##): # Nov",

@@ -1,12 +1,12 @@
 {
- "tanggal": "2026-12-10",
+ "tanggal": "2026-12-11",
  "alarm": [
-  "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 19 Nov"
+  "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 20 Nov"
  ],
  "info": [
   "data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.17",
-  "live: minggu lalu -3.48R · minggu ini -3.90R",
-  "saringan malam: 488 varian",
+  "live: minggu lalu -3.48R · minggu ini -4.75R",
+  "saringan malam: 731 varian",
   "sesi riset terakhir 2026-12-10"
  ]
 }

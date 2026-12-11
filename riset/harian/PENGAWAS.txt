@@ -1,17 +1,18 @@
-🛰 <b>PENGAWAS HARIAN</b> · Thu 10 Dec 14:02 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Fri 11 Dec 16:07 WIB
 
-🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.17 · live: minggu lalu -3.48R · minggu ini -3.90R · saringan malam: 488 varian · sesi riset terakhir 2026-12-10
-• DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 19 Nov
+🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.17 · live: minggu lalu -3.48R · minggu ini -4.75R · saringan malam: 731 varian · sesi riset terakhir 2026-12-10
+• DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 20 Nov
 
-🟠 <b>FX</b> · live: minggu lalu -0.52R · minggu ini -2.46R · saringan malam: 811 varian · sesi riset terakhir 2026-12-09
+🟠 <b>FX</b> · live: minggu lalu -0.52R · minggu ini -2.00R · saringan malam: 708 varian · sesi riset terakhir 2026-12-09
 • BLOCKER menunggu jawaban Anda: Alat bayangan FX belum bisa memuat ansambel/lapisan keluar (id fx-bayangan-ansambel) — jawab di chat project Trading Bot
-🔴 BARU PENANTANG SIAP (3, P ≥ 0,90): F012 ACAK snr0.75/1.25 N3 rng5 bawah q0.3 w0 B3 rng5 atas q0.7 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan
+• PENANTANG SIAP (6, P ≥ 0,90): F012 ACAK snr0.75/1.25 N3 rng5 bawah q0.3 w0 B3 rng5 atas q0.7 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan
 
-✅ <b>Crypto swing</b> · live: minggu lalu -2.21R · minggu ini +3.23R · saringan malam: 310 varian · sesi riset terakhir 2026-12-08
+✅ <b>Crypto swing</b> · live: minggu lalu -2.21R · minggu ini +3.23R · saringan malam: 256 varian · sesi riset terakhir 2026-12-11
 
-🟠 <b>Crypto intraday</b> · live: minggu lalu -2.41R · minggu ini -0.76R · saringan malam: 763 varian · sesi riset terakhir 2026-12-05
+🟠 <b>Crypto intraday</b> · live: minggu lalu -2.41R · minggu ini -0.76R · saringan malam: 544 varian · sesi riset terakhir 2026-12-05
 • BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot
 • BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot
-• PENANTANG SIAP (7, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0.5 A lawan0.25 searah1.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
+🔴 BARU PENANTANG SIAP (6, P ≥ 0,90): IM013 ACAK snr-keluar A dua n3 u60 bNone k0.2 pNone buf0.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
+🔴 BARU SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task
 
 🚀 Layak automation: belum ada
