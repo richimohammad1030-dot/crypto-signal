@@ -3,8 +3,8 @@
  "risiko": 0.75,
  "t2": false,
  "t9": null,
- "keyakinan": 48,
- "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF. 9 Des: WF LINTAS F012 0,5 + F026 0,5 = 2019 +1,8% (pertama kali positif di WF dengan T8 3,40/mgg), PF 1,31, 11,8%/thn, DD 15,4%; sisa 2023 −1,9%, runtun 12, P 2019+ 0,84 · 2023+ 0,95, stres 0,05 minus 3 thn. Penantang malam F026 #…817-21 = bias seleksi (peringkat WF 172→24). F012 siap gagal WF. Keluarga malam F027 lintas. Bug BE & cache harian disetujui pemilik, menunggu pemasangan di luar sesi riset.",
+ "keyakinan": 45,
+ "fokus": "MILESTONE: belum ada versi lolos T1-T9 di WF. 13 Des: WF jujur F027 (280 varian, 7 benih) → 7 'penantang siap' = bias seleksi (peringkat jendela ≤2018: 26-110 dari 280); WF F027 ANSAMBEL5 2019 −0,7%, runtun 11, P 0,69/0,83; ARGMAX 2023 −3,6%. Ide #40 STOP-HARIAN gagal (tidak ada pengelompokan rugi intrahari ≤2018), #41 SUSULAN-NFP gagal sebagai perbaikan T1 (PF +0,01, 2019/2023 tidak membaik). Versi WF terbaik tetap LINTAS F012 0,5 + F026 0,5 (9 Des): 2019 +1,8%, 2023 −1,9%, runtun 12. Keluarga malam F028 NFP. Perlu dari pemilik: pemasangan perbaikan BE, cache harian, alat bayangan ansambel (semua sudah DISETUJUI, tetapi di luar izin sesi terjadwal).",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -65,6 +65,11 @@
    "minggu": "2026-12-08",
    "teks": "9 Des: WF F026 (240 ansambel) + jeda beruntun (1.200) + LINTAS F012×F026 — 2019 positif di WF pertama kali (lintas), sisa 2023/T7/T9; F012 siap gagal WF; F027 ke malam",
    "status": "selesai"
+  },
+  {
+   "minggu": "2026-12-08",
+   "teks": "13 Des: WF jujur F027 (280 varian) → 7 penantang siap = bias seleksi; STOP-HARIAN (#40) & SUSULAN-NFP (#41) gagal di WF; audit SUSULAN 2 minggu rugi (dalam rentang, P 0,25); F028 ACAK malam",
+   "status": "selesai"
   }
  ],
  "blocker": [
@@ -96,12 +101,12 @@
    "id": "fx-bayangan-ansambel",
    "bot": "fx",
    "judul": "Alat bayangan FX belum bisa memuat ansambel/lapisan keluar",
-   "detail": "MENU harian_fx.py hanya menerima UK/SK; kandidat #27/F026/F027 tidak bisa dibayangi → syarat milestone 'berjalan di bayangan' terhambat. Usulan: perluas harian_fx.py (di luar MENU, butuh izin pemilik).",
+   "detail": "MENU harian_fx.py hanya menerima UK/SK; kandidat #27/F026/F027 tidak bisa dibayangi → syarat milestone 'berjalan di bayangan' terhambat. Usulan: perluas harian_fx.py (di luar MENU, butuh izin pemilik). · Pemilik SETUJU (Ruang Owner id 11, 10 Des). Perubahan ada di harian_fx.py di luar MENU → di luar izin sesi riset terjadwal; perlu dipasang dari chat project/sesi pemilik.",
    "sejak": "2026-12-09",
-   "status": "menunggu"
+   "status": "disetujui"
   }
  ],
- "sesi_terakhir": "2026-12-09",
+ "sesi_terakhir": "2026-12-13",
  "_catatan": "Status fx untuk dashboard. Diperbarui sesi riset fx (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -159,6 +164,22 @@
    "mitigasi": "lapisan keluar #27 di dalam F026/F027 (kandidat)",
    "uji": "WF 9 Des lintas: 2019 +1,8% tetapi 2023 −1,9%, runtun 12",
    "status": "dianalisis"
+  },
+  {
+   "penyebab": "Live 7 hari (s.d. 12 Des): 1 SL UTAMA AUDUSD SELL 8 Des 'berbalik perlahan' (MFE +0,32R)",
+   "jumlah": "1 (tidak ada kategori >= 3)",
+   "analisis": "MFE di bawah pemicu BE (0,5R) dan pemicu kunci #27 (0,75R) → tidak ada lapisan keluar yang menyelamatkan; dalam pola backtest UTAMA (WR 22%)",
+   "mitigasi": "tidak ada aksi khusus (kategori tunggal)",
+   "uji": "-",
+   "status": "dianalisis"
+  },
+  {
+   "penyebab": "SUSULAN live rugi 2 minggu beruntun (30 Nov-4 Des −0,52R · 7-11 Des −0,92R; 7 trade −1,44R) — ATURAN H",
+   "jumlah": "7 trade sejak 30 Nov (WR 29%)",
+   "analisis": "Replay offline 11/12 IDENTIK (SUS semua identik). Laju dasar backtest: 21% minggu SUSULAN didahului minggu rugi; P(7 trade acak <= −1,44R) = 0,25 → masih dalam rentang. 2 dari 4 SL SUSULAN jatuh di hari NFP (4 Des).",
+   "mitigasi": "(1) saklar mingguan: SUS dilewati/0,5× setelah 2 minggu rugi; (2) SUSULAN-NFP w0/0,5 (#41); (3) lapisan #27 di periode live",
+   "uji": "(1) IS memperbaiki 2018 tetapi OOS memburuk (PF 1,18→1,13/1,08) → ditolak; (2) WF di atas F026/F027 ANSAMBEL5: PF +0,01, DD −1 poin, 2019/2023 tidak membaik, T8 3,23 → ditolak (F028 malam n20); (3) bayangan offline: SUS live −1,44R → −0,88R (USDCHF 8 Des terkunci +0,29R), total −2,52 → −1,95R (konsisten dengan kandidat #27)",
+   "status": "ditolak"
   }
  ],
  "kurikulum": [
@@ -330,6 +351,12 @@
    "jenis": "opex-terjadwal",
    "durasi_menit": 50,
    "target": "WF: T1 2019 naik (−2,1% → +1,8% lewat lintas F012×F026) & P 2019+ 0,78→0,84; T1 2023/T2/T7/T9 tetap ❌; F012 siap & penantang F026 gagal WF; F027 ke malam"
+  },
+  {
+   "tanggal": "2026-12-13",
+   "jenis": "opex-terjadwal",
+   "durasi_menit": 55,
+   "target": "WF: tidak ada target naik; T1/T2/T7/T9 tetap ❌. 7 penantang siap F027 dinyatakan bias seleksi (hemat: tidak masuk bayangan palsu); audit SUSULAN (aturan H) + 2 ide ditolak (#40, #41); F028 ke malam"
   }
  ]
 }

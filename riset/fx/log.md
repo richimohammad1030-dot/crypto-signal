@@ -154,3 +154,13 @@
 - (c) LINTAS F012-top10 0,5 + F026-top5 0,5 (pra-registrasi; tahun gagal kedua keluarga berbeda): 2019 +1,8%, 2023 −1,9%, WR 45% PF 1,31 11,8%/thn
   DD 15,4% runtun 12 3,40/mgg, P 2019+ 0,84 · 2023+ 0,95; stres 0,05 minus 2019/2021/2023. Kontaminasi tingkat-2 diakui. Tidak lolos.
 - Keluarga malam F027_ACAK_lintas (40/malam). MENU & versi_milestone tidak diubah. M5 tidak dijalankan (tidak ada yang lolos WF).
+
+## 13 Des 2026 · sesi terjadwal (OPEX, tanpa agen): alarm F027 siap + audit SUSULAN (aturan H) + #40/#41
+- Ruang Owner id 11: fx-bayangan-ansambel DISETUJUI (harian_fx.py di luar MENU → di luar izin sesi; blocker `disetujui`). id 5/6/10 tetap belum terpasang.
+- Alarm DATA (7 pair kurang candle 1 hari): sementara — data unik per jam kini ≥ 20 di semua hari bursa 12 hari terakhir (Jum 11 Des 22 candle; cache baru masuk 12 Des 10:09 UTC, setelah pengawas jalan).
+- Replay offline (repo + fx_cache): 11/12 IDENTIK; sisa NZDUSD 27 Nov (era Setra + bug BE). "replay None" di harian = palsu (cache).
+- Aturan H: SUSULAN rugi 2 minggu beruntun (−0,52R · −0,92R). Laju dasar 21% minggu; P(7 trade ≤ −1,44R) = 0,25 → dalam rentang. Aksi diuji: saklar mingguan (#43) ditolak (OOS memburuk);
+  SUSULAN-NFP (#41) ditolak di WF; lapisan #27 di periode live (bayangan offline): SUS −1,44 → −0,88R, total −2,52 → −1,95R.
+- WF jujur F027 (280 varian, 7 benih): 7 penantang siap = bias seleksi; ARGMAX 2023 −3,6%; ANSAMBEL5 2019 −0,7%, runtun 11, P 0,69/0,83. F026 ANSAMBEL5 9 Des direproduksi persis.
+- #40 STOP-HARIAN: tidak ada pengelompokan rugi intrahari (≤2018) → WF tidak membantu T7.
+- Keluarga malam F028_ACAK_nfp (20/malam). MENU & versi_milestone tidak diubah. M5 tidak dijalankan (tidak ada yang lolos WF).

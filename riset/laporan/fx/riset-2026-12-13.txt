@@ -1,0 +1,30 @@
+🔬 RISET FX · Minggu 13 Des
+
+🛰 ALARM
+• 7 penantang "siap" F027 (P ≥ 0,90) → WF jujur kolam malam asli (280 varian, 7 benih): GAGAL = bias seleksi. Peringkat di jendela ≤2018: 26-110 dari 280.
+• Alat bayangan ansambel: DISETUJUI (Ruang Owner id 11), tetapi harian_fx.py di luar MENU terlarang untuk sesi riset → "disetujui", perlu dipasang dari chat project (sama dengan bug BE & cache).
+• DATA kurang candle: sementara — semua hari bursa kini ≥ 20 candle (cache masuk setelah pengawas jalan).
+
+📊 KINERJA
+Minggu lalu −0,52R · minggu ini −2,00R (4 trade). Sejak 30 Nov: 8 trade −2,52R; DD 5,6R (batas 36R). Replay offline 11/12 IDENTIK.
+SUSULAN rugi 2 minggu beruntun → audit aturan H: masih dalam rentang (P 7 trade ≤ −1,44R = 0,25). Aksi diuji: saklar mingguan ditolak (OOS memburuk), skip hari NFP ditolak di WF. Lapisan #27 di periode live: SUSULAN −1,44 → −0,88R (konsisten dengan kandidat, belum bukti).
+
+🛡 SL 7 hari: 1 (UTAMA AUDUSD, berbalik perlahan, MFE +0,32R). Tidak ada kategori ≥ 3.
+
+🎯 FOKUS (WF berjangkar 2019-26, T8 ≥ 3 wajib)
+• F027 ARGMAX: 2023 −3,6%, runtun 13, P 0,68/0,46.
+• F027 ansambel top-5: WR 45% PF 1,29 +10,4%/thn DD 13,0% 3,40/mgg · 2019 −0,7% ❌ · runtun 11 · P 0,69/0,83.
+• #40 STOP-HARIAN (stop setelah rugi di hari yang sama): rugi FX tidak menggerombol dalam hari → runtun tetap 11. Gagal.
+• #41 SUSULAN-NFP: juara PF 1,26→1,29, tetapi di atas ansambel #27 2019/2023 tidak membaik & T8 3,23. Gagal.
+Versi WF terbaik tetap LINTAS 9 Des (2019 +1,8%, 2023 −1,9%).
+
+🏦 Keluarga malam baru: F028 ACAK NFP (20/malam). MENU tidak diubah.
+
+🎯 Milestone (WF F027 ansambel): T1 ❌ 2019 · T2 ❌ · T3 ✅ 1,29 · T4 ✅ 45% · T5 ✅ 10,4% · T6 ✅ 13,0% · T7 ❌ 11 · T8 ✅ 3,40 · T9 ❌ 0,69
+versi_milestone: belum ada.
+
+📝 Usulan: pasang 3 perbaikan yang sudah disetujui (bug BE, cache harian, alat bayangan ansambel) dari chat project — tanpa alat bayangan syarat "berjalan di bayangan" tidak bisa dipenuhi. Tidak ada perubahan strategi live.
+
+🎓 SKILL SNR: 📕 BELUM LULUS tahap 2 (add-on, tidak dikerjakan).
+💰 Biaya vs hasil: 1 OPEX ±55 mnt, tanpa agen → tidak ada target naik; 7 penantang palsu dicegah masuk bayangan, aturan H ditutup dengan bukti, 3 ide ditolak.
+Varian dinilai ±1.050.

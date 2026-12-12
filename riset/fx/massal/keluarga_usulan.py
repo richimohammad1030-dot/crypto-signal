@@ -55,7 +55,14 @@ Sesi 9 Des 2026 (riset/fx/eksperimen/wf_f026_fx / wf_f026_jeda_fx / wf_lintas_fx
 F027 ACAK LINTAS KELUARGA: R = wa x rata-rata m varian F012 (bobot SNR/rezim, uji WF 2019 +3,9% tetapi 2023 -7,2%) + (1-wa) x
      satu ansambel F026 (lapisan keluar #27 + monitor wajib, uji WF 2019 -0,3% tetapi 2023 +3,4%), wa 0,33/0,5/0,67, m 1/3/5,
      opsional jeda beruntun k 6/7/8 (T7). WF 9 Des (0,5/0,5 terdaftar): 2019 +1,8% (pertama kali positif di WF dengan T8 >= 3),
-     sisa 2023 -1,9%, runtun 12, P 2019+ 0,84 · 2023+ 0,95; stres minus 2019/2021/2023."""
+     sisa 2023 -1,9%, runtun 12, P 2019+ 0,84 · 2023+ 0,95; stres minus 2019/2021/2023.
+Sesi 13 Des 2026 (riset/fx/eksperimen/wf_f027_fx / wf_nfp_fx / audit_susulan_fx _2026-12-13.py):
+F028 ACAK SUSULAN-NFP: SUSULAN (15:00-23:00 WIB) dan LANJUT >= 15:00 di hari Non-Farm Payrolls AS (Jumat tanggal <= 7, kalender ex-ante;
+     rilis 19:30/20:30 WIB di tengah jendela SUSULAN) dibobot w 0/0,5, di atas ansambel F026 (lapisan #27 + monitor wajib) atau lintas
+     F027. Pemicu: 2 SL SUSULAN live Jum 4 Des 2026 (hari NFP). Diagnosis juara: SUS hari NFP R/trade -0,19/-0,11/-0,02 (<=2018/2019-22/
+     2023+) vs +0,14/+0,17/+0,09 hari lain (sampel kecil 23/22/45; mekanisme: lonjakan berita, Andersen-Bollerslev-Diebold-Vega 2003).
+     WF 13 Des (w0 di atas F026/F027 ANSAMBEL5): PF +0,01-0,02 & DD -1 poin, tetapi 2019/2023 tidak membaik, T8 3,23 -> n kecil (20/malam)
+     agar saringan memvonis di kombinasi lain; bukan kandidat."""
 import os, sys, time, itertools
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -412,6 +419,28 @@ def F027_ACAK_lintas(M, n=40):
         tr = campur([(A[j][1], wa / m) for j in pa] + [(Bv[pb][1], 1 - wa)])
         if jk: tr = _I.jeda_beruntun(tr, jk)
         yield f"F027 ACAK lintas F012x{m} w{wa} + F026 jeda{jk or '-'} #{getattr(M, 'benih', 1)}-{i}", tr
+
+
+def _nfp_hari(t):
+    g = time.gmtime(t + 7 * 3600); return g.tm_wday == 4 and g.tm_mday <= 7
+
+
+def _lapis_nfp(tr, w):
+    out = []
+    for x in tr:
+        kena = _nfp_hari(x["t0"]) and (x["strat"] == "SUS" or (x["strat"] == "B3" and time.gmtime(x["t0"] + 7 * 3600).tm_hour >= 15))
+        if not kena: out.append(x)
+        elif w > 0: out.append(dict(x, r=x["r"] * w))
+    return out
+
+
+def F028_ACAK_nfp(M, n=20):
+    import random
+    rng = random.Random(getattr(M, "benih", 1) + 28)
+    Bv = list(F026_ACAK_ansambel(M, n // 4)); Cv = list(F027_ACAK_lintas(M, n // 4))
+    for i in range(n):
+        w = rng.choice((0.0, 0.5)); nm, tr = rng.choice(Bv + Cv)
+        yield f"F028 ACAK NFP w{w} atas {nm.split(' #')[0][5:]} #{getattr(M, 'benih', 1)}-{i}", _lapis_nfp(tr, w)
 
 
 if __name__ == "__main__":
