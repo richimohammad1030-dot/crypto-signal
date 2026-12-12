@@ -100,20 +100,20 @@
    "pend": [
     -1,
     662.62,
-    765.7531895118576
+    759.8859575606041
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 15.564,
-    "ext": 3.334,
-    "trend": 1.451,
-    "dist": 5.183,
-    "mom20": 5.254,
+    "slpct": 14.679,
+    "ext": 2.408,
+    "trend": 1.518,
+    "dist": 6.521,
+    "mom20": 5.639,
     "rank": 7,
     "btc": 1,
     "skor": 1,
-    "fund": 6.378647222222223e-06
+    "fund": 6.329620833333334e-06
    }
   },
   "DOGE": {
@@ -279,28 +279,24 @@
    "pend": [
     -1,
     0.498,
-    0.5459678406197825
+    0.5420409802150564
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.632,
-    "ext": 2.25,
-    "trend": 1.847,
-    "dist": 14.159,
-    "mom20": 8.565,
+    "slpct": 8.844,
+    "ext": 2.189,
+    "trend": 1.934,
+    "dist": 15.604,
+    "mom20": 8.709,
     "rank": 17,
     "btc": 1,
     "skor": 1,
-    "fund": 3.4008124999999997e-06
+    "fund": 3.7383944444444444e-06
    }
   },
   "HBAR": {
-   "pend": [
-    -1,
-    0.03958,
-    0.04312289849595501
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -332,19 +328,23 @@
    }
   },
   "SHIB": {
-   "pend": null,
+   "pend": [
+    -1,
+    2.7e-06,
+    2.9291121886215466e-06
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 5.307,
-    "ext": 6.397,
-    "trend": 2.071,
-    "dist": 1.019,
-    "mom20": 8.776,
+    "slpct": 8.486,
+    "ext": 2.127,
+    "trend": 1.34,
+    "dist": 18.855,
+    "mom20": 9.497,
     "rank": 21,
     "btc": 1,
-    "skor": 0,
-    "fund": 4.947356164383565e-07
+    "skor": 1,
+    "fund": 9.472222222222238e-08
    }
   },
   "ENA": {
@@ -414,16 +414,16 @@
    "pend": [
     -1,
     54.64,
-    59.82917003259697
+    59.5403114666025
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 9.497,
-    "ext": 2.834,
-    "trend": 1.005,
-    "dist": 7.169,
-    "mom20": 1.642,
+    "slpct": 8.968,
+    "ext": 1.574,
+    "trend": 1.052,
+    "dist": 8.946,
+    "mom20": 0.116,
     "rank": 6,
     "btc": 1,
     "skor": 3,
@@ -434,28 +434,24 @@
    "pend": [
     -1,
     0.626,
-    0.7003720352180236
+    0.6903793132513008
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.881,
-    "ext": 3.433,
-    "trend": 2.803,
-    "dist": 14.844,
-    "mom20": 18.376,
+    "slpct": 10.284,
+    "ext": 3.815,
+    "trend": 3.134,
+    "dist": 17.148,
+    "mom20": 19.153,
     "rank": 18,
     "btc": 1,
     "skor": 1,
-    "fund": 2.6219097222222222e-06
+    "fund": 3.106590277777778e-06
    }
   },
   "PUMP": {
-   "pend": [
-    -1,
-    0.001973,
-    0.002217606142790104
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -474,20 +470,20 @@
    "pend": [
     -1,
     0.32,
-    0.3512400169208624
+    0.3490050948374831
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.763,
-    "ext": 2.973,
-    "trend": 2.336,
-    "dist": 18.387,
-    "mom20": 19.975,
+    "slpct": 9.064,
+    "ext": 3.436,
+    "trend": 2.443,
+    "dist": 19.445,
+    "mom20": 20.791,
     "rank": 27,
     "btc": 1,
     "skor": 1,
-    "fund": 1.05419625e-05
+    "fund": 1.0539611111111112e-05
    }
   },
   "DOT": {
@@ -539,18 +535,23 @@
    }
   },
   "SKY": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.0362,
+    0.04057122523357215
+   ],
    "pos": null,
-   "conv": "LOW",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.902,
-    "ext": 0.04,
-    "trend": 1.512,
-    "dist": 12.54,
-    "mom20": -15.538,
+    "slpct": 12.075,
+    "ext": 3.712,
+    "trend": 2.513,
+    "dist": 9.919,
+    "mom20": 5.773,
     "rank": 31,
-    "btc": -1,
-    "skor": -1
+    "btc": 1,
+    "skor": 1,
+    "fund": 1.179026388888889e-05
    }
   },
   "PEPE": {
@@ -836,7 +837,7 @@
    }
   }
  },
- "last_ts": 1797051600,
+ "last_ts": 1797058800,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -847,7 +848,9 @@
   "date": "2026-12-12",
   "new": [
    "PUMPUSDT",
-   "ASTERUSDT"
+   "ASTERUSDT",
+   "SHIBUSDT",
+   "SKYUSDT"
   ],
   "upd": {},
   "cancel": [
@@ -858,6 +861,14 @@
    [
     "ENAUSDT",
     "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "HBARUSDT",
+    "funding rate tidak positif (filter SELL)"
+   ],
+   [
+    "PUMPUSDT",
+    "funding rate tidak positif (filter SELL)"
    ]
   ]
  },
@@ -1412,7 +1423,7 @@
    0.24
   ]
  ],
- "digest_key": "2026-12-12-1",
+ "digest_key": "2026-12-12-2",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1478,12 +1489,6 @@
     "sym": "GRAMUSDT",
     "d": -1
    },
-   "HBAR": {
-    "id": "swing-b78ac37d285f",
-    "t": 1796904336,
-    "sym": "HBARUSDT",
-    "d": -1
-   },
    "HYPE": {
     "id": "swing-f893f34523d6",
     "t": 1796969388,
@@ -1496,25 +1501,31 @@
     "sym": "ZECUSDT",
     "d": -1
    },
-   "PUMP": {
-    "id": "swing-a98cedf25e97",
-    "t": 1797019478,
-    "sym": "PUMPUSDT",
-    "d": -1
-   },
    "ASTER": {
     "id": "swing-aac65bd549f2",
     "t": 1797048269,
     "sym": "ASTERUSDT",
     "d": -1
+   },
+   "SHIB": {
+    "id": "swing-ee5a9ce10003",
+    "t": 1797062860,
+    "sym": "SHIBUSDT",
+    "d": -1
+   },
+   "SKY": {
+    "id": "swing-4a6238825b3a",
+    "t": 1797062860,
+    "sym": "SKYUSDT",
+    "d": -1
    }
   },
-  "t": 1797055387
+  "t": 1797062860
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.566,
   "n": 61,
-  "t": 1797055387
+  "t": 1797062569
  }
 }
