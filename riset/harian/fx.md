@@ -1,25 +1,24 @@
-# Rutinitas harian FX · Fri 11 Dec 2026 15:14 WIB
+# Rutinitas harian FX · Sat 12 Dec 2026 15:27 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (14.2 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (13.8 mnt)
 ```
-Live sejak 20 Nov 2026 · 15 hari bursa selesai · trade live tercatat 12
+Live sejak 20 Nov 2026 · 16 hari bursa selesai · trade live tercatat 12
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
-live 12 trade · replay 5 trade -> BEDA
-  BEDA ('AUDUSD', 'N3', -1, 1796698800) live -1.079 replay None
-  BEDA ('AUDUSD', 'SUS', -1, 1796374800) live -1.076 replay None
+live 12 trade · replay 6 trade -> BEDA
+  BEDA ('EURUSD', 'SUS', -1, 1796914800) live 0.462 replay None
   BEDA ('GBPUSD', 'SUS', -1, 1796137200) live -0.9 replay None
   BEDA ('USDCAD', 'SUS', -1, 1796389200) live -1.11 replay None
   BEDA ('USDCAD', 'SUS', 1, 1796828400) live -1.108 replay None
   BEDA ('USDCHF', 'SUS', 1, 1796130000) live 2.569 replay None
   BEDA ('USDCHF', 'SUS', 1, 1796716800) live -0.278 replay None
-  BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.254462241149533
+  BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.2544622411912685
 
 ## 2. Penyebab SL 7 hari terakhir
-Tidak ada SL penuh.
+- Tue 08 Dec 10:00 WIB AUDUSD SELL [UTAMA] MFE +0.32R · 0 jam ke SL · Berbalik perlahan
 
-Ringkas: -
+Ringkas: {'Berbalik perlahan': 1}
 Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingguan.
 
 ### Kesehatan live vs ekspektasi backtest
@@ -29,9 +28,9 @@ Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingg
 - Total: 12 trade · -2.53R · DD 5.6R (backtest DD maks 36R = batas peringatan)
 
 ## 3. Live vs bayangan (sejak live, hari yang sama)
-- LIVE (juara): 5 trade · +0.54R · WR 80%
-- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 4 trade · -0.92R · WR 50%
-- Dengan Senin: 5 trade · +0.54R · WR 80%
-- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 6 trade · -0.73R · WR 67%
-- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 4 trade · +0.08R · WR 75%
+- LIVE (juara): 6 trade · -2.08R · WR 50%
+- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 5 trade · -3.54R · WR 20%
+- Dengan Senin: 6 trade · -2.08R · WR 50%
+- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 9 trade · -5.66R · WR 33%
+- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 6 trade · -2.08R · WR 50%
 ```

@@ -1,18 +1,25 @@
-🛰 <b>PENGAWAS HARIAN</b> · Fri 11 Dec 16:07 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Sat 12 Dec 16:11 WIB
 
-🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.17 · live: minggu lalu -3.48R · minggu ini -4.75R · saringan malam: 731 varian · sesi riset terakhir 2026-12-10
-• DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 20 Nov
+🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.038, selisih median $24.40 · live: minggu lalu -3.48R · minggu ini -4.82R · saringan malam: 482 varian · sesi riset terakhir 2026-12-10
+• DATA: Setra XAU menyimpang dari Dukascopy (korelasi 0.04, selisih $24.40)
+🔴 BARU DATA: Setra XAU bolong 4 hari bursa (diisi Dukascopy oleh #97): 23 Nov, 27 Nov, 30 Nov, 07 Dec
 
-🟠 <b>FX</b> · live: minggu lalu -0.52R · minggu ini -2.00R · saringan malam: 708 varian · sesi riset terakhir 2026-12-09
+🟠 <b>FX</b> · live: minggu lalu -0.52R · minggu ini -2.00R · saringan malam: 568 varian · sesi riset terakhir 2026-12-09
+🔴 BARU DATA: EURUSD kurang candle di 1 hari bursa
+🔴 BARU DATA: GBPUSD kurang candle di 1 hari bursa
+• DATA: USDJPY kurang candle di 1 hari bursa
+• DATA: AUDUSD kurang candle di 1 hari bursa
+• DATA: USDCAD kurang candle di 1 hari bursa
+🔴 BARU DATA: USDCHF kurang candle di 1 hari bursa
+• DATA: NZDUSD kurang candle di 1 hari bursa
 • BLOCKER menunggu jawaban Anda: Alat bayangan FX belum bisa memuat ansambel/lapisan keluar (id fx-bayangan-ansambel) — jawab di chat project Trading Bot
-• PENANTANG SIAP (6, P ≥ 0,90): F012 ACAK snr0.75/1.25 N3 rng5 bawah q0.3 w0 B3 rng5 atas q0.7 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan
+🔴 BARU PENANTANG SIAP (7, P ≥ 0,90): F027 ACAK lintas F012x3 w0.33 + F026 jeda- #2026120919-38 → sesi berikutnya WAJIB walk-forward + bayangan
 
-✅ <b>Crypto swing</b> · live: minggu lalu -2.21R · minggu ini +3.23R · saringan malam: 256 varian · sesi riset terakhir 2026-12-11
+✅ <b>Crypto swing</b> · live: minggu lalu -2.21R · minggu ini +3.23R · saringan malam: 167 varian · sesi riset terakhir 2026-12-11
 
-🟠 <b>Crypto intraday</b> · live: minggu lalu -2.41R · minggu ini -0.76R · saringan malam: 544 varian · sesi riset terakhir 2026-12-05
+🟠 <b>Crypto intraday</b> · live: minggu lalu -2.41R · minggu ini -0.76R · saringan malam: 684 varian · sesi riset terakhir 2026-12-12
 • BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot
 • BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot
-🔴 BARU PENANTANG SIAP (6, P ≥ 0,90): IM013 ACAK snr-keluar A dua n3 u60 bNone k0.2 pNone buf0.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
-🔴 BARU SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task
+• PENANTANG SIAP (3, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0 A lawan0.25 searah1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
 
 🚀 Layak automation: belum ada

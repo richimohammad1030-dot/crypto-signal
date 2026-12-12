@@ -1,12 +1,19 @@
 {
- "tanggal": "2026-12-11",
+ "tanggal": "2026-12-12",
  "alarm": [
+  "DATA: EURUSD kurang candle di 1 hari bursa",
+  "DATA: GBPUSD kurang candle di 1 hari bursa",
+  "DATA: USDJPY kurang candle di 1 hari bursa",
+  "DATA: AUDUSD kurang candle di 1 hari bursa",
+  "DATA: USDCAD kurang candle di 1 hari bursa",
+  "DATA: USDCHF kurang candle di 1 hari bursa",
+  "DATA: NZDUSD kurang candle di 1 hari bursa",
   "BLOCKER menunggu jawaban Anda: Alat bayangan FX belum bisa memuat ansambel/lapisan keluar (id fx-bayangan-ansambel) — jawab di chat project Trading Bot",
-  "PENANTANG SIAP (6, P ≥ 0,90): F012 ACAK snr0.75/1.25 N3 rng5 bawah q0.3 w0 B3 rng5 atas q0.7 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan"
+  "PENANTANG SIAP (7, P ≥ 0,90): F027 ACAK lintas F012x3 w0.33 + F026 jeda- #2026120919-38 → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
   "live: minggu lalu -0.52R · minggu ini -2.00R",
-  "saringan malam: 708 varian",
+  "saringan malam: 568 varian",
   "sesi riset terakhir 2026-12-09"
  ]
 }

@@ -1,42 +1,49 @@
 {
- "diperbarui": "2026-12-11 16:07",
+ "diperbarui": "2026-12-12 16:11",
  "alarm": {
   "xau": [
-   "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 20 Nov"
+   "DATA: Setra XAU menyimpang dari Dukascopy (korelasi 0.04, selisih $24.40)",
+   "DATA: Setra XAU bolong 4 hari bursa (diisi Dukascopy oleh #97): 23 Nov, 27 Nov, 30 Nov, 07 Dec"
   ],
   "fx": [
+   "DATA: EURUSD kurang candle di 1 hari bursa",
+   "DATA: GBPUSD kurang candle di 1 hari bursa",
+   "DATA: USDJPY kurang candle di 1 hari bursa",
+   "DATA: AUDUSD kurang candle di 1 hari bursa",
+   "DATA: USDCAD kurang candle di 1 hari bursa",
+   "DATA: USDCHF kurang candle di 1 hari bursa",
+   "DATA: NZDUSD kurang candle di 1 hari bursa",
    "BLOCKER menunggu jawaban Anda: Alat bayangan FX belum bisa memuat ansambel/lapisan keluar (id fx-bayangan-ansambel) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (6, P ≥ 0,90): F012 ACAK snr0.75/1.25 N3 rng5 bawah q0.3 w0 B3 rng5 atas q0.7 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (7, P ≥ 0,90): F027 ACAK lintas F012x3 w0.33 + F026 jeda- #2026120919-38 → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
   "crypto": [],
   "intraday": [
    "BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot",
    "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (6, P ≥ 0,90): IM013 ACAK snr-keluar A dua n3 u60 bNone k0.2 pNone buf0.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan",
-   "SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task"
+   "PENANTANG SIAP (3, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0 A lawan0.25 searah1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
   ]
  },
  "info": {
   "xau": [
-   "data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.17",
-   "live: minggu lalu -3.48R · minggu ini -4.75R",
-   "saringan malam: 731 varian",
+   "data Setra vs Dukascopy 21 hari: korelasi 0.038, selisih median $24.40",
+   "live: minggu lalu -3.48R · minggu ini -4.82R",
+   "saringan malam: 482 varian",
    "sesi riset terakhir 2026-12-10"
   ],
   "fx": [
    "live: minggu lalu -0.52R · minggu ini -2.00R",
-   "saringan malam: 708 varian",
+   "saringan malam: 568 varian",
    "sesi riset terakhir 2026-12-09"
   ],
   "crypto": [
    "live: minggu lalu -2.21R · minggu ini +3.23R",
-   "saringan malam: 256 varian",
+   "saringan malam: 167 varian",
    "sesi riset terakhir 2026-12-11"
   ],
   "intraday": [
    "live: minggu lalu -2.41R · minggu ini -0.76R",
-   "saringan malam: 544 varian",
-   "sesi riset terakhir 2026-12-05"
+   "saringan malam: 684 varian",
+   "sesi riset terakhir 2026-12-12"
   ]
  },
  "dikirim": [
@@ -45,9 +52,13 @@
   "fx|BLOCKER menunggu jawaban Anda: Mesin BE FX bisa menghasilkan R < −# (riset_putaran#_exit_b",
   "fx|BLOCKER menunggu jawaban Anda: Replay harian BEDA palsu: harian_fx#py fetch() tanpa fx_cac",
   "fx|DATA: AUDUSD kurang candle di # hari bursa",
+  "fx|DATA: EURUSD kurang candle di # hari bursa",
+  "fx|DATA: GBPUSD kurang candle di # hari bursa",
   "fx|DATA: NZDUSD kurang candle di # hari bursa",
   "fx|DATA: USDCAD kurang candle di # hari bursa",
+  "fx|DATA: USDCHF kurang candle di # hari bursa",
   "fx|DATA: USDJPY kurang candle di # hari bursa",
+  "fx|PENANTANG SIAP (# P ≥ #): F# ACAK lintas F#x# w# + F# jeda- ### → sesi berikutnya WAJIB wa",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# B# mom# atas q# w# monPF p → se",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# SUS rng# atas q# w# → sesi beri",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# rng# bawah q# w# B# rng# atas q# w# monP → ses",
@@ -64,6 +75,7 @@
   "xau|BLOCKER menunggu jawaban Anda: Ganti arah T# XAU (# sesi tanpa target naik# KEUANGAN atura",
   "xau|BLOCKER menunggu jawaban Anda: Riwayat Setra bergeser # jam sejak # Okt # — rutinitas rise",
   "xau|DATA: Setra XAU bolong # hari bursa (diisi Dukascopy oleh ##): # Nov",
+  "xau|DATA: Setra XAU bolong # hari bursa (diisi Dukascopy oleh ##): # Nov# # Nov# # Nov# # Dec",
   "xau|DATA: Setra XAU bolong # hari bursa (diisi Dukascopy oleh ##): # Nov# # Nov# # Nov# # Nov",
   "xau|DATA: Setra XAU menyimpang dari Dukascopy (korelasi # selisih $#)",
   "xau|KINERJA: MR rugi # minggu berturut-turut (#R# #R) → WAJIB AKSI (audit# kecilkan/ganti# atu",
