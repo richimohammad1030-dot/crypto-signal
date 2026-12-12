@@ -2253,5 +2253,89 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.7 k6_q0.8 w_rez0.5 mon_hari180 mon_amb1 mon_w0 mon_n20 oco_hari365 oco_amb1.2 oco_n8": {
+  "sejak": "2026-12-12",
+  "is_": 0.652713401652355,
+  "oos": 1.6809079418660113,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.75 k0.15 mon(180, 0.9, 0.5) kombo1.5": {
+  "sejak": "2026-12-12",
+  "is_": 0.5385913621012369,
+  "oos": 1.755222631925765,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X020 ACAK pdr2 s0.75 tpNone jam7 buf0.5 w1.0 kunci(3, 0.5, 0.2)": {
+  "sejak": "2026-12-12",
+  "is_": 0.3195824818011277,
+  "oos": 2.5474348928764847,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew1.0+VCEw0.75 rezim(0, 1) kunci(4, 0.75, 0.1)": {
+  "sejak": "2026-12-12",
+  "is_": 0.5087251919534534,
+  "oos": 2.1137418482400583,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.3 mon(365, 0.9, 0.5) kombo1.5": {
+  "sejak": "2026-12-12",
+  "is_": 0.5643877478332131,
+  "oos": 1.9153111390119903,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.1 mon(540, 0.9, 0.5) kombo1.25": {
+  "sejak": "2026-12-12",
+  "is_": 0.5565529372929132,
+  "oos": 1.8083227799274026,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.5+IDw0.75 rezim(1, 0) kunci(3, 0.75, 0.2)": {
+  "sejak": "2026-12-12",
+  "is_": 0.5368207414320202,
+  "oos": 2.0306148537716466,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X020 ACAK pdr2 s1.25 tpNone jam7 buf0.5 w0.5 kunci(4, 0.5, 0.1)": {
+  "sejak": "2026-12-12",
+  "is_": 0.5309663905678268,
+  "oos": 2.245562584220592,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N4 b0.5 k0.2 mon(540, 0.8, 0.25) kombo1.0": {
+  "sejak": "2026-12-12",
+  "is_": 0.5284328092305071,
+  "oos": 1.6017002710582267,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.75 rezim(1, 1) kunci(4, 0.75, 0.1)": {
+  "sejak": "2026-12-12",
+  "is_": 0.4202497486760531,
+  "oos": 2.0749662402292244,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }

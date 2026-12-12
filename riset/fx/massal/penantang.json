@@ -2125,5 +2125,77 @@
   "oos": 0.7488683041484542,
   "minus": [],
   "status": "penantang"
+ },
+ "F012 ACAK snr0.75/1.5 N3 er20 bawah q0.1 w0.5 SUS rng5 bawah q0.15 w0 monPF pair 365h<1.1": {
+  "sejak": "2026-12-12",
+  "is_": 1.259129862058111,
+  "oos": 0.37090052304731663,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121209-2": {
+  "sejak": "2026-12-12",
+  "is_": 1.1767428572808436,
+  "oos": 0.7949400934535675,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026121209-19": {
+  "sejak": "2026-12-12",
+  "is_": 1.0426305206634938,
+  "oos": 0.7160870950920845,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121209-21": {
+  "sejak": "2026-12-12",
+  "is_": 1.0366782546044124,
+  "oos": 0.8217024216779616,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121209-33": {
+  "sejak": "2026-12-12",
+  "is_": 1.0338809421435637,
+  "oos": 0.7184298897710253,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026121209-5": {
+  "sejak": "2026-12-12",
+  "is_": 1.0330945503608084,
+  "oos": 0.7103459264836947,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121209-14": {
+  "sejak": "2026-12-12",
+  "is_": 1.0293508993463274,
+  "oos": 0.7195538300824312,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026121209-6": {
+  "sejak": "2026-12-12",
+  "is_": 1.0193461497060445,
+  "oos": 0.6981752786348827,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121209-31": {
+  "sejak": "2026-12-12",
+  "is_": 1.0066345267985073,
+  "oos": 0.6836147040755778,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026121209-25": {
+  "sejak": "2026-12-12",
+  "is_": 0.9942085188149394,
+  "oos": 0.6489743145795566,
+  "minus": [],
+  "status": "penantang"
  }
 }
