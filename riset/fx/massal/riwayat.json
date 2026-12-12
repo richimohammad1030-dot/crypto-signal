@@ -358,5 +358,16 @@
    "pf": 1.2955904053752425,
    "rasio": 0.6227522406964499
   }
+ },
+ {
+  "tanggal": "2026-12-13",
+  "n_varian": 784,
+  "n_penantang": 315,
+  "terbaik": {
+   "nama": "F017 ACAK kunci-biaya b1.0 k0.4 p2.0 f0.5 rng5:lewat biaya:w0.5 mon:pair+modul",
+   "minus": 1,
+   "pf": 1.3398043083151987,
+   "rasio": 0.8428260409917169
+  }
  }
 ]

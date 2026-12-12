@@ -712,5 +712,35 @@
   "P_semua": 0.703,
   "P_oos": 0.804,
   "siap": false
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p2.0 f0.5 rng5:lewat biaya:w0.5 mon:pair+modul": {
+  "tanggal": "2026-12-13",
+  "P_semua": 0.764,
+  "P_oos": 0.849,
+  "siap": false
+ },
+ "F028 ACAK NFP w0.0 atas ACAK lintas F012x3 w0.67 + F026 jeda- #2026121221-2": {
+  "tanggal": "2026-12-13",
+  "P_semua": 0.953,
+  "P_oos": 0.893,
+  "siap": true
+ },
+ "F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026121221-2": {
+  "tanggal": "2026-12-13",
+  "P_semua": 0.941,
+  "P_oos": 0.933,
+  "siap": true
+ },
+ "F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026121221-3": {
+  "tanggal": "2026-12-13",
+  "P_semua": 0.911,
+  "P_oos": 0.859,
+  "siap": true
+ },
+ "F028 ACAK NFP w0.5 atas ACAK lintas F012x3 w0.5 + F026 jeda- #2026121221-10": {
+  "tanggal": "2026-12-13",
+  "P_semua": 0.927,
+  "P_oos": 0.863,
+  "siap": true
  }
 }
