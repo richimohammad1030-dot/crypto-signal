@@ -836,7 +836,7 @@
    }
   }
  },
- "last_ts": 1797087600,
+ "last_ts": 1797094800,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -844,37 +844,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-11-30T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-12",
-  "new": [
-   "PUMPUSDT",
-   "ASTERUSDT",
-   "SHIBUSDT",
-   "SKYUSDT",
-   "ENAUSDT"
-  ],
+  "date": "2026-12-13",
+  "new": [],
   "upd": {},
-  "cancel": [
-   [
-    "TAOUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ],
-   [
-    "ENAUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "HBARUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ],
-   [
-    "PUMPUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ],
-   [
-    "SHIBUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ]
-  ]
+  "cancel": []
  },
  "hist": [
   [
@@ -1524,12 +1497,12 @@
     "d": 1
    }
   },
-  "t": 1797091490
+  "t": 1797098576
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.566,
   "n": 61,
-  "t": 1797091390
+  "t": 1797098576
  }
 }
