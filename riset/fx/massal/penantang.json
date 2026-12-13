@@ -2355,5 +2355,83 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1 N3 mom20 atas q0.85 w0 SUS+N3 er5 atas q0.85 w0 monPF pair 730h<1.1": {
+  "sejak": "2026-12-14",
+  "is_": 1.271844306436202,
+  "oos": 0.46333478496036845,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.25 N3 rng5 atas q0.8 w0 B3 er5 atas q0.85 w0 monPF pair 365h<0.9": {
+  "sejak": "2026-12-14",
+  "is_": 1.1518781824787825,
+  "oos": 0.5443929523497649,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.25 SUS er5 bawah q0.15 w0 monPF pair 365h<0.9": {
+  "sejak": "2026-12-14",
+  "is_": 1.1009446639588365,
+  "oos": 0.544744487083399,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026121320-22": {
+  "sejak": "2026-12-14",
+  "is_": 1.0528281346883073,
+  "oos": 0.6724394819330475,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p2.0 f0.5 rng5:w0.5 biaya:w0.5 mon:modul": {
+  "sejak": "2026-12-14",
+  "is_": 1.0279321696753185,
+  "oos": 0.6793870954242163,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121320-29": {
+  "sejak": "2026-12-14",
+  "is_": 1.019673284282992,
+  "oos": 0.7079306531910646,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026121320-17": {
+  "sejak": "2026-12-14",
+  "is_": 1.0114561066713925,
+  "oos": 0.6724066049334134,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026121320-16": {
+  "sejak": "2026-12-14",
+  "is_": 1.002841289852083,
+  "oos": 0.6731740225550843,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F028 ACAK NFP w0.0 atas ACAK lintas F012x3 w0.33 + F026 jeda- #2026121320-4": {
+  "sejak": "2026-12-14",
+  "is_": 0.9984490137591089,
+  "oos": 0.6494327345653823,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026121320-35": {
+  "sejak": "2026-12-14",
+  "is_": 0.9977606614147068,
+  "oos": 0.697408106851523,
+  "minus": [],
+  "status": "penantang"
  }
 }

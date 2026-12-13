@@ -346,5 +346,17 @@
   "P_semua": 0.334,
   "P_oos": 0.802,
   "siap": false
+ },
+ "CM013 ACAK t7-keluar b0.6 k0.05 p1.0 f0.5 jeda4": {
+  "tanggal": "2026-12-14",
+  "P_semua": 0.478,
+  "P_oos": 0.568,
+  "siap": false
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.2 p1.0 f0.5 jeda2": {
+  "tanggal": "2026-12-14",
+  "P_semua": 0.461,
+  "P_oos": 0.733,
+  "siap": false
  }
 }
