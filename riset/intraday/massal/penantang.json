@@ -712,5 +712,19 @@
   "oos": 2.329638251136246,
   "minus": [],
   "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 bNone k0.2 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-13",
+  "is_": 4.901937200231036,
+  "oos": 1.9869697898316854,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM015 ACAK klaster-bshort besar K2 w0.5 A1.5 +I51": {
+  "sejak": "2026-12-13",
+  "is_": 4.705441973181745,
+  "oos": 2.4013872511770047,
+  "minus": [],
+  "status": "penantang"
  }
 }
