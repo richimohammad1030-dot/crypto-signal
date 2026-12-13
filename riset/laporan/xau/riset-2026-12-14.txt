@@ -1,0 +1,83 @@
+<b>RISET XAU</b>
+Senin, 14 Des 2026 · riset biasa
+────────────────────
+
+<b>ALARM</b>
+────────────────────
+<pre>DATA korelasi -0,03 / bolong:
+  penyebab ketemu (#120)
+Live 3 mg rugi: diaudit (aksi)</pre>
+
+<b>KESEHATAN</b>
+────────────────────
+<pre>Replay      : IDENTIK 659/659
+#120 riwayat Setra GESER lagi
+  +42 j (Sel-Jum), +25 j (Sen)
+  entry REV live = open Setra
+  42 j kemudian (cocok persis)
+Live Nov = Dukascopy: bot aman
+SL 'DATA' &amp; bayangan harian
+  sejak 22 Nov = PALSU
+Unduh Dukascopy sesi: gagal 429</pre>
+
+<b>KINERJA</b>
+────────────────────
+<pre>30 Nov-4 Des 7 tr   -3,48R
+7-11 Des     8 tr   -4,82R
+v2 sejak 30 Nov 16 tr -8,29R
+  OCO 10 tr -8,05R (9 kalah)
+  REV  5 tr -0,24R
+Ekspektasi +1,4 &#177; 10,7R
+=&gt; dalam 2 sd (batas -9,3R)
+PF OCO 365h 1,38 · 90h 1,28
+OCO tetap aktif</pre>
+
+<b>AKSI &amp; PENYEBAB SL</b>
+────────────────────
+<pre>SL 7 hari: 5 = CELAH OCO/REV
+(bukan DATA, lihat #120)
+#121 OCO hanya bila PF OCO
+  &gt;= PF mesin dasar (90-365h)
+  WF pilih live 5/6, P 0,55
+  GAGAL, live tidak diubah
+X027 (20 var) ke bank malam</pre>
+
+<b>T1 (TAHUN MINUS)</b>
+────────────────────
+<pre>#122 penantang X011 0-minus
+  = untung seleksi (1/82)
+  WF: minus 2018/19/21
+  P 0,095 GAGAL
+#123 edge baru momentum
+  intraday (ikut &amp; fade, 36)
+  negatif stlh biaya: GAGAL
+Penantang malam 104, siap 0
+MENU bayangan tetap</pre>
+
+<b>MILESTONE (v2, T1 2015-26)</b>
+────────────────────
+<pre>T1 X 2018 -0,0 · 2021 -5,0%
+T2 X   T3 V 1,21  T4 V 47%
+T5 ~ 10,0%/thn (stres 6,6)
+T6 V 11,3%  T7 X 15 (2015+ 10)
+T8 V 5,3/mg  T9 X</pre>
+
+<b>SKILL</b>
+────────────────────
+<pre>SNR tahap 2: tidak dikerjakan
+(add-on T10, prioritas data)</pre>
+
+<b>USULAN</b>
+────────────────────
+<pre>B-XAU-SETRA17 MENDESAK (sesi
+project): harian.py &amp; pengawas
+pakai Dukascopy / tolak Setra
+yang tergeser. Strategi: tidak
+ada usulan. Risiko tetap 0,5%</pre>
+
+<b>BIAYA VS HASIL</b>
+────────────────────
+<pre>OPEX ±70 mnt, tanpa agen
+Target naik/turun: tidak ada
+Hasil: data #120 + 3 ide gagal
+Total ide XAU diuji: 89</pre>

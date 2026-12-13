@@ -881,3 +881,25 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - SKILL SNR tahap 2 putaran 5 (#119, skill_snr_t2e_2026-12-10.py): zona SWING x rezim range -> tanda selisih berbalik antar periode, GAGAL.
   SNR tahap 2 belum lulus (6 cara pakai). T10 = add-on (pemilik 3 Des).
 - Total ide XAU diuji: 85 (+#117, #118, #119; varian 14 + 4 + 2 jenis zona).
+
+## 14 Des 2026 — Sesi rutin (Senin; mode riset biasa, sesi berikut Kamis 17 Des masih Desember)
+- Keputusan pemilik: `keputusan_owner.py` tanpa BOT_PUSH_TOKEN di sesi terjadwal (baca hanya lewat MCP Supabase di sesi project);
+  status terakhir di status.json dipakai (B-XAU-ARAH setuju, B-XAU-SETRA17 setuju menunggu implementasi sesi project).
+- Kesehatan: harian 13 Des 13:38 WIB (< 36 j): replay IDENTIK 659/659 & 3.343/3.343. Unduh Dukascopy sesi ini GAGAL (HTTP 429 /
+  ws_closed, 10 menit) -> riset memakai bibit Dukascopy s.d. 30 Nov.
+- **DATA #120 (temuan utama, alarm pengawas korelasi −0,03 / $34,88):** riwayat Setra kini bergeser +42 jam (Selasa-Jumat) dan +25 jam
+  (Senin): entry REV live 1/3/7/9 Des = open Setra 42/25 jam kemudian (cocok ±0,002); cek_setra_geser 3-27 Nov selisih $6-190 pada geser
+  0. Live Nov = Dukascopy (MR/KOMBO/SUS entry ±0,5 USD). Jadi 4 SL 'DATA' 7 hari, alarm korelasi, dan bayangan harian sejak 22 Nov
+  PALSU; bot live tidak terdampak. Rutinitas harian (harian.py) memakai Setra 21 hari -> usulan B-XAU-SETRA17 diperkuat (pakai Dukascopy
+  atau buang Setra yang geser), di luar wewenang sesi XAU.
+- KINERJA (aturan H): live v2 sejak 30 Nov 16 trade −8,29R (OCO 10 trade −8,05R: 9 kalah + 1 tutup +0,15; REV 5 −0,24R). Minggu
+  30 Nov-4 Des −3,48R; 7-11 Des −4,82R. Ekspektasi 2022+ OCO+REV (+0,089 R/trade, sd 1,34): +1,4 ± 10,7R (2 sd) -> live masih di dalam
+  (batas bawah −9,3R). P(<= 1 menang dari 10 OCO, WR 0,38) ≈ 6%. PF OCO 365 h (seed bot + live) 1,38, 90 h 1,28 -> OCO tetap aktif;
+  butuh ±22 kalah lagi agar gerbang 1,2 kembali ke mesin dasar. Aksi diuji #121 gerbang relatif OCO vs dasar: WF P 0,55 -> GAGAL.
+- Mitigasi SL (ATURAN G): 5 SL 7 hari (4 OCO, 1 REV) — kategori sebenarnya CELAH OCO (bukan DATA, #120). Mitigasi OCO yang sudah diuji:
+  #115 konfirmasi, #117 gerbang cepat, #118 sisi lawan, #121 relatif -> semua gagal WF. Keluarga X027_oco_relatif ke bank malam.
+- T1 (saringan malam, B-XAU-ARAH): penantang 13 Des X011 0-minus diuji WF #122 -> P 0,095, GAGAL (keberuntungan seleksi 1/82).
+  Sumber edge baru #123 momentum intraday (ikut & fade, 36 sel) negatif setelah biaya -> GAGAL.
+- Penantang malam 13 Des: 104; signifikansi teratas X019 N7 P 0,866 (OOS 0,53), X021 DON+ID P_oos 0,908 (P_semua 0,764), X020 pdr2
+  P_oos 0,903 (P_semua 0,72) — tidak ada 'siap'; semuanya keluarga yang sudah WF (#109b/#111/#112). MENU bayangan tidak diubah.
+- SKILL SNR: tidak dikerjakan (T10 add-on; prioritas data + kinerja). Total ide XAU diuji: 89 (+#120 data, #121, #122, #123).

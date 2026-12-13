@@ -499,3 +499,31 @@ def X023_oco_gerbang(M):
             out = [x for x in base if not ak.get(hari(x), False)] + [x for x in oc if ak.get(hari(x), False) and x["w"] > 0]
             out = out + V2.revenge(D, A, out); out.sort(key=lambda x: x["t0"])
             yield f"X023 OCO-gerbang lawan{wl} {'-'.join(str(v) for v in g)}", B.ke_inti(out)
+
+
+# ---------------- 14 Des 2026 (sesi rutin) — aksi ATURAN H #121: OCO 10 trade 9 SL sejak 30 Nov, PF OCO 365 h tetap 1,38 ----------------
+def X027_oco_relatif(M):
+    """#121 GERBANG OCO RELATIF (eksperimen/sesi_2026-12-14.py): hari d memakai OCO hanya bila PF_h(OCO bayangan) >= marjin x
+    PF_h(mesin dasar bayangan, bersih x bobot v2) — aksi aturan H.2 'ganti dengan strategi lain dari MENU' secara otomatis.
+    Lokal 14 Des (3 varian, syarat PF365 >= 1,2 tetap): WF memilih live 5/6 jendela, P_rasio 0,55 -> gagal; bank ini menjelajah
+    h {60 90 120 180 365} x marjin {1,0 1,15} x syarat dasar {PF365 >= 1,2 (live), tanpa}. 20 varian; revenge dihitung ulang (ATURAN J)."""
+    import xau as B, mesin_v2 as V2
+    D, A = M.D, M.A; T = D[0]
+    if "x027" not in M._c:
+        _, base, oco, _ = V2.trades(D, A, M.F, rinci=True, rev=False)
+        cum = lambda xs, f: ([x["t1"] for x in xs], np.cumsum([max(f(x), 0) for x in xs]), np.cumsum([max(-f(x), 0) for x in xs]))
+        oc = sorted(oco, key=lambda x: x["t1"]); bs = sorted(base, key=lambda x: x["t1"])
+        M._c["x027"] = (base, oco, cum(oc, lambda x: x["R"] - V2.BIAYA / x["r0"]), cum(bs, lambda x: (x["R"] - V2.BIAYA / x["r0"]) * x["w"]))
+    base, oco, ot, bt = M._c["x027"]
+    jam07 = sorted({int(t) for t in T if (int(t) // 3600) % 24 == 23}); hari = lambda x: int(T[x["ip"]] // 86400)
+    for h, mj, syarat in itertools.product((60, 90, 120, 180, 365), (1.0, 1.15), (True, False)):
+        ak = {}
+        for t in jam07:
+            tt = t + 3600; p365 = V2._pf_jendela(*ot, tt, 365, 8)
+            a = (p365 is not None and p365 >= 1.2) if syarat else True
+            po = V2._pf_jendela(*ot, tt, h, 8); pd = V2._pf_jendela(*bt, tt, h, 8)
+            a = a and po is not None and (pd is None or po >= mj * pd)
+            ak[t // 86400] = a
+        out = [x for x in base if not ak.get(hari(x), False)] + [dict(x, w=1.0) for x in oco if ak.get(hari(x), False)]
+        out = out + V2.revenge(D, A, out); out.sort(key=lambda x: x["t0"])
+        yield f"X027 OCO-relatif h{h} marjin{mj} syarat365{int(syarat)}", B.ke_inti(out)
