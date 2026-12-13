@@ -835,48 +835,18 @@
    }
   }
  },
- "last_ts": 1797174000,
+ "last_ts": 1797181200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
  "gold_channel_id": -1004324140827,
  "gold_channel_title": "Market Call XAU",
- "recap_week": "2026-11-30T00:00:00+07:00",
+ "recap_week": "2026-12-07T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-13",
-  "new": [
-   "AAVEUSDT",
-   "XLMUSDT",
-   "PEPEUSDT"
-  ],
-  "upd": {
-   "SKYUSDT": [
-    0.0362,
-    0.04055717438455666
-   ],
-   "XLMUSDT": [
-    0.1385,
-    0.1291102867849404
-   ],
-   "AAVEUSDT": [
-    106.4,
-    96.35318800667814
-   ]
-  },
-  "cancel": [
-   [
-    "ENAUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "HYPEUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "ASTERUSDT",
-    "trend sudah tidak searah (EMA)"
-   ]
-  ]
+  "date": "2026-12-14",
+  "new": [],
+  "upd": {},
+  "cancel": []
  },
  "hist": [
   [
@@ -1526,12 +1496,12 @@
     "d": 1
    }
   },
-  "t": 1797177885
+  "t": 1797184989
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.566,
   "n": 61,
-  "t": 1797177787
+  "t": 1797184989
  }
 }
