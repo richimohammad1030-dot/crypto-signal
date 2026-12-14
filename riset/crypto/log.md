@@ -433,3 +433,29 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
   tetapi semua 4,1-5,7 trade/mgg (< juara 7,1; jeda-bayangan membuang ±55% sinyal) dan dipilih dengan syarat OOS → tidak dinaikkan.
 - MENU bayangan tidak diubah (K1, K2, K4). T10 tidak dikerjakan (add-on). Varian dinilai: 3 (#116) + K4 ulang + 8 padanan CM013 = 12. Total ide ±38.
 - Skrip/hasil: `eksperimen/m116.py`, `m116_mesin_2026-12-11.py`, `m116_nilai.py`, `hasil_m116_2026-12-11.log`.
+
+## 15 Des 2026 · RISET (Selasa) · #117 DD mark-to-market K4 (wajib audit #3) · konfirmasi K4 · padanan CM013
+- Mode: riset biasa (sesi crypto berikutnya Jumat 18 Des, masih Desember). Alarm: kosong (alarm.json 14 Des). B4 tetap `disetujui`, menunggu
+  direktur (tambalan `lengkapi_celah.py` aktif; hari ini 0 candle perlu ditambal, 228 file).
+- Harian (14 Des 13:46 WIB, < 36 jam, OK): kesehatan live 55 trade +15,74R vs replay 56 +15,25R kotor (7 beda = rantai slot/HYPE). 7 hari: 8 trade
+  +3,93R, 0 SL, 0 stagnan (2 minggu tanpa SL). Kelompok 28 hari tidak berulang (BUY LOW BTC lawan 1/3 P 0,06, 1 SL). Bayangan: K1 14 trade +0,61R
+  (juara +1,52R) · K2 9 trade +3,53R (juara +3,25R) · K4 11 trade +2,51R (juara 4 trade +0,86R).
+- Temuan administrasi: AUDIT_2026-12-04_crypto_K4.md (auditor independen 4 Des sore) sudah ada — status.json masih menulis "menunggu audit".
+  Diperbaiki. Dari 5 "wajib diperbaiki", #3 (DD mark-to-market) belum pernah dikerjakan → fokus sesi ini.
+- **#117 DD MTM (pra-daftar `eksperimen/m117_pradaftar_2026-12-15.md`, ditulis sebelum kode)**: `m117_mesin_2026-12-15.py` = salinan k4_mesin + kolom
+  harga (n/R sama: bot n 4128 +372,4R), `m117_mtm.py` menghitung ekuitas tiap jam dengan posisi terbuka.
+  | @0,85% | DD tutup nominal / stres | DD MTM nominal / stres |
+  | K4 PIT 2022-26 | 12,9% / 18,5% | 17,1% / **23,2% ❌** |
+  | K4 daftar bot | 11,2% / 13,6% | 15,7% / 17,7% ✅ |
+  | juara v2 daftar bot | 13,9% / 15,5% | 18,3% / 19,7% (@1%: 20,5% / 22,0%) |
+  Penyebab selisih: profit mengambang besar yang dikembalikan trailing (puncak Jun 2026 ±+16R mengambang pada 9 posisi short → dasar Agu 2026),
+  bukan rugi mengambang (terburuk satu jam −2,6R PIT). **VONIS T6-MTM @0,85%: GAGAL** (PIT stres). Risiko ±0,73% → PIT stres MTM 20% (T5 tetap
+  ±+17,8%/thn stres) = USULAN pemilik, disetel dari data yang sama (in-sample, seperti 0,85%).
+- **Konfirmasi K4 @0,85% (tanpa memilih, data s.d. 14 Des)**: daftar bot PF 1,62, +40,9%/thn, DD 11,2%, runtun 9; stres PF 1,36, runtun 9; T9 43,8 ≥ 42,7
+  LOLOS tipis. PIT PF 1,54, +35,9%/thn, DD 12,9%, runtun 10; stres PF 1,29, DD 18,5%, runtun 10; jendela 3/3 OK; **T9 PIT 39,2 < 42,7 GAGAL** (tetap).
+  (m116_nilai mencetak "LOLOS" untuk PIT karena memakai pembanding PIT sendiri 54,1 → 37,9 = info, bukan aturan pra-daftar 4 Des.)
+- **Uji maju T9** dipradaftar (bagian C): dinilai ≥ 40 trade K4 bayangan / 29 Des; lolos bila R bersih/trade ≥ 0,042 dan R ≥ juara − 2R.
+  Saat ini 11 trade, +0,23R/trade → terlalu dini.
+- **#118 penantang CM013 malam 14 Des → mesin** (6 padanan): semua T8 ❌ (4,2-5,6 trade/mgg < 7,1), 4/6 juga T7 ❌. Tidak dinaikkan.
+- MENU bayangan tidak diubah (K1 pembanding, K2, K4). T10 tidak dikerjakan (add-on). Varian dinilai: K4 ulang ×2 + MTM 3 versi + 6 padanan = 11.
+  Total ide crypto ±40. Skrip/hasil: `eksperimen/m117_*.{md,py}`, `hasil_m117_2026-12-15.log`.

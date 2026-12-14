@@ -1,0 +1,61 @@
+<b>RISET CRYPTO</b>
+Selasa, 15 Des 2026 · riset biasa
+────────────────────
+
+<b>🛰 ALARM</b>
+────────────────────
+Tidak ada alarm. B4 (unduh_crypto.py)
+masih menunggu direktur; tambalan aktif.
+
+<b>📊 KINERJA</b>
+────────────────────
+<pre>7 hari       8 trade  +3,93R
+Sejak 24 Okt 55 trade +15,7R</pre>
+0 SL selama 2 minggu. Kesehatan OK.
+Bayangan K4 11 trade +2,51R
+(juara +0,86R), masih terlalu dini.
+
+<b>#117 DD MARK-TO-MARKET (audit #3)</b>
+────────────────────
+DD dihitung tiap jam, termasuk
+posisi yang masih terbuka.
+<pre>@0,85%      tutup   MTM
+K4 PIT      12,9%  17,1%
+K4 PIT stres 18,5% 23,2% x
+K4 bot stres 13,6% 17,7% ok
+Live v2 @1% 16,2%  20,5%</pre>
+Selisih datang dari profit mengambang
+yang dikembalikan trailing.
+T6 MTM GAGAL @0,85%. Risiko 0,73%
+= 20% (usulan, disetel in-sample).
+
+<b>KONFIRMASI K4 (data baru)</b>
+────────────────────
+<pre>         PF   runtun  T9
+Bot     1,62  9 (9)  43,8 ok
+PIT     1,54 10 (10) 39,2 x</pre>
+Ambang T9 = 42,7, tidak berubah.
+Uji maju T9 dipradaftar: nilai
+pada 40 trade atau 29 Des.
+
+<b>PENANTANG MALAM</b>
+────────────────────
+6 CM013 diuji di mesin: semua
+4-6 trade/mgg (T8 gagal). Ditolak.
+
+<b>MILESTONE (K4)</b>
+────────────────────
+<pre>T1 ok  T2 ok    T3 ok  T4 ok
+T5 ok  T6 x MTM T7 10
+T8 ok  T9 x PIT T10 -</pre>
+
+<b>USULAN</b>
+────────────────────
+1. Putuskan definisi T6 semua bot:
+DD trade tutup atau MTM.
+2. Pilih pembanding T9 (42,7 / 37,9).
+3. Pasang perbaikan B4.
+4. Tidak ada usulan live.
+
+Biaya vs hasil: ±60 mnt OPEX,
+1 target turun (jujur), 0 naik.

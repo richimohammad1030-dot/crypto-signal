@@ -1,0 +1,181 @@
+# #117 + konfirmasi K4 + padanan CM013 · 15 Des 2026 — keluaran mentah (data unduh 15 Des ±03:05 WIB, s.d. 14 Des; PIT 228 file; tambal celah 0 candle)
+
+######## mesin (m117_mesin_2026-12-15.py = salinan k4_mesin + kolom e,r0,t_part,px_part,ex)
+bot: b0.15_k0.1_f0.25_cek_none n 4128 rev 35 lock 2963 R +372.4 (11 Des: n 4126 +371.9; selisih = data 11-14 Des)
+pit: b0.15_k0.1_f0.25_cek_none n 4184 rev 32 lock 3030 R +331.8
+juara v2 bot (TANPA_REVENGE b0_k0): n 2472 R +586.6
+
+######## A. DD mark-to-market (m117_mtm.py)
+#### #117 DD mark-to-market · K4 daftar bot 2022-26 · posisi 3027 (tutup ≥ 2022 − 40 hari) · jam 43402
+risiko 0.85% nominal: DD tutup  11.2% (14.0R) · DD MTM  15.7% (21.1R; tanpa majemuk 17.9%) · dasar DD MTM 2026-08-06 08:00 UTC · mengambang terburuk -3.6R @ 2025-06-23 20:00
+risiko 0.85% stres : DD tutup  13.6% (17.0R) · DD MTM  17.7% (23.8R; tanpa majemuk 20.3%) · dasar DD MTM 2026-08-06 08:00 UTC · mengambang terburuk -3.6R @ 2025-06-23 20:00
+  → risiko yang membuat DD MTM stres = 20%: ±0.96% · vonis T6-MTM @0,85%: LOLOS
+risiko 1.00% nominal: DD tutup  13.1% (14.0R) · DD MTM  18.1% (21.1R; tanpa majemuk 21.1%) · dasar DD MTM 2026-08-06 08:00 UTC · mengambang terburuk -3.6R @ 2025-06-23 20:00
+risiko 1.00% stres : DD tutup  15.8% (17.0R) · DD MTM  20.4% (23.8R; tanpa majemuk 23.8%) · dasar DD MTM 2026-08-06 08:00 UTC · mengambang terburuk -3.6R @ 2025-06-23 20:00
+
+#### #117 DD mark-to-market · PIT 2022-26 · posisi 3005 (tutup ≥ 2022 − 40 hari) · jam 43402
+risiko 0.85% nominal: DD tutup  12.9% (16.2R) · DD MTM  17.1% (22.9R; tanpa majemuk 19.5%) · dasar DD MTM 2026-08-06 08:00 UTC · mengambang terburuk -2.6R @ 2024-09-04 16:00
+risiko 0.85% stres : DD tutup  18.5% (23.7R) · DD MTM  23.2% (31.4R; tanpa majemuk 26.7%) · dasar DD MTM 2026-08-14 05:00 UTC · mengambang terburuk -2.6R @ 2024-09-04 16:00
+  → risiko yang membuat DD MTM stres = 20%: ±0.73% · vonis T6-MTM @0,85%: GAGAL
+risiko 1.00% nominal: DD tutup  15.0% (16.2R) · DD MTM  19.7% (22.9R; tanpa majemuk 22.9%) · dasar DD MTM 2026-08-06 08:00 UTC · mengambang terburuk -2.6R @ 2024-09-04 16:00
+risiko 1.00% stres : DD tutup  21.4% (23.7R) · DD MTM  26.6% (31.4R; tanpa majemuk 31.4%) · dasar DD MTM 2026-08-14 05:00 UTC · mengambang terburuk -2.6R @ 2024-09-04 16:00
+
+#### #117 DD mark-to-market · juara v2 (live) daftar bot 2022-26 · posisi 1863 (tutup ≥ 2022 − 40 hari) · jam 43402
+risiko 0.85% nominal: DD tutup  13.9% (17.5R) · DD MTM  18.3% (31.9R; tanpa majemuk 27.1%) · dasar DD MTM 2026-08-10 07:00 UTC · mengambang terburuk -4.1R @ 2023-04-28 07:00
+risiko 0.85% stres : DD tutup  15.5% (19.7R) · DD MTM  19.7% (33.8R; tanpa majemuk 28.7%) · dasar DD MTM 2026-08-10 07:00 UTC · mengambang terburuk -4.1R @ 2023-04-28 07:00
+  → risiko yang membuat DD MTM stres = 20%: ±0.86% · vonis T6-MTM @0,85%: LOLOS
+risiko 1.00% nominal: DD tutup  16.2% (17.5R) · DD MTM  20.5% (31.9R; tanpa majemuk 31.9%) · dasar DD MTM 2026-08-10 07:00 UTC · mengambang terburuk -4.1R @ 2023-04-28 07:00
+risiko 1.00% stres : DD tutup  18.0% (19.7R) · DD MTM  22.0% (33.8R; tanpa majemuk 33.8%) · dasar DD MTM 2026-08-10 07:00 UTC · mengambang terburuk -4.1R @ 2023-04-28 07:00
+
+######## B. konfirmasi K4 @0,85% daftar bot (m116_nilai.py)
+#### #116 MODE RUNTUN · risiko 0.85% · stres -0.03R · 1 CSV (K4 + varian)
+juara v2 2022-26: n  1827 WR 39.7% PF 1.69  +61.2%/thn DD  13.9% runtun 25 7.1/mgg minus - [13.56.]
+            stres n  1827 WR 38.5% PF 1.55  +51.8%/thn DD  15.5% runtun 25 7.1/mgg minus - [13.56.]
+
+== K4__none ==
+  2022-26 nominal : n  2976 WR 67.7% PF 1.62  +40.9%/thn DD  11.2% runtun  9 11.5/mgg minus - [134567]
+  2022-26 stres   : n  2976 WR 62.7% PF 1.36  +25.6%/thn DD  13.6% runtun  9 11.5/mgg minus - [134567]
+  @1% nominal     : n  2976 WR 67.7% PF 1.62  +48.1%/thn DD  13.1% runtun  9 11.5/mgg minus - [134567]
+  @1% stres       : n  2976 WR 62.7% PF 1.36  +30.1%/thn DD  15.8% runtun  9 11.5/mgg minus - [134567]
+  tanpa 2% terbaik: n  2916 WR 67.1% PF 1.00   -0.2%/thn DD  28.3% runtun  9 11.3/mgg minus [2023, 2026] [..4..7]
+  per tahun % stres {2022: 15.1, 2023: 48.1, 2024: 22.7, 2025: 15.1, 2026: 25.2}
+  jendela 2022-2023: PF 1.75 runtun 9 | stres PF 1.48 runtun 9 DD 10.5% -> OK
+  jendela 2024-2025: PF 1.52 runtun 9 | stres PF 1.27 runtun 9 DD 12.8% -> OK
+  jendela 2026-2026: PF 1.57 runtun 5 | stres PF 1.32 runtun 6 DD 13.6% -> OK
+  T9: OOS 24-26 PF 1.54 R/thn 43.8 vs 0,7 × 61.0 = 42.7 -> LOLOS · info 0,7 × 2021-23 52.8 = 37.0
+  T8: 11.5 vs juara 7.1/mgg -> LOLOS
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+RINGKAS: {'K4__none': {'c1': True, 'c2': True, 't9': True, 't8': True}}
+
+######## B. konfirmasi K4 @0,85% PIT (m116_nilai.py; CATATAN: baris T9 di bawah memakai pembanding PIT 2020-23 sendiri = info; vonis pra-daftar memakai daftar bot 0,7 × 61,0 = 42,7)
+#### #116 MODE RUNTUN · risiko 0.85% · stres -0.03R · 1 CSV (K4 + varian)
+juara v2 2022-26: n  1827 WR 39.7% PF 1.69  +61.2%/thn DD  13.9% runtun 25 7.1/mgg minus - [13.56.]
+            stres n  1827 WR 38.5% PF 1.55  +51.8%/thn DD  15.5% runtun 25 7.1/mgg minus - [13.56.]
+
+== K4pit__none ==
+  2022-26 nominal : n  2943 WR 66.9% PF 1.54  +35.9%/thn DD  12.9% runtun 10 11.4/mgg minus - [134567]
+  2022-26 stres   : n  2943 WR 61.6% PF 1.29  +20.7%/thn DD  18.5% runtun 10 11.4/mgg minus - [134567]
+  @1% nominal     : n  2943 WR 66.9% PF 1.54  +42.2%/thn DD  15.0% runtun 10 11.4/mgg minus - [134567]
+  @1% stres       : n  2943 WR 61.6% PF 1.29  +24.4%/thn DD  21.4% runtun 10 11.4/mgg minus - [1345.7]
+  tanpa 2% terbaik: n  2884 WR 66.3% PF 0.93   -4.5%/thn DD  37.5% runtun 10 11.2/mgg minus [2023, 2025, 2026] [..4..7]
+  per tahun % stres {2022: 5.9, 2023: 42.7, 2024: 18.1, 2025: 2.0, 2026: 34.0}
+  jendela 2022-2023: PF 1.56 runtun 10 | stres PF 1.32 runtun 10 DD 18.5% -> OK
+  jendela 2024-2025: PF 1.40 runtun 10 | stres PF 1.15 runtun 10 DD 12.2% -> OK
+  jendela 2026-2026: PF 1.79 runtun 6 | stres PF 1.52 runtun 8 DD 14.8% -> OK
+  T9: OOS 24-26 PF 1.52 R/thn 39.2 vs 0,7 × 54.1 = 37.9 -> LOLOS · info 0,7 × 2021-23 40.3 = 28.2
+  T8: 11.4 vs juara 7.1/mgg -> LOLOS
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+RINGKAS: {'K4pit__none': {'c1': True, 'c2': True, 't9': True, 't8': True}}
+
+######## C. padanan mesin penantang CM013 malam 14 Des (k4_mesin_2026-12-04.py, p diabaikan seperti 8/11 Des)
+#### #116 MODE RUNTUN · risiko 0.85% · stres -0.03R · 7 CSV (K4 + varian)
+juara v2 2022-26: n  1827 WR 39.7% PF 1.69  +61.2%/thn DD  13.9% runtun 25 7.1/mgg minus - [13.56.]
+            stres n  1827 WR 38.5% PF 1.55  +51.8%/thn DD  15.5% runtun 25 7.1/mgg minus - [13.56.]
+
+== K4__none ==
+  2022-26 nominal : n  2976 WR 67.7% PF 1.62  +40.9%/thn DD  11.2% runtun  9 11.5/mgg minus - [134567]
+  2022-26 stres   : n  2976 WR 62.7% PF 1.36  +25.6%/thn DD  13.6% runtun  9 11.5/mgg minus - [134567]
+  @1% nominal     : n  2976 WR 67.7% PF 1.62  +48.1%/thn DD  13.1% runtun  9 11.5/mgg minus - [134567]
+  @1% stres       : n  2976 WR 62.7% PF 1.36  +30.1%/thn DD  15.8% runtun  9 11.5/mgg minus - [134567]
+  tanpa 2% terbaik: n  2916 WR 67.1% PF 1.00   -0.2%/thn DD  28.3% runtun  9 11.3/mgg minus [2023, 2026] [..4..7]
+  per tahun % stres {2022: 15.1, 2023: 48.1, 2024: 22.7, 2025: 15.1, 2026: 25.2}
+  jendela 2022-2023: PF 1.75 runtun 9 | stres PF 1.48 runtun 9 DD 10.5% -> OK
+  jendela 2024-2025: PF 1.52 runtun 9 | stres PF 1.27 runtun 9 DD 12.8% -> OK
+  jendela 2026-2026: PF 1.57 runtun 5 | stres PF 1.32 runtun 6 DD 13.6% -> OK
+  T9: OOS 24-26 PF 1.54 R/thn 43.8 vs 0,7 × 61.0 = 42.7 -> LOLOS · info 0,7 × 2021-23 52.8 = 37.0
+  T8: 11.5 vs juara 7.1/mgg -> LOLOS
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+== b0.5_k0.2_f0.5_cek_bay2 ==
+  2022-26 nominal : n  1453 WR 58.1% PF 1.63  +34.2%/thn DD  11.8% runtun  9 5.6/mgg minus - [134567]
+  2022-26 stres   : n  1453 WR 57.8% PF 1.47  +26.7%/thn DD  13.0% runtun  9 5.6/mgg minus - [134567]
+  @1% nominal     : n  1453 WR 58.1% PF 1.63  +40.3%/thn DD  13.8% runtun  9 5.6/mgg minus - [134567]
+  @1% stres       : n  1453 WR 57.8% PF 1.47  +31.4%/thn DD  15.1% runtun  9 5.6/mgg minus - [134567]
+  tanpa 2% terbaik: n  1424 WR 57.2% PF 1.29  +15.6%/thn DD  13.7% runtun  9 5.5/mgg minus - [134567]
+  per tahun % stres {2022: 26.6, 2023: 50.2, 2024: 24.4, 2025: 7.2, 2026: 23.6}
+  jendela 2022-2023: PF 1.86 runtun 9 | stres PF 1.68 runtun 9 DD 8.8% -> OK
+  jendela 2024-2025: PF 1.44 runtun 9 | stres PF 1.28 runtun 9 DD 6.7% -> OK
+  jendela 2026-2026: PF 1.57 runtun 6 | stres PF 1.41 runtun 6 DD 13.0% -> OK
+  T9: OOS 24-26 PF 1.48 R/thn 30.8 vs 0,7 × 53.4 = 37.4 -> GAGAL · info 0,7 × 2021-23 54.9 = 38.4
+  T8: 5.6 vs juara 7.1/mgg -> GAGAL
+  P_rasio 2022+ vs K4: 0.583 (stres 0.828) · vs juara: 0.665 (stres 0.546)
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 GAGAL · (4) T8 GAGAL
+
+== b0.6_k0.1_f0.5_cek_bay2 ==
+  2022-26 nominal : n  1237 WR 53.6% PF 1.63  +32.6%/thn DD  12.0% runtun 10 4.8/mgg minus - [134567]
+  2022-26 stres   : n  1237 WR 53.0% PF 1.48  +26.2%/thn DD  15.2% runtun 10 4.8/mgg minus [2025] [.34567]
+  @1% nominal     : n  1237 WR 53.6% PF 1.63  +38.4%/thn DD  13.9% runtun 10 4.8/mgg minus - [134567]
+  @1% stres       : n  1237 WR 53.0% PF 1.48  +30.9%/thn DD  17.6% runtun 10 4.8/mgg minus [2025] [.34567]
+  tanpa 2% terbaik: n  1212 WR 52.6% PF 1.22  +11.7%/thn DD  14.9% runtun 10 4.7/mgg minus - [134567]
+  per tahun % stres {2022: 18.3, 2023: 39.2, 2024: 32.9, 2025: -1.0, 2026: 40.3}
+  jendela 2022-2023: PF 1.69 runtun 10 | stres PF 1.53 runtun 10 DD 9.7% -> OK
+  jendela 2024-2025: PF 1.42 runtun 7 | stres PF 1.28 runtun 9 DD 14.5% -> OK
+  jendela 2026-2026: PF 1.96 runtun 8 | stres PF 1.78 runtun 8 DD 8.8% -> OK
+  T9: OOS 24-26 PF 1.59 R/thn 36.1 vs 0,7 × 50.9 = 35.6 -> LOLOS · info 0,7 × 2021-23 44.1 = 30.9
+  T8: 4.8 vs juara 7.1/mgg -> GAGAL
+  P_rasio 2022+ vs K4: 0.381 (stres 0.705) · vs juara: 0.469 (stres 0.397)
+  SYARAT: (1) T1,T3-T7 nominal+stres GAGAL · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 GAGAL
+
+== b0.75_k0.1_f0.33_cek_bay2 ==
+  2022-26 nominal : n  1102 WR 48.6% PF 1.65  +31.3%/thn DD  12.0% runtun  9 4.3/mgg minus - [134567]
+  2022-26 stres   : n  1102 WR 47.7% PF 1.50  +25.7%/thn DD  14.9% runtun  9 4.3/mgg minus - [134567]
+  @1% nominal     : n  1102 WR 48.6% PF 1.65  +36.9%/thn DD  14.0% runtun  9 4.3/mgg minus - [134567]
+  @1% stres       : n  1102 WR 47.7% PF 1.50  +30.2%/thn DD  17.3% runtun  9 4.3/mgg minus - [134567]
+  tanpa 2% terbaik: n  1080 WR 47.6% PF 1.21  +10.0%/thn DD  23.1% runtun  9 4.2/mgg minus [2023, 2024] [.34..7]
+  per tahun % stres {2022: 15.2, 2023: 17.8, 2024: 40.3, 2025: 8.3, 2026: 45.5}
+  jendela 2022-2023: PF 1.46 runtun 9 | stres PF 1.33 runtun 9 DD 13.8% -> OK
+  jendela 2024-2025: PF 1.61 runtun 9 | stres PF 1.47 runtun 9 DD 10.0% -> OK
+  jendela 2026-2026: PF 2.07 runtun 7 | stres PF 1.89 runtun 7 DD 9.0% -> OK
+  T9: OOS 24-26 PF 1.76 R/thn 44.2 vs 0,7 × 50.2 = 35.1 -> LOLOS · info 0,7 × 2021-23 42.4 = 29.7
+  T8: 4.3 vs juara 7.1/mgg -> GAGAL
+  P_rasio 2022+ vs K4: 0.255 (stres 0.617) · vs juara: 0.328 (stres 0.302)
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 GAGAL
+
+== b0.75_k0.2_f0.0_cek_bay2 ==
+  2022-26 nominal : n  1090 WR 48.1% PF 1.80  +38.8%/thn DD  12.7% runtun 12 4.2/mgg minus - [13456.]
+  2022-26 stres   : n  1090 WR 47.4% PF 1.65  +33.2%/thn DD  15.5% runtun 12 4.2/mgg minus - [13456.]
+  @1% nominal     : n  1090 WR 48.1% PF 1.80  +45.6%/thn DD  14.8% runtun 12 4.2/mgg minus - [13456.]
+  @1% stres       : n  1090 WR 47.4% PF 1.65  +39.0%/thn DD  18.0% runtun 12 4.2/mgg minus - [13456.]
+  tanpa 2% terbaik: n  1068 WR 47.0% PF 1.18   +8.6%/thn DD  25.7% runtun 12 4.1/mgg minus [2023] [.34...]
+  per tahun % stres {2022: 17.1, 2023: 23.6, 2024: 55.5, 2025: 6.1, 2026: 61.5}
+  jendela 2022-2023: PF 1.51 runtun 12 | stres PF 1.38 runtun 12 DD 13.0% -> OK
+  jendela 2024-2025: PF 1.77 runtun 9 | stres PF 1.62 runtun 9 DD 11.7% -> OK
+  jendela 2026-2026: PF 2.58 runtun 8 | stres PF 2.36 runtun 8 DD 7.4% -> OK
+  T9: OOS 24-26 PF 2.02 R/thn 55.6 vs 0,7 × 55.5 = 38.8 -> LOLOS · info 0,7 × 2021-23 46.6 = 32.6
+  T8: 4.2 vs juara 7.1/mgg -> GAGAL
+  P_rasio 2022+ vs K4: 0.399 (stres 0.742) · vs juara: 0.473 (stres 0.474)
+  SYARAT: (1) T1,T3-T7 nominal+stres GAGAL · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 GAGAL
+
+== b0.75_k0.2_f0.5_cek_bay2 ==
+  2022-26 nominal : n  1090 WR 48.3% PF 1.61  +29.4%/thn DD  10.5% runtun 12 4.2/mgg minus - [13456.]
+  2022-26 stres   : n  1090 WR 47.7% PF 1.46  +23.7%/thn DD  13.6% runtun 12 4.2/mgg minus - [13456.]
+  @1% nominal     : n  1090 WR 48.3% PF 1.61  +34.6%/thn DD  12.3% runtun 12 4.2/mgg minus - [13456.]
+  @1% stres       : n  1090 WR 47.7% PF 1.46  +27.9%/thn DD  15.9% runtun 12 4.2/mgg minus - [13456.]
+  tanpa 2% terbaik: n  1068 WR 47.3% PF 1.26  +12.3%/thn DD  19.9% runtun 12 4.1/mgg minus [2023] [.3456.]
+  per tahun % stres {2022: 10.9, 2023: 13.9, 2024: 36.6, 2025: 11.2, 2026: 44.5}
+  jendela 2022-2023: PF 1.36 runtun 12 | stres PF 1.23 runtun 12 DD 10.8% -> OK
+  jendela 2024-2025: PF 1.62 runtun 9 | stres PF 1.48 runtun 9 DD 8.8% -> OK
+  jendela 2026-2026: PF 2.19 runtun 8 | stres PF 1.99 runtun 8 DD 6.9% -> OK
+  T9: OOS 24-26 PF 1.80 R/thn 43.4 vs 0,7 × 41.3 = 28.9 -> LOLOS · info 0,7 × 2021-23 34.1 = 23.9
+  T8: 4.2 vs juara 7.1/mgg -> GAGAL
+  P_rasio 2022+ vs K4: 0.342 (stres 0.664) · vs juara: 0.423 (stres 0.372)
+  SYARAT: (1) T1,T3-T7 nominal+stres GAGAL · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 GAGAL
+
+== b1.0_k0.05_f0.33_cek_bay4 ==
+  2022-26 nominal : n  1179 WR 42.4% PF 1.86  +47.7%/thn DD  11.2% runtun 14 4.6/mgg minus - [13456.]
+  2022-26 stres   : n  1179 WR 41.7% PF 1.71  +41.6%/thn DD  12.9% runtun 14 4.6/mgg minus - [13456.]
+  @1% nominal     : n  1179 WR 42.4% PF 1.86  +56.1%/thn DD  13.0% runtun 14 4.6/mgg minus - [13456.]
+  @1% stres       : n  1179 WR 41.7% PF 1.71  +49.0%/thn DD  15.0% runtun 14 4.6/mgg minus - [13456.]
+  tanpa 2% terbaik: n  1155 WR 41.2% PF 1.34  +18.6%/thn DD  11.9% runtun 14 4.5/mgg minus - [13456.]
+  per tahun % stres {2022: 23.6, 2023: 65.0, 2024: 61.6, 2025: 11.0, 2026: 44.5}
+  jendela 2022-2023: PF 1.97 runtun 14 | stres PF 1.80 runtun 14 DD 12.9% -> OK
+  jendela 2024-2025: PF 1.75 runtun 14 | stres PF 1.60 runtun 14 DD 8.8% -> OK
+  jendela 2026-2026: PF 1.89 runtun 10 | stres PF 1.75 runtun 10 DD 10.1% -> OK
+  T9: OOS 24-26 PF 1.80 R/thn 54.1 vs 0,7 × 73.0 = 51.1 -> LOLOS · info 0,7 × 2021-23 66.7 = 46.7
+  T8: 4.6 vs juara 7.1/mgg -> GAGAL
+  P_rasio 2022+ vs K4: 0.729 (stres 0.959) · vs juara: 0.840 (stres 0.836)
+  SYARAT: (1) T1,T3-T7 nominal+stres GAGAL · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 GAGAL
+
+RINGKAS: {'K4__none': {'c1': True, 'c2': True, 't9': True, 't8': True}, 'b0.5_k0.2_f0.5_cek_bay2': {'c1': True, 'c2': True, 't9': False, 't8': False}, 'b0.6_k0.1_f0.5_cek_bay2': {'c1': False, 'c2': True, 't9': True, 't8': False}, 'b0.75_k0.1_f0.33_cek_bay2': {'c1': True, 'c2': True, 't9': True, 't8': False}, 'b0.75_k0.2_f0.0_cek_bay2': {'c1': False, 'c2': True, 't9': True, 't8': False}, 'b0.75_k0.2_f0.5_cek_bay2': {'c1': False, 'c2': True, 't9': True, 't8': False}, 'b1.0_k0.05_f0.33_cek_bay4': {'c1': False, 'c2': True, 't9': True, 't8': False}}
