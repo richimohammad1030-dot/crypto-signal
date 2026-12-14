@@ -1,17 +1,12 @@
-# Rutinitas harian FX · Sun 13 Dec 2026 13:38 WIB
+# Rutinitas harian FX · Mon 14 Dec 2026 13:46 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (14.3 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (14.5 mnt)
 ```
-Live sejak 20 Nov 2026 · 16 hari bursa selesai · trade live tercatat 12
+Live sejak 20 Nov 2026 · 6 hari bursa selesai · trade live tercatat 12
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
-live 12 trade · replay 7 trade -> BEDA
-  BEDA ('AUDUSD', 'N3', -1, 1796698800) live -1.079 replay None
-  BEDA ('USDCAD', 'SUS', -1, 1796389200) live -1.11 replay None
-  BEDA ('USDCAD', 'SUS', 1, 1796828400) live -1.108 replay None
-  BEDA ('USDCHF', 'SUS', 1, 1796130000) live 2.569 replay None
-  BEDA ('USDCHF', 'SUS', 1, 1796716800) live -0.278 replay None
+live 4 trade · replay 4 trade -> BEDA
   BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.254462241223255
 
 ## 2. Penyebab SL 7 hari terakhir
@@ -27,9 +22,9 @@ Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingg
 - Total: 12 trade · -2.53R · DD 5.6R (backtest DD maks 36R = batas peringatan)
 
 ## 3. Live vs bayangan (sejak live, hari yang sama)
-- LIVE (juara): 7 trade · -1.44R · WR 57%
-- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 6 trade · -2.90R · WR 33%
-- Dengan Senin: 7 trade · -1.44R · WR 57%
-- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 9 trade · -3.86R · WR 44%
-- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 5 trade · -1.00R · WR 60%
+- LIVE (juara): 4 trade · +0.08R · WR 75%
+- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 3 trade · -1.39R · WR 33%
+- Dengan Senin: 4 trade · +0.08R · WR 75%
+- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 5 trade · -1.19R · WR 60%
+- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 4 trade · +0.08R · WR 75%
 ```
