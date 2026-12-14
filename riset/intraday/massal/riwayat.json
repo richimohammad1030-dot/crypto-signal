@@ -380,5 +380,16 @@
    "pf": 1.3534073947756688,
    "rasio": 2.97409680382601
   }
+ },
+ {
+  "tanggal": "2026-12-15",
+  "n_varian": 577,
+  "n_penantang": 23,
+  "terbaik": {
+   "nama": "IM014 ACAK snr-rezim hari pad0.5 A lawan0 searah1.5 +I51",
+   "minus": 0,
+   "pf": 1.3333402939146246,
+   "rasio": 3.326432329883969
+  }
  }
 ]

@@ -2644,5 +2644,84 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.6 k0.15 mon(540, 0.8, 0.0) kombo1.5": {
+  "sejak": "2026-12-15",
+  "is_": 0.625753969808992,
+  "oos": 1.7015092659138973,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.5 rezim(1, 1) kunci(4, 0.75, 0.1)": {
+  "sejak": "2026-12-15",
+  "is_": 0.5918032551789214,
+  "oos": 1.5783343809626134,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw1.0 rezim(0, 0) kunci(3, 0.5, 0.1)": {
+  "sejak": "2026-12-15",
+  "is_": 0.5790469016213199,
+  "oos": 1.6997051471795488,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+PDR-ikut-1.0-Nonew1.0 rezim(0, 1) kunciNone": {
+  "sejak": "2026-12-15",
+  "is_": 0.5627569979877938,
+  "oos": 1.9231802165735492,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.5+PDR-ikut-1.0-Nonew0.75 rezim(1, 1) kunci(4, 0.75, 0.2)": {
+  "sejak": "2026-12-15",
+  "is_": 0.5159752836154471,
+  "oos": 1.994933498445493,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 VCEw0.75 rezim(1, 0) kunci(4, 0.5, 0.2)": {
+  "sejak": "2026-12-15",
+  "is_": 0.4971904254958432,
+  "oos": 1.6205951082690286,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.5 mr_q0.8 k6_q0.6 w_rez0.5 mon_hari365 mon_amb0.9 mon_w0 mon_n15 oco_hari540 oco_amb1.2 oco_n12": {
+  "sejak": "2026-12-15",
+  "is_": 0.49633459173392547,
+  "oos": 1.6480656913018241,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N3 b0.75 k0.1 monNone kombo1.25": {
+  "sejak": "2026-12-15",
+  "is_": 0.4917115364339149,
+  "oos": 1.5779023831367143,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.5 mr_q0.6 k6_q0.9 w_rez0.5 mon_hari365 mon_amb1 mon_w0 mon_n30 oco_hari365 oco_amb1.5 oco_n12": {
+  "sejak": "2026-12-15",
+  "is_": 0.4775184945239088,
+  "oos": 1.7012468760791366,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }
