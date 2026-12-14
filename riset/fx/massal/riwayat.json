@@ -391,5 +391,16 @@
    "pf": 1.347925346202327,
    "rasio": 0.6351943846551069
   }
+ },
+ {
+  "tanggal": "2026-12-14",
+  "n_varian": 589,
+  "n_penantang": 289,
+  "terbaik": {
+   "nama": "F012 ACAK snr0.75/1.5 SUS+N3 rng5 bawah q0.1 w0 N3 mom20 atas q0.7 w0.5 monPF pair 730h<1.1",
+   "minus": 1,
+   "pf": 1.3329239954020868,
+   "rasio": 0.7032634029120071
+  }
  }
 ]

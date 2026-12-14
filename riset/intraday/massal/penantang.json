@@ -733,5 +733,54 @@
   "oos": 2.203132015511969,
   "minus": [],
   "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n2 u30 b0.5 k0.1 p1.0 buf0.25 +I51": {
+  "sejak": "2026-12-14",
+  "is_": 4.9108483843689115,
+  "oos": 2.074869670548089,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n2 u30 bNone k0.1 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-14",
+  "is_": 4.8875891063899335,
+  "oos": 1.7654623705244572,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 b1.0 k0.2 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-14",
+  "is_": 4.882742240668432,
+  "oos": 1.9869456758390474,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A dua n3 u60 bNone k0.1 pNone buf0.1 +I51": {
+  "sejak": "2026-12-14",
+  "is_": 4.795910289461265,
+  "oos": 2.331539165184778,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B swing n3 u30 b0.5 k0.1 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-14",
+  "is_": 4.788697135794829,
+  "oos": 2.349071077576896,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar F bNone k0.1 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-14",
+  "is_": 4.726510860045256,
+  "oos": 2.2208923935614364,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM015 ACAK klaster-bshort besar K2 w0 A1.5 +I51": {
+  "sejak": "2026-12-14",
+  "is_": 4.7062316074401185,
+  "oos": 2.3978084262723276,
+  "minus": [],
+  "status": "penantang"
  }
 }
