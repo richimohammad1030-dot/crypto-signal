@@ -532,5 +532,29 @@
   "P_semua": 0.956,
   "P_oos": 0.921,
   "siap": true
+ },
+ "IM014 ACAK snr-rezim hari pad0 A lawan0 searah1.5 +I51": {
+  "tanggal": "2026-12-15",
+  "P_semua": 0.964,
+  "P_oos": 0.959,
+  "siap": true
+ },
+ "IM014 ACAK snr-rezim hari pad0.25 A lawan0.5 searah1.5 +I51": {
+  "tanggal": "2026-12-15",
+  "P_semua": 0.965,
+  "P_oos": 0.96,
+  "siap": true
+ },
+ "IM013 ACAK snr-keluar A dua n2 u60 bNone k0.2 pNone buf0.1 +I51": {
+  "tanggal": "2026-12-15",
+  "P_semua": 0.885,
+  "P_oos": 0.665,
+  "siap": false
+ },
+ "IM009 ACAK snr minggu B1 x1 w0 monPF 180h<0.9": {
+  "tanggal": "2026-12-15",
+  "P_semua": 0.816,
+  "P_oos": 0.528,
+  "siap": false
  }
 }

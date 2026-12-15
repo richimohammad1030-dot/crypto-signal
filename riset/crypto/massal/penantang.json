@@ -523,5 +523,19 @@
   "oos": 3.6119347851830534,
   "minus": [],
   "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.2 p0.75 f0.5 jeda2": {
+  "sejak": "2026-12-15",
+  "is_": 3.2601922333912268,
+  "oos": 4.3836483654252625,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.2 pNone f0.0 jeda2": {
+  "sejak": "2026-12-15",
+  "is_": 3.1729314246345672,
+  "oos": 4.86947676867463,
+  "minus": [],
+  "status": "penantang"
  }
 }
