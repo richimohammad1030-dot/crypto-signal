@@ -1,0 +1,67 @@
+<b>RISET XAU</b>
+Selasa, 15 Des 2026 · sesi direktur riset
+────────────────────
+
+<b>ALARM</b>
+────────────────────
+<pre>DATA #120 Setra geser:
+  penyaring siap (#124)
+Live OCO rugi 2 mg: diaudit,
+  usul rem darurat</pre>
+
+<b>KESEHATAN</b>
+────────────────────
+<pre>#124 setra_aman.py: hari Setra
+  geser (selisih &gt; $2 vs
+  Dukascopy/cache bot) dibuang
+  &amp; diganti acuan
+Uji geser +42 j: tepat 1 hari
+Cache bot = Dukascopy 6/6 hari
+Pasang di harian.py: sesi
+  project (B-XAU-SETRA17)</pre>
+
+<b>KINERJA</b>
+────────────────────
+<pre>v2 sejak 30 Nov 18 tr -8,79R
+  OCO 11 tr: 10 kalah (P ~4%)
+  REV  6 tr
+Ekspektasi +1,6 &#177; 11,4R
+=&gt; batas bawah -9,8R
+Live 1R di atas batas
+OCO 15 Des BUY masih terbuka</pre>
+
+<b>T1 (TAHUN MINUS)</b>
+────────────────────
+<pre>#125 X028 NFP (12 varian)
+A lewati hari NFP:
+  DD 2005+ 77 -&gt; 44R
+  P 2005+ 0,90 · 2015+ 0,60
+  OOS 0,60 · 2021 -2,8%
+D drift pasca-rilis:
+  2021 -5,0%
+Untung dari 2005-14, bukan
+2018/2021 =&gt; GAGAL T1
+X028 ke bank malam</pre>
+
+<b>MILESTONE (v2, T1 2015-26)</b>
+────────────────────
+<pre>T1 X 2018 -0,0 · 2021 -5,0%
+T2 X   T3 V 1,21  T4 V 47%
+T5 ~ 10,0%/thn (stres 6,6)
+T6 V 11,3%  T7 X 15 (2015+ 10)
+T8 V 5,3/mg  T9 X</pre>
+
+<b>USULAN</b>
+────────────────────
+<pre>B-XAU-OCOJEDA (baru): bila
+live v2 &lt; -9,8R, jeda OCO
+(mesin dasar) s.d. PF OCO
+90h &gt;= 1,2. Perlu pemilik.
+B-XAU-SETRA17: pasang
+setra_aman.py di harian.py</pre>
+
+<b>BIAYA VS HASIL</b>
+────────────────────
+<pre>OPEX ±60 mnt, tanpa agen
+Target naik/turun: tidak ada
+Total ide XAU diuji: 91</pre>

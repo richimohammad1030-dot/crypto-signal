@@ -903,3 +903,26 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Penantang malam 13 Des: 104; signifikansi teratas X019 N7 P 0,866 (OOS 0,53), X021 DON+ID P_oos 0,908 (P_semua 0,764), X020 pdr2
   P_oos 0,903 (P_semua 0,72) — tidak ada 'siap'; semuanya keluarga yang sudah WF (#109b/#111/#112). MENU bayangan tidak diubah.
 - SKILL SNR: tidak dikerjakan (T10 add-on; prioritas data + kinerja). Total ide XAU diuji: 89 (+#120 data, #121, #122, #123).
+
+## 15 Des 2026 — Sesi direktur riset (Selasa; tugas Duet s.d. 31 Des, prioritas 1 XAU s.d. 22 Des 23:59 WIB)
+- Aturan baru pemilik (15 Des): sesi hanya menulis riset/xau/ & riset/laporan/xau/, push ke claude/riset-xau-YYYY-MM-DD, tanpa agen,
+  batas kredit harian. Keputusan pemilik di Supabase tidak dibaca (tanpa token di sesi ini); status.json dipakai.
+- ALARM KINERJA (aturan H): live v2 sejak 30 Nov 18 trade −8,79R (OCO 11: 10 kalah + 1 tutup +0,15; REV 6). Tambahan sejak 14 Des:
+  Sen 14 Des OCO −1, REV +0,50; Sel 15 Des OCO BUY masih terbuka. Ekspektasi 2022+ (+0,089 R/trade, sd 1,34): +1,6 ± 11,4R (2 sd)
+  → batas bawah −9,8R; live 1R di atasnya. P(<= 1 menang dari 11 OCO, WR 0,38) ≈ 4%. Mitigasi OCO yang sudah diuji (#115/#117/#118/#121)
+  semua gagal WF; sesi ini tidak menambah uji OCO baru (hemat kredit) → usulan ke pemilik: bila live v2 < −9,8R (di luar 2 sd), jeda OCO
+  (mesin dasar) sampai PF OCO 90 h pulih ≥ 1,2 — butuh persetujuan (perubahan live).
+- ALARM DATA (#120): penyaring siap pakai `eksperimen/setra_aman.py` (#124): per hari bursa, median selisih absolut close Setra vs
+  Dukascopy (cadangan cache bot gold_cache.json) pada jam sama > $2 → hari Setra dibuang & diganti acuan; tanpa acuan → dibiarkan dan
+  dicatat. Uji sintetis geser +42 j: tepat 1 hari dibuang; cache bot vs Dukascopy 6/6 hari Nov cocok (0 dibuang) → cache layak jadi
+  cadangan saat unduh Dukascopy gagal (429). Pemasangan 3 baris di riset/harian.py = sesi project (blocker B-XAU-SETRA17).
+- T1 sumber edge/risiko baru #125 X028 NFP (12 varian pra-registrasi, `massal/keluarga_usulan.py`, uji lokal 5 dtk; hari NFP diproksi
+  dari range candle jam rilis di antara Jumat tgl 1-10 = kalender yang diketahui di muka; 273 hari):
+  juara lokal 2015+ minus 2018 −0,9 · 2021 −3,8% (stres: 2018/2021/2023). A lewati hari NFP: IS minus 2→1, DD 2005+ 77→44R, PF 1,13→1,18,
+  2015+ minus 2021 −2,8% (stres 2018/2019/2021); P_rasio 2005+ 0,896 · 2015+ 0,60 · OOS 2022+ 0,60 (R/thn 2015+ 20,2 vs 21,2 = lebih buruk).
+  B tutup di candle rilis: 2021 −5,1%, P 0,89/0,53/0,60. D drift g1,0 SL1,0 kedua: P 0,91/0,62/0,62 tetapi 2015+ rasio lebih buruk, 2021 −5,0%.
+  Kesimpulan: perbaikan datang dari 2005-14 (minus_lama, milestone 2027), bukan dari 2018/2021 → GAGAL untuk T1 2026; seleksi 1 dari 12
+  → bukan kandidat. X028 masuk bank malam untuk konfirmasi.
+- Bot lain: alarm FX (SUS rugi 2 mgg kecil −1,4R; 7 penantang siap) & intraday (modul B −3,2R/2 mgg; 3 penantang siap) = kinerja normal
+  kecil, bukan gangguan live nyata → dikerjakan di sesi bot itu (aturan pindah bot pemilik).
+- Total ide XAU diuji: 91 (+#124 data, #125 X028 12 varian).

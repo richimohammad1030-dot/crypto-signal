@@ -3,13 +3,13 @@
  "risiko": 0.5,
  "t2": false,
  "t9": null,
- "keyakinan": 26,
- "fokus": "v2 live; live v2 sejak 30 Nov 16 trade −8,29R (OCO 10 trade 9 kalah, masih di dalam 2 sd; PF OCO 365 h 1,38 -> aktif). 14 Des: DATA #120 riwayat Setra kini geser +42/+25 jam -> SL 'DATA', alarm korelasi & bayangan harian sejak 22 Nov palsu (live tidak terdampak); aksi H #121 gerbang OCO relatif WF P 0,55 gagal; T1 #122 (penantang malam X011 0-minus) WF P 0,095 gagal; edge baru #123 momentum intraday gagal. X027 di bank malam.",
+ "keyakinan": 25,
+ "fokus": "v2 live; live v2 sejak 30 Nov 18 trade −8,79R (OCO 11 trade 10 kalah; batas bawah 2 sd −9,8R) -> usul jeda OCO bila tembus (butuh pemilik). 15 Des: penyaring Setra geser #124 (eksperimen/setra_aman.py) siap dipasang di harian.py oleh sesi project; T1 #125 X028 NFP 12 varian: DD 2005+ 77->44R tetapi 2015+ P 0,60, 2021 tetap minus -> gagal. Riset XAU prioritas 1 s.d. 22 Des 23:59 WIB, lalu FX.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
   "putaran": "5 (SNR x rezim #119)",
-  "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-5 gagal; 10 Des: zona SWING x rezim range tanda berbalik antar periode (#119). 14 Des: tidak dikerjakan (data #120 + aksi kinerja).",
+  "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-5 gagal; 10 Des: zona SWING x rezim range tanda berbalik antar periode (#119). 14 Des: tidak dikerjakan (data #120 + aksi kinerja). 15 Des: tidak dikerjakan (T10 add-on; prioritas T1 + data + kinerja).",
   "berikutnya": "SNR sebagai TARGET revenge / sumber timing (definisi direktur: entry di level yang ditembus); add-on T10, prioritas rendah",
   "batas": "2026-12-31"
  },
@@ -154,7 +154,7 @@
    "id": "B-XAU-SETRA17",
    "bot": "xau",
    "judul": "Riwayat Setra bergeser 17 jam sejak 19 Okt 2026 — rutinitas riset pakai Dukascopy",
-   "detail": "7 Des: riwayat API Setra (unduh_xau.py, juga endpoint limit=) di hari kerja = harga Dukascopy 17 jam lebih awal (median selisih $0,1-0,3 pada geser −17 j vs $15-100 pada geser 0; cek riset/xau/eksperimen/cek_setra_geser.py). Harga berita 3 Des 18:57 UTC spot 3.756 = Dukascopy 3.755,8, Setra 3.663. Akibat: 3 SL 'DATA' palsu, bayangan LIVE v2 +15,2R (Dukascopy: +11,7R), alarm korelasi −0,02. Bot live tidak terdampak (entry & r0 1-4 Des = Dukascopy ±0,3). USULAN (file di luar wewenang sesi XAU): riset/harian.py & riset/pengawas.py memakai Dukascopy untuk xau.json (Setra hanya pembanding + alarm geser); opsional: bot memeriksa geser riwayat Setra sebelum memakai SETRA_HARI. Butuh 'setuju' pemilik. 7 Des: pemilik SETUJU (implementasi riset/harian.py & pengawas.py oleh sesi project — di luar wewenang sesi XAU). 10 Des: geser tidak terlihat lagi (Setra 1 Okt-30 Nov = Dukascopy 52/52 hari; entry REV Des = open Setra) -> perubahan tetap disarankan sebagai alarm geser. — 14 Des (#120): GESER KEMBALI dan lebih parah: riwayat Setra kini +42 jam (Selasa-Jumat) / +25 jam (Senin) (entry REV live 1/3/7/9 Des = open Setra 42/25 jam kemudian). harian.py memakai Setra 21 hari -> 4 SL 'DATA' 7 hari, alarm korelasi −0,03 dan bayangan sejak 22 Nov palsu. Mendesak: harian.py/pengawas pakai Dukascopy (unduhan harian sudah ada s.d. 11 Des) atau buang Setra yang tergeser.",
+   "detail": "7 Des: riwayat API Setra (unduh_xau.py, juga endpoint limit=) di hari kerja = harga Dukascopy 17 jam lebih awal (median selisih $0,1-0,3 pada geser −17 j vs $15-100 pada geser 0; cek riset/xau/eksperimen/cek_setra_geser.py). Harga berita 3 Des 18:57 UTC spot 3.756 = Dukascopy 3.755,8, Setra 3.663. Akibat: 3 SL 'DATA' palsu, bayangan LIVE v2 +15,2R (Dukascopy: +11,7R), alarm korelasi −0,02. Bot live tidak terdampak (entry & r0 1-4 Des = Dukascopy ±0,3). USULAN (file di luar wewenang sesi XAU): riset/harian.py & riset/pengawas.py memakai Dukascopy untuk xau.json (Setra hanya pembanding + alarm geser); opsional: bot memeriksa geser riwayat Setra sebelum memakai SETRA_HARI. Butuh 'setuju' pemilik. 7 Des: pemilik SETUJU (implementasi riset/harian.py & pengawas.py oleh sesi project — di luar wewenang sesi XAU). 10 Des: geser tidak terlihat lagi (Setra 1 Okt-30 Nov = Dukascopy 52/52 hari; entry REV Des = open Setra) -> perubahan tetap disarankan sebagai alarm geser. — 14 Des (#120): GESER KEMBALI dan lebih parah: riwayat Setra kini +42 jam (Selasa-Jumat) / +25 jam (Senin) (entry REV live 1/3/7/9 Des = open Setra 42/25 jam kemudian). harian.py memakai Setra 21 hari -> 4 SL 'DATA' 7 hari, alarm korelasi −0,03 dan bayangan sejak 22 Nov palsu. Mendesak: harian.py/pengawas pakai Dukascopy (unduhan harian sudah ada s.d. 11 Des) atau buang Setra yang tergeser. 15 Des: alat siap pakai riset/xau/eksperimen/setra_aman.py (saring(setra, dk, gold_cache.json)) — pemasangan 3 baris di riset/harian.py setelah `setra = [...]` (lihat docstring) oleh sesi project.",
    "sejak": "2026-12-07",
    "status": "disetujui"
   },
@@ -165,9 +165,17 @@
    "detail": "Sejak 3 Des b (T7 WF tercapai) 4 sesi (3 Des c/d, 4 Des, 7 Des) tanpa target naik. 11 keluarga sumber edge 2018-21 diuji (sesi London/NY/USD, TREN, PDR, PWR/VCE/ID/GAP/DON, fix London, perak) — tidak satu pun positif stabil di 2018-21 setelah biaya kecuali PDR (2019 −16R). Usul ganti arah sesi rutin XAU: hentikan perburuan modul (biarkan X019-X022 di saringan malam gratis), alihkan ke T2/T9 (monitor + WF #109b) dan kebenaran data (#116); T1 2018/2021 tetap target, dikejar lewat saringan malam. Pemilik memutuskan arah. 7 Des: pemilik SETUJU. 10 Des: dijalankan — sesi rutin fokus T2/T9 + data + aksi kinerja; T1 lewat saringan malam.",
    "sejak": "2026-12-07",
    "status": "selesai"
+  },
+  {
+   "id": "B-XAU-OCOJEDA",
+   "bot": "xau",
+   "judul": "Jeda OCO bila live v2 keluar dari rentang 2 sd",
+   "detail": "15 Des: live v2 sejak 30 Nov −8,79R/18 trade (OCO 10 dari 11 kalah, P ≈ 4%); batas bawah ekspektasi 2 sd −9,8R. Usulan: bila tembus, bot memakai mesin dasar (OCO dijeda) sampai PF OCO 90 h ≥ 1,2. Belum diuji WF sebagai aturan permanen (mitigasi #115/#117/#118/#121 gagal WF); ini rem darurat kinerja live, keputusan pemilik.",
+   "sejak": "2026-12-15",
+   "status": "menunggu"
   }
  ],
- "sesi_terakhir": "2026-12-14",
+ "sesi_terakhir": "2026-12-15",
  "_catatan": "2026-12-14 Status xau untuk dashboard. Diperbarui sesi riset xau (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -402,6 +410,12 @@
    "jenis": "opex",
    "durasi_menit": 70,
    "target": "tidak ada target naik/turun (#121/#122/#123 gagal; temuan data #120 membatalkan 4 SL 'DATA' palsu dan alarm korelasi)"
+  },
+  {
+   "tanggal": "2026-12-15",
+   "jenis": "opex",
+   "durasi_menit": 60,
+   "target": "tidak ada target naik/turun (X028 NFP gagal T1; penyaring Setra #124 siap pasang)"
   }
  ]
 }

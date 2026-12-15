@@ -527,3 +527,78 @@ def X027_oco_relatif(M):
         out = [x for x in base if not ak.get(hari(x), False)] + [dict(x, w=1.0) for x in oco if ak.get(hari(x), False)]
         out = out + V2.revenge(D, A, out); out.sort(key=lambda x: x["t0"])
         yield f"X027 OCO-relatif h{h} marjin{mj} syarat365{int(syarat)}", B.ke_inti(out)
+
+
+def _nfp_hari(M):
+    """Candle rilis NFP (Employment Situation, 08:30 ET = 12:30 UTC saat DST AS / 13:30 UTC di luar DST) per bulan.
+    Kalender NFP diketahui di muka; di sini hari rilis DIPROKSI dari data: di antara Jumat tanggal 1-10, ambil yang range candle
+    jam rilisnya (H-L)/ATR terbesar (rilis NFP hampir selalu gerak jam terbesar). Kembali {hari_unix: indeks candle rilis}."""
+    import datetime as _dt
+    if "nfp" in M._c: return M._c["nfp"]
+    T, O, H, L, C = M.D; A = M.A
+    def dst(t):
+        d = _dt.datetime.utcfromtimestamp(int(t)); y = d.year
+        def minggu_ke(bulan, n):                      # Minggu ke-n bulan itu (n=-1 terakhir)
+            if n > 0:
+                x = _dt.datetime(y, bulan, 1); x += _dt.timedelta(days=(6 - x.weekday()) % 7); return x + _dt.timedelta(weeks=n - 1)
+            x = _dt.datetime(y, bulan + 1, 1) - _dt.timedelta(days=1); return x - _dt.timedelta(days=(x.weekday() + 1) % 7)
+        a, b = (minggu_ke(3, 2), minggu_ke(11, 1)) if y >= 2007 else (minggu_ke(4, 1), minggu_ke(10, -1))
+        return a <= d < b
+    idx = {int(t): i for i, t in enumerate(T)}; calon = {}
+    for i, t in enumerate(T):
+        d = _dt.datetime.utcfromtimestamp(int(t))
+        if d.weekday() != 4 or d.day > 10 or d.hour != (12 if dst(t) else 13) or i < 500 or A[i - 1] <= 0: continue
+        sk = (H[i] - L[i]) / A[i - 1]; k = (d.year, d.month)
+        if k not in calon or sk > calon[k][0]: calon[k] = (sk, i)
+    M._c["nfp"] = {int(T[i]) // 86400: i for _, i in calon.values()}
+    return M._c["nfp"]
+
+
+def X028_nfp(M):
+    """#125 SUMBER EDGE/RISIKO BARU: hari rilis NFP (Jumat pertama, 19:30/20:30 WIB). [lit] Andersen, Bollerslev, Diebold & Vega (2003)
+    AER 'Micro effects of macro announcements' (harga menyesuaikan cepat tetapi ada lanjutan); Elder, Miao & Ramchander (2012) J. Futures
+    Markets 'Impact of macroeconomic news on metal futures' (emas bereaksi kuat & cepat ke NFP). Hipotesis T1/T7: rugi besar mesin
+    v2 sebagian datang dari posisi yang sedang terbuka saat berita; dan arah 1 jam pasca-rilis berlanjut s.d. 23:00 WIB.
+    Pra-registrasi 12 varian (15 Des 2026): A lewati semua trade hari NFP · B tutup posisi terbuka di open candle rilis · C = B + tanpa
+    entry baru setelah rilis · D drift: arah candle rilis bila |C-O| >= g ATR, masuk open candle berikutnya, SL k ATR, tutup 23:00,
+    g {0,5 1,0} x k {1,0 1,5} x {isi = hanya hari tanpa trade, kedua = posisi kedua bila hari itu < 2 trade} · E = B + D(g0,5 k1,5 kedua).
+    Revenge dihitung ulang dari trade tersisa (ATURAN J). Biaya: ke_inti (BIAYA 0,40 USD/r0) + stres oleh jalan.py."""
+    import xau as B, mesin_v2 as V2
+    D, A = M.D, M.A; T, O, H, L, C = D; NR = _nr(M); NF = _nfp_hari(M)
+    hari = lambda t: int(t) // 86400
+
+    def ubah(mode):
+        out = []
+        for x in NR:
+            q = NF.get(hari(x["t0"]))
+            if q is None: out.append(x); continue
+            tr = int(T[q])
+            if mode == "A": continue
+            if x["t0"] >= tr:
+                if mode == "C": continue
+                out.append(x); continue
+            if x["t1"] >= tr:                          # masih terbuka saat candle rilis dibuka -> tutup di open candle rilis
+                ex = O[q]; out.append(dict(x, ex=ex, t1=tr, why="NFP", R=(ex - x["e"]) * x["d"] / x["r0"]))
+            else: out.append(x)
+        out = out + V2.revenge(D, A, out); out.sort(key=lambda x: x["t0"]); return out
+
+    def drift(dasar, g, k, cara):
+        n_h = {}
+        for x in dasar: n_h[hari(x["t0"])] = n_h.get(hari(x["t0"]), 0) + 1
+        tam = []
+        for dd, q in NF.items():
+            if q + 1 >= len(T) or A[q - 1] <= 0: continue
+            if (cara == "isi" and n_h.get(dd, 0) > 0) or (cara == "kedua" and n_h.get(dd, 0) >= 2): continue
+            gr = C[q] - O[q]
+            if abs(gr) < g * A[q - 1]: continue
+            d = 1 if gr > 0 else -1; e = O[q + 1]; dist = k * A[q - 1]
+            ex, t1, why = sm._kelola(D, q + 1, d, e, e - d * dist, None)
+            tam.append(dict(d=d, e=e, ex=ex, r0=dist, t0=T[q + 1], t1=t1, why=why, w=1.0, i0=q + 1, ip=q, R=(ex - e) * d / dist, strat="NFP"))
+        return sorted(dasar + tam, key=lambda x: x["t0"])
+
+    for mode in ("A", "B", "C"):
+        yield f"X028 NFP {mode}", B.ke_inti(ubah(mode))
+    dasar = ubah(None)
+    for g, k, cara in itertools.product((0.5, 1.0), (1.0, 1.5), ("isi", "kedua")):
+        yield f"X028 NFP D g{g} sl{k} {cara}", B.ke_inti(drift(dasar, g, k, cara))
+    yield "X028 NFP E tutup+drift g0.5 sl1.5 kedua", B.ke_inti(drift(ubah("B"), 0.5, 1.5, "kedua"))
