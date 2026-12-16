@@ -2654,5 +2654,89 @@
   "oos": 0.689164407719376,
   "minus": [],
   "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.25 N3 rng5 bawah q0.15 w0 monPF pair 730h<1.1": {
+  "sejak": "2026-12-16",
+  "is_": 1.2639575016930715,
+  "oos": 0.42545333926735474,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026121601-12": {
+  "sejak": "2026-12-16",
+  "is_": 1.1996642438022476,
+  "oos": 0.7022967323124018,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026121601-20": {
+  "sejak": "2026-12-16",
+  "is_": 1.186350705075843,
+  "oos": 0.7336238010691308,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.5 N3 mom20 bawah q0.1 w0 monPF pair 730h<0.9": {
+  "sejak": "2026-12-16",
+  "is_": 1.1765680361026267,
+  "oos": 0.5062302363606268,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 B3 rng5 bawah q0.2 w0.5 N3 mom20 atas q0.7 w0 monPF pair 180h<0.9 jeda8": {
+  "sejak": "2026-12-16",
+  "is_": 1.0868110600973144,
+  "oos": 0.46088903994033864,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F028 ACAK NFP w0.0 atas ACAK ansambel K10 #2026121601-11": {
+  "sejak": "2026-12-16",
+  "is_": 1.0867357038352294,
+  "oos": 0.7505889052092316,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026121601-17": {
+  "sejak": "2026-12-16",
+  "is_": 1.0845714347412336,
+  "oos": 0.7580664345429614,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F028 ACAK NFP w0.5 atas ACAK ansambel K10 #2026121601-17": {
+  "sejak": "2026-12-16",
+  "is_": 1.0826929316893874,
+  "oos": 0.6161345144350473,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121601-36": {
+  "sejak": "2026-12-16",
+  "is_": 1.0579926329901521,
+  "oos": 0.7676338858550957,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F028 ACAK NFP w0.5 atas ACAK ansambel K10 #2026121601-0": {
+  "sejak": "2026-12-16",
+  "is_": 1.0556857175303458,
+  "oos": 0.7157168519082991,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
  }
 }

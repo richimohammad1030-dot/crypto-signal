@@ -817,5 +817,26 @@
   "oos": 1.9753723697524728,
   "minus": [],
   "status": "penantang"
+ },
+ "IM015 ACAK klaster-bshort besar K2 w0.75 A1.5 +I51": {
+  "sejak": "2026-12-16",
+  "is_": 4.705047156052561,
+  "oos": 2.403176663629343,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM015 ACAK klaster-bshort semua K3 w0.75 A1.5 +I51": {
+  "sejak": "2026-12-16",
+  "is_": 4.704652338923375,
+  "oos": 2.404966076081682,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A dua n2 u120 bNone k0.05 pNone buf0.1 +I51": {
+  "sejak": "2026-12-16",
+  "is_": 4.703657374075467,
+  "oos": 2.187662730236331,
+  "minus": [],
+  "status": "penantang"
  }
 }

@@ -556,5 +556,23 @@
   "P_semua": 0.816,
   "P_oos": 0.528,
   "siap": false
+ },
+ "IM015 ACAK klaster-bshort besar K2 w0.75 A1.5 +I51": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.967,
+  "P_oos": 0.929,
+  "siap": true
+ },
+ "IM015 ACAK klaster-bshort semua K3 w0.75 A1.5 +I51": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.966,
+  "P_oos": 0.926,
+  "siap": true
+ },
+ "IM013 ACAK snr-keluar A dua n2 u120 bNone k0.05 pNone buf0.1 +I51": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.841,
+  "P_oos": 0.609,
+  "siap": false
  }
 }
