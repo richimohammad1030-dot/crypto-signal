@@ -602,3 +602,25 @@ def X028_nfp(M):
     for g, k, cara in itertools.product((0.5, 1.0), (1.0, 1.5), ("isi", "kedua")):
         yield f"X028 NFP D g{g} sl{k} {cara}", B.ke_inti(drift(dasar, g, k, cara))
     yield "X028 NFP E tutup+drift g0.5 sl1.5 kedua", B.ke_inti(drift(ubah("B"), 0.5, 1.5, "kedua"))
+
+
+def X029_vol_kelola(M):
+    """#126 UKURAN POSISI TERKELOLA VOLATILITAS di atas live v2 (sinyal/entry/keluar tetap; hanya bobot risiko per trade).
+    [lit] Moreira & Muir (2017) J. Finance 'Volatility-managed portfolios'; Harvey, Hoyle, Korgaonkar, Rattray, Sargaison & Van Hemert
+    (2018) J. Portfolio Mgmt 'The impact of volatility targeting'. Bobot trade = clip((ATR_ref / ATR_kini)^p, 0,5, 1,5) dengan ATR_kini =
+    ATR H1 candle sebelum entry dan ATR_ref = median ATR H1 N hari bursa sebelumnya (tanpa data masa depan). Hipotesis T1/T6: rugi 2021
+    (Jun/Agu) & DD terkumpul di lonjakan vol. Pra-registrasi 4 varian: N {120 250} hari x p {0,5 1,0}. Revenge ikut bobot induknya."""
+    import xau as B
+    T = M.D[0]; A = M.A
+    base = B.ke_inti(M.trades())
+    cA = np.concatenate([[0.0], np.cumsum(np.nan_to_num(A))])
+    for N, p in itertools.product((120, 250), (0.5, 1.0)):
+        L = N * 23; out = []
+        for x in base:
+            i = int(np.searchsorted(T, x["t0"])) - 1
+            if i <= L: w = 1.0
+            else:
+                ref = float(np.median(A[i - L:i])); cur = float(A[i])
+                w = 1.0 if cur <= 0 or not np.isfinite(ref) else min(1.5, max(0.5, (ref / cur) ** p))
+            out.append(dict(x, r=x["r"] * w))
+        yield f"X029 vol-kelola N{N} p{p}", out

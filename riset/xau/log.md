@@ -926,3 +926,16 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Bot lain: alarm FX (SUS rugi 2 mgg kecil −1,4R; 7 penantang siap) & intraday (modul B −3,2R/2 mgg; 3 penantang siap) = kinerja normal
   kecil, bukan gangguan live nyata → dikerjakan di sesi bot itu (aturan pindah bot pemilik).
 - Total ide XAU diuji: 91 (+#124 data, #125 X028 12 varian).
+
+## 17 Des 2026 — Sesi direktur riset 2 (Kamis WIB; tugas Duet, ±20 menit)
+- Keputusan pemilik 15 Des 12:14 WIB (jawaban B-XAU-OCOJEDA): tidak ada perubahan live; jangan urus kinerja bot live, fokus riset,
+  backtest, dan uji maju strategi baru yang bisa memperkuat atau menggantikan v2. Blocker ditutup; audit kinerja (aturan H) tidak lagi
+  jadi prioritas sesi direktur.
+- Saringan malam 16 Des: 485 varian, 113 penantang; X028 NFP sudah jalan, tidak masuk penantang teratas. Signifikansi 15-16 Des: tidak
+  ada 'siap' (teratas X019 kunci-runtun P_semua 0,81, P_oos 0,51).
+- #126 X029 ukuran terkelola volatilitas [lit Moreira-Muir 2017; Harvey dkk. 2018] (pra-registrasi 4 varian, data penuh, lokal):
+  juara lokal 2015+ minus 2018 −0,9 · 2021 −3,8%. Semua varian memperburuk: 2018 −1,5..−2,4, 2021 −4,9..−5,9%; P_rasio 2005+/2015+/OOS
+  N120: 0,59-0,62 / 0,67-0,68 / 0,79-0,82, N250: 0,47-0,50 / 0,43-0,45 / 0,49-0,51 → 2018/2021 adalah tahun vol RENDAH (bobot > 1).
+  Cermin pasca-lihat (bobot naik saat vol tinggi, 2 varian, dihitung jujur sebagai seleksi): 2021 −1,7..−2,8% tetapi P 0,07-0,30 → GAGAL.
+  Pelajaran: rugi 2018/2021 v2 bukan soal ukuran posisi per vol; konsisten dengan 'rezim tanpa edge' (MILESTONE 3 Des). X029 ke bank malam.
+- Total ide XAU diuji: 92 (+#126, 6 varian).

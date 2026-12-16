@@ -1,0 +1,44 @@
+<b>RISET XAU</b>
+Kamis, 17 Des 2026 · sesi direktur riset 2
+────────────────────
+
+<b>KEPUTUSAN PEMILIK</b>
+────────────────────
+<pre>15 Des: tanpa jeda OCO.
+Fokus riset strategi baru
+(backtest + WF + uji maju)
+B-XAU-OCOJEDA ditutup</pre>
+
+<b>SARINGAN MALAM 16 DES</b>
+────────────────────
+<pre>485 varian, 113 penantang
+X028 NFP: tidak masuk atas
+Signifikansi: siap 0
+(teratas X019 P 0,81/0,51)</pre>
+
+<b>IDE BARU #126 (X029)</b>
+────────────────────
+<pre>Ukuran posisi terkelola vol
+[Moreira-Muir 2017]
+4 varian pra-registrasi:
+  2021 -4,9..-5,9% (juara -3,8)
+  P 2015+ 0,43-0,68  GAGAL
+Cermin (pasca-lihat, 2 var):
+  2021 -1,7..-2,8%
+  P 0,07-0,30  GAGAL
+2018/2021 = tahun vol rendah;
+rugi bukan soal ukuran posisi</pre>
+
+<b>MILESTONE (v2, T1 2015-26)</b>
+────────────────────
+<pre>T1 X 2018 -0,0 · 2021 -5,0%
+T2 X   T3 V 1,21  T4 V 47%
+T5 ~ 10,0%/thn (stres 6,6)
+T6 V 11,3%  T7 X 15 (2015+ 10)
+T8 V 5,3/mg  T9 X</pre>
+
+<b>BIAYA VS HASIL</b>
+────────────────────
+<pre>OPEX ±20 mnt, tanpa agen
+Target naik/turun: tidak ada
+Total ide XAU diuji: 92</pre>

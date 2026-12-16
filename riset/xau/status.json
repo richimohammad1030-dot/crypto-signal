@@ -4,12 +4,12 @@
  "t2": false,
  "t9": null,
  "keyakinan": 25,
- "fokus": "v2 live; live v2 sejak 30 Nov 18 trade −8,79R (OCO 11 trade 10 kalah; batas bawah 2 sd −9,8R) -> usul jeda OCO bila tembus (butuh pemilik). 15 Des: penyaring Setra geser #124 (eksperimen/setra_aman.py) siap dipasang di harian.py oleh sesi project; T1 #125 X028 NFP 12 varian: DD 2005+ 77->44R tetapi 2015+ P 0,60, 2021 tetap minus -> gagal. Riset XAU prioritas 1 s.d. 22 Des 23:59 WIB, lalu FX.",
+ "fokus": "Arah pemilik 15 Des: tidak mengurus kinerja live; fokus strategi baru (backtest + WF + uji maju) yang bisa memperkuat/menggantikan v2. 17 Des: #126 X029 ukuran terkelola volatilitas (4 + 2 cermin) gagal T1 (2018/2021 = tahun vol rendah; P 2015+ <= 0,68). X028 NFP di bank malam tanpa penantang. XAU prioritas s.d. 22 Des 23:59 WIB, lalu FX.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
   "putaran": "5 (SNR x rezim #119)",
-  "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-5 gagal; 10 Des: zona SWING x rezim range tanda berbalik antar periode (#119). 14 Des: tidak dikerjakan (data #120 + aksi kinerja). 15 Des: tidak dikerjakan (T10 add-on; prioritas T1 + data + kinerja).",
+  "status": "Tahap 1 PAHAM lulus 23 Nov. Tahap 2 putaran 1-5 gagal; 10 Des: zona SWING x rezim range tanda berbalik antar periode (#119). 14 Des: tidak dikerjakan (data #120 + aksi kinerja). 15 Des: tidak dikerjakan (T10 add-on; prioritas T1 + data + kinerja). 17 Des: tidak dikerjakan (T10 add-on).",
   "berikutnya": "SNR sebagai TARGET revenge / sumber timing (definisi direktur: entry di level yang ditembus); add-on T10, prioritas rendah",
   "batas": "2026-12-31"
  },
@@ -170,12 +170,12 @@
    "id": "B-XAU-OCOJEDA",
    "bot": "xau",
    "judul": "Jeda OCO bila live v2 keluar dari rentang 2 sd",
-   "detail": "15 Des: live v2 sejak 30 Nov −8,79R/18 trade (OCO 10 dari 11 kalah, P ≈ 4%); batas bawah ekspektasi 2 sd −9,8R. Usulan: bila tembus, bot memakai mesin dasar (OCO dijeda) sampai PF OCO 90 h ≥ 1,2. Belum diuji WF sebagai aturan permanen (mitigasi #115/#117/#118/#121 gagal WF); ini rem darurat kinerja live, keputusan pemilik.",
+   "detail": "15 Des: live v2 sejak 30 Nov −8,79R/18 trade (OCO 10 dari 11 kalah, P ≈ 4%); batas bawah ekspektasi 2 sd −9,8R. Usulan: bila tembus, bot memakai mesin dasar (OCO dijeda) sampai PF OCO 90 h ≥ 1,2. Belum diuji WF sebagai aturan permanen (mitigasi #115/#117/#118/#121 gagal WF); ini rem darurat kinerja live, keputusan pemilik. 15 Des 12:14 WIB pemilik: TIDAK ada perubahan live; riset fokus ke backtest & uji maju strategi baru yang bisa memperkuat/menggantikan bot live. Usulan ditutup.",
    "sejak": "2026-12-15",
-   "status": "menunggu"
+   "status": "selesai"
   }
  ],
- "sesi_terakhir": "2026-12-15",
+ "sesi_terakhir": "2026-12-17",
  "_catatan": "2026-12-14 Status xau untuk dashboard. Diperbarui sesi riset xau (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -416,6 +416,12 @@
    "jenis": "opex",
    "durasi_menit": 60,
    "target": "tidak ada target naik/turun (X028 NFP gagal T1; penyaring Setra #124 siap pasang)"
+  },
+  {
+   "tanggal": "2026-12-17",
+   "jenis": "opex",
+   "durasi_menit": 20,
+   "target": "tidak ada target naik/turun (#126 vol-kelola gagal T1; blocker OCOJEDA ditutup atas keputusan pemilik)"
   }
  ]
 }
