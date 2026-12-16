@@ -1,11 +1,11 @@
-# Audit kelayakan automation trading · 15 Dec 2026 20:51 WIB
+# Audit kelayakan automation trading · 16 Dec 2026 15:30 WIB
 
 | Bot | Vonis | Celah | Perkiraan |
 |---|---|---|---|
 | XAU (emas) | BELUM | A1, A3, B4, B5, C9, D10, D11 | setelah celah A1, A3, B5, C9 ditambal; uji maju paling cepat 11 Jan 2027 |
-| FX major | BELUM | A1, A3, B4, B6, D10, D11 | setelah celah A1, A3, B6 ditambal; uji maju paling cepat 28 Jan 2027 |
+| FX major | BELUM | A1, A3, B4, B6, D10, D11 | setelah celah A1, A3, B6 ditambal; uji maju paling cepat 31 Jan 2027 |
 | Crypto swing | BELUM | A1, A2, A3, B6, D10, D11 | setelah celah A1, A2, A3, B6 ditambal |
-| Crypto intraday | BELUM | A2, B4, B6, C9, D10, D11 | setelah celah A2, B6, C9 ditambal; uji maju paling cepat 19 Dec 2026 |
+| Crypto intraday | BELUM | A2, B4, B6, C9, D10, D11 | setelah celah A2, B6, C9 ditambal; uji maju paling cepat 20 Dec 2026 |
 
 ## XAU (emas) — BELUM
 | Butir | Status | Bukti | Tindakan |
@@ -13,8 +13,8 @@
 | A1 | ❌ | versi live gagal T1, T2, T5, T7, T9 | riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen |
 | A2 | ✅ | revenge/susulan aktif di live |  |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ❌ | uji maju baru 2.3/6 mgg, 17/30 trade (±7.5/mgg) | tunggu uji maju (perkiraan 11 Jan 2027) |
-| B5 | ❌ | live -8.79R vs ekspektasi +0.93R (z -2.95) | audit penyebab live di bawah ekspektasi (data, eksekusi, rezim) sebelum automation |
+| B4 | ❌ | uji maju baru 2.4/6 mgg, 18/30 trade (±7.6/mgg) | tunggu uji maju (perkiraan 11 Jan 2027) |
+| B5 | ❌ | live -7.59R vs ekspektasi +0.99R (z -2.53) | audit penyebab live di bawah ekspektasi (data, eksekusi, rezim) sebelum automation |
 | B6 | ✅ | live = replay |  |
 | C7 | ✅ | data bersih (pengawas) |  |
 | C8 | ✅ | bot jalan normal |  |
@@ -28,7 +28,7 @@
 | A1 | ❌ | versi live gagal T1, T2, T6, T7, T9 | riset manajer bot: tutup T1, T2, T6, T7, T9 lalu minta audit independen |
 | A2 | ✅ | revenge/susulan aktif di live |  |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ❌ | uji maju baru 2.3/6 mgg, 8/30 trade (±3.5/mgg) | tunggu uji maju (perkiraan 28 Jan 2027) |
+| B4 | ❌ | uji maju baru 2.4/6 mgg, 8/30 trade (±3.4/mgg) | tunggu uji maju (perkiraan 31 Jan 2027) |
 | B5 | ✅ | live -2.52R vs ekspektasi +0.98R (z -0.96) |  |
 | B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/fx.md) |
 | C7 | ✅ | data bersih (pengawas) |  |
@@ -43,7 +43,7 @@
 | A1 | ❌ | versi live gagal T7, T9 | riset manajer bot: tutup T7, T9 lalu minta audit independen |
 | A2 | ❌ | live belum punya revenge/susulan (ATURAN J) | pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan) |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ✅ | 7.6 mgg, 55 trade sejak 24 Oct |  |
+| B4 | ✅ | 7.7 mgg, 55 trade sejak 24 Oct |  |
 | B5 | ✅ | live +15.74R vs ekspektasi +15.70R (z +0.01) |  |
 | B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/crypto.md) |
 | C7 | ✅ | data bersih (pengawas) |  |
@@ -58,7 +58,7 @@
 | A1 | ✅ | T1-T9 versi live lolos (saringan malam) |  |
 | A2 | ❌ | live belum punya revenge/susulan (ATURAN J) | pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan) |
 | A3 | ✅ | stres −0,03R tercantum di versi milestone teraudit |  |
-| B4 | ❌ | uji maju baru 6.6/6 mgg, 28/30 trade (±4.2/mgg) | tunggu uji maju (perkiraan 19 Dec 2026) |
+| B4 | ❌ | uji maju baru 6.7/6 mgg, 28/30 trade (±4.2/mgg) | tunggu uji maju (perkiraan 20 Dec 2026) |
 | B5 | ✅ | live +3.99R vs ekspektasi +3.09R (z +0.21) |  |
 | B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/intraday.md) |
 | C7 | ✅ | data bersih (pengawas) |  |

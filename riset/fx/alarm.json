@@ -1,12 +1,12 @@
 {
- "tanggal": "2026-12-15",
+ "tanggal": "2026-12-16",
  "alarm": [
   "KINERJA: SUS rugi 2 minggu berturut-turut (-0.52R, -0.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
-  "PENANTANG SIAP (8, P ≥ 0,90): F028 ACAK NFP w0.0 atas ACAK lintas F012x3 w0.67 + F026 jeda- #2026121 → sesi berikutnya WAJIB walk-forward + bayangan"
+  "PENANTANG SIAP (7, P ≥ 0,90): F012 ACAK snr0.5/1.25 SUS er5 bawah q0.15 w0 monPF pair 365h<0.9 → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
   "live: minggu lalu -2.00R · minggu ini +0.00R",
-  "saringan malam: 582 varian",
+  "saringan malam: 584 varian",
   "sesi riset terakhir 2026-12-13"
  ]
 }
