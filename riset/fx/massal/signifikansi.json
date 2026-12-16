@@ -952,5 +952,35 @@
   "P_semua": 0.776,
   "P_oos": 0.622,
   "siap": false
+ },
+ "F012 ACAK snr0.5/1.25 B3 er5 bawah q0.2 w0.5 SUS+N3 rng5 bawah q0.2 w0.5 monPF pair 730h<0.9": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.689,
+  "P_oos": 0.358,
+  "siap": false
+ },
+ "F028 ACAK NFP w0.5 atas ACAK lintas F012x1 w0.33 + F026 jeda- #2026121616-12": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.887,
+  "P_oos": 0.883,
+  "siap": false
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026121616-4": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.862,
+  "P_oos": 0.872,
+  "siap": false
+ },
+ "F027 ACAK lintas F012x5 w0.5 + F026 jeda- #2026121616-28": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.863,
+  "P_oos": 0.728,
+  "siap": false
+ },
+ "F026 ACAK ansambel K5 #2026121616-32": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.777,
+  "P_oos": 0.764,
+  "siap": false
  }
 }
