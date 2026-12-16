@@ -834,7 +834,7 @@
    }
   }
  },
- "last_ts": 1797433200,
+ "last_ts": 1797440400,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -842,17 +842,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-12-07T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-16",
-  "new": [
-   "HBARUSDT"
-  ],
+  "date": "2026-12-17",
+  "new": [],
   "upd": {},
-  "cancel": [
-   [
-    "SUIUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ]
-  ]
+  "cancel": []
  },
  "hist": [
   [
@@ -1515,12 +1508,12 @@
     "d": -1
    }
   },
-  "t": 1797437070
+  "t": 1797444171
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.606,
   "n": 62,
-  "t": 1797436973
+  "t": 1797444171
  }
 }
