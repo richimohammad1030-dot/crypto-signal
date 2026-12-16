@@ -922,5 +922,35 @@
   "P_semua": 0.86,
   "P_oos": 0.737,
   "siap": false
+ },
+ "F026 ACAK ansambel K5 #2026121608-14": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.891,
+  "P_oos": 0.911,
+  "siap": false
+ },
+ "F026 ACAK ansambel K10 #2026121608-30": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.755,
+  "P_oos": 0.833,
+  "siap": false
+ },
+ "F026 ACAK ansambel K5 #2026121608-36": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.78,
+  "P_oos": 0.801,
+  "siap": false
+ },
+ "F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026121608-9": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.887,
+  "P_oos": 0.757,
+  "siap": false
+ },
+ "F012 ACAK snr0.25/1 N3 er5 atas q0.8 w0 B3 mom20 bawah q0.3 w0 monPF pair 730h<0.9": {
+  "tanggal": "2026-12-16",
+  "P_semua": 0.776,
+  "P_oos": 0.622,
+  "siap": false
  }
 }
