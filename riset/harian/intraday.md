@@ -1,61 +1,61 @@
-# Rutinitas harian INTRADAY · Thu 17 Dec 2026 06:15 WIB
+# Rutinitas harian INTRADAY · Fri 18 Dec 2026 03:48 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Unduh 15 menit OK (2.2 mnt)
+### Unduh 15 menit OK (2.5 mnt)
 ```
-ETH     candle 15m  243878
-BNB     candle 15m  243878
-BTC     candle 15m  243878
-SOL     candle 15m  222505
-XRP     candle 15m  243878
-TRX     candle 15m  243878
-HYPE    candle 15m    8018
-ZEC     candle 15m  243878
-DOGE    candle 15m  243878
-LINK    candle 15m  243878
-ADA     candle 15m  243878
-NEAR    candle 15m  216365
-XLM     candle 15m  243878
-BCH     candle 15m  243878
-LTC     candle 15m  243878
-UNI     candle 15m  218965
-AVAX    candle 15m  218471
-SUI     candle 15m  127054
-GRAM    candle 15m   16094
-TAO     candle 15m   94030
-HBAR    candle 15m  243878
-SHIB    candle 15m  196435
-ENA     candle 15m   94910
-AAVE    candle 15m  216277
-QNT     candle 15m  188775
-ONDO    candle 15m   58982
-PUMP    candle 15m   44300
-ASTER   candle 15m   41902
-WLD     candle 15m  119194
-DOT     candle 15m  221765
-WLFI    candle 15m   45258
-SKY     candle 15m   43742
-PEPE    candle 15m  126838
-ICP     candle 15m  196379
-MORPHO  candle 15m   42178
-ARB     candle 15m  130973
-ETC     candle 15m  243878
-JST     candle 15m  222505
-ALGO    candle 15m  243878
-POL     candle 15m   79158
-RENDER  candle 15m   83870
-JUP     candle 15m  100830
-ATOM    candle 15m  243878
-AERO    candle 15m   14622
-FIL     candle 15m  216221
-INJ     candle 15m  215697
-ZRO     candle 15m   87306
-APT     candle 15m  145909
-CAKE    candle 15m  204101
-NIGHT   candle 15m   26912
+BNB     candle 15m  243966
+BTC     candle 15m  243966
+ETH     candle 15m  243966
+SOL     candle 15m  222593
+XRP     candle 15m  243966
+TRX     candle 15m  243966
+HYPE    candle 15m    8106
+ZEC     candle 15m  243966
+DOGE    candle 15m  243966
+LINK    candle 15m  243966
+NEAR    candle 15m  216453
+ADA     candle 15m  243966
+XLM     candle 15m  243966
+BCH     candle 15m  243966
+LTC     candle 15m  243966
+UNI     candle 15m  219053
+SUI     candle 15m  127142
+AVAX    candle 15m  218559
+GRAM    candle 15m   16182
+TAO     candle 15m   94118
+HBAR    candle 15m  243966
+SHIB    candle 15m  196523
+ENA     candle 15m   94998
+AAVE    candle 15m  216365
+QNT     candle 15m  188863
+ONDO    candle 15m   59070
+PUMP    candle 15m   44388
+ASTER   candle 15m   41990
+DOT     candle 15m  221853
+WLFI    candle 15m   45346
+WLD     candle 15m  119282
+SKY     candle 15m   43830
+PEPE    candle 15m  126926
+ICP     candle 15m  196467
+ARB     candle 15m  131061
+MORPHO  candle 15m   42266
+ETC     candle 15m  243966
+JST     candle 15m  222593
+ALGO    candle 15m  243966
+POL     candle 15m   79246
+RENDER  candle 15m   83958
+JUP     candle 15m  100918
+ATOM    candle 15m  243966
+FIL     candle 15m  216309
+INJ     candle 15m  215785
+AERO    candle 15m   14710
+ZRO     candle 15m   87394
+CAKE    candle 15m  204189
+APT     candle 15m  145997
+NIGHT   candle 15m   27000
 ```
 
-### Penyebab SL 7 hari + kesetaraan OK (1.6 mnt)
+### Penyebab SL 7 hari + kesetaraan OK (1.1 mnt)
 ```
 Trade live tutup 7 hari terakhir: 0 · SL: 0 · total +0.00R
 Kesetaraan sejak 2026-10-30T09:00 UTC: live 26 trade (+2.69R) · replay 29 trade (+3.00R) · beda 0 · hanya replay 3
@@ -64,7 +64,7 @@ Kesetaraan sejak 2026-10-30T09:00 UTC: live 26 trade (+2.69R) · replay 29 trade
   HANYA REPLAY ATOM B-short isi Thu 26 Nov 14:15 TP +0.65R
 ```
 
-### Bayangan OK (1.7 mnt)
+### Bayangan OK (1.2 mnt)
 ```
 Sejak 30 Oct 2026 16:00 WIB · normalisasi bobot I-25 = 1.425
 minggu    live n  live R replay n replay R  I-25 R  I35a R  I35b R   I36 R   I51 R

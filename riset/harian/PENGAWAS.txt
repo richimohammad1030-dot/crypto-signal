@@ -1,26 +1,17 @@
-🛰 <b>PENGAWAS HARIAN</b> · Thu 17 Dec 07:02 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Fri 18 Dec 04:49 WIB
 
-🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.998, selisih median $0.19 · live: minggu lalu -4.82R · minggu ini +3.79R · saringan malam: 485 varian · sesi riset terakhir 2026-12-17
+🟠 <b>XAU</b> · live: minggu lalu -4.82R · minggu ini +3.59R · saringan malam: 524 varian · sesi riset terakhir 2026-12-18
 • KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
 
-🟠 <b>FX</b> · live: minggu lalu -2.00R · minggu ini +0.00R · saringan malam: 585 varian · sesi riset terakhir 2026-12-13
-• DATA: EURUSD kurang candle di 1 hari bursa
-• DATA: GBPUSD kurang candle di 1 hari bursa
-• DATA: USDJPY kurang candle di 1 hari bursa
-• DATA: AUDUSD kurang candle di 1 hari bursa
-• DATA: USDCAD kurang candle di 1 hari bursa
-• DATA: USDCHF kurang candle di 1 hari bursa
-• DATA: NZDUSD kurang candle di 1 hari bursa
-🔴 BARU BOT: state tidak maju 8 jam (bot berhenti / data macet?)
+🟠 <b>FX</b> · live: minggu lalu -2.00R · minggu ini +0.00R · saringan malam: 583 varian · sesi riset terakhir 2026-12-13
 • KINERJA: SUS rugi 2 minggu berturut-turut (-0.52R, -0.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
-• PENANTANG SIAP (4, P ≥ 0,90): F027 ACAK lintas F012x5 w0.67 + F026 jeda- #2026121423-36 → sesi berikutnya WAJIB walk-forward + bayangan
+• PENANTANG SIAP (6, P ≥ 0,90): F027 ACAK lintas F012x5 w0.67 + F026 jeda- #2026121423-36 → sesi berikutnya WAJIB walk-forward + bayangan
 
-✅ <b>Crypto swing</b> · live: minggu lalu +3.23R · minggu ini +0.70R · saringan malam: 167 varian · sesi riset terakhir 2026-12-15
+✅ <b>Crypto swing</b> · live: minggu lalu +3.23R · minggu ini +1.67R · saringan malam: 169 varian · sesi riset terakhir 2026-12-15
 
-🟠 <b>Crypto intraday</b> · live: minggu lalu -0.76R · minggu ini +0.00R · saringan malam: 572 varian · sesi riset terakhir 2026-12-12
+🟠 <b>Crypto intraday</b> · live: minggu lalu -0.76R · minggu ini +0.00R · saringan malam: 573 varian · sesi riset terakhir 2026-12-12
 • KINERJA: modul B rugi 2 minggu berturut-turut (-2.41R, -0.76R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
-• BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot
 • BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot
-🔴 BARU PENANTANG SIAP (5, P ≥ 0,90): IM015 ACAK klaster-bshort besar K2 w0.25 A1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
+• PENANTANG SIAP (5, P ≥ 0,90): IM015 ACAK klaster-bshort besar K2 w0.25 A1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
 
 🚀 Layak automation: belum ada

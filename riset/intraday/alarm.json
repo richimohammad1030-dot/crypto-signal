@@ -2,13 +2,12 @@
  "tanggal": "2026-12-17",
  "alarm": [
   "KINERJA: modul B rugi 2 minggu berturut-turut (-2.41R, -0.76R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
-  "BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot",
   "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot",
   "PENANTANG SIAP (5, P ≥ 0,90): IM015 ACAK klaster-bshort besar K2 w0.25 A1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
   "live: minggu lalu -0.76R · minggu ini +0.00R",
-  "saringan malam: 572 varian",
+  "saringan malam: 573 varian",
   "sesi riset terakhir 2026-12-12"
  ]
 }
