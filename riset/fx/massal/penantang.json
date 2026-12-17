@@ -2896,5 +2896,64 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026121700-15": {
+  "sejak": "2026-12-17",
+  "is_": 1.17781345097307,
+  "oos": 0.6810900080901778,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121700-5": {
+  "sejak": "2026-12-17",
+  "is_": 1.1090425434415325,
+  "oos": 0.8030148237082056,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.25 SUS+N3 vol atas q0.85 w0 B3 vol atas q0.7 w0 monPF pair 730h<1.0": {
+  "sejak": "2026-12-17",
+  "is_": 1.093590614696886,
+  "oos": 0.593957400402732,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.67 + F026 jeda- #2026121700-27": {
+  "sejak": "2026-12-17",
+  "is_": 1.0677439803121005,
+  "oos": 0.5392912255274375,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121700-8": {
+  "sejak": "2026-12-17",
+  "is_": 1.0590678702945617,
+  "oos": 0.6723179334802686,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1 SUS+N3 mom20 bawah q0.15 w0.5 monPF pair 730h<0.9": {
+  "sejak": "2026-12-17",
+  "is_": 1.0495197870780373,
+  "oos": 0.5995862464700138,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121700-28": {
+  "sejak": "2026-12-17",
+  "is_": 1.0379994983006537,
+  "oos": 0.6673225117285685,
+  "minus": [],
+  "status": "penantang"
  }
 }
