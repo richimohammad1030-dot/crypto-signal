@@ -4,20 +4,20 @@
    "pend": [
     -1,
     40832.87,
-    45260.69290085334
+    44666.541302355065
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 10.844,
-    "ext": 2.918,
-    "trend": 2.23,
-    "dist": 7.723,
-    "mom20": 26.549,
+    "slpct": 9.389,
+    "ext": 2.996,
+    "trend": 2.504,
+    "dist": 9.161,
+    "mom20": 26.674,
     "rank": 0,
     "btc": 1,
     "skor": 3,
-    "fund": 6.675736111111111e-06
+    "fund": 6.870173611111111e-06
    }
   },
   "ETH": {
@@ -105,7 +105,7 @@
    "pos": [
     -1,
     662.62,
-    721.67,
+    718.99,
     1797278400,
     83.74587116324324
    ],
@@ -174,7 +174,7 @@
    "pos": [
     -1,
     2.501,
-    2.544,
+    2.536,
     1797004800,
     0.3352986286302331,
     {
@@ -231,16 +231,16 @@
    "pend": [
     1,
     45.68,
-    40.8443668506688
+    41.16622140831819
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.586,
-    "ext": 1.729,
-    "trend": 1.276,
-    "dist": 9.066,
-    "mom20": -9.582,
+    "slpct": 9.881,
+    "ext": 1.858,
+    "trend": 1.325,
+    "dist": 9.642,
+    "mom20": -9.735,
     "rank": 14,
     "btc": -1,
     "skor": 0
@@ -298,19 +298,19 @@
    "pend": [
     -1,
     0.03958,
-    0.04322437233062608
+    0.04299148995561775
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.208,
-    "ext": 4.516,
-    "trend": 1.948,
-    "dist": 11.195,
-    "mom20": 18.273,
+    "slpct": 8.619,
+    "ext": 3.157,
+    "trend": 2.08,
+    "dist": 13.46,
+    "mom20": 18.357,
     "rank": 19,
     "btc": 1,
-    "skor": 0,
+    "skor": 1,
     "fund": 6.2110652777777785e-06
    }
   },
@@ -331,19 +331,23 @@
    }
   },
   "SHIB": {
-   "pend": null,
+   "pend": [
+    -1,
+    2.7e-06,
+    2.9597843917259096e-06
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.486,
-    "ext": 2.127,
-    "trend": 1.34,
-    "dist": 18.855,
-    "mom20": 9.497,
+    "slpct": 9.622,
+    "ext": 1.449,
+    "trend": 1.463,
+    "dist": 14.166,
+    "mom20": 14.825,
     "rank": 21,
     "btc": 1,
     "skor": 1,
-    "fund": 9.472222222222238e-08
+    "fund": 2.1643611111111117e-06
    }
   },
   "ENA": {
@@ -424,11 +428,7 @@
    }
   },
   "GRAM": {
-   "pend": [
-    -1,
-    0.626,
-    0.7084723610840769
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -460,11 +460,7 @@
    }
   },
   "ASTER": {
-   "pend": [
-    -1,
-    0.32,
-    0.3520462118799696
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -544,18 +540,22 @@
    }
   },
   "PEPE": {
-   "pend": null,
+   "pend": [
+    1,
+    3.87e-06,
+    3.2868509722413636e-06
+   ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 9.506,
-    "ext": 0.579,
-    "trend": 0.849,
-    "dist": 5.871,
-    "mom20": 7.784,
+    "slpct": 15.068,
+    "ext": 2.624,
+    "trend": 0.261,
+    "dist": 1.509,
+    "mom20": 4.155,
     "rank": 32,
     "btc": -1,
-    "skor": -1
+    "skor": -2
    }
   },
   "ICP": {
@@ -563,7 +563,7 @@
    "pos": [
     -1,
     1.755,
-    1.511,
+    1.496,
     1796396400,
     0.2886881561145991,
     {
@@ -619,11 +619,7 @@
    }
   },
   "ETC": {
-   "pend": [
-    -1,
-    3.96,
-    4.37375805502017
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -642,19 +638,19 @@
    "pend": [
     1,
     0.1763,
-    0.16681725069674494
+    0.16707260925525125
    ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 5.379,
-    "ext": 5.48,
-    "trend": 2.205,
-    "dist": 14.705,
-    "mom20": 11.55,
+    "slpct": 5.234,
+    "ext": 7.341,
+    "trend": 2.349,
+    "dist": 13.135,
+    "mom20": 13.366,
     "rank": 37,
     "btc": -1,
-    "skor": -1
+    "skor": -2
    }
   },
   "ALGO": {
@@ -689,18 +685,23 @@
    }
   },
   "JUP": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.1681,
+    0.18720686288703633
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.709,
-    "ext": 1.919,
-    "trend": 0.541,
-    "dist": 6.152,
-    "mom20": -5.187,
+    "slpct": 11.366,
+    "ext": 1.558,
+    "trend": 2.347,
+    "dist": 9.211,
+    "mom20": 23.378,
     "rank": 40,
-    "btc": 0,
-    "skor": 0
+    "btc": 1,
+    "skor": 1,
+    "fund": 1.221166666666668e-07
    }
   },
   "RENDER": {
@@ -835,7 +836,7 @@
    }
   }
  },
- "last_ts": 1797483600,
+ "last_ts": 1797490800,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -845,12 +846,27 @@
  "day_log": {
   "date": "2026-12-17",
   "new": [
-   "ETCUSDT"
+   "ETCUSDT",
+   "SHIBUSDT",
+   "PEPEUSDT",
+   "JUPUSDT"
   ],
   "upd": {},
   "cancel": [
    [
     "ARBUSDT",
+    "funding rate tidak positif (filter SELL)"
+   ],
+   [
+    "GRAMUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ASTERUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ETCUSDT",
     "funding rate tidak positif (filter SELL)"
    ]
   ]
@@ -1415,7 +1431,7 @@
    0.703
   ]
  ],
- "digest_key": "2026-12-17-1",
+ "digest_key": "2026-12-17-2",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1467,12 +1483,6 @@
     "sym": "NEARUSDT",
     "d": -1
    },
-   "GRAM": {
-    "id": "swing-6206e6dffe1f",
-    "t": 1796875525,
-    "sym": "GRAMUSDT",
-    "d": -1
-   },
    "ZEC": {
     "id": "swing-e25f74100bb1",
     "t": 1796990671,
@@ -1497,31 +1507,37 @@
     "sym": "LTCUSDT",
     "d": 1
    },
-   "ASTER": {
-    "id": "swing-aac65bd549f2",
-    "t": 1797264273,
-    "sym": "ASTERUSDT",
-    "d": -1
-   },
    "HBAR": {
     "id": "swing-b78ac37d285f",
     "t": 1797365072,
     "sym": "HBARUSDT",
     "d": -1
    },
-   "ETC": {
-    "id": "swing-16e3f1dd7e6b",
-    "t": 1797451482,
-    "sym": "ETCUSDT",
+   "SHIB": {
+    "id": "swing-ee5a9ce10003",
+    "t": 1797494694,
+    "sym": "SHIBUSDT",
+    "d": -1
+   },
+   "PEPE": {
+    "id": "swing-be35dfe8b522",
+    "t": 1797494694,
+    "sym": "PEPEUSDT",
+    "d": 1
+   },
+   "JUP": {
+    "id": "swing-e7408f74241a",
+    "t": 1797494694,
+    "sym": "JUPUSDT",
     "d": -1
    }
   },
-  "t": 1797487393
+  "t": 1797494694
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.606,
   "n": 62,
-  "t": 1797487393
+  "t": 1797494598
  }
 }
