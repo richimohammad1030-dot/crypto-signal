@@ -1,0 +1,28 @@
+name: Tes sumber data (sementara)
+on:
+  push:
+    branches: [claude/tes-sumber-data]
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Uji
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, time
+          def get(u, data=None, h=None):
+              t=time.time()
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,data=data,headers=h or {"User-Agent":"Mozilla/5.0"}),timeout=25); b=r.read()
+                  return f"OK {r.status} {len(b)}B {time.time()-t:.1f}s :: {b[:160]!r}"
+              except Exception as e: return f"GAGAL {e} {time.time()-t:.1f}s"
+          for s in ("EURUSD=X","JPY=X","GC=F","XAUUSD=X"):
+              print(s, get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?interval=60m&range=5d"))
+              print(s, "q2", get(f"https://query2.finance.yahoo.com/v8/finance/chart/{s}?interval=60m&range=5d"))
+          print("HL", get("https://api.hyperliquid.xyz/info", json.dumps({"type":"candleSnapshot","req":{"coin":"xyz:GOLD","interval":"1h","startTime":int(time.time()*1000)-86400000,"endTime":int(time.time()*1000)}}).encode(), {"Content-Type":"application/json"}))
+          print("setra", get("https://setra.id/api/md/candles?symbol=XAU%2FUSD&tf=1h&limit=3"))
+          print("duka", get("https://datafeed.dukascopy.com/datafeed/XAUUSD/2026/11/16/BID_candles_min_1.bi5"))
+          print("stooq", get("https://stooq.com/q/d/l/?s=eurusd&i=60"))
+          print("swissq", get("https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/XAU/USD"))
+          PY
