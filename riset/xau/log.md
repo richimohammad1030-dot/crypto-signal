@@ -977,3 +977,18 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Vonis: kandidat terkuat XAU sejauh ini (WF 7/7 pada biaya normal) tetapi BELUM lolos: stres T1 gagal, P_rasio < 0,90, T2 belum punya
   monitor edge. Langkah berikutnya: tahan stres 2021 (biaya per R: r0 kecil), monitor PF 12 bln, cek bayangan/Setra (T9).
 - Total ide XAU diuji: 95 (+#129).
+
+## 18 Des 2026 b — Sesi direktur riset 6 (Jumat pagi WIB; tugas Duet, ±40 menit)
+- #130 (wf_stres_monitor_2026-12-18b.py): 216 kombinasi #129, riwayat seleksi WF dinilai SETELAH stres −0,03 R/trade (aturan ditetapkan
+  setelah #129 gagal stres; uji tetap out-of-sample per tahun). Pilihan bergulir 8 thn: rezim (1,0) ID1,0 R0 1,0 L2-3 wlo0,25-0,5 (2015-22),
+  lalu rezim (1,1) ID0,5/1,0 R0 0,5-1,0 L2-3 (2023-26).
+  Bergulir 8: normal 0 minus, PF 1,28, WR 47%, +11,0%/thn, DD 11,1%, runtun 10, 5,3/mgg = 7/7; terendah 2023 +4,2, 2019 +4,5, 2021 +4,8.
+  STRES: 0 minus (2021 +3,0, 2023 +2,8), +8,9%/thn, DD 14,0% = 6/7 (T5). P_rasio 0,656.
+  Kepekaan: 6 thn 7/7 (stres 6/7, 8,9%), P 0,663; 10 thn 7/7 (stres 7/7, +10,6%), P 0,708.
+- #131 monitor edge (PF tutup 365 hari < 1, min 10 trade → risiko x0,5): bergulir 8 DD 7,8% tetapi +9,9%/thn (T5 gagal tipis), stres 8,1%;
+  10 thn 7/7 +11,8% (stres 6/7). Memotong ±10% trade. T2 belum lolos dengan bentuk ini.
+- Vonis: #130 = kandidat terkuat: T1 tahan stres untuk pertama kali. Belum lolos: T5 stres < 10 (jendela utama), T9 P 0,66 (< 0,90), T2.
+  Berikutnya: monitor T2 yang tidak memakan T5 (mis. pemicu lebih ketat atau hanya berlaku saat YTD < 0), cek bayangan/Setra untuk T9,
+  dan bank #130 ke saringan malam bila waktu cukup.
+- Total ide XAU diuji: 97 (+#130, #131).
+

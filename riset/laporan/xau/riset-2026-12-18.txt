@@ -44,3 +44,22 @@ T9 X      | P 0,68</pre>
 <pre>OPEX ±40 mnt, tanpa agen
 Kandidat terkuat: #129
 Total ide XAU diuji: 95</pre>
+
+
+<b>SESI 6 (PAGI) · #130 + #131</b>
+────────────────────
+<pre>#130 seleksi WF dinilai di
+  biaya stres (-0,03R/trade)
+WF bergulir 8 thn (2015+):
+  0 tahun minus, juga stres
+  PF 1,28 WR 47% +11,0%/thn
+  DD 11,1% runtun 10 5,3/mgg
+  = 7/7, P 0,66
+  stres: +8,9%/thn = 6/7 (T5)
+Jendela 10 thn: stres 7/7
+#131 monitor PF 12 bln <1
+  -> risiko x0,5: DD 7,8%,
+  tapi +9,9%/thn  T5 GAGAL
+BELUM LOLOS: T5 stres, T2,
+  T9 (P 0,66-0,71 < 0,90)
+Total ide XAU diuji: 97</pre>

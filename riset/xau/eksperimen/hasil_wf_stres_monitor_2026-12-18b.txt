@@ -1,0 +1,40 @@
+   2015 rez(1, 0) ID0.5 (1.0, 3, 0.5)
+   2016 rez(1, 0) ID1.0 (1.0, 2, 0.5)
+   2017 rez(1, 0) ID1.0 (1.0, 2, 0.5)
+   2018 rez(1, 0) ID1.0 (1.0, 2, 0.5)
+   2019 rez(1, 0) ID1.0 (1.0, 3, 0.25)
+   2020 rez(1, 0) ID1.0 (1.0, 3, 0.25)
+   2021 rez(1, 0) ID1.0 (0.75, 3, 0.25)
+   2022 rez(1, 0) ID1.0 (0.75, 2, 0.5)
+   2023 rez(1, 1) ID0.5 (0.5, 2, 0.25)
+   2024 rez(1, 1) ID0.5 (1.0, 3, 0.25)
+   2025 rez(1, 1) ID1.0 (0.75, 3, 0.25)
+   2026 rez(1, 1) ID1.0 (0.75, 3, 0.25)
+#130 bergulir 8 | normal minus [] PF 1.28 WR 47% +11.0%/thn DD 11.1% runtun 10 mgg 5.3 lolos 7/7 | P 0.656
+    thn {2015: np.float64(15.6), 2016: np.float64(22.0), 2017: np.float64(14.3), 2018: np.float64(7.8), 2019: np.float64(4.5), 2020: np.float64(6.6), 2021: np.float64(4.8), 2022: np.float64(14.2), 2023: np.float64(4.2), 2024: np.float64(13.0), 2025: np.float64(12.7), 2026: np.float64(11.7)}
+    STRES minus [] PF 1.20 WR 46% +8.9%/thn DD 14.0% runtun 10 mgg 5.3 lolos 6/7
+    stres thn {2015: np.float64(13.6), 2016: np.float64(17.8), 2017: np.float64(12.5), 2018: np.float64(4.6), 2019: np.float64(4.2), 2020: np.float64(5.2), 2021: np.float64(3.0), 2022: np.float64(11.1), 2023: np.float64(2.8), 2024: np.float64(10.7), 2025: np.float64(10.7), 2026: np.float64(9.8)}
+#130+#131 bergulir 8 | normal minus [] PF 1.27 WR 47% +9.9%/thn DD 7.8% runtun 10 mgg 5.3 lolos 6/7 | P 0.692
+    thn {2015: np.float64(11.0), 2016: np.float64(22.0), 2017: np.float64(14.3), 2018: np.float64(7.8), 2019: np.float64(4.5), 2020: np.float64(4.1), 2021: np.float64(4.8), 2022: np.float64(11.3), 2023: np.float64(4.2), 2024: np.float64(9.9), 2025: np.float64(12.7), 2026: np.float64(11.7)}
+    STRES minus [] PF 1.21 WR 46% +8.1%/thn DD 10.2% runtun 10 mgg 5.3 lolos 6/7
+    stres thn {2015: np.float64(11.0), 2016: np.float64(17.8), 2017: np.float64(12.5), 2018: np.float64(4.6), 2019: np.float64(4.2), 2020: np.float64(2.7), 2021: np.float64(3.0), 2022: np.float64(8.0), 2023: np.float64(2.8), 2024: np.float64(8.8), 2025: np.float64(10.7), 2026: np.float64(9.8)}
+    trade dipotong monitor: 337 / 3292
+#130 bergulir 6 | normal minus [] PF 1.29 WR 47% +10.3%/thn DD 11.4% runtun 10 mgg 5.3 lolos 7/7 | P 0.663
+    thn {2015: np.float64(15.6), 2016: np.float64(22.0), 2017: np.float64(9.0), 2018: np.float64(6.4), 2019: np.float64(4.1), 2020: np.float64(4.7), 2021: np.float64(6.3), 2022: np.float64(10.9), 2023: np.float64(6.3), 2024: np.float64(13.0), 2025: np.float64(8.9), 2026: np.float64(15.6)}
+    STRES minus [] PF 1.21 WR 46% +8.9%/thn DD 12.8% runtun 10 mgg 5.3 lolos 6/7
+    stres thn {2015: np.float64(13.6), 2016: np.float64(17.8), 2017: np.float64(10.9), 2018: np.float64(5.4), 2019: np.float64(3.4), 2020: np.float64(2.5), 2021: np.float64(4.2), 2022: np.float64(8.7), 2023: np.float64(4.2), 2024: np.float64(10.3), 2025: np.float64(7.5), 2026: np.float64(17.4)}
+#130+#131 bergulir 6 | normal minus [] PF 1.28 WR 47% +9.5%/thn DD 7.6% runtun 10 mgg 5.3 lolos 6/7 | P 0.695
+    thn {2015: np.float64(11.0), 2016: np.float64(22.0), 2017: np.float64(9.0), 2018: np.float64(6.4), 2019: np.float64(4.1), 2020: np.float64(3.0), 2021: np.float64(6.3), 2022: np.float64(9.3), 2023: np.float64(6.3), 2024: np.float64(11.6), 2025: np.float64(8.9), 2026: np.float64(15.6)}
+    STRES minus [] PF 1.22 WR 46% +8.2%/thn DD 9.2% runtun 10 mgg 5.3 lolos 6/7
+    stres thn {2015: np.float64(11.0), 2016: np.float64(17.8), 2017: np.float64(10.9), 2018: np.float64(5.4), 2019: np.float64(3.3), 2020: np.float64(2.4), 2021: np.float64(3.9), 2022: np.float64(6.1), 2023: np.float64(3.1), 2024: np.float64(8.3), 2025: np.float64(7.5), 2026: np.float64(17.4)}
+    trade dipotong monitor: 293 / 3297
+#130 bergulir 10 | normal minus [] PF 1.27 WR 47% +13.0%/thn DD 11.3% runtun 10 mgg 5.3 lolos 7/7 | P 0.708
+    thn {2015: np.float64(9.8), 2016: np.float64(12.4), 2017: np.float64(14.3), 2018: np.float64(7.8), 2019: np.float64(4.5), 2020: np.float64(6.6), 2021: np.float64(6.4), 2022: np.float64(11.4), 2023: np.float64(8.1), 2024: np.float64(23.5), 2025: np.float64(27.7), 2026: np.float64(22.0)}
+    STRES minus [] PF 1.19 WR 46% +10.6%/thn DD 15.9% runtun 10 mgg 5.3 lolos 7/7
+    stres thn {2015: np.float64(9.2), 2016: np.float64(11.3), 2017: np.float64(12.5), 2018: np.float64(4.6), 2019: np.float64(1.8), 2020: np.float64(5.2), 2021: np.float64(3.8), 2022: np.float64(9.3), 2023: np.float64(5.1), 2024: np.float64(19.4), 2025: np.float64(22.3), 2026: np.float64(22.1)}
+#130+#131 bergulir 10 | normal minus [] PF 1.26 WR 47% +11.8%/thn DD 10.0% runtun 10 mgg 5.3 lolos 7/7 | P 0.682
+    thn {2015: np.float64(5.5), 2016: np.float64(12.4), 2017: np.float64(14.3), 2018: np.float64(7.8), 2019: np.float64(3.9), 2020: np.float64(3.6), 2021: np.float64(6.4), 2022: np.float64(8.0), 2023: np.float64(8.1), 2024: np.float64(21.3), 2025: np.float64(27.7), 2026: np.float64(22.0)}
+    STRES minus [] PF 1.18 WR 46% +8.8%/thn DD 12.7% runtun 10 mgg 5.3 lolos 6/7
+    stres thn {2015: np.float64(5.4), 2016: np.float64(11.3), 2017: np.float64(7.1), 2018: np.float64(4.6), 2019: np.float64(0.4), 2020: np.float64(3.9), 2021: np.float64(3.8), 2022: np.float64(4.9), 2023: np.float64(5.0), 2024: np.float64(18.0), 2025: np.float64(22.3), 2026: np.float64(18.6)}
+    trade dipotong monitor: 306 / 3265
+SELESAI
