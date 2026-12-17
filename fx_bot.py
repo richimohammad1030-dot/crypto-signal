@@ -142,6 +142,30 @@ def fetch(pair, days=HIST_DAYS, cache=None):
         for x in r: base[x[0]] = x
     out = [base[k] for k in sorted(base) if k + 3600 <= now and k >= dari]
     cache[pair] = [r for r in out if r[0] > _repo_akhir(pair)][-24 * 40:]
+    # 3) CADANGAN (18 Des 2026): jam pasar 7 hari terakhir yang belum ada di Dukascopy (gagal unduh / belum terbit) diisi
+    #    Yahoo Finance (harga tengah, dikalibrasi ke Dukascopy BID). Tidak masuk cache -> run berikutnya coba Dukascopy lagi.
+    hilang = jam_hilang_fx({r[0] for r in out}, now)
+    if hilang:
+        import cadangan
+        add = cadangan.isi_jam(out, cadangan.yahoo(cadangan.YAHOO_FX[pair], 10, now), hilang, digits(pair))
+        if add:
+            out = sorted(out + add, key=lambda r: r[0])
+            CADANGAN_FX[pair] = len(add)
+    return out
+
+
+CADANGAN_FX = {}       # pair -> jumlah candle Yahoo yang dipakai run ini
+
+
+def jam_hilang_fx(ada, now=None, hari=7):
+    """Jam pasar FX (Minggu 22:00 UTC s.d. Jumat 21:00 UTC, tanpa 25 Des & 1 Jan) dalam `hari` terakhir yang tidak ada."""
+    now = now or time.time(); out = []
+    for k in range(int(now - hari * 86400) // 3600 * 3600, int(now) // 3600 * 3600, 3600):
+        if k in ada or k + 3600 > now: continue
+        g = time.gmtime(k); h = g.tm_hour
+        if g.tm_wday == 5 or (g.tm_wday == 6 and h < 22) or (g.tm_wday == 4 and h >= 21): continue   # jam tepi pekan dilewati
+        if (g.tm_mon, g.tm_mday) in ((12, 25), (1, 1)) or (g.tm_mon, g.tm_mday, h) in ((12, 24, 21), (12, 24, 22), (12, 24, 23), (12, 31, 21), (12, 31, 22), (12, 31, 23)): continue
+        out.append(k)
     return out
 
 
@@ -245,6 +269,13 @@ def run():
         except Exception as e:
             gagal.append(f"{p}: {e}")
     json.dump(cache, open(CACHE_FILE, "w"))
+    if CADANGAN_FX:
+        if not state.get("cad_warn"):
+            tg_send("ℹ️ <b>Data FX cadangan</b>: Dukascopy belum lengkap → " +
+                    ", ".join(f"{p} {n} candle" for p, n in CADANGAN_FX.items()) + " dari Yahoo Finance (dikalibrasi).")
+        state["cad_warn"] = int(time.time())
+    else:
+        state.pop("cad_warn", None)
     if gagal:
         tag = "|".join(gagal)
         if state.get("warn") != tag: tg_send("⚠️ Bot FX MAJOR gagal mengambil data Dukascopy:\n" + "\n".join(gagal)); state["warn"] = tag

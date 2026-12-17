@@ -18,7 +18,13 @@ months = [f"{y}-{m:02d}" for y in range(2019, now.tm_year + 1) for m in range(1,
 p = f"{OUT}/cmc_snapshots.json"; snap = json.load(open(p)) if os.path.exists(p) else {}
 for m in months:
     if m in snap: continue
-    d = json.loads(get(f"https://api.coinmarketcap.com/data-api/v3/cryptocurrency/listings/historical?date={m}-01&start=1&limit=200&convertId=2781"))
+    try:
+        d = json.loads(get(f"https://api.coinmarketcap.com/data-api/v3/cryptocurrency/listings/historical?date={m}-01&start=1&limit=200&convertId=2781"))
+        if not d.get("data"): raise RuntimeError("kosong")
+    except Exception as e:
+        # B7 (18 Des 2026): snapshot bulan berjalan bisa belum tersedia di hari-hari pertama -> lewati, dicoba lagi besok
+        if m == months[-1]: print(f"snapshot CMC {m} belum tersedia ({e}) -> dilewati"); continue
+        raise
     snap[m] = sorted([dict(rank=x["cmcRank"], sym=x["symbol"], slug=x["slug"], name=x["name"], tags=x.get("tags", []))
                       for x in d["data"]], key=lambda r: r["rank"])
     json.dump(snap, open(p, "w")); time.sleep(1.5)

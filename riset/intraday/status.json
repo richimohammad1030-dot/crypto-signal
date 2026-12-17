@@ -114,9 +114,9 @@
    "id": "B7",
    "bot": "intraday",
    "judul": "Perbaiki pengunduh riset di awal bulan (celah data bulan lalu)",
-   "detail": "riset/unduh_crypto.py & riset/unduh_intraday.py: arsip bulanan Nov 2026 belum terbit 1-2 Des (404) → seluruh November hilang dari data riset/harian/saringan malam (replay 1 Des: 1 dari 18 trade). Usul: bila arsip bulanan 404, ambil bulan itu dari API (seperti riset/intraday/eksperimen/isi_celah_bulan.py); unduh_pit.py lewati snapshot CMC bulan berjalan bila belum ada; pengawas alarm bila jumlah trade replay ≪ live. File bersama di luar wilayah sesi intraday → butuh pemilik/chat project. Bot live TIDAK terdampak. · 12 Des: arsip Nov kini lengkap (BTC 15m Nov 2.880 candle) → data riset Nov pulih; risiko berulang 1-2 Jan 2027 tetap → masih menunggu perbaikan pengunduh.",
+   "detail": "riset/unduh_crypto.py & riset/unduh_intraday.py: arsip bulanan Nov 2026 belum terbit 1-2 Des (404) → seluruh November hilang dari data riset/harian/saringan malam (replay 1 Des: 1 dari 18 trade). Usul: bila arsip bulanan 404, ambil bulan itu dari API (seperti riset/intraday/eksperimen/isi_celah_bulan.py); unduh_pit.py lewati snapshot CMC bulan berjalan bila belum ada; pengawas alarm bila jumlah trade replay ≪ live. File bersama di luar wilayah sesi intraday → butuh pemilik/chat project. Bot live TIDAK terdampak. · 12 Des: arsip Nov kini lengkap (BTC 15m Nov 2.880 candle) → data riset Nov pulih; risiko berulang 1-2 Jan 2027 tetap → masih menunggu perbaikan pengunduh. · 18 Des 2026 (pemilik: perbaiki data bolong): unduh_crypto.py & unduh_intraday.py kini mengambil bulan lengkap terakhir dari API klines bila arsip bulanan 404; unduh_pit.py melewati snapshot CMC bulan berjalan yang belum tersedia.",
    "sejak": "2026-12-02",
-   "status": "menunggu"
+   "status": "selesai"
   },
   {
    "id": "B8",

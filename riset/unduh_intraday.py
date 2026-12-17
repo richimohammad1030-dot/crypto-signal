@@ -21,9 +21,23 @@ def get(u, tries=4):
 
 def ts(x): x = int(x); return x // 1_000_000 if x > 10**14 else x // 1000
 
+def month_api(c, m):
+    """B7 (18 Des 2026): arsip bulanan belum terbit (404 di awal bulan) -> ambil bulan lengkap terakhir dari API klines."""
+    y, mo = map(int, m.split("-"))
+    start = calendar.timegm((y, mo, 1, 0, 0, 0)) * 1000
+    end = calendar.timegm((y + (mo == 12), mo % 12 + 1, 1, 0, 0, 0)) * 1000 - 1
+    out = []
+    while start < end:
+        b = get(f"https://data-api.binance.vision/api/v3/klines?symbol={c}USDT&interval=15m&limit=1000&startTime={start}&endTime={end}")
+        d = json.loads(b) if b else []
+        out += [[k[0] // 1000, float(k[1]), float(k[2]), float(k[3]), float(k[4])] for k in d]
+        if len(d) < 1000: break
+        start = d[-1][0] + 1
+    return out
+
 def month(c, m):
     b = get(f"https://data.binance.vision/data/spot/monthly/klines/{c}USDT/15m/{c}USDT-15m-{m}.zip")
-    if not b: return []
+    if not b: return month_api(c, m) if m == _last else []
     z = zipfile.ZipFile(io.BytesIO(b))
     return [[ts(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4])] for r in csv.reader(io.TextIOWrapper(z.open(z.namelist()[0]))) if r and r[0].isdigit()]
 

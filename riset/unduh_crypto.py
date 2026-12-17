@@ -31,10 +31,27 @@ def ts_s(x):
     x = int(x)
     return x // 1_000_000 if x > 10**14 else x // 1000      # data 2025+ memakai mikrodetik
 
+def klines_api(coin, m, interval="1h"):
+    """B7 (18 Des 2026): arsip bulanan baru terbit beberapa hari setelah bulan berakhir (404 pada 1-2 Des -> November hilang
+    dari data riset). Bila arsip 404, bulan itu diambil dari API klines (data-api.binance.vision), sama seperti klines_recent."""
+    import calendar
+    y, mo = map(int, m.split("-"))
+    start = calendar.timegm((y, mo, 1, 0, 0, 0)) * 1000
+    end = calendar.timegm((y + (mo == 12), mo % 12 + 1, 1, 0, 0, 0)) * 1000 - 1
+    out = []
+    while start < end:
+        b = get(f"https://data-api.binance.vision/api/v3/klines?symbol={coin}USDT&interval={interval}&limit=1000&startTime={start}&endTime={end}")
+        d = json.loads(b) if b else []
+        out += [[k[0] // 1000, float(k[1]), float(k[2]), float(k[3]), float(k[4]), k[6]] for k in d]
+        if len(d) < 1000:
+            break
+        start = d[-1][0] + 1
+    return out
+
 def klines_month(coin, m):
     b = get(f"https://data.binance.vision/data/spot/monthly/klines/{coin}USDT/1h/{coin}USDT-1h-{m}.zip")
     if not b:
-        return []
+        return klines_api(coin, m) if m == _last else []      # hanya bulan lengkap terakhir (bulan lama 404 = koin belum ada)
     z = zipfile.ZipFile(io.BytesIO(b)); rows = []
     for r in csv.reader(io.TextIOWrapper(z.open(z.namelist()[0]))):
         if not r or not r[0].isdigit():

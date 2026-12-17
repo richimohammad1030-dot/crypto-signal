@@ -56,18 +56,28 @@ def cek_data():
         if not rows: alarm["fx"].append(f"DATA: {p} tanpa data"); continue
         n = {}
         for x in rows: n[x[0] // 86400] = n.get(x[0] // 86400, 0) + 1
-        kurang = [d for d in range(int(NOW // 86400) - 10, int(NOW // 86400)) if hari_bursa(d) and n.get(d, 0) < 20]
-        if kurang: alarm["fx"].append(f"DATA: {p} kurang candle di {len(kurang)} hari bursa")
+        # 18 Des 2026: hanya hari yang SEHARUSNYA sudah lengkap di data bot. Bot FX tidak jalan 23:39-07:39 WIB, jadi saat
+        # pengawas jalan (07:02 WIB) candle 16:00-23:00 UTC kemarin memang belum diunduh -> dulu alarm palsu tiap pagi.
+        akhir = (max(x[0] for x in rows) + 3600) // 86400
+        kurang = [d for d in range(int(NOW // 86400) - 10, min(int(NOW // 86400), akhir)) if hari_bursa(d) and n.get(d, 0) < 20]
+        if kurang: alarm["fx"].append(f"DATA: {p} kurang candle di {len(kurang)} hari bursa ("
+                                      + ", ".join(time.strftime("%d %b", time.gmtime(d * 86400)) for d in kurang[-4:]) + ")")
     # umur state (bot berhenti?)
     w = time.gmtime(NOW)
     pasar = w.tm_wday < 5
     for b in BOTS:
         st = jl(os.path.join(REPO, STATE[b]), {}) or {}
         lt = st.get("last_ts") or st.get("last_t") or st.get("last") or 0
-        if b in ("crypto", "intraday") or pasar:
-            batas = {"xau": 6, "fx": 6, "crypto": 6, "intraday": 3}[b] * 3600
-            if lt and NOW - lt > batas + 3600:
-                alarm[b].append(f"BOT: state tidak maju {(NOW - lt) / 3600:.0f} jam (bot berhenti / data macet?)")
+        batas = {"xau": 6, "fx": 6, "crypto": 6, "intraday": 3}[b] * 3600
+        if b in ("crypto", "intraday"):
+            harap = NOW - 3600
+        else:
+            # XAU & FX hanya jalan Senin-Jumat 07-23 WIB (candle open 00:00-15:00 UTC). Umur dihitung terhadap candle jam
+            # kerja terakhir yang seharusnya sudah diproses (dulu: NOW - lt -> alarm palsu "tidak maju 8 jam" tiap pagi).
+            harap = int(NOW) // 3600 * 3600 - 3600
+            while time.gmtime(harap).tm_wday > 4 or time.gmtime(harap).tm_hour > 15: harap -= 3600
+        if lt and harap - lt > batas:
+            alarm[b].append(f"BOT: state tidak maju {(harap - lt) / 3600:.0f} jam kerja (bot berhenti / data macet?)")
 
 
 # ---------------- B. kinerja live per strategi ----------------

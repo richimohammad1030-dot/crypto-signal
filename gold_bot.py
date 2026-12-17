@@ -113,7 +113,19 @@ def _jam_tutup(k):
 
 def fetch_xau(n=1000):
     """Candle H1 XAU/USD (Setra/MT5). Return list [open_time_s, o, h, l, c] yang SUDAH close (tanpa jam pasar tutup)."""
-    d = http_json(f"https://setra.id/api/md/candles?symbol=XAU%2FUSD&tf=1h&limit={n}")
+    # 18 Des 2026: Setra timeout di run 23:05 WIB 17 Des -> http_json (5 x 60 dtk) menghabiskan 6 menit lalu bot tanpa data.
+    # Sekarang maks 3 x 20 dtk, lalu bot lanjut dengan cadangan (Dukascopy -> Hyperliquid -> Yahoo).
+    d, err = None, None
+    for k in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(
+                    f"https://setra.id/api/md/candles?symbol=XAU%2FUSD&tf=1h&limit={n}", headers={"User-Agent": "Mozilla/5.0"}),
+                    timeout=20) as r:
+                d = json.load(r); break
+        except Exception as e:
+            err = e; time.sleep(3 * (k + 1))
+    if d is None:
+        raise RuntimeError(f"Setra tidak merespons ({err})")
     rows = [[c["t"] // 1000, c["o"], c["h"], c["l"], c["c"]] for c in d.get("data", []) if not _jam_tutup(c["t"] // 1000)]
     now = time.time()
     rows = [r for r in rows if r[0] + 3600 <= now]          # buang candle yang belum close
@@ -255,6 +267,44 @@ def fetch_dukascopy(after_ts):
     except Exception as e:
         print("Cadangan Dukascopy gagal:", e)
     return [out[k] for k in sorted(out) if k > after_ts and k + 3600 <= now and not (out[k][1] == out[k][2] == out[k][3] == out[k][4])]
+
+
+LIBUR_XAU = {(12, 25), (1, 1)}     # pasar emas tutup: candle sumber 24 jam (Hyperliquid) di hari ini tidak dipakai
+
+
+def jam_hilang(rows, now=None, hari=SETRA_HARI):
+    """Jam pasar buka (bukan jam tepi pekan) dalam `hari` terakhir s.d. candle terakhir yang sudah close, yang tidak ada di rows.
+    Hari lampau dengan < 10 candle (libur/bolong total) dilewati di sini; hari itu urusan isi_lubang (Dukascopy harian)."""
+    now = now or time.time()
+    ada = {r[0] for r in rows}
+    hitung = {}
+    for k in ada: hitung[k // 86400] = hitung.get(k // 86400, 0) + 1
+    akhir = int(now) // 3600 * 3600 - 3600            # open candle terakhir yang sudah close
+    hari_ini = int(now // 86400)
+    out = []
+    for k in range(int(now - hari * 86400) // 3600 * 3600, akhir + 1, 3600):
+        if k in ada or _jam_tutup(k) or _tepi_pekan(k): continue
+        g = time.gmtime(k)
+        if (g.tm_mon, g.tm_mday) in LIBUR_XAU: continue
+        if k // 86400 < hari_ini - 1 and hitung.get(k // 86400, 0) < 10: continue
+        out.append(k)
+    return out
+
+
+def isi_cadangan(rows, now=None):
+    """Sumber ke-3 & ke-4 (cadangan.py): isi jam yang masih hilang setelah Setra + Dukascopy dengan Hyperliquid xyz:GOLD,
+    lalu Yahoo GC=F; keduanya dikalibrasi ke data utama. Return (rows_baru, {sumber: jumlah candle})."""
+    import cadangan
+    pakai = {}
+    hilang = jam_hilang(rows, now)
+    for nama, ambil in (("Hyperliquid", lambda h: cadangan.hyperliquid("xyz:GOLD", min(h) - 5 * 86400, now)),
+                        ("Yahoo GC=F", lambda h: cadangan.yahoo("GC=F", (time.time() - min(h)) / 86400 + 5, now))):
+        if not hilang: break
+        add = cadangan.isi_jam(rows, ambil(hilang), hilang, 3)
+        if add:
+            rows = sorted(rows + add, key=lambda r: r[0]); pakai[nama] = len(add)
+            hilang = jam_hilang(rows, now)
+    return rows, pakai
 
 
 class GoldEngine:
@@ -585,10 +635,17 @@ def main():
     state = json.load(open(STATE_FILE)) if os.path.exists(STATE_FILE) else {"last_ts": 0}
     cstate = json.load(open(CRYPTO_STATE)) if os.path.exists(CRYPTO_STATE) else {}
     target = cstate.get("gold_channel_id")      # None -> kirim ke chat pribadi pemilik
+    import html
     try:
         rows = fetch_xau()
+        state.pop("setra_err", None)
     except Exception as e:
-        tg_send(f"⚠️ Bot XAU gagal mengambil data harga Setra: {e}"); rows = []
+        rows = []
+        # pesan HTML: teks galat wajib di-escape (17 Des 2026: "<urlopen error ...>" membuat Telegram menolak pesan -> diam)
+        if not state.get("setra_err"):
+            tg_send("⚠️ <b>Setra tidak merespons</b> — bot XAU memakai data cadangan (Dukascopy → Hyperliquid → Yahoo).\n"
+                    f"<code>{html.escape(str(e))[:300]}</code>")
+        state["setra_err"] = int(time.time())
     # data macet? (hari bursa: Senin 07:00 s.d. Jumat 23:00 WIB; bot hanya dijadwalkan di jam itu)
     now_ = time.time()
     last_ok = rows[-1][0] + 3600 if rows else 0
@@ -623,7 +680,7 @@ def main():
     try:
         rows, diisi, gagal_isi = isi_lubang(rows)
         tag = f"{len(diisi)}|{len(gagal_isi)}|{diisi[-1] if diisi else 0}"
-        if (diisi or gagal_isi) and state.get("isi_warn") != tag:
+        if (diisi or gagal_isi) and state.get("isi_warn") != tag and not state.get("setra_err"):
             hari = lambda ds: ", ".join(time.strftime("%d %b", time.gmtime(d * 86400)) for d in ds[-8:])
             tg_send("ℹ️ <b>Data XAU Setra bolong</b> (#97): " +
                     (f"{len(diisi)} hari bursa diisi candle Dukascopy ({hari(diisi)}). " if diisi else "") +
@@ -632,6 +689,25 @@ def main():
         state["isi_log"] = {"diisi": diisi[-30:], "gagal": gagal_isi[-30:]}
     except Exception as e:
         print("Isi lubang gagal:", e)
+    # Setra gagal total -> ujung data (hari ini) dari Dukascopy dulu (sama dengan blok macet di atas)
+    if not state.get("cad_aktif") and rows and hari_bursa and now_ - (rows[-1][0] + 3600) > STALE_S and (state.get("setra_err") or not last_ok):
+        cad = [c for c in fetch_dukascopy(rows[-1][0]) if c[0] > rows[-1][0]]
+        if cad:
+            rows = rows + cad; state["cad_aktif"] = True
+    # Sumber ke-3/ke-4 (18 Des 2026): jam yang masih hilang -> Hyperliquid xyz:GOLD -> Yahoo GC=F (terkalibrasi)
+    try:
+        rows, pakai = isi_cadangan(rows)
+        if pakai:
+            state["cad_aktif"] = True
+            if not state.get("cad2_warn"):          # sekali per kejadian (sampai data utama lengkap lagi)
+                tg_send("ℹ️ <b>Data XAU cadangan</b>: " + ", ".join(f"{v} candle dari {k}" for k, v in pakai.items()) +
+                        " (Setra & Dukascopy belum lengkap; harga dikalibrasi ke data utama).")
+            state["cad2_warn"] = int(time.time())
+        else:
+            state.pop("cad2_warn", None)
+        state["cad2_log"] = pakai
+    except Exception as e:
+        print("Cadangan ke-3 gagal:", e)
     if len(rows) < 100:
         tg_send("⚠️ Bot XAU: data harga tidak cukup."); sys.exit(1)
     first = state.get("last_ts", 0) == 0
