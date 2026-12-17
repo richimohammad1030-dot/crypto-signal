@@ -1071,6 +1071,11 @@
  },
  "web": {
   "ids": {},
-  "t": 1797527547
+  "t": 1797527649
+ },
+ "cad_aktif": true,
+ "cad2_warn": 1797527649,
+ "cad2_log": {
+  "Hyperliquid": 2
  }
 }
