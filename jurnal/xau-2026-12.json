@@ -346,5 +346,25 @@
   "range_atr": 1.872,
   "rsi": 8.4,
   "hari": "Wed"
+ },
+ {
+  "waktu_tutup_wib": "2026-12-17 22:00",
+  "sym": "XAUUSD",
+  "d": 1,
+  "t0": 1797472800,
+  "t1": 1797519600,
+  "entry": 3677.32,
+  "exit": 3672.227,
+  "R": -0.199,
+  "alasan": "ditutup jam 23:00",
+  "r0": 25.562,
+  "mfe": 0.845,
+  "mae": -0.642,
+  "strat": "OCO",
+  "range": 34.568,
+  "atr": 17.041,
+  "range_atr": 2.028,
+  "rsi": 92.4,
+  "hari": "Thu"
  }
 ]
