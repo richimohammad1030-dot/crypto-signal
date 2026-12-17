@@ -624,3 +624,17 @@ def X029_vol_kelola(M):
                 w = 1.0 if cur <= 0 or not np.isfinite(ref) else min(1.5, max(0.5, (ref / cur) ** p))
             out.append(dict(x, r=x["r"] * w))
         yield f"X029 vol-kelola N{N} p{p}", out
+
+
+# ---------------- 17 Des 2026 b (sesi direktur) — ide #127 ----------------
+def X030_biaya_relatif(M):
+    """#127 post-mortem 2018/2021: edge mentah v2 positif (2018 +16,7R, 2021 +2,9R, tanpa biaya) tetapi biaya tetap
+    0,40 USD/r0 memakan 18,6R (2018) dan 10,5R (2021) -> tahun vol rendah = r0 kecil = biaya per R besar (K6 2018: −1,4R mentah ->
+    −9,1R bersih). Aturan: LEWATI trade bila BIAYA/r0 > c (biaya > c R; diketahui saat masuk, tanpa lihat masa depan).
+    Pra-registrasi 8 varian: c {0,04 0,06 0,08 0,10} x cakupan {semua, K6 saja}. Revenge tidak dihitung ulang (pendekatan)."""
+    import xau as B
+    raw = M.trades()
+    for c in (0.04, 0.06, 0.08, 0.10):
+        for cak in ("semua", "K6"):
+            out = [x for x in raw if not ((cak == "semua" or x.get("strat") == "K6") and B.BIAYA / x["r0"] > c)]
+            yield f"X030 biaya-relatif c{c} {cak}", B.ke_inti(out)

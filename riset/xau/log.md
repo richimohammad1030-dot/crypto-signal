@@ -939,3 +939,13 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   Cermin pasca-lihat (bobot naik saat vol tinggi, 2 varian, dihitung jujur sebagai seleksi): 2021 −1,7..−2,8% tetapi P 0,07-0,30 → GAGAL.
   Pelajaran: rugi 2018/2021 v2 bukan soal ukuran posisi per vol; konsisten dengan 'rezim tanpa edge' (MILESTONE 3 Des). X029 ke bank malam.
 - Total ide XAU diuji: 92 (+#126, 6 varian).
+
+## 17 Des 2026 b — Sesi direktur riset 3 (Kamis pagi WIB; tugas Duet, ±20 menit)
+- Pemilik 17 Des 08:49 WIB: jalankan 2-3 sesi riset per hari. Sesi ini pengganti sesi 09:47.
+- Post-mortem 2018/2021 (juara lokal, 2015+, R per tahun): mentah (tanpa biaya) 2018 +16,7R (K6 −1,4 · KOMBO +5,5 · MR +9,5 ·
+  SUS +3,1), 2021 +2,9R (K6 −4,4 · MR −6,3 · KOMBO +12,1 · SUS +1,5). Bersih 2018 −1,9R, 2021 −7,6R → biaya 0,40 USD/r0 memakan
+  18,6R / 10,5R. Tahun vol rendah = r0 kecil = biaya per R besar. 2021 tetap minus mentah di K6 dan MR (mean reversion gagal di 2021).
+- #127 X030 lewati trade bila biaya/r0 > c (pra-registrasi 8 varian: c 0,04-0,10 x semua/K6): beberapa varian menghapus 2018/2021
+  dari daftar minus tetapi 2023 menjadi minus (−3,2..−9,5%); P_rasio 2005+/2015+/OOS terbaik 0,72/0,41/0,24. Trade biaya > 0,08R:
+  2018 −12,9R, 2021 −8,2R, tetapi 2015 +20,3, 2017 +19,9, 2023 +14,5 → tidak struktural. GAGAL. X030 ke bank malam.
+- Total ide XAU diuji: 93 (+#127, 8 varian).

@@ -4,7 +4,7 @@
  "t2": false,
  "t9": null,
  "keyakinan": 25,
- "fokus": "Arah pemilik 15 Des: tidak mengurus kinerja live; fokus strategi baru (backtest + WF + uji maju) yang bisa memperkuat/menggantikan v2. 17 Des: #126 X029 ukuran terkelola volatilitas (4 + 2 cermin) gagal T1 (2018/2021 = tahun vol rendah; P 2015+ <= 0,68). X028 NFP di bank malam tanpa penantang. XAU prioritas s.d. 22 Des 23:59 WIB, lalu FX.",
+ "fokus": "Arah pemilik 15 Des: tidak mengurus kinerja live; fokus strategi baru (backtest + WF + uji maju) yang bisa memperkuat/menggantikan v2. 17 Des b: post-mortem 2018/2021 (edge mentah positif, biaya per R besar) -> #127 X030 lewati trade berbiaya relatif tinggi gagal (2023 jadi minus, P 2015+ <= 0,44). XAU prioritas s.d. 22 Des 23:59 WIB, lalu FX.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -422,6 +422,12 @@
    "jenis": "opex",
    "durasi_menit": 20,
    "target": "tidak ada target naik/turun (#126 vol-kelola gagal T1; blocker OCOJEDA ditutup atas keputusan pemilik)"
+  },
+  {
+   "tanggal": "2026-12-17",
+   "jenis": "opex",
+   "durasi_menit": 20,
+   "target": "tidak ada target naik/turun (sesi b: post-mortem biaya 2018/2021, #127 X030 gagal T1)"
   }
  ]
 }

@@ -1,0 +1,40 @@
+<b>RISET XAU</b>
+Kamis, 17 Des 2026 · sesi direktur riset 3 (pagi)
+────────────────────
+
+<b>POST-MORTEM 2018/2021</b>
+────────────────────
+<pre>Edge mentah (tanpa biaya):
+  2018 +16,7R · 2021 +2,9R
+Bersih: 2018 -1,9R · 2021 -7,6R
+Biaya 0,40 USD/r0 makan
+  18,6R / 10,5R (r0 kecil)
+2021 mentah minus: K6 -4,4
+  MR -6,3 (KOMBO +12,1)</pre>
+
+<b>IDE BARU #127 (X030)</b>
+────────────────────
+<pre>Lewati trade biaya/r0 > c
+8 varian pra-registrasi
+2018/2021 hilang di sebagian,
+  tapi 2023 jadi minus
+  (-3,2..-9,5%)
+P 2005+/2015+/OOS terbaik
+  0,72 / 0,41 / 0,24  GAGAL
+Trade biaya >0,08R untung di
+  2015/2017/2023 -> tidak
+  struktural</pre>
+
+<b>MILESTONE (v2, T1 2015-26)</b>
+────────────────────
+<pre>T1 X 2018 -0,0 · 2021 -5,0%
+T2 X   T3 V 1,21  T4 V 47%
+T5 ~ 10,0%/thn (stres 6,6)
+T6 V 11,3%  T7 X 15 (2015+ 10)
+T8 V 5,3/mg  T9 X</pre>
+
+<b>BIAYA VS HASIL</b>
+────────────────────
+<pre>OPEX ±20 mnt, tanpa agen
+Target naik/turun: tidak ada
+Total ide XAU diuji: 93</pre>
