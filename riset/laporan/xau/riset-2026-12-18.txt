@@ -1,0 +1,46 @@
+<b>RISET XAU</b>
+Jumat, 18 Des 2026 · sesi direktur riset 5 (dini hari)
+────────────────────
+
+<b>SARINGAN MALAM 17 DES</b>
+────────────────────
+<pre>524 varian, 83 penantang
+X031 kunci-ytd masuk penantang
+Signifikansi teratas: X021
+  modul2 ID (P 0,91 / 0,94,
+  seleksi data penuh, bukan WF)</pre>
+
+<b>IDE #129 KUNCI LABA + MODUL ID</b>
+────────────────────
+<pre>Basis 6 (rezim x inside-day)
+x kunci laba tahunan 36
+= 216, pilih WF tiap tahun
+WF anchored: 0 minus, tapi
+  +3,3%/thn  GAGAL T5/T8
+WF bergulir 8 thn (2015+):
+  0 tahun minus
+  PF 1,26 WR 47% +12,8%/thn
+  DD 11,8% runtun 10 5,3/mgg
+  = 7/7 target, P 0,68
+Jendela 6/10 thn: juga 7/7
+Stres -0,03R: 2021 minus
+  (-0,5..-7,9%)  BELUM LOLOS</pre>
+
+<b>MILESTONE (v2 / #129 WF)</b>
+────────────────────
+<pre>T1 X v2 2018/2021 | #129 V
+   (stres X 2021)
+T2 X (monitor edge belum)
+T3 V 1,21 | 1,26
+T4 V 47%  | 47%
+T5 ~ 10,0 | V 12,8 (stres 9,4)
+T6 V 11,3 | 11,8
+T7 X 15   | V 10
+T8 V 5,3  | 5,3
+T9 X      | P 0,68</pre>
+
+<b>BIAYA VS HASIL</b>
+────────────────────
+<pre>OPEX ±40 mnt, tanpa agen
+Kandidat terkuat: #129
+Total ide XAU diuji: 95</pre>

@@ -963,3 +963,17 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Pelajaran: kunci laba hanya menolong tahun "naik dulu lalu turun" (2018/2021); tidak menciptakan edge. Butuh dipadukan dengan
   sumber edge/risiko lain agar 2018 ≥ 0 dan T5 ≥ 10% di WF. Bank malam: X031_kunci_ytd (36 varian).
 - Total ide XAU diuji: 94 (+#128).
+
+## 18 Des 2026 — Sesi direktur riset 5 (Jumat dini hari WIB; tugas Duet, ±40 menit)
+- Saringan malam 17 Des: X031 kunci-ytd masuk penantang (IS 0 minus, mis. R0 0,5 L3 wlo0,5 OOS 7/7). Signifikansi teratas: X021 modul2
+  IDw0,5 rezim(1,0) P_semua 0,91 / P_oos 0,94 (14 Des, seleksi data penuh — bukan WF).
+- #129 (ytd_modul2_wf_2026-12-18.py, pra-registrasi): basis 6 (rezim {(1,1),(1,0)} x ID {-, 0,5, 1,0}) x kunci-ytd 36 = 216 kombinasi,
+  pilih per tahun uji dengan kriteria target dulu.
+  Basis tanpa kunci 2015+: ID w0,5/1,0 menghapus minus 2018 (tinggal 2021), +10,9..+12,2%/thn.
+  WF A anchored 2005..: selalu R0 1,0 L2 wlo0 → 0 minus tetapi +3,3%/thn, 1,2 trade/mgg, P 0,05 → GAGAL T5/T8.
+  WF B bergulir 8 thn: 0 minus 2015+, PF 1,26, WR 47%, +12,8%/thn, DD 11,8%, runtun 10, 5,3/mgg = 7/7; P_rasio 0,676.
+  Kepekaan (bukan seleksi) bergulir 6 / 10 thn: 7/7 tanpa minus, +13,1 / +12,9%/thn, P 0,58 / 0,65.
+  Stres −0,03 R/trade: 2021 minus di semua jendela (6: −7,9%, 8: −5,8%, 10: −0,5%), %/thn stres 9,4-10,0%.
+- Vonis: kandidat terkuat XAU sejauh ini (WF 7/7 pada biaya normal) tetapi BELUM lolos: stres T1 gagal, P_rasio < 0,90, T2 belum punya
+  monitor edge. Langkah berikutnya: tahan stres 2021 (biaya per R: r0 kecil), monitor PF 12 bln, cek bayangan/Setra (T9).
+- Total ide XAU diuji: 95 (+#129).

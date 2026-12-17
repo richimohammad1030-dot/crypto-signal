@@ -1,0 +1,44 @@
+JUARA 2015+ | minus [2018, 2021] PF 1.20 WR 48% +10.6%/thn DD 11.6% runtun 10 mgg 4.6 lolos 6/7
+basis rez(1, 1) IDNone 2015+ | minus [2018, 2021] PF 1.21 WR 47% +10.0%/thn DD 10.9% runtun 10 mgg 5.4 lolos 6/7
+basis rez(1, 1) ID0.5 2015+ | minus [2021] PF 1.22 WR 47% +10.9%/thn DD 11.1% runtun 10 mgg 5.5 lolos 6/7
+basis rez(1, 1) ID1.0 2015+ | minus [2021] PF 1.24 WR 47% +11.8%/thn DD 11.3% runtun 10 mgg 5.5 lolos 6/7
+basis rez(1, 0) IDNone 2015+ | minus [2018, 2021] PF 1.22 WR 47% +10.4%/thn DD 11.4% runtun 10 mgg 5.2 lolos 6/7
+basis rez(1, 0) ID0.5 2015+ | minus [2021] PF 1.24 WR 47% +11.3%/thn DD 11.5% runtun 10 mgg 5.3 lolos 6/7
+basis rez(1, 0) ID1.0 2015+ | minus [2021] PF 1.25 WR 47% +12.2%/thn DD 11.7% runtun 10 mgg 5.3 lolos 6/7
+A anchored 2015 pilih rez(1, 0) IDNone (1.0, 2, 0.0) thn +2.5%
+A anchored 2016 pilih rez(1, 0) IDNone (1.0, 2, 0.0) thn +2.5%
+A anchored 2017 pilih rez(1, 0) IDNone (1.0, 2, 0.0) thn +4.2%
+A anchored 2018 pilih rez(1, 0) IDNone (1.0, 2, 0.0) thn +3.0%
+A anchored 2019 pilih rez(1, 0) IDNone (1.0, 2, 0.0) thn +2.4%
+A anchored 2020 pilih rez(1, 0) IDNone (1.0, 2, 0.0) thn +6.9%
+A anchored 2021 pilih rez(1, 1) IDNone (1.0, 2, 0.0) thn +3.1%
+A anchored 2022 pilih rez(1, 1) IDNone (1.0, 2, 0.0) thn +2.1%
+A anchored 2023 pilih rez(1, 1) IDNone (1.0, 2, 0.0) thn +2.3%
+A anchored 2024 pilih rez(1, 1) IDNone (1.0, 2, 0.0) thn +2.2%
+A anchored 2025 pilih rez(1, 0) IDNone (1.0, 2, 0.0) thn +3.4%
+A anchored 2026 pilih rez(1, 0) IDNone (1.0, 2, 0.0) thn +2.1%
+WF A anchored 2015+ | minus [] PF 1.19 WR 49% +3.3%/thn DD 11.1% runtun 7 mgg 1.2 lolos 5/7 | stres minus [] +3.3% | P_rasio 0.053
+   thn {2015: np.float64(2.5), 2016: np.float64(2.5), 2017: np.float64(4.2), 2018: np.float64(3.0), 2019: np.float64(2.4), 2020: np.float64(6.9), 2021: np.float64(3.1), 2022: np.float64(2.1), 2023: np.float64(2.3), 2024: np.float64(2.2), 2025: np.float64(3.4), 2026: np.float64(2.1)}
+B bergulir 8 thn 2015 pilih rez(1, 0) ID1.0 (1.0, 2, 0.25) thn +9.8%
+B bergulir 8 thn 2016 pilih rez(1, 0) ID1.0 (1.0, 2, 0.25) thn +12.4%
+B bergulir 8 thn 2017 pilih rez(1, 0) ID1.0 (1.0, 2, 0.5) thn +14.3%
+B bergulir 8 thn 2018 pilih rez(1, 0) ID1.0 (1.0, 2, 0.25) thn +4.8%
+B bergulir 8 thn 2019 pilih rez(1, 0) ID1.0 (1.0, 2, 0.5) thn +4.5%
+B bergulir 8 thn 2020 pilih rez(1, 0) ID1.0 (1.0, 2, 0.5) thn +8.7%
+B bergulir 8 thn 2021 pilih rez(1, 0) ID1.0 (1.0, 4, 0.5) thn +6.0%
+B bergulir 8 thn 2022 pilih rez(1, 0) ID1.0 (1.0, 2, 0.5) thn +18.9%
+B bergulir 8 thn 2023 pilih rez(1, 1) ID0.5 (1.0, 4, 0.5) thn +11.9%
+B bergulir 8 thn 2024 pilih rez(1, 0) ID1.0 (0.75, 6, 0.5) thn +19.0%
+B bergulir 8 thn 2025 pilih rez(1, 0) ID1.0 (0.75, 6, 0.5) thn +22.4%
+B bergulir 8 thn 2026 pilih rez(1, 0) ID1.0 (0.75, 6, 0.5) thn +19.5%
+WF B bergulir 8 thn 2015+ | minus [] PF 1.26 WR 47% +12.8%/thn DD 11.8% runtun 10 mgg 5.3 lolos 7/7 | stres minus [2021] +9.4% | P_rasio 0.676
+   thn {2015: np.float64(9.8), 2016: np.float64(12.4), 2017: np.float64(14.3), 2018: np.float64(4.8), 2019: np.float64(4.5), 2020: np.float64(8.7), 2021: np.float64(6.0), 2022: np.float64(18.9), 2023: np.float64(11.9), 2024: np.float64(19.0), 2025: np.float64(22.4), 2026: np.float64(19.5)}
+WF B6 bergulir 6 thn 2015+ | minus [] PF 1.25 WR 47% +13.1%/thn DD 12.7% runtun 10 mgg 5.3 lolos 7/7 | stres minus [2021] +9.5% | P_rasio 0.579
+   thn {2015: np.float64(9.8), 2016: np.float64(12.4), 2017: np.float64(14.3), 2018: np.float64(7.8), 2019: np.float64(4.5), 2020: np.float64(8.9), 2021: np.float64(2.0), 2022: np.float64(18.3), 2023: np.float64(11.4), 2024: np.float64(24.6), 2025: np.float64(22.4), 2026: np.float64(19.5)}
+   stres thn {2015: np.float64(9.2), 2016: np.float64(11.3), 2017: np.float64(12.5), 2018: np.float64(4.6), 2019: np.float64(1.8), 2020: np.float64(5.1), 2021: np.float64(-7.9), 2022: np.float64(14.1), 2023: np.float64(8.3), 2024: np.float64(20.5), 2025: np.float64(18.2), 2026: np.float64(15.8)}
+WF B10 bergulir 10 thn 2015+ | minus [] PF 1.25 WR 47% +12.9%/thn DD 13.9% runtun 10 mgg 5.0 lolos 7/7 | stres minus [2021] +10.0% | P_rasio 0.645
+   thn {2015: np.float64(2.5), 2016: np.float64(22.0), 2017: np.float64(14.3), 2018: np.float64(7.8), 2019: np.float64(4.5), 2020: np.float64(8.7), 2021: np.float64(3.4), 2022: np.float64(18.9), 2023: np.float64(11.1), 2024: np.float64(19.0), 2025: np.float64(22.4), 2026: np.float64(19.5)}
+   stres thn {2015: np.float64(2.5), 2016: np.float64(17.8), 2017: np.float64(12.5), 2018: np.float64(4.6), 2019: np.float64(1.8), 2020: np.float64(5.1), 2021: np.float64(-0.5), 2022: np.float64(15.0), 2023: np.float64(7.6), 2024: np.float64(18.0), 2025: np.float64(18.2), 2026: np.float64(15.8)}
+WF B8 bergulir 8 thn 2015+ | minus [] PF 1.26 WR 47% +12.8%/thn DD 11.8% runtun 10 mgg 5.3 lolos 7/7 | stres minus [2021] +9.4% | P_rasio 0.676
+   thn {2015: np.float64(9.8), 2016: np.float64(12.4), 2017: np.float64(14.3), 2018: np.float64(4.8), 2019: np.float64(4.5), 2020: np.float64(8.7), 2021: np.float64(6.0), 2022: np.float64(18.9), 2023: np.float64(11.9), 2024: np.float64(19.0), 2025: np.float64(22.4), 2026: np.float64(19.5)}
+   stres thn {2015: np.float64(9.2), 2016: np.float64(11.3), 2017: np.float64(12.5), 2018: np.float64(4.2), 2019: np.float64(1.8), 2020: np.float64(5.1), 2021: np.float64(-5.8), 2022: np.float64(15.0), 2023: np.float64(6.3), 2024: np.float64(18.0), 2025: np.float64(18.2), 2026: np.float64(15.8)}

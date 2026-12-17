@@ -3,8 +3,8 @@
  "risiko": 0.5,
  "t2": false,
  "t9": null,
- "keyakinan": 30,
- "fokus": "Arah pemilik 17 Des: riset lebih dalam, boleh ganti strategi/risiko selama T1-T10 utuh; live tidak diubah (usulan saja). 17 Des c: #128 kunci laba tahun berjalan = ide pertama yang membuat 2021 positif di WF (+2,1%); WF-2 minus tinggal 2018 −0,9%, +8,1%/thn (T5 kurang), P 0,65 (kandidat). Dekade 2005-14 tidak tertolong. Berikutnya: gabung #128 dengan risiko dasar/penantang lain agar 2018 & T5 lolos di WF. XAU prioritas s.d. 22 Des 23:59 WIB.",
+ "keyakinan": 40,
+ "fokus": "18 Des: #129 (kunci laba tahunan #128 + modul kedua ID #112, WF bersarang bergulir 8 thn) = kandidat pertama 7/7 target di WF 2015+ tanpa tahun minus (+12,8%/thn, DD 11,8%, runtun 10) dan tahan jendela 6/10 thn; GAGAL stres biaya (2021 −0,5..−7,9%) dan P_rasio 0,58-0,68. Berikutnya: buat 2021 tahan stres (biaya per R), T2 monitor edge, T9. XAU s.d. 22 Des 23:59 WIB.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -175,7 +175,7 @@
    "status": "selesai"
   }
  ],
- "sesi_terakhir": "2026-12-17",
+ "sesi_terakhir": "2026-12-18",
  "_catatan": "2026-12-14 Status xau untuk dashboard. Diperbarui sesi riset xau (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
  "mitigasi_sl": [
   {
@@ -434,6 +434,12 @@
    "jenis": "opex",
    "durasi_menit": 40,
    "target": "kandidat T1: #128 kunci-ytd WF-2 2021 −3,8% -> +2,1%; 2018 tetap −0,9%; T5 8,1% (turun)"
+  },
+  {
+   "tanggal": "2026-12-18",
+   "jenis": "opex",
+   "durasi_menit": 40,
+   "target": "kandidat #129: WF bergulir 7/7 tanpa minus 2015+ (biaya normal); stres 2021 minus; P 0,68"
   }
  ]
 }
