@@ -1,0 +1,53 @@
+JUARA 2015+ | minus [2018, 2021] PF 1.20 WR 48% +10.6%/thn DD 11.6% runtun 10 mgg 4.6 lolos 6/7 thn {2015: np.float64(14.9), 2016: np.float64(14.2), 2017: np.float64(12.6), 2018: np.float64(-0.9), 2019: np.float64(6.6), 2020: np.float64(6.2), 2021: np.float64(-3.8), 2022: np.float64(19.3), 2023: np.float64(2.3), 2024: np.float64(23.0), 2025: np.float64(20.7), 2026: np.float64(11.3)}
+== data penuh 2015+ (36 varian, pasca-lihat) ==
+(0.5, 2, 0.0) | minus [] PF 1.37 WR 53% +2.7%/thn DD 6.8% runtun 5 mgg 0.7 lolos 5/7 | stres minus [] +2.8%
+(0.5, 2, 0.25) | minus [] PF 1.28 WR 48% +5.3%/thn DD 7.6% runtun 10 mgg 4.6 lolos 6/7 | stres minus [] +4.7%
+(0.5, 2, 0.5) | minus [] PF 1.24 WR 48% +7.5%/thn DD 8.7% runtun 10 mgg 4.6 lolos 6/7 | stres minus [2018, 2021] +5.4%
+(0.5, 3, 0.0) | minus [] PF 1.35 WR 51% +3.8%/thn DD 6.8% runtun 10 mgg 1.1 lolos 5/7 | stres minus [2018] +2.8%
+(0.5, 3, 0.25) | minus [] PF 1.26 WR 48% +6.0%/thn DD 7.6% runtun 10 mgg 4.6 lolos 6/7 | stres minus [2018] +4.6%
+(0.5, 3, 0.5) | minus [] PF 1.23 WR 48% +7.8%/thn DD 8.7% runtun 10 mgg 4.6 lolos 6/7 | stres minus [2018] +5.8%
+(0.5, 4, 0.0) | minus [2018] PF 1.28 WR 50% +4.2%/thn DD 7.9% runtun 10 mgg 1.4 lolos 4/7 | stres minus [2018, 2021] +2.9%
+(0.5, 4, 0.25) | minus [2018] PF 1.26 WR 48% +6.3%/thn DD 7.9% runtun 10 mgg 4.6 lolos 5/7 | stres minus [2018, 2021] +4.4%
+(0.5, 4, 0.5) | minus [2018] PF 1.23 WR 48% +8.1%/thn DD 8.7% runtun 10 mgg 4.6 lolos 5/7 | stres minus [2018, 2021] +5.6%
+(0.5, 6, 0.0) | minus [2018, 2021] PF 1.19 WR 48% +5.3%/thn DD 11.6% runtun 10 mgg 2.5 lolos 4/7 | stres minus [2018, 2021] +4.5%
+(0.5, 6, 0.25) | minus [2018, 2021] PF 1.21 WR 48% +6.8%/thn DD 11.6% runtun 10 mgg 4.6 lolos 5/7 | stres minus [2018, 2021, 2023] +5.0%
+(0.5, 6, 0.5) | minus [2018, 2021] PF 1.21 WR 48% +8.4%/thn DD 11.6% runtun 10 mgg 4.6 lolos 5/7 | stres minus [2018, 2021, 2023] +5.7%
+(0.75, 2, 0.0) | minus [] PF 1.29 WR 52% +3.0%/thn DD 10.1% runtun 5 mgg 0.7 lolos 5/7 | stres minus [] +2.9%
+(0.75, 2, 0.25) | minus [] PF 1.25 WR 48% +6.9%/thn DD 11.3% runtun 10 mgg 4.6 lolos 6/7 | stres minus [] +6.0%
+(0.75, 2, 0.5) | minus [] PF 1.24 WR 48% +10.6%/thn DD 12.9% runtun 10 mgg 4.6 lolos 7/7 | stres minus [2021] +8.3%
+(0.75, 3, 0.0) | minus [] PF 1.37 WR 53% +4.0%/thn DD 10.1% runtun 5 mgg 0.7 lolos 5/7 | stres minus [] +4.2%
+(0.75, 3, 0.25) | minus [] PF 1.28 WR 48% +8.0%/thn DD 11.3% runtun 10 mgg 4.6 lolos 6/7 | stres minus [] +7.0%
+(0.75, 3, 0.5) | minus [] PF 1.24 WR 48% +11.3%/thn DD 12.9% runtun 10 mgg 4.6 lolos 7/7 | stres minus [2018, 2021] +8.2%
+(0.75, 4, 0.0) | minus [] PF 1.36 WR 52% +5.0%/thn DD 10.1% runtun 6 mgg 0.9 lolos 5/7 | stres minus [2018] +3.9%
+(0.75, 4, 0.25) | minus [] PF 1.28 WR 48% +8.6%/thn DD 11.3% runtun 10 mgg 4.6 lolos 6/7 | stres minus [2018] +6.2%
+(0.75, 4, 0.5) | minus [] PF 1.24 WR 48% +11.9%/thn DD 12.9% runtun 10 mgg 4.6 lolos 7/7 | stres minus [2018, 2021] +8.5%
+(0.75, 6, 0.0) | minus [2018] PF 1.28 WR 50% +6.3%/thn DD 11.8% runtun 10 mgg 1.4 lolos 4/7 | stres minus [2018, 2021] +4.4%
+(0.75, 6, 0.25) | minus [2018] PF 1.26 WR 48% +9.5%/thn DD 11.8% runtun 10 mgg 4.6 lolos 5/7 | stres minus [2018, 2021] +6.6%
+(0.75, 6, 0.5) | minus [2018] PF 1.23 WR 48% +12.1%/thn DD 12.9% runtun 10 mgg 4.6 lolos 6/7 | stres minus [2018, 2021] +8.4%
+(1.0, 2, 0.0) | minus [] PF 1.22 WR 52% +2.8%/thn DD 13.2% runtun 5 mgg 0.6 lolos 5/7 | stres minus [] +3.5%
+(1.0, 2, 0.25) | minus [] PF 1.24 WR 48% +8.6%/thn DD 14.8% runtun 10 mgg 4.6 lolos 6/7 | stres minus [] +7.6%
+(1.0, 2, 0.5) | minus [] PF 1.23 WR 48% +13.6%/thn DD 16.8% runtun 10 mgg 4.6 lolos 7/7 | stres minus [2021] +10.6%
+(1.0, 3, 0.0) | minus [] PF 1.31 WR 52% +4.4%/thn DD 13.2% runtun 5 mgg 0.7 lolos 5/7 | stres minus [] +4.3%
+(1.0, 3, 0.25) | minus [] PF 1.25 WR 48% +9.4%/thn DD 14.8% runtun 10 mgg 4.6 lolos 6/7 | stres minus [] +8.2%
+(1.0, 3, 0.5) | minus [] PF 1.23 WR 48% +14.0%/thn DD 16.8% runtun 10 mgg 4.6 lolos 7/7 | stres minus [2021] +11.7%
+(1.0, 4, 0.0) | minus [] PF 1.37 WR 53% +5.3%/thn DD 13.2% runtun 5 mgg 0.7 lolos 5/7 | stres minus [] +5.6%
+(1.0, 4, 0.25) | minus [] PF 1.28 WR 48% +10.6%/thn DD 14.8% runtun 10 mgg 4.6 lolos 7/7 | stres minus [] +9.4%
+(1.0, 4, 0.5) | minus [] PF 1.24 WR 48% +15.0%/thn DD 16.8% runtun 10 mgg 4.6 lolos 7/7 | stres minus [2018, 2021] +10.9%
+(1.0, 6, 0.0) | minus [] PF 1.35 WR 51% +7.6%/thn DD 13.2% runtun 10 mgg 1.1 lolos 5/7 | stres minus [2018] +5.6%
+(1.0, 6, 0.25) | minus [] PF 1.26 WR 48% +12.0%/thn DD 14.8% runtun 10 mgg 4.6 lolos 7/7 | stres minus [2018] +9.2%
+(1.0, 6, 0.5) | minus [] PF 1.23 WR 48% +15.6%/thn DD 16.8% runtun 10 mgg 4.6 lolos 7/7 | stres minus [2018] +11.5%
+== WF anchored (pilih 2005..Y-1, uji Y) ==
+2015 pilih (1.0, 2, 0.0) thn +3.1%
+2016 pilih (1.0, 2, 0.0) thn +2.3%
+2017 pilih (1.0, 2, 0.0) thn +2.8%
+2018 pilih (1.0, 2, 0.0) thn +2.4%
+2019 pilih (1.0, 2, 0.0) thn +2.4%
+2020 pilih (1.0, 2, 0.0) thn +2.0%
+2021 pilih (1.0, 2, 0.0) thn +2.6%
+2022 pilih (1.0, 2, 0.0) thn +2.9%
+2023 pilih (1.0, 2, 0.0) thn +2.9%
+2024 pilih (1.0, 2, 0.0) thn +2.2%
+2025 pilih (1.0, 2, 0.0) thn +2.1%
+2026 pilih (1.0, 2, 0.0) thn +3.4%
+WF 2015+ | minus [] PF 1.22 WR 52% +2.8%/thn DD 13.2% runtun 5 mgg 0.6 lolos 5/7 thn {2015: np.float64(3.1), 2016: np.float64(2.3), 2017: np.float64(2.8), 2018: np.float64(2.4), 2019: np.float64(2.4), 2020: np.float64(2.0), 2021: np.float64(2.6), 2022: np.float64(2.9), 2023: np.float64(2.9), 2024: np.float64(2.2), 2025: np.float64(2.1), 2026: np.float64(3.4)}
+P_rasio WF vs juara 2015+: 0.053

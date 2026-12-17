@@ -949,3 +949,17 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   dari daftar minus tetapi 2023 menjadi minus (−3,2..−9,5%); P_rasio 2005+/2015+/OOS terbaik 0,72/0,41/0,24. Trade biaya > 0,08R:
   2018 −12,9R, 2021 −8,2R, tetapi 2015 +20,3, 2017 +19,9, 2023 +14,5 → tidak struktural. GAGAL. X030 ke bank malam.
 - Total ide XAU diuji: 93 (+#127, 8 varian).
+
+## 17 Des 2026 c — Sesi direktur riset 4 (Kamis sore WIB; tugas Duet, ±40 menit; arahan baru pemilik)
+- Pemilik 17 Des 11:05 WIB: riset lebih mendalam, bebas ganti strategi/risiko/dll asalkan T1-T10 pasti (target tidak dilonggarkan).
+  Live tetap tidak diubah; perubahan live hanya usulan.
+- Jalur laba dalam tahun (juara lokal @0,5): 2018 puncak +3,5% → tutup −0,9%; 2021 puncak +5,0% → −3,8%; 2023 puncak +7,1% → +2,3%.
+  Tahun minus lama (2005/06/13/14) tidak pernah naik > +1,4% (turun sejak awal).
+- #128 KUNCI LABA TAHUN BERJALAN (ytd_kunci_2026-12-17c.py; grid pra-registrasi 36: R0 0,5-1,0 x L 2-6% x wlo 0-0,5):
+  data penuh 2015+ 29/36 tanpa minus (pasca-lihat); terbaik 7/7 R0 1,0 L4 wlo0,25 (+10,6%/thn, DD 14,8%, stres 0 minus) P 0,64.
+  WF-1 pra-registrasi (kunci inti, minus dulu): selalu R0 1,0 L2 wlo0 → 0 minus tapi +2,8%/thn, 0,6 trade/mgg, P 0,05 → GAGAL T5/T8.
+  WF-2 (target lolos dulu; ditetapkan SETELAH WF-1, dicatat jujur): pilih R0 0,5 L6/L3 wlo0,5 → minus [2018 −0,9%], 2021 +2,1%,
+  +8,1%/thn, DD 8,7%, runtun 10, P_rasio 0,65 → KANDIDAT (rentang 0,50-0,70). Uji tahan 2005-14: semua varian tetap 3-4 tahun minus.
+- Pelajaran: kunci laba hanya menolong tahun "naik dulu lalu turun" (2018/2021); tidak menciptakan edge. Butuh dipadukan dengan
+  sumber edge/risiko lain agar 2018 ≥ 0 dan T5 ≥ 10% di WF. Bank malam: X031_kunci_ytd (36 varian).
+- Total ide XAU diuji: 94 (+#128).

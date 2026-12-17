@@ -638,3 +638,16 @@ def X030_biaya_relatif(M):
         for cak in ("semua", "K6"):
             out = [x for x in raw if not ((cak == "semua" or x.get("strat") == "K6") and B.BIAYA / x["r0"] > c)]
             yield f"X030 biaya-relatif c{c} {cak}", B.ke_inti(out)
+
+
+# ---------------- 17 Des 2026 c (sesi direktur, arahan pemilik: boleh ganti risiko) — ide #128 ----------------
+def X031_kunci_ytd(M):
+    """#128 KUNCI LABA TAHUN BERJALAN: risiko = R0 x w, w = 1 s.d. laba tahun berjalan (trade TUTUP sebelum t0) >= L %, lalu wlo
+    s.d. 31 Des (reset 1 Jan). Grid 36: R0 {0,5 0,75 1,0} x L {2 3 4 6} x wlo {0 0,25 0,5}. Skrip + WF: eksperimen/ytd_kunci_*_2026-12-17c.py.
+    WF-2 (target dulu) 2015+: minus [2018 −0,9%], 2021 +2,1%, +8,1%/thn, DD 8,7%, P 0,65. Dekade 2005-14 tetap 4 tahun minus."""
+    import xau as B, importlib.util as iu
+    p = os.path.join(REPO, "riset", "xau", "eksperimen", "ytd_kunci_2026-12-17c.py")
+    s = iu.spec_from_file_location("ytd_kunci", p); Y = iu.module_from_spec(s); s.loader.exec_module(Y)
+    j = B.ke_inti(M.trades())
+    for g in Y.GRID:
+        yield f"X031 kunci-ytd R0{g[0]} L{g[1]} wlo{g[2]}", Y.terapkan(j, *g)

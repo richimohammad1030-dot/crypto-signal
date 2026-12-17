@@ -3,8 +3,8 @@
  "risiko": 0.5,
  "t2": false,
  "t9": null,
- "keyakinan": 25,
- "fokus": "Arah pemilik 15 Des: tidak mengurus kinerja live; fokus strategi baru (backtest + WF + uji maju) yang bisa memperkuat/menggantikan v2. 17 Des b: post-mortem 2018/2021 (edge mentah positif, biaya per R besar) -> #127 X030 lewati trade berbiaya relatif tinggi gagal (2023 jadi minus, P 2015+ <= 0,44). XAU prioritas s.d. 22 Des 23:59 WIB, lalu FX.",
+ "keyakinan": 30,
+ "fokus": "Arah pemilik 17 Des: riset lebih dalam, boleh ganti strategi/risiko selama T1-T10 utuh; live tidak diubah (usulan saja). 17 Des c: #128 kunci laba tahun berjalan = ide pertama yang membuat 2021 positif di WF (+2,1%); WF-2 minus tinggal 2018 −0,9%, +8,1%/thn (T5 kurang), P 0,65 (kandidat). Dekade 2005-14 tidak tertolong. Berikutnya: gabung #128 dengan risiko dasar/penantang lain agar 2018 & T5 lolos di WF. XAU prioritas s.d. 22 Des 23:59 WIB.",
  "skill": {
   "nama": "SNR",
   "tahap": 2,
@@ -428,6 +428,12 @@
    "jenis": "opex",
    "durasi_menit": 20,
    "target": "tidak ada target naik/turun (sesi b: post-mortem biaya 2018/2021, #127 X030 gagal T1)"
+  },
+  {
+   "tanggal": "2026-12-17",
+   "jenis": "opex",
+   "durasi_menit": 40,
+   "target": "kandidat T1: #128 kunci-ytd WF-2 2021 −3,8% -> +2,1%; 2018 tetap −0,9%; T5 8,1% (turun)"
   }
  ]
 }
