@@ -334,5 +334,31 @@
   "btc": 1,
   "skor": 0,
   "fund": 9.061322222222222e-06
+ },
+ {
+  "waktu_tutup_wib": "2026-12-17 21:00",
+  "sym": "ICPUSDT",
+  "d": -1,
+  "t0": 1796396400,
+  "t1": 1797516000,
+  "entry": 1.755,
+  "exit": 1.479,
+  "R": 0.967,
+  "alasan": "kena SL",
+  "label": "MEDIUM",
+  "mfe": 1.538,
+  "mae": -0.163,
+  "tp_sebagian": 0.25,
+  "R_tp_sebagian": 1.0,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 16.449,
+  "ext": 3.896,
+  "trend": 0.982,
+  "dist": 1.496,
+  "mom20": 24.562,
+  "rank": 33,
+  "btc": 1,
+  "skor": 0,
+  "fund": 1.0084833333333334e-05
  }
 ]
