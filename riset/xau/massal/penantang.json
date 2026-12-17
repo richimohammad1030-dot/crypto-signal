@@ -3097,5 +3097,93 @@
    2019
   ],
   "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+IDw1.0 rezim(1, 1) kunci(3, 0.5, 0.2)": {
+  "sejak": "2026-12-17",
+  "is_": 0.3662731151814369,
+  "oos": 2.1672496609581438,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N6 b0.75 k0.15 mon(365, 1.0, 0.0) kombo1.25": {
+  "sejak": "2026-12-17",
+  "is_": 0.6399221634039604,
+  "oos": 1.59392720801068,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.4 k0.05 mon(180, 0.8, 0.0) kombo1.0": {
+  "sejak": "2026-12-17",
+  "is_": 0.5462701213660229,
+  "oos": 1.9737663037565631,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X020 ACAK pdr2 s1.0 tpNone jam7 buf0.5 w0.5 kunci(4, 0.5, 0.1)": {
+  "sejak": "2026-12-17",
+  "is_": 0.5083143425539236,
+  "oos": 2.3199880291226296,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 VCEw0.75 rezim(1, 0) kunci(4, 0.5, 0.1)": {
+  "sejak": "2026-12-17",
+  "is_": 0.498036893042263,
+  "oos": 1.570906139620188,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.5 mr_q0.6 k6_q0.7 w_rez0.75 mon_hari365 mon_amb0.9 mon_w0 mon_n15 oco_hari540 oco_amb1.1 oco_n20": {
+  "sejak": "2026-12-17",
+  "is_": 0.48379276855547654,
+  "oos": 1.988385812228681,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 GAPw0.5+PDR-ikut-1.0-Nonew0.75 rezim(1, 1) kunci(5, 0.5, 0.1)": {
+  "sejak": "2026-12-17",
+  "is_": 0.43003105952499765,
+  "oos": 2.2112710368134465,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.75 rezim(1, 1) kunciNone": {
+  "sejak": "2026-12-17",
+  "is_": 0.7253609040457635,
+  "oos": 1.970392380137981,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw1.0 rezim(1, 1) kunciNone": {
+  "sejak": "2026-12-17",
+  "is_": 0.7147126086880153,
+  "oos": 1.9852722776624396,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw1.0+PWRw0.5 rezim(1, 1) kunciNone": {
+  "sejak": "2026-12-17",
+  "is_": 0.6988648006132784,
+  "oos": 1.628379136909807,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
  }
 }
