@@ -1,19 +1,19 @@
-# Rutinitas harian FX · Wed 16 Dec 2026 14:47 WIB
+# Rutinitas harian FX · Thu 17 Dec 2026 06:15 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (14.3 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (15.7 mnt)
 ```
-Live sejak 20 Nov 2026 · 18 hari bursa selesai · trade live tercatat 12
+Live sejak 20 Nov 2026 · 19 hari bursa selesai · trade live tercatat 12
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
 live 12 trade · replay 6 trade -> BEDA
-  BEDA ('EURUSD', 'SUS', -1, 1796914800) live 0.462 replay None
-  BEDA ('GBPUSD', 'SUS', -1, 1796137200) live -0.9 replay None
+  BEDA ('AUDUSD', 'N3', -1, 1796698800) live -1.079 replay None
+  BEDA ('AUDUSD', 'SUS', -1, 1796374800) live -1.076 replay None
   BEDA ('USDCAD', 'SUS', -1, 1796389200) live -1.11 replay None
   BEDA ('USDCAD', 'SUS', 1, 1796828400) live -1.108 replay None
   BEDA ('USDCHF', 'SUS', 1, 1796130000) live 2.569 replay None
   BEDA ('USDCHF', 'SUS', 1, 1796716800) live -0.278 replay None
-  BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.2544622411818245
+  BEDA ('NZDUSD', 'N3', -1, 1795737600) live -3.321 replay -3.254462241188831
 
 ## 2. Penyebab SL 7 hari terakhir
 Tidak ada SL penuh.
@@ -28,9 +28,9 @@ Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingg
 - Total: 12 trade · -2.53R · DD 5.6R (backtest DD maks 36R = batas peringatan)
 
 ## 3. Live vs bayangan (sejak live, hari yang sama)
-- LIVE (juara): 6 trade · -2.08R · WR 50%
-- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 5 trade · -3.54R · WR 20%
-- Dengan Senin: 6 trade · -2.08R · WR 50%
-- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 9 trade · -5.66R · WR 33%
-- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 6 trade · -2.08R · WR 50%
+- LIVE (juara): 6 trade · -0.36R · WR 67%
+- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 5 trade · -1.82R · WR 40%
+- Dengan Senin: 6 trade · -0.36R · WR 67%
+- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 7 trade · -1.63R · WR 57%
+- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 4 trade · +0.08R · WR 75%
 ```

@@ -1,44 +1,49 @@
 {
- "diperbarui": "2026-12-16 15:30",
+ "diperbarui": "2026-12-17 07:02",
  "alarm": {
   "xau": [
-   "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 25 Nov",
-   "KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
-   "BLOCKER menunggu jawaban Anda: Jeda OCO bila live v2 keluar dari rentang 2 sd (id B-XAU-OCOJEDA) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (1, P ≥ 0,90): X021 ACAK modul2 IDw0.5 rezim(1, 0) kunciNone → sesi berikutnya WAJIB walk-forward + bayangan"
+   "KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
   ],
   "fx": [
+   "DATA: EURUSD kurang candle di 1 hari bursa",
+   "DATA: GBPUSD kurang candle di 1 hari bursa",
+   "DATA: USDJPY kurang candle di 1 hari bursa",
+   "DATA: AUDUSD kurang candle di 1 hari bursa",
+   "DATA: USDCAD kurang candle di 1 hari bursa",
+   "DATA: USDCHF kurang candle di 1 hari bursa",
+   "DATA: NZDUSD kurang candle di 1 hari bursa",
+   "BOT: state tidak maju 8 jam (bot berhenti / data macet?)",
    "KINERJA: SUS rugi 2 minggu berturut-turut (-0.52R, -0.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
-   "PENANTANG SIAP (7, P ≥ 0,90): F012 ACAK snr0.5/1.25 SUS er5 bawah q0.15 w0 monPF pair 365h<0.9 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (4, P ≥ 0,90): F027 ACAK lintas F012x5 w0.67 + F026 jeda- #2026121423-36 → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
   "crypto": [],
   "intraday": [
    "KINERJA: modul B rugi 2 minggu berturut-turut (-2.41R, -0.76R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
    "BLOCKER menunggu jawaban Anda: Perbaiki pengunduh riset di awal bulan (celah data bulan lalu) (id B7) — jawab di chat project Trading Bot",
    "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (6, P ≥ 0,90): IM013 ACAK snr-keluar A dua n3 u60 bNone k0.1 pNone buf0.1 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (5, P ≥ 0,90): IM015 ACAK klaster-bshort besar K2 w0.25 A1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
   ]
  },
  "info": {
   "xau": [
    "data Setra vs Dukascopy 21 hari: korelasi 0.998, selisih median $0.19",
-   "live: minggu lalu -4.82R · minggu ini +0.70R",
-   "saringan malam: 484 varian",
-   "sesi riset terakhir 2026-12-15"
+   "live: minggu lalu -4.82R · minggu ini +3.79R",
+   "saringan malam: 485 varian",
+   "sesi riset terakhir 2026-12-17"
   ],
   "fx": [
    "live: minggu lalu -2.00R · minggu ini +0.00R",
-   "saringan malam: 584 varian",
+   "saringan malam: 585 varian",
    "sesi riset terakhir 2026-12-13"
   ],
   "crypto": [
    "live: minggu lalu +3.23R · minggu ini +0.70R",
-   "saringan malam: 169 varian",
+   "saringan malam: 167 varian",
    "sesi riset terakhir 2026-12-15"
   ],
   "intraday": [
    "live: minggu lalu -0.76R · minggu ini +0.00R",
-   "saringan malam: 571 varian",
+   "saringan malam: 572 varian",
    "sesi riset terakhir 2026-12-12"
   ]
  },
@@ -47,6 +52,7 @@
   "fx|BLOCKER menunggu jawaban Anda: Alat bayangan FX belum bisa memuat ansambel/lapisan keluar ",
   "fx|BLOCKER menunggu jawaban Anda: Mesin BE FX bisa menghasilkan R < −# (riset_putaran#_exit_b",
   "fx|BLOCKER menunggu jawaban Anda: Replay harian BEDA palsu: harian_fx#py fetch() tanpa fx_cac",
+  "fx|BOT: state tidak maju # jam (bot berhenti / data macet?)",
   "fx|DATA: AUDUSD kurang candle di # hari bursa",
   "fx|DATA: EURUSD kurang candle di # hari bursa",
   "fx|DATA: GBPUSD kurang candle di # hari bursa",
@@ -69,6 +75,7 @@
   "intraday|BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) de",
   "intraday|KINERJA: modul B rugi # minggu berturut-turut (#R# #R) → WAJIB AKSI (audit# kecilkan/ganti",
   "intraday|MESIN MALAM: keluarga gagal → IM#_ACAK_snr_tp: ValueError: not enough values to unpack (ex",
+  "intraday|PENANTANG SIAP (# P ≥ #): IM# ACAK klaster-bshort besar K# w# A# +I# → sesi berikutnya WAJ",
   "intraday|PENANTANG SIAP (# P ≥ #): IM# ACAK snr-keluar A dua n# u# bNone k# pNone buf# +I# → sesi b",
   "intraday|PENANTANG SIAP (# P ≥ #): IM# ACAK snr-rezim hari pad# A lawan# searah# +I# → sesi berikut",
   "intraday|SESI RISET TERLAMBAT: laporan terakhir # hari lalu (jadwal #x/minggu) → cek scheduled task",

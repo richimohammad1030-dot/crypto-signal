@@ -1,9 +1,9 @@
-# Audit kelayakan automation trading · 16 Dec 2026 15:30 WIB
+# Audit kelayakan automation trading · 17 Dec 2026 07:02 WIB
 
 | Bot | Vonis | Celah | Perkiraan |
 |---|---|---|---|
-| XAU (emas) | BELUM | A1, A3, B4, B5, C9, D10, D11 | setelah celah A1, A3, B5, C9 ditambal; uji maju paling cepat 11 Jan 2027 |
-| FX major | BELUM | A1, A3, B4, B6, D10, D11 | setelah celah A1, A3, B6 ditambal; uji maju paling cepat 31 Jan 2027 |
+| XAU (emas) | BELUM | A1, A3, B4, D10, D11 | setelah celah A1, A3 ditambal; uji maju paling cepat 11 Jan 2027 |
+| FX major | BELUM | A1, A3, B4, B6, C7, C8, D10, D11 | setelah celah A1, A3, B6, C7, C8 ditambal; uji maju paling cepat 02 Feb 2027 |
 | Crypto swing | BELUM | A1, A2, A3, B6, D10, D11 | setelah celah A1, A2, A3, B6 ditambal |
 | Crypto intraday | BELUM | A2, B4, B6, C9, D10, D11 | setelah celah A2, B6, C9 ditambal; uji maju paling cepat 20 Dec 2026 |
 
@@ -13,12 +13,12 @@
 | A1 | ❌ | versi live gagal T1, T2, T5, T7, T9 | riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen |
 | A2 | ✅ | revenge/susulan aktif di live |  |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ❌ | uji maju baru 2.4/6 mgg, 18/30 trade (±7.6/mgg) | tunggu uji maju (perkiraan 11 Jan 2027) |
-| B5 | ❌ | live -7.59R vs ekspektasi +0.99R (z -2.53) | audit penyebab live di bawah ekspektasi (data, eksekusi, rezim) sebelum automation |
+| B4 | ❌ | uji maju baru 2.5/6 mgg, 19/30 trade (±7.7/mgg) | tunggu uji maju (perkiraan 11 Jan 2027) |
+| B5 | ✅ | live -4.50R vs ekspektasi +1.04R (z -1.15) |  |
 | B6 | ✅ | live = replay |  |
 | C7 | ✅ | data bersih (pengawas) |  |
 | C8 | ✅ | bot jalan normal |  |
-| C9 | ❌ | 1 blocker menunggu: Jeda OCO bila live v2 keluar dari rentang 2 sd | jawab blocker di chat project Trading Bot |
+| C9 | ✅ | tanpa blocker menunggu |  |
 | D10 | ❌ | kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada (pemilik menunggu VPS untuk 4 bot + MT5) | siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json |
 | D11 | ⏳ | ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi | verifikasi dengan saldo akun (akun Exness (belum ditetapkan)) dan isi infrastruktur.json |
 
@@ -28,11 +28,11 @@
 | A1 | ❌ | versi live gagal T1, T2, T6, T7, T9 | riset manajer bot: tutup T1, T2, T6, T7, T9 lalu minta audit independen |
 | A2 | ✅ | revenge/susulan aktif di live |  |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ❌ | uji maju baru 2.4/6 mgg, 8/30 trade (±3.4/mgg) | tunggu uji maju (perkiraan 31 Jan 2027) |
+| B4 | ❌ | uji maju baru 2.5/6 mgg, 8/30 trade (±3.2/mgg) | tunggu uji maju (perkiraan 02 Feb 2027) |
 | B5 | ✅ | live -2.52R vs ekspektasi +0.98R (z -0.96) |  |
 | B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/fx.md) |
-| C7 | ✅ | data bersih (pengawas) |  |
-| C8 | ✅ | bot jalan normal |  |
+| C7 | ❌ | DATA: EURUSD kurang candle di 1 hari bursa | perbaiki sumber data (pengawas DATA) |
+| C8 | ❌ | BOT: state tidak maju 8 jam (bot berhenti / data macet?) | cek workflow bot / cron-job.org |
 | C9 | ✅ | tanpa blocker menunggu |  |
 | D10 | ❌ | kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada | siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json |
 | D11 | ⏳ | ukuran minimum broker vs saldo/risiko & pengaman (batas rugi, STOP) belum diverifikasi | verifikasi dengan saldo akun (akun Exness (belum ditetapkan)) dan isi infrastruktur.json |
@@ -43,7 +43,7 @@
 | A1 | ❌ | versi live gagal T7, T9 | riset manajer bot: tutup T7, T9 lalu minta audit independen |
 | A2 | ❌ | live belum punya revenge/susulan (ATURAN J) | pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan) |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ✅ | 7.7 mgg, 55 trade sejak 24 Oct |  |
+| B4 | ✅ | 7.8 mgg, 55 trade sejak 24 Oct |  |
 | B5 | ✅ | live +15.74R vs ekspektasi +15.70R (z +0.01) |  |
 | B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/crypto.md) |
 | C7 | ✅ | data bersih (pengawas) |  |
@@ -58,7 +58,7 @@
 | A1 | ✅ | T1-T9 versi live lolos (saringan malam) |  |
 | A2 | ❌ | live belum punya revenge/susulan (ATURAN J) | pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan) |
 | A3 | ✅ | stres −0,03R tercantum di versi milestone teraudit |  |
-| B4 | ❌ | uji maju baru 6.7/6 mgg, 28/30 trade (±4.2/mgg) | tunggu uji maju (perkiraan 20 Dec 2026) |
+| B4 | ❌ | uji maju baru 6.8/6 mgg, 28/30 trade (±4.1/mgg) | tunggu uji maju (perkiraan 20 Dec 2026) |
 | B5 | ✅ | live +3.99R vs ekspektasi +3.09R (z +0.21) |  |
 | B6 | ❌ | replay harian BEDA/GAGAL | manajer: samakan mesin live & riset (lihat riset/harian/intraday.md) |
 | C7 | ✅ | data bersih (pengawas) |  |

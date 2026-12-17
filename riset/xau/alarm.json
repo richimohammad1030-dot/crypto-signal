@@ -1,15 +1,12 @@
 {
- "tanggal": "2026-12-16",
+ "tanggal": "2026-12-17",
  "alarm": [
-  "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 25 Nov",
-  "KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
-  "BLOCKER menunggu jawaban Anda: Jeda OCO bila live v2 keluar dari rentang 2 sd (id B-XAU-OCOJEDA) — jawab di chat project Trading Bot",
-  "PENANTANG SIAP (1, P ≥ 0,90): X021 ACAK modul2 IDw0.5 rezim(1, 0) kunciNone → sesi berikutnya WAJIB walk-forward + bayangan"
+  "KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
  ],
  "info": [
   "data Setra vs Dukascopy 21 hari: korelasi 0.998, selisih median $0.19",
-  "live: minggu lalu -4.82R · minggu ini +0.70R",
-  "saringan malam: 484 varian",
-  "sesi riset terakhir 2026-12-15"
+  "live: minggu lalu -4.82R · minggu ini +3.79R",
+  "saringan malam: 485 varian",
+  "sesi riset terakhir 2026-12-17"
  ]
 }
