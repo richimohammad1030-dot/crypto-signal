@@ -41,3 +41,15 @@ K5 I-51 tetap bayangan
 K6 sumber funding B9
 Rincian: push-2026-12-18.md
 </pre>
+
+<b>Keputusan pemilik (malam)</b>
+────────────────────
+<pre>
+Paket K1-K6: DISETUJUI 18 Des
+K1 lolos nominal: tercatat
+K2/K3: menunggu audit dan
+ sesi project (bot live)
+K4 tunggu 15 Jan 2027
+K5 I-51 tetap bayangan
+K6 opsi (b): riset berikutnya
+</pre>
