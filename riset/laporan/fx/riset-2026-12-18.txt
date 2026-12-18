@@ -1,0 +1,16 @@
+🔬 RISET FX · Jumat 18 Des (sesi push pemilik, sore)
+
+📥 Hasil sesi riset manual pemilik diperiksa dan disalin (angka cocok dengan file hasil).
+
+🎯 FOKUS: serang T7 (runtun 11-12) dan T1 2019/2023 pada LINTAS
+• P1 KUNCI AKTIF saat runtun: 7/9, T7 11, P 0,81.
+• P2 filter biaya/R (pra-registrasi): GAGAL (2025 minus, T8 2,90).
+• P3 filter SUSULAN rng5 (dipilih WF) + kunci aktif (H1): 0 minus (2019 +0,1%, 2023 +2,9%), PF 1,36, WR 47%, +12,4%/thn, DD 13,6%, runtun 10, 3,05/mgg, P 2019+ 0,886 / 2023+ 0,976 → 7/9.
+• P4 monitor edge di aliran akhir: %/thn turun, GAGAL.
+• P5 cadangan cross + buang SUSULAN mahal: GAGAL (4/9).
+• P6 validasi M5 (4 pair 2020+): angka TURUN → 5/9 s.d. 7/9; 2023 −0,5% bila trade tanpa padanan M5 dibuang; P 2019+ 0,73-0,85.
+
+🎯 Milestone (P3, H1 → M5): T1 ⚠️ (M5 2023 −0,5..+1,9%) · T2 ❌ · T3 ✅ 1,36 · T4 ✅ 47% · T5 ✅ 12,4% · T6 ✅ 13,6% · T7 ✅ 10 · T8 ⚠️ 2,90-3,05 · T9 ❌ 0,73-0,89
+versi_milestone: belum ada. P3 = kandidat bayangan (perlu-data), bukan lolos.
+
+📝 Berikutnya: sumber edge baru (bukan tambalan filter). Riset FX direktur mulai 23 Des setelah batas XAU. Tidak ada perubahan bot live.

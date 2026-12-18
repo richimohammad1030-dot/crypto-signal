@@ -1,0 +1,52 @@
+wa 0.33 25 dtk
+wa 0.5 46 dtk
+wa 0.67 68 dtk
+
+== WF-AKTIF (wa 0,5) pilihan per jendela: ['wa0.5 AKTIF kr2 b0.3 k0.15 bersih', 'wa0.5 L0', 'wa0.5 AKTIF kr2 b0.3 k0.15 bersih', 'wa0.5 AKTIF kr3 b0.3 k0.15 bersih']
+WF-AKTIF (wa 0,5)                              n1401 WR 46% PF 1.31 %/thn +11.7 DD 14.0% runtun 11 mgg 3.40 minus [] lolos 6/7 thn {2019: np.float64(1.2), 2020: np.float64(10.0), 2021: np.float64(5.7), 2022: np.float64(30.2), 2023: np.float64(0.4), 2024: np.float64(11.1), 2025: np.float64(8.5), 2026: np.float64(25.2)}
+   stres                                       n1401 WR 44% PF 1.12 %/thn +5.0 DD 19.0% runtun 11 mgg 3.40 minus [2019, 2021, 2023] lolos 4/7 thn {2019: np.float64(-5.0), 2020: np.float64(3.9), 2021: np.float64(-0.7), 2022: np.float64(24.1), 2023: np.float64(-7.1), 2024: np.float64(3.9), 2025: np.float64(2.2), 2026: np.float64(18.6)}
+   versi terakhir data penuh                   n2087 WR 46% PF 1.33 %/thn +13.5 DD 14.4% runtun 11 mgg 3.48 minus [] lolos 6/7 thn {2015: np.float64(12.2), 2016: np.float64(18.2), 2017: np.float64(20.5), 2018: np.float64(5.1), 2019: np.float64(2.7), 2020: np.float64(13.5), 2021: np.float64(7.1), 2022: np.float64(28.0), 2023: np.float64(1.6), 2024: np.float64(11.9), 2025: np.float64(8.5), 2026: np.float64(25.2)}
+   P_rasio {'2019+': 0.811, '2019+ stres': 0.396, '2023+': 0.946, '2023+ stres': 0.803, 'vsLINTAS 2019+': 0.467, 'vsLINTAS 2019+ stres': 0.426}
+   TARGET WF {'T1': True, 'T2': False, 'T3': True, 'T4': True, 'T5': True, 'T6': True, 'T7': False, 'T8': True, 'T9': False} | T1 stres False | runtun stres 11 | lolos 6 /9
+
+== WF-AKTIF x wa pilihan per jendela: ['wa0.67 AKTIF kr2 b0.3 k0.15 bersih', 'wa0.67 AKTIF kr2 b0.3 k0.15 bersih', 'wa0.67 L0', 'wa0.67 AKTIF kr2 b0.3 k0.05 bersih']
+WF-AKTIF x wa                                  n1401 WR 45% PF 1.28 %/thn +11.0 DD 17.0% runtun 12 mgg 3.40 minus [2023] lolos 5/7 thn {2019: np.float64(2.2), 2020: np.float64(10.7), 2021: np.float64(4.9), 2022: np.float64(28.5), 2023: np.float64(-3.7), 2024: np.float64(8.2), 2025: np.float64(9.0), 2026: np.float64(26.8)}
+   stres                                       n1401 WR 41% PF 1.10 %/thn +4.3 DD 24.1% runtun 15 mgg 3.40 minus [2019, 2021, 2023] lolos 3/7 thn {2019: np.float64(-4.1), 2020: np.float64(4.6), 2021: np.float64(-1.6), 2022: np.float64(22.4), 2023: np.float64(-11.2), 2024: np.float64(1.0), 2025: np.float64(2.8), 2026: np.float64(20.2)}
+   versi terakhir data penuh                   n2087 WR 46% PF 1.34 %/thn +14.5 DD 15.3% runtun 11 mgg 3.48 minus [2023] lolos 5/7 thn {2015: np.float64(13.6), 2016: np.float64(17.8), 2017: np.float64(22.0), 2018: np.float64(6.5), 2019: np.float64(3.0), 2020: np.float64(15.5), 2021: np.float64(7.0), 2022: np.float64(32.1), 2023: np.float64(-0.2), 2024: np.float64(13.0), 2025: np.float64(9.0), 2026: np.float64(26.8)}
+   P_rasio {'2019+': 0.607, '2019+ stres': 0.187, '2023+': 0.796, '2023+ stres': 0.528, 'vsLINTAS 2019+': 0.038, 'vsLINTAS 2019+ stres': 0.037}
+   TARGET WF {'T1': False, 'T2': False, 'T3': True, 'T4': True, 'T5': True, 'T6': True, 'T7': False, 'T8': True, 'T9': False} | T1 stres False | runtun stres 15 | lolos 5 /9
+
+== INFO lapisan tetap (kontaminasi; peta tetangga)
+   ('wa0.5 AKTIF kr3 b0.3 k0.15 bersih', [], 11, 3.4, 11.4, 14.1, 1.303, [2019, 2021, 2023], 11, np.float64(0.2))
+   ('wa0.33 AKTIF kr4 b0.75 k0.05 bersih', [], 11, 3.4, 11.3, 13.7, 1.308, [2019, 2021, 2023], 13, np.float64(0.7))
+   ('wa0.33 AKTIF kr4 b0.75 k0.15 bersih', [], 11, 3.4, 11.3, 13.6, 1.308, [2019, 2021, 2023], 11, np.float64(1.0))
+   ('wa0.33 AKTIF kr5 b0.75 k0.05', [], 13, 3.4, 11.3, 13.7, 1.307, [2019, 2021, 2023], 13, np.float64(0.5))
+   ('wa0.33 AKTIF kr3 b0.3 k0.05 bersih', [], 11, 3.4, 11.2, 13.7, 1.309, [2019, 2021, 2023, 2025], 18, np.float64(1.3))
+   ('wa0.33 AKTIF kr3 b0.3 k0.15', [], 11, 3.4, 11.2, 13.7, 1.308, [2019, 2021, 2023, 2025], 13, np.float64(1.3))
+   ('wa0.33 AKTIF kr3 b0.75 k0.05', [], 13, 3.4, 11.2, 13.7, 1.306, [2019, 2021, 2023], 13, np.float64(0.5))
+   ('wa0.33 AKTIF kr3 b0.75 k0.05 bersih', [], 11, 3.4, 11.2, 13.7, 1.306, [2019, 2021, 2023], 18, np.float64(0.6))
+   ('wa0.33 AKTIF kr4 b0.3 k0.05 bersih', [], 11, 3.4, 11.2, 13.7, 1.307, [2019, 2021, 2023], 13, np.float64(1.1))
+   ('wa0.33 AKTIF kr4 b0.5 k0.15 bersih', [], 11, 3.4, 11.2, 13.6, 1.306, [2019, 2021, 2023], 11, np.float64(1.0))
+   ('wa0.33 AKTIF kr4 b0.75 k0.05', [], 13, 3.4, 11.2, 13.7, 1.307, [2019, 2021, 2023], 13, np.float64(0.5))
+   ('wa0.33 AKTIF kr4 b0.75 k0.15', [], 11, 3.4, 11.2, 13.7, 1.307, [2019, 2021, 2023], 12, np.float64(0.8))
+   ('wa0.33 AKTIF kr5 b0.5 k0.05 bersih', [], 11, 3.4, 11.2, 13.7, 1.305, [2019, 2021, 2023], 13, np.float64(0.7))
+   ('wa0.33 AKTIF kr5 b0.5 k0.15 bersih', [], 11, 3.4, 11.2, 13.6, 1.305, [2019, 2021, 2023], 11, np.float64(1.0))
+   ('wa0.33 AKTIF kr5 b0.75 k0.05 bersih', [], 11, 3.4, 11.2, 13.7, 1.305, [2019, 2021, 2023], 13, np.float64(0.7))
+   ('wa0.33 AKTIF kr2 b0.5 k0.05 bersih', [], 11, 3.4, 11.1, 13.6, 1.305, [2019, 2021, 2023, 2025], 18, np.float64(0.8))
+   ('wa0.33 AKTIF kr3 b0.5 k0.05', [], 13, 3.4, 11.1, 13.7, 1.303, [2019, 2021, 2023], 13, np.float64(0.5))
+   ('wa0.33 AKTIF kr3 b0.5 k0.05 bersih', [], 11, 3.4, 11.1, 13.7, 1.305, [2019, 2021, 2023], 18, np.float64(0.7))
+   ('wa0.33 AKTIF kr3 b0.5 k0.15', [], 11, 3.4, 11.1, 13.7, 1.304, [2019, 2021, 2023], 12, np.float64(0.8))
+   ('wa0.33 AKTIF kr3 b0.75 k0.15', [], 11, 3.4, 11.1, 13.7, 1.305, [2019, 2021, 2023], 12, np.float64(0.7))
+   ('wa0.33 AKTIF kr4 b0.3 k0.15', [], 11, 3.4, 11.1, 13.7, 1.306, [2019, 2021, 2023], 12, np.float64(1.1))
+   ('wa0.33 AKTIF kr4 b0.3 k0.15 bersih', [], 11, 3.4, 11.1, 13.6, 1.305, [2019, 2021, 2023], 11, np.float64(1.3))
+   ('wa0.33 AKTIF kr4 b0.5 k0.05', [], 13, 3.4, 11.1, 13.7, 1.302, [2019, 2021, 2023], 13, np.float64(0.5))
+   ('wa0.33 AKTIF kr4 b0.5 k0.05 bersih', [], 11, 3.4, 11.1, 13.7, 1.305, [2019, 2021, 2023], 13, np.float64(0.7))
+   ('wa0.33 AKTIF kr4 b0.5 k0.15', [], 11, 3.4, 11.1, 13.7, 1.303, [2019, 2021, 2023], 12, np.float64(0.8))
+   ('wa0.33 AKTIF kr5 b0.3 k0.05 bersih', [], 11, 3.4, 11.1, 13.7, 1.304, [2019, 2021, 2023], 13, np.float64(0.7))
+   ('wa0.33 AKTIF kr5 b0.3 k0.15', [], 11, 3.4, 11.1, 13.7, 1.303, [2019, 2021, 2023], 12, np.float64(0.8))
+   ('wa0.33 AKTIF kr5 b0.5 k0.05', [], 13, 3.4, 11.1, 13.7, 1.304, [2019, 2021, 2023], 13, np.float64(0.5))
+   ('wa0.33 AKTIF kr5 b0.5 k0.15', [], 11, 3.4, 11.1, 13.7, 1.303, [2019, 2021, 2023], 12, np.float64(0.8))
+   ('wa0.33 AKTIF kr5 b0.75 k0.15', [], 11, 3.4, 11.1, 13.7, 1.303, [2019, 2021, 2023], 12, np.float64(0.8))
+sebaran runtun: [(11, 135), (12, 3), (13, 45)]
+lolos T1+T7+T8 tetap: 0 dari 183
+selesai 89 dtk

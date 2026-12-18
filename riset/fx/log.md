@@ -164,3 +164,12 @@
 - WF jujur F027 (280 varian, 7 benih): 7 penantang siap = bias seleksi; ARGMAX 2023 −3,6%; ANSAMBEL5 2019 −0,7%, runtun 11, P 0,69/0,83. F026 ANSAMBEL5 9 Des direproduksi persis.
 - #40 STOP-HARIAN: tidak ada pengelompokan rugi intrahari (≤2018) → WF tidak membantu T7.
 - Keluarga malam F028_ACAK_nfp (20/malam). MENU & versi_milestone tidak diubah. M5 tidak dijalankan (tidak ada yang lolos WF).
+
+## 18 Des 2026 — Sesi push pemilik (sore), diintegrasikan sesi direktur
+- File: push-2026-12-18.md, eksperimen/push_2026_12_18_* (+ hasil). Angka utama dicek terhadap hasil_push_2026_12_18_p6_mesin.txt (cocok).
+- Putaran 1: KUNCI AKTIF saat runtun = 7/9 (T7 11, T9 P 0,81). Putaran 2 filter biaya/R: GAGAL. Putaran 3 P3 = filter SUSULAN rng5 (dipilih WF)
+  + kunci aktif: H1 0 minus, PF 1,36, +12,4%/thn, DD 13,6%, runtun 10, 3,05/mgg, P 2019+ 0,886 / 2023+ 0,976 = 7/9 (T2, T9 ❌).
+- Putaran 4 monitor edge di aliran akhir: %/thn turun, gagal. Putaran 5 cadangan cross: gagal (4/9).
+- Putaran 6 validasi M5 (4 pair 2020+): angka TURUN, 5/9 s.d. 7/9, 2023 −0,5% bila trade tanpa padanan dibuang, P 2019+ 0,73-0,85.
+- Vonis: belum ada versi FX lolos T1-T9 di WF. P3 = kandidat bayangan (perlu-data). Sisa jalur: sumber edge baru, bukan tambalan filter.
+

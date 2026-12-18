@@ -1,0 +1,34 @@
+jendela 0 ambang ({0.9: 0.09017700272371919, 0.8: 0.08169412639451169}, {0.9: 2.6607072338594384, 0.8: 2.3667117139881277})
+  1 dtk
+jendela 1 ambang ({0.9: 0.10317378987629205, 0.8: 0.09022979370758623}, {0.9: 2.7225644735067824, 0.8: 2.406252246537302})
+  1 dtk
+jendela 2 ambang ({0.9: 0.10225316604994741, 0.8: 0.08906030727928262}, {0.9: 2.6434690814599806, 0.8: 2.358095746483039})
+  1 dtk
+jendela 3 ambang ({0.9: 0.10417281605652676, 0.8: 0.09199291776383366}, {0.9: 2.667719014104535, 0.8: 2.358422910699675})
+  1 dtk
+
+== WF-FILTER utama pilihan per jendela: ['biaya- rng50.8', 'biaya0.8 rng5-', 'biaya- rng50.9', 'biaya0.8 rng5-']
+WF-FILTER + KUNCI AKTIF                        n1194 WR 46% PF 1.31 %/thn +10.3 DD 15.6% runtun 10 mgg 2.90 minus [2025] lolos 5/7 thn {2019: np.float64(0.1), 2020: np.float64(10.2), 2021: np.float64(5.6), 2022: np.float64(28.1), 2023: np.float64(2.5), 2024: np.float64(12.0), 2025: np.float64(-5.0), 2026: np.float64(27.8)}
+   stres                                       n1194 WR 44% PF 1.13 %/thn +4.6 DD 18.5% runtun 10 mgg 2.90 minus [2019, 2023, 2025] lolos 4/7 thn {2019: np.float64(-5.3), 2020: np.float64(5.3), 2021: np.float64(0.5), 2022: np.float64(22.1), 2023: np.float64(-4.5), 2024: np.float64(5.3), 2025: np.float64(-9.9), 2026: np.float64(23.0)}
+   versi terakhir data penuh                   n1768 WR 46% PF 1.35 %/thn +12.2 DD 15.7% runtun 9 mgg 2.95 minus [2025] lolos 5/7 thn {2015: np.float64(12.2), 2016: np.float64(17.9), 2017: np.float64(21.4), 2018: np.float64(6.7), 2019: np.float64(1.3), 2020: np.float64(10.7), 2021: np.float64(7.1), 2022: np.float64(25.6), 2023: np.float64(3.5), 2024: np.float64(10.5), 2025: np.float64(-5.0), 2026: np.float64(27.8)}
+   P_rasio {'2019+': 0.594, '2019+ stres': 0.39, '2023+': 0.694, '2023+ stres': 0.601, 'vsP1b 2019+': 0.262, 'vsP1b 2019+ stres': 0.444}
+   TARGET WF {'T1': False, 'T2': False, 'T3': True, 'T4': True, 'T5': True, 'T6': True, 'T7': True, 'T8': False, 'T9': False} | T1 stres False | runtun stres 10 | lolos 5 /9
+
+== acuan putaran 1 (b) direproduksi:
+P1b                                            n1401 WR 46% PF 1.31 %/thn +11.7 DD 14.0% runtun 11 mgg 3.40 minus [] lolos 6/7 thn {2019: np.float64(1.2), 2020: np.float64(10.0), 2021: np.float64(5.7), 2022: np.float64(30.2), 2023: np.float64(0.4), 2024: np.float64(11.1), 2025: np.float64(8.5), 2026: np.float64(25.2)}
+   stres                                       n1401 WR 44% PF 1.12 %/thn +5.0 DD 19.0% runtun 11 mgg 3.40 minus [2019, 2021, 2023] lolos 4/7 thn {2019: np.float64(-5.0), 2020: np.float64(3.9), 2021: np.float64(-0.7), 2022: np.float64(24.1), 2023: np.float64(-7.1), 2024: np.float64(3.9), 2025: np.float64(2.2), 2026: np.float64(18.6)}
+   versi terakhir data penuh                   n2087 WR 46% PF 1.33 %/thn +13.5 DD 14.4% runtun 11 mgg 3.48 minus [] lolos 6/7 thn {2015: np.float64(12.2), 2016: np.float64(18.2), 2017: np.float64(20.5), 2018: np.float64(5.1), 2019: np.float64(2.7), 2020: np.float64(13.5), 2021: np.float64(7.1), 2022: np.float64(28.0), 2023: np.float64(1.6), 2024: np.float64(11.9), 2025: np.float64(8.5), 2026: np.float64(25.2)}
+   P_rasio {'2019+': 0.811, '2019+ stres': 0.396, '2023+': 0.946, '2023+ stres': 0.803, 'vsP1b 2019+': 0.5, 'vsP1b 2019+ stres': 0.5}
+   TARGET WF {'T1': True, 'T2': False, 'T3': True, 'T4': True, 'T5': True, 'T6': True, 'T7': False, 'T8': True, 'T9': False} | T1 stres False | runtun stres 11 | lolos 6 /9
+
+== INFO kombinasi tetap (kontaminasi; peta tetangga): nama, minus, runtun, mgg, %/thn, DD, PF, WR, minus stres, runtun stres, 2023, n buang, WR buang
+   ('biaya- rng5-', [], 11, 3.4, 11.7, 14.0, 1.313, 0.465, [2019, 2021, 2023], 11, np.float64(0.4), 0, None)
+   ('biaya- rng50.9', [], 10, 3.19, 11.9, 13.9, 1.332, 0.467, [2019, 2021, 2023], 10, np.float64(2.5), 87, 0.448)
+   ('biaya- rng50.8', [], 9, 2.97, 12.7, 14.6, 1.376, 0.473, [2019, 2023], 9, np.float64(3.8), 178, 0.41)
+   ('biaya0.9 rng5-', [2023, 2025], 10, 2.9, 10.3, 14.7, 1.309, 0.458, [2019, 2021, 2023, 2025], 11, np.float64(-0.3), 205, 0.478)
+   ('biaya0.9 rng50.9', [2019, 2025], 10, 2.74, 10.5, 15.2, 1.329, 0.459, [2019, 2021, 2023, 2025], 11, np.float64(1.8), 273, 0.476)
+   ('biaya0.9 rng50.8', [2025], 10, 2.56, 11.2, 15.9, 1.373, 0.464, [2019, 2023, 2025], 11, np.float64(3.1), 346, 0.454)
+   ('biaya0.8 rng5-', [2025], 11, 2.63, 10.2, 15.6, 1.336, 0.461, [2019, 2023, 2025], 11, np.float64(3.3), 316, 0.462)
+   ('biaya0.8 rng50.9', [2025], 10, 2.49, 10.3, 16.1, 1.352, 0.459, [2019, 2023, 2025], 10, np.float64(4.4), 374, 0.473)
+   ('biaya0.8 rng50.8', [2025], 10, 2.34, 11.3, 15.0, 1.41, 0.467, [2019, 2023, 2025], 10, np.float64(5.7), 434, 0.452)
+selesai 5 dtk
