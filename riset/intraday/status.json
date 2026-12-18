@@ -133,6 +133,14 @@
       "detail": "5 Des: hanya-replay SKY 17 Nov & MORPHO 24 Nov = funding Binance positif (replay short) tetapi HL negatif (live lewati). Aturan live ≠ yang diuji. fapi.binance.com 451 dari cloud. Opsi: (a) bot ambil funding Binance dari data-api/arsip bila terjangkau; (b) riset memakai HL saat tersedia (ubah backtest = juara, perlu pemilik). Dampak 5 minggu kecil (+0,27R). Bot live tidak diubah.",
       "sejak": "2026-12-05",
       "status": "menunggu"
+    },
+    {
+      "id": "B-INTRA-K16",
+      "bot": "intraday",
+      "judul": "Paket keputusan K1-K6 (sesi push 18 Des)",
+      "detail": "18 Des: pemilik SETUJU paket K1-K6 sesuai rekomendasi di push-2026-12-18.md: K1 intraday LOLOS milestone 2026 nominal (catatan stres PIT); K2 SZ1.5 jadi versi milestone di bayangan setelah auditor independen membaca hasil 18 Des; K3 SZ1.5 di intraday_bot.py mode log dulu (bot live → menunggu sesi project); K4 SZ1.5 live tunggu uji maju bayangan >= 6 mgg (15 Jan 2027) dan B4; K5 I-51 tetap bayangan; K6 opsi (b) catat funding Hyperliquid untuk riset (riset ulang juara ±1 sesi).",
+      "sejak": "2026-12-18",
+      "status": "disetujui pemilik, menunggu pemasangan"
     }
   ],
   "sesi_terakhir": "2026-12-18",
