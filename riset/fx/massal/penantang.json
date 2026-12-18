@@ -3191,5 +3191,82 @@
   "oos": 0.6591547273371523,
   "minus": [],
   "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 SUS+N3 er5 atas q0.85 w0 SUS+N3 er5 atas q0.8 w0.5 monPF pair 180h<0.9": {
+  "sejak": "2026-12-19",
+  "is_": 1.4620128305166176,
+  "oos": 0.46649335914783446,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 N3 vol bawah q0.2 w0 jeda8": {
+  "sejak": "2026-12-19",
+  "is_": 1.2500530161783916,
+  "oos": 0.3615041570264684,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026121822-12": {
+  "sejak": "2026-12-19",
+  "is_": 1.2243587949316104,
+  "oos": 0.5757133093492133,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1 N3 vol bawah q0.2 w0 N3 er20 bawah q0.15 w0.5 jeda6": {
+  "sejak": "2026-12-19",
+  "is_": 1.214313783774874,
+  "oos": 0.399996241133997,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F028 ACAK NFP w0.0 atas ACAK ansambel K5 #2026121822-8": {
+  "sejak": "2026-12-19",
+  "is_": 1.182790421930707,
+  "oos": 0.7088534563841484,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F028 ACAK NFP w0.5 atas ACAK ansambel K5 #2026121822-16": {
+  "sejak": "2026-12-19",
+  "is_": 1.1421170751159708,
+  "oos": 0.690180921048198,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121822-9": {
+  "sejak": "2026-12-19",
+  "is_": 1.1328803276593271,
+  "oos": 0.6830218107692391,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026121822-29": {
+  "sejak": "2026-12-19",
+  "is_": 1.1253455862006763,
+  "oos": 0.6213286470203789,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026121822-23": {
+  "sejak": "2026-12-19",
+  "is_": 1.1176487639680484,
+  "oos": 0.7646087425357321,
+  "minus": [],
+  "status": "penantang"
  }
 }
