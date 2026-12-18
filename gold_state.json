@@ -1,8 +1,8 @@
 {
- "last_ts": 1797598800,
+ "last_ts": 1797606000,
  "pend": null,
  "pos": null,
- "recap_week": "2026-12-07T00:00:00+07:00",
+ "recap_week": "2026-12-14T00:00:00+07:00",
  "hist": [
   [
    "XAU",
@@ -1096,8 +1096,8 @@
   "pos": null
  },
  "hari": {
-  "t07": 1797548400,
-  "aktif": "oco",
+  "t07": null,
+  "aktif": "dasar",
   "telat": false
  },
  "isi_warn": "15|0|20803",
@@ -1107,9 +1107,9 @@
  },
  "web": {
   "ids": {},
-  "t": 1797602726
+  "t": 1797609920
  },
- "cad2_warn": 1797602726,
+ "cad2_warn": 1797609920,
  "cad2_log": {
   "Hyperliquid": 1
  },
