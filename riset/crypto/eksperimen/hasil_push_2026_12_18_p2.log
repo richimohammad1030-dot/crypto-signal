@@ -1,0 +1,112 @@
+######## bot @0.541 (juara F365 bot)
+#### #116 MODE RUNTUN · risiko 0.541% · stres -0.03R · 1 CSV (K4 + varian)
+juara v2 2022-26: n  1810 WR 39.6% PF 1.61  +34.4%/thn DD  10.4% runtun 25 7.0/mgg minus - [13.56.]
+            stres n  1810 WR 38.6% PF 1.47  +28.5%/thn DD  11.5% runtun 25 7.0/mgg minus - [13.56.]
+
+== K4__none ==
+  2022-26 nominal : n  2930 WR 67.6% PF 1.61  +25.2%/thn DD   7.8% runtun  9 11.3/mgg minus - [134567]
+  2022-26 stres   : n  2930 WR 62.4% PF 1.35  +15.6%/thn DD   9.8% runtun  9 11.3/mgg minus - [134567]
+  @1% nominal     : n  2930 WR 67.6% PF 1.61  +46.5%/thn DD  14.1% runtun  9 11.3/mgg minus - [134567]
+  @1% stres       : n  2930 WR 62.4% PF 1.35  +28.8%/thn DD  17.3% runtun  9 11.3/mgg minus - [134567]
+  tanpa 2% terbaik: n  2871 WR 67.0% PF 1.00   -0.1%/thn DD  16.9% runtun  9 11.1/mgg minus [2023, 2026] [..4.67]
+  per tahun % stres {2022: 6.6, 2023: 30.0, 2024: 10.3, 2025: 11.0, 2026: 19.5}
+  jendela 2022-2023: PF 1.68 runtun 8 | stres PF 1.42 runtun 8 DD 8.2% -> OK
+  jendela 2024-2025: PF 1.49 runtun 9 | stres PF 1.24 runtun 9 DD 7.3% -> OK
+  jendela 2026-2026: PF 1.67 runtun 5 | stres PF 1.42 runtun 5 DD 9.8% -> OK
+  T9: OOS 24-26 PF 1.56 R/thn 43.6 vs 0,7 × 56.8 = 39.8 -> LOLOS · info 0,7 × 2021-23 46.6 = 32.6
+  T8: 11.3 vs juara 7.0/mgg -> LOLOS
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 LOLOS · (4) T8 LOLOS
+
+RINGKAS: {'K4__none': {'c1': True, 'c2': True, 't9': True, 't8': True}}
+######## pit @0.541 (juara F365 pit)
+#### #116 MODE RUNTUN · risiko 0.541% · stres -0.03R · 1 CSV (K4 + varian)
+juara v2 2022-26: n  1739 WR 38.1% PF 1.47  +26.3%/thn DD  18.5% runtun 19 6.7/mgg minus - [13.56.]
+            stres n  1739 WR 37.0% PF 1.35  +20.6%/thn DD  21.3% runtun 19 6.7/mgg minus [2022] [.3.5..]
+
+== K4__none ==
+  2022-26 nominal : n  2821 WR 66.5% PF 1.53  +21.6%/thn DD   7.8% runtun 10 10.9/mgg minus - [134567]
+  2022-26 stres   : n  2821 WR 61.4% PF 1.28  +12.4%/thn DD  11.9% runtun 10 10.9/mgg minus - [134567]
+  @1% nominal     : n  2821 WR 66.5% PF 1.53  +39.9%/thn DD  14.0% runtun 10 10.9/mgg minus - [134567]
+  @1% stres       : n  2821 WR 61.4% PF 1.28  +22.8%/thn DD  21.0% runtun 10 10.9/mgg minus - [1345.7]
+  tanpa 2% terbaik: n  2765 WR 65.8% PF 0.92   -3.1%/thn DD  25.5% runtun 10 10.7/mgg minus [2023, 2025, 2026] [..4..7]
+  per tahun % stres {2022: 1.6, 2023: 24.3, 2024: 11.7, 2025: 4.1, 2026: 19.6}
+  jendela 2022-2023: PF 1.51 runtun 10 | stres PF 1.27 runtun 10 DD 11.9% -> OK
+  jendela 2024-2025: PF 1.45 runtun 8 | stres PF 1.19 runtun 8 DD 7.0% -> OK
+  jendela 2026-2026: PF 1.77 runtun 6 | stres PF 1.50 runtun 9 DD 9.0% -> OK
+  T9: OOS 24-26 PF 1.55 R/thn 38.3 vs 0,7 × 58.2 = 40.7 -> GAGAL · info 0,7 × 2021-23 39.5 = 27.7
+  T8: 10.9 vs juara 6.7/mgg -> LOLOS
+  SYARAT: (1) T1,T3-T7 nominal+stres LOLOS · (2) jendela LOLOS · (3) T9 GAGAL · (4) T8 LOLOS
+
+RINGKAS: {'K4__none': {'c1': True, 'c2': True, 't9': False, 't8': True}}
+######## bedah T9 F365
+bot: R/thn 2020-23  56.9 · OOS 24-26  43.7
+PIT: R/thn 2020-23  58.0 · OOS 24-26  38.3
+  PIT OOS koin daftar bot         : n 1445 · R/thn  +34.9 · R/trade +0.072
+  PIT OOS koin di luar daftar bot : n  152 · R/thn   +3.4 · R/trade +0.066
+  PIT OOS long                    : n  828 · R/thn  +26.6 · R/trade +0.095
+  PIT OOS short                   : n  769 · R/thn  +11.7 · R/trade +0.045
+  PIT OOS revenge                 : n   15 · R/thn   -0.1 · R/trade -0.012
+  PIT OOS keluar kunci            : n 1154 · R/thn  +17.6 · R/trade +0.045
+  bot OOS semua               : n 1798 · R/thn  +43.7 · R/trade +0.072
+  trade identik PIT∩bot: 1074 · hanya PIT 523 (R +29.2) · hanya bot 724 (R +45.1)
+######## R-WF17 F365
+#### push 18 Des · R-WF17 · posisi {'bot': 4023, 'pit': 3991}
+DD MTM stres (R, tanpa majemuk) per jendela latih 2020-01-01 .. akhir Y-1:
+  latih s.d. 2021: bot  24.4R · PIT  26.6R → risiko 2022: 0.639%
+  latih s.d. 2022: bot  24.7R · PIT  31.0R → risiko 2023: 0.549%
+  latih s.d. 2023: bot  24.7R · PIT  31.0R → risiko 2024: 0.549%
+  latih s.d. 2024: bot  24.7R · PIT  31.0R → risiko 2025: 0.549%
+  latih s.d. 2025: bot  24.7R · PIT  31.0R → risiko 2026: 0.549%
+  latih s.d. 2026: bot  27.1R · PIT  31.0R → risiko 2027: 0.549%
+  latih s.d. 17 Des 2026 (semua data): bot 27.1R · PIT 31.0R → RISIKO USULAN 0.549%
+
+WF jahit OOS 2022-2026 (risiko per tahun dari aturan):
+  bot nominal: DD MTM  10.4% (tanpa majemuk  12.5%) · +26.1%/thn  T6 ✅ T5 ✅
+  bot stres : DD MTM  12.5% (tanpa majemuk  14.9%) · +16.0%/thn  T6 ✅ T5 ✅
+      2022 stres @0.64%: DD MTM dalam-tahun 11.9% ·  +7.7%
+      2023 stres @0.55%: DD MTM dalam-tahun 11.6% · +30.5%
+      2024 stres @0.55%: DD MTM dalam-tahun  9.5% · +10.4%
+      2025 stres @0.55%: DD MTM dalam-tahun  8.8% · +11.1%
+      2026 stres @0.55%: DD MTM dalam-tahun 12.5% · +20.6%
+  pit nominal: DD MTM  12.5% (tanpa majemuk  13.5%) · +22.3%/thn  T6 ✅ T5 ✅
+  pit stres : DD MTM  17.8% (tanpa majemuk  19.8%) · +12.6%/thn  T6 ✅ T5 ✅
+      2022 stres @0.64%: DD MTM dalam-tahun 17.8% ·  +1.9%
+      2023 stres @0.55%: DD MTM dalam-tahun 12.1% · +24.7%
+      2024 stres @0.55%: DD MTM dalam-tahun  8.9% · +11.8%
+      2025 stres @0.55%: DD MTM dalam-tahun  7.8% ·  +4.1%
+      2026 stres @0.55%: DD MTM dalam-tahun 11.5% · +20.8%
+
+Risiko usulan tetap 0.549% pada 2022-26 (konfirmasi, latih ⊃ uji):
+  @0.55% bot nominal: DD MTM  10.4% (tanpa majemuk  12.5%) · +25.6%/thn
+  @0.55% bot stres : DD MTM  12.5% (tanpa majemuk  14.9%) · +15.8%/thn
+  @0.55% pit nominal: DD MTM  10.8% (tanpa majemuk  11.6%) · +21.9%/thn
+  @0.55% pit stres : DD MTM  15.5% (tanpa majemuk  17.0%) · +12.5%/thn
+  @0.85% bot nominal: DD MTM  15.4% (tanpa majemuk  19.4%) · +39.6%/thn
+  @0.85% bot stres : DD MTM  17.9% (tanpa majemuk  23.0%) · +24.5%/thn
+  @0.85% pit nominal: DD MTM  16.1% (tanpa majemuk  18.0%) · +33.9%/thn
+  @0.85% pit stres : DD MTM  22.9% (tanpa majemuk  26.3%) · +19.4%/thn
+
+######## uji maju
+K4     n  11 win  81.8% R  +2.28 (stres  +1.95) R/trade +0.207
+        bootstrap R/trade 90% [+0.008, +0.395] 95% [-0.031, +0.425] · P(>0) 0.96 · P(≥0,042) 0.91
+          04 Dec 12:00 → 04 Dec 19:00 XRP    S kena SL                +0.09R
+          04 Dec 15:00 → 05 Dec 03:00 UNI    S kena SL                +0.09R
+          04 Dec 05:00 → 05 Dec 05:00 NEAR   L kena SL                -0.61R
+          05 Dec 05:00 → 06 Dec 23:00 ETH    S kena SL                +0.32R
+          04 Dec 23:00 → 07 Dec 13:00 XRP    S kena SL                +0.32R
+          05 Dec 17:00 → 07 Dec 18:00 HYPE   S cut-loss stagnan       -0.34R
+          05 Dec 03:00 → 08 Dec 11:00 LTC    S kena SL                +0.47R
+          04 Dec 14:00 → 09 Dec 17:00 BTC    S kena SL                +0.41R
+          04 Dec 15:00 → 13 Dec 11:00 BNB    S kena SL                +0.74R
+          05 Dec 05:00 → 14 Dec 09:00 LINK   S kena SL                +0.70R
+          15 Dec 03:00 → 17 Dec 06:00 ZEC    S kena SL                +0.09R
+juara  n   6 win  66.7% R  +1.19 (stres  +1.01) R/trade +0.198
+        bootstrap R/trade 90% [-0.205, +0.589] 95% [-0.272, +0.643] · P(>0) 0.79 · P(≥0,042) 0.74
+          04 Dec 05:00 → 05 Dec 05:00 NEAR   L kena SL                -0.61R
+          05 Dec 19:00 → 07 Dec 22:00 ETH    S cut-loss stagnan       -0.57R
+          05 Dec 03:00 → 08 Dec 11:00 LTC    S kena SL                +0.47R
+          04 Dec 15:00 → 13 Dec 09:00 UNI    S kena SL                +0.25R
+          05 Dec 05:00 → 14 Dec 09:00 LINK   S kena SL                +0.70R
+          04 Dec 22:00 → 17 Dec 21:00 ICP    S kena SL                +0.94R
+K4 − juara jumlah R +1.09 · bootstrap 90% [-2.14, +4.29] · P(K4 ≥ juara − 2R) 0.94
+kalibrasi: blok 11 trade berurutan K4 2024-26 (n blok 1818): median R/trade +0.020, P(blok ≥ +0.207) 0.20, P(blok < 0) 0.46; R/trade 2024-26 +0.069
