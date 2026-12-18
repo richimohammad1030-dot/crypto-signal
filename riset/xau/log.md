@@ -1025,3 +1025,12 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   lengkap 2005-2026 (unduh_xag.py, butuh jaringan) sebagai calon sleeve; tanpa itu, status akhir XAU 22 Des = T1-T8 ✅, T9 ❌.
 - Total ide XAU diuji: 102 (+#135, #135b).
 
+## 19 Des 2026 b — Sesi direktur riset 9 (Sabtu pagi WIB; tugas Duet, ±25 menit)
+- Data perak (unduh_xag.py, Dukascopy): host diblok proxy sesi ini → tidak bisa. Data Setra XAU juga tidak ada di repo (diberikan di Actions).
+- #136 TOM (pergantian bulan, BUY 07-23 WIB, pra-registrasi + gerbang layar): rho juara +0,03/+0,04 (tak berkorelasi) tetapi Sharpe
+  2005-14 −0,13, 2015-26 +0,38 → GAGAL layar (butuh ≥ 0,5 di kedua periode; #135a butuh ±1). Tidak diuji sebagai sleeve.
+- Bahan status akhir XAU (22 Des), ide belum diuji: (1) XAG lengkap 2005-26 sebagai sleeve (butuh jaringan: sesi project/Actions);
+  (2) #133c di data Setra asli (data bot); (3) uji maju #133c di bayangan ≥ 6 mgg & ≥ 20 trade (pemilik: tidak dipersingkat);
+  (4) FOMC (butuh tabel tanggal; pengumuman jatuh di luar jendela 07-23 WIB).
+- Total ide XAU diuji: 103 (+#136).
+
