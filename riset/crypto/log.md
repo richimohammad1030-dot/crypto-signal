@@ -459,3 +459,12 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
 - **#118 penantang CM013 malam 14 Des → mesin** (6 padanan): semua T8 ❌ (4,2-5,6 trade/mgg < 7,1), 4/6 juga T7 ❌. Tidak dinaikkan.
 - MENU bayangan tidak diubah (K1 pembanding, K2, K4). T10 tidak dikerjakan (add-on). Varian dinilai: K4 ulang ×2 + MTM 3 versi + 6 padanan = 11.
   Total ide crypto ±40. Skrip/hasil: `eksperimen/m117_*.{md,py}`, `hasil_m117_2026-12-15.log`.
+
+## 18 Des 2026 — Sesi push pemilik (sore), diintegrasikan sesi direktur
+- File: push-2026-12-18.md, eksperimen/push_2026_12_18_* (+ hasil log). Risiko ex-ante dicek di hasil_push_2026_12_18.log (cocok: 0,674% 2022, 0,541% 2023+).
+- Aturan risiko R-WF17 (ex-ante): min(0,85; 17% / DD MTM stres latih) → K4 @0,54%. WF 2022-26: T1-T8 ✅ (stres ✅; PIT stres 2025 +1,3% tipis),
+  PF 1,54, WR 67%, +23%/thn (stres +13%), DD MTM stres 15,5%, runtun 10, 11,4/mgg. T9 ❌ PIT 39,0 < 42,7.
+- Uji maju K4 (pra-daftar 15 Des): 11 trade +2,28R vs juara 6 trade +1,19R; R/trade ✅, R ≥ juara − 2R ✅, ≥ 40 trade ❌ (10 dari 11 dibuka
+  4-5 Des, efektif 2-3 pengamatan). Target 40 trade tidak tercapai 29 Des (±Jan-Feb).
+- P2.2 filter umur listing F365: GAGAL. Usulan pemilik: risiko K4 0,54% (tidak dipasang).
+

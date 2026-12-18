@@ -1,0 +1,43 @@
+<b>RISET CRYPTO</b>
+Jumat, 18 Des 2026 · sesi push pemilik (sore)
+────────────────────
+
+<b>📥 INTEGRASI</b>
+────────────────────
+Hasil sesi manual pemilik diperiksa
+dan disalin (angka cocok).
+
+<b>T6 MTM DITUTUP EX-ANTE</b>
+────────────────────
+<pre>Aturan R-WF17: risiko =
+ min(0,85; 17%/DD MTM stres latih)
+-> K4 @0,54% (2023+)
+WF 2022-26: T1-T8 V
+ normal & stres
+PF 1,54 WR 67% +23%/thn
+ (stres +13%)
+DD MTM stres 15,5%
+runtun 10, 11,4/mgg
+T9 X PIT 39,0 < 42,7</pre>
+
+<b>UJI MAJU K4</b>
+────────────────────
+<pre>K4 11 tr +2,28R
+juara 6 tr +1,19R
+R/trade ok, >= 40 tr X
+(10 dari 11 dibuka 4-5 Des)
+40 trade tidak tercapai 29 Des</pre>
+
+<b>IDE LAIN</b>
+────────────────────
+<pre>F365 umur listing: GAGAL</pre>
+
+<b>MILESTONE (K4 @0,54%)</b>
+────────────────────
+<pre>T1 V  T2 V  T3 V 1,54
+T4 V 67%  T5 V 23%
+T6 V 15,5% MTM stres
+T7 V 10  T8 V 11,4
+T9 X PIT 39,0 / 42,7</pre>
+Usulan risiko 0,54% menunggu
+pemilik, tidak dipasang.
