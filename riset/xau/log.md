@@ -1013,4 +1013,4 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Vonis: versi XAU terbaik = #133c (T1-T8 lolos normal & stres, T9 belum). Jalan T9: uji maju bayangan (ATURAN B.4, pemilik boleh
   mempersingkat), Setra asli di sesi project, atau sumber edge tak berkorelasi (XAG lengkap/portofolio). Ide berikutnya mulai #135.
 - Total ide XAU diuji: 100 (+#133, #134).
-
+- 18 Des malam: pemilik MENOLAK mempersingkat uji maju #133c → uji maju penuh (>= 6 mgg, >= 20 trade) tidak selesai sebelum 31 Des; T9 2026 hanya lewat P_rasio >= 0,90. Blocker B-XAU-UJIMAJU133. Ide berikut mulai #135 (edge tak berkorelasi).

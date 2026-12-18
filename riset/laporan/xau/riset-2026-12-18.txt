@@ -98,3 +98,13 @@ T9 X P 0,70 (Feb25+ 0,64)
 Jalan T9: uji maju bayangan,
   Setra asli, edge baru
 Total ide XAU diuji: 100</pre>
+
+
+<b>KEPUTUSAN PEMILIK (MALAM)</b>
+────────────────────
+<pre>Uji maju #133c dipersingkat:
+ DITOLAK. Uji maju penuh
+ (>= 6 mgg, >= 20 trade)
+ selesai setelah 31 Des.
+T9 2026 hanya lewat P >= 0,90
+ -> ide #135: edge baru</pre>
