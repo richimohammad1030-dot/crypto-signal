@@ -476,3 +476,12 @@ ukuran = R×0,5 untuk order A/B/revenge cr > q×MED, revenge I-51 dari posisi ya
 - Versi milestone (bot list 12 Des): 40,3%/thn, DD 12,9R, 0 tahun minus; WF 2022-26 milestone 151,8R DD 13,4R; stres −0,03R 99,7R, 0 tahun
   minus (2025 +8,8R bot list; catatan PIT stres 2025 −0,6R tetap terbuka → SZ1.5 menunggu auditor). I-51: 0 trade (modul A belum trade sejak W44).
 - Keluarga malam baru IM015 (klaster B-short × ukuran A), smoke-test OK. bayangan.py tidak diubah (tidak ada kandidat). Bot live tidak diubah.
+
+## 18 Des 2026 — Sesi push pemilik (sore), diintegrasikan sesi direktur
+- File: push-2026-12-18.md, eksperimen/push_2026_12_18_* (+ hasil log). DD MTM dicek di hasil_push_2026_12_18_mtm.log (cocok: off nom 17,0R,
+  S1 23,1R; SZ1.5 13,7R / 15,5-16,0R).
+- Versi milestone (juara v3 + monitor T2 live + I-51 revenge A bayangan): LOLOS T1-T9 nominal (PIT, daftar bot, WF). Stres: PIT 2025 −0,6R
+  dan DD MTM 23,1R gagal. SZ1.5 tahan stres (0 minus S1-S3, DD MTM 15,5-16,0R); syarat auditor 1-3 diuji (dataran informatif).
+- Paket keputusan pemilik K1-K6 di push-2026-12-18.md (tidak dipasang): K1 tetapkan lolos nominal, K2 SZ1.5 jadi versi milestone,
+  K3 SZ1.5 di intraday_bot.py mode log, K4 SZ1.5 live (tunggu uji maju s.d. 15 Jan 2027), K5 I-51 tetap bayangan, K6 sumber funding B9.
+

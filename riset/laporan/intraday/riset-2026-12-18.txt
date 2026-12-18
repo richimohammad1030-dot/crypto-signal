@@ -1,0 +1,43 @@
+<b>RISET INTRADAY</b>
+Jumat 18 Des 2026 · sesi push pemilik (sore)
+────────────────────
+
+<b>Integrasi</b>
+────────────────────
+Hasil sesi manual pemilik diperiksa
+dan disalin (angka cocok).
+
+<b>Status milestone</b>
+────────────────────
+<pre>
+Versi: juara v3 + monitor T2
+ (live) + I-51 revenge A
+ (bayangan)
+LOLOS T1-T9 nominal
+ (PIT, daftar bot, WF)
+Stres: PIT 2025 -0,6R X
+ DD MTM 23,1R X
+</pre>
+
+<b>SZ1.5 (syarat auditor)</b>
+────────────────────
+<pre>
+DD MTM nom 13,7R
+ stres 15,5-16,0R ok
+0 tahun minus S1-S3
+Dataran q1,25/1,75: ok
+ (informatif)
+</pre>
+
+<b>Keputusan pemilik K1-K6</b>
+────────────────────
+<pre>
+K1 tetapkan lolos nominal
+K2 SZ1.5 jadi versi milestone
+K3 SZ1.5 di bot, mode log
+K4 SZ1.5 live: tunggu uji
+ maju s.d. 15 Jan 2027
+K5 I-51 tetap bayangan
+K6 sumber funding B9
+Rincian: push-2026-12-18.md
+</pre>
