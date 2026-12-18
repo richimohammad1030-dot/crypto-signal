@@ -1014,3 +1014,14 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   mempersingkat), Setra asli di sesi project, atau sumber edge tak berkorelasi (XAG lengkap/portofolio). Ide berikutnya mulai #135.
 - Total ide XAU diuji: 100 (+#133, #134).
 - 18 Des malam: pemilik MENOLAK mempersingkat uji maju #133c → uji maju penuh (>= 6 mgg, >= 20 trade) tidak selesai sebelum 31 Des; T9 2026 hanya lewat P_rasio >= 0,90. Blocker B-XAU-UJIMAJU133. Ide berikut mulai #135 (edge tak berkorelasi).
+
+## 19 Des 2026 — Sesi direktur riset 8 (Sabtu dini hari WIB; sesi pengganti jadwal 01:47, tugas Duet, ±30 menit)
+- #133c direproduksi persis (+13,4%/thn, DD 11,5%, P 0,699; stres +10,9%, DD 14,8%).
+- #135a diagnosa (bukan klaim): sleeve sintetis tak berkorelasi, vol 0,5x #133c. P_rasio rata per Sharpe sleeve: 0,5 → 0,72; 1,0 → 0,88
+  (benih 0,78-0,97); 1,5 → 0,96; 2,0 → 0,99. #133c sendiri Sharpe harian ±1,15. Artinya T9 butuh sumber edge BARU tak berkorelasi
+  sekuat ±1-1,5 Sharpe — belum ada di 100 ide XAU (aturan tetap 07:00-23:00 membatasi).
+- #135b rem DD (≥ 7,5% dari puncak → x0,5): GAGAL. Normal 7/7 +11,8% DD 10,0% tetapi P 0,60; stres minus 2018/2020/2021.
+- Vonis: T9 XAU di 2026 sangat tidak mungkin lewat P_rasio; versi terbaik tetap #133c (T1-T8 ✅ normal & stres). Sisa jalan: XAG
+  lengkap 2005-2026 (unduh_xag.py, butuh jaringan) sebagai calon sleeve; tanpa itu, status akhir XAU 22 Des = T1-T8 ✅, T9 ❌.
+- Total ide XAU diuji: 102 (+#135, #135b).
+

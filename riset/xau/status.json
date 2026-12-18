@@ -4,7 +4,7 @@
   "t2": true,
   "t9": null,
   "keyakinan": 55,
-  "fokus": "18 Des sore (sesi push pemilik, diintegrasikan): versi terbaik #133c = #130 + monitor T2 #131 + risiko ex-ante dari DD latih (target 15%, batas 0,8%): WF 2015+ T1-T8 ✅ normal & stres (+13,4%/thn, stres 10,9%; DD 11,5/14,8%; runtun 10; 5,3/mgg). T9 ❌ P_rasio 0,70 (Feb25+ 0,64). #134 PDR gagal. Berikutnya: T9 (uji maju bayangan, Setra asli, edge tak berkorelasi), ide mulai #135. XAU s.d. 22 Des 23:59 WIB.",
+  "fokus": "19 Des: versi terbaik tetap #133c (T1-T8 ✅ normal & stres, T9 ❌ P 0,70). #135 diagnosa: T9 butuh edge baru tak berkorelasi Sharpe ≥ ±1-1,5 (vol 0,5x) → sangat tidak mungkin sebelum 22 Des; #135b rem DD gagal. Uji maju #133c tidak dipersingkat (pemilik 18 Des). Berikutnya: cek XAG lengkap sebagai sleeve, lalu status akhir XAU 22 Des 23:59 WIB dan pindah ke FX.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -466,6 +466,12 @@
       "jenis": "opex",
       "durasi_menit": 20,
       "target": "integrasi sesi push pemilik: #133c T1-T8 normal & stres, T9 P 0,70; #134 gagal"
+    },
+    {
+      "tanggal": "2026-12-19",
+      "jenis": "opex",
+      "durasi_menit": 30,
+      "target": "#135 diagnosa T9 (butuh sleeve Sharpe >= 1-1,5), #135b rem DD gagal"
     }
   ]
 }

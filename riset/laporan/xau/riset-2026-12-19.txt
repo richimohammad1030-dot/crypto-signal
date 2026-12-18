@@ -1,0 +1,47 @@
+<b>RISET XAU</b>
+Sabtu, 19 Des 2026 · sesi direktur riset 8 (dini hari, pengganti)
+────────────────────
+
+<b>KEPUTUSAN PEMILIK 18 DES</b>
+────────────────────
+<pre>Uji maju #133c tidak
+ dipersingkat -> T9 2026
+ hanya lewat P >= 0,90</pre>
+
+<b>#135 BERAPA KUAT EDGE BARU?</b>
+────────────────────
+<pre>#133c + sleeve sintetis
+ tak berkorelasi (vol 0,5x)
+Sharpe 0,5 -> P 0,72
+Sharpe 1,0 -> P 0,88
+Sharpe 1,5 -> P 0,96
+#133c sendiri Sharpe 1,15
+=> T9 butuh edge baru
+ sekuat strategi utama</pre>
+
+<b>#135b REM DRAWDOWN</b>
+────────────────────
+<pre>DD >= 7,5% -> risiko x0,5
+normal 7/7 +11,8% DD 10,0%
+ tapi P 0,60 (turun)
+stres: minus 2018/20/21
+GAGAL</pre>
+
+<b>MILESTONE (v2 / #133c WF)</b>
+────────────────────
+<pre>T1 X v2 | V (stres V)
+T2 X    | V
+T3 V 1,21 | 1,28
+T4 V 47%  | 47%
+T5 ~ 10,0 | V 13,4 (stres 10,9)
+T6 V 11,3 | 11,5
+T7 X 15   | V 10
+T8 V 5,3  | 5,3
+T9 X      | X P 0,70</pre>
+
+<b>BERIKUTNYA</b>
+────────────────────
+<pre>Cek XAG lengkap sebagai
+ sleeve, lalu status akhir
+ XAU 22 Des, pindah ke FX
+Total ide XAU diuji: 102</pre>
