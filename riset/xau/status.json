@@ -4,7 +4,7 @@
   "t2": false,
   "t9": null,
   "keyakinan": 45,
-  "fokus": "18 Des pagi: #130 (seleksi WF tahan-stres di atas #129) = kandidat pertama tanpa tahun minus 2015+ di biaya normal DAN stres (bergulir 8 thn: 7/7 normal, +11,0%/thn, DD 11,1%, runtun 10; stres 6/7, T5 8,9%); jendela 10 thn 7/7 juga saat stres. Belum lolos: T5 stres, T9 P 0,66-0,71, T2 (monitor #131 menurunkan T5 ke 9,9%). Berikutnya: monitor T2 yang tak memakan T5, T9. XAU s.d. 22 Des 23:59 WIB.",
+  "fokus": "18 Des siang: kandidat terkuat tetap #130 (WF tahan-stres, 0 tahun minus 2015+ normal & stres; normal 7/7, stres T5 8,9%; P 0,66). #132 monitor T2 di dalam WF + risiko s.d. 1,25% gagal (T5 9,8%, P 0,55). Belum lolos: T2, T5 stres, T9. XAU s.d. 22 Des 23:59 WIB.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -446,6 +446,12 @@
       "jenis": "opex",
       "durasi_menit": 40,
       "target": "#130 WF tahan-stres: 0 minus 2015+ normal & stres; T5 stres 8,9%; #131 monitor T2 gagal tipis T5; P 0,66"
+    },
+    {
+      "tanggal": "2026-12-18",
+      "jenis": "opex",
+      "durasi_menit": 30,
+      "target": "#132 monitor T2 di dalam WF + R0 s.d. 1,25%: gagal (T5 9,8%, P 0,55)"
     }
   ]
 }

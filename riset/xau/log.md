@@ -992,3 +992,13 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   dan bank #130 ke saringan malam bila waktu cukup.
 - Total ide XAU diuji: 97 (+#130, #131).
 
+## 18 Des 2026 c — Sesi direktur riset 7 (Jumat siang WIB; tugas Duet, ±30 menit)
+- #132 (wf_monitor_risiko_2026-12-18c.py, pra-registrasi): monitor T2 wajib di tiap kombinasi {x0,5, x0,75} + R0 diperluas s.d. 1,25%,
+  576 kombinasi, seleksi WF di riwayat stres. Bergulir 8: 0 minus normal & stres, PF 1,28, +9,8%/thn, DD 10,7%, runtun 10, 3,9 trade/mgg
+  = 6/7 (T5), stres +7,5%; P 0,553. Bergulir 10: +6,5%/thn, 2,9 trade/mgg, 5/7, P 0,211 → GAGAL.
+- Pelajaran: menu WF lebih besar memilih kunci wlo0 (berhenti trading setelah laba L%) karena paling rapi di riwayat, lalu T5/T8 jatuh di
+  uji. Jangan perbesar grid; monitor T2 perlu bentuk yang tidak menambah pilihan (satu aturan tetap) di atas #130.
+- Ide berikutnya (belum diuji): monitor T2 tetap x0,75 di atas #130 HARUS dipra-registrasi sebagai aturan tunggal sebelum dilihat
+  (catatan: x0,5 sudah gagal tipis, jadi x0,75 dihitung pasca-hoc, bukan klaim); cek T9 bayangan/Setra untuk #130.
+- Total ide XAU diuji: 98 (+#132).
+

@@ -63,3 +63,19 @@ Jendela 10 thn: stres 7/7
 BELUM LOLOS: T5 stres, T2,
   T9 (P 0,66-0,71 < 0,90)
 Total ide XAU diuji: 97</pre>
+
+
+<b>SESI 7 (SIANG) · #132</b>
+────────────────────
+<pre>Monitor T2 wajib di tiap
+  kombinasi + risiko dasar
+  s.d. 1,25% dipilih WF (576)
+8 thn: 0 minus, tapi
+  +9,8%/thn 3,9/mgg = 6/7
+  stres +7,5%, P 0,55
+10 thn: +6,5%/thn, P 0,21
+GAGAL: menu besar membuat WF
+  pilih kunci yang berhenti
+  trading -> T5/T8 jatuh
+Kandidat terkuat tetap #130
+Total ide XAU diuji: 98</pre>
