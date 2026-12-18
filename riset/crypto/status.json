@@ -97,6 +97,14 @@
       "detail": "4 Des: arsip bulanan Binance bulan lalu belum terbit di awal bulan, sedangkan klines_recent() hanya mengambil sejak awal bulan berjalan → seluruh Nov 2026 hilang dari data riset sejak 1 Des (kesehatan harian 'replay 9 trade vs live 46', SL live tercatat DATA, saringan malam tanpa Nov). Usulan: klines_recent mulai dari candle terakhir arsip (atau tambal celah seperti riset/crypto/eksperimen/lengkapi_celah.py). Kemungkinan sama di unduh_intraday.py & saringan malam semua bot crypto. Sesi crypto hanya boleh menulis di riset/crypto → menunggu direktur/pemilik. Sementara: sebab_sl.py & bayangan.py crypto sudah menambal sendiri. · 8 Des: DISETUJUI pemilik di Ruang Owner (#4, 4 Des). Belum dikerjakan: riset/unduh_crypto.py di luar wilayah tulis sesi crypto → menunggu direktur/sesi ber-wilayah riset/. Tambalan lengkapi_celah.py tetap aktif.",
       "sejak": "2026-12-04",
       "status": "disetujui"
+    },
+    {
+      "id": "B-CRYPTO-R054",
+      "bot": "crypto",
+      "judul": "Risiko K4 0,54% (aturan ex-ante R-WF17)",
+      "detail": "18 Des: pemilik SETUJU risiko K4 0,54% (usulan sesi push 18 Des, push-2026-12-18.md; dihitung ulang tiap 1 Jan atau bila DD MTM stres baru > DD latih). Pemasangan di bot/bayangan di luar folder riset → menunggu sesi project. Sesi riset tidak mengubah bot live.",
+      "sejak": "2026-12-18",
+      "status": "disetujui pemilik, menunggu pemasangan"
     }
   ],
   "sesi_terakhir": "2026-12-18",

@@ -467,4 +467,4 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
 - Uji maju K4 (pra-daftar 15 Des): 11 trade +2,28R vs juara 6 trade +1,19R; R/trade ✅, R ≥ juara − 2R ✅, ≥ 40 trade ❌ (10 dari 11 dibuka
   4-5 Des, efektif 2-3 pengamatan). Target 40 trade tidak tercapai 29 Des (±Jan-Feb).
 - P2.2 filter umur listing F365: GAGAL. Usulan pemilik: risiko K4 0,54% (tidak dipasang).
-
+- 18 Des malam: pemilik SETUJU risiko K4 0,54% (R-WF17). Blocker B-CRYPTO-R054: disetujui, menunggu pemasangan (sesi project).

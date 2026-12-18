@@ -41,3 +41,11 @@ T7 V 10  T8 V 11,4
 T9 X PIT 39,0 / 42,7</pre>
 Usulan risiko 0,54% menunggu
 pemilik, tidak dipasang.
+
+<b>KEPUTUSAN PEMILIK (MALAM)</b>
+────────────────────
+<pre>Risiko K4 0,54% (R-WF17):
+ DISETUJUI 18 Des
+Pemasangan: menunggu sesi
+ project (bot live tidak
+ diubah dari sesi riset)</pre>
