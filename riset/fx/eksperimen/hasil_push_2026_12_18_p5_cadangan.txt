@@ -1,0 +1,24 @@
+EURJPY 288 1 dtk
+GBPJPY 292 1 dtk
+EURGBP 298 1 dtk
+AUDJPY 313 2 dtk
+EURCHF 264 2 dtk
+jendela 0 {'pf_is_cross': {'EURJPY': (np.float64(1.022), 90), 'GBPJPY': (np.float64(0.945), 96), 'EURGBP': (np.float64(1.464), 84), 'AUDJPY': (np.float64(0.7), 99), 'EURCHF': (np.float64(0.504), 91)}, 'cross_dipilih': ['EURGBP'], 'qB': 0.7, 'skor': {'None': (-1, 6, -10, 1.5565), '0.9': (-1, 5, -11, 1.2757), '0.8': (-1, 6, -10, 1.5104), '0.7': (0, 7, -10, 1.7031)}, 'n_buang_semua': 298, 'n_cross_uji': 58} 2 dtk
+jendela 1 {'pf_is_cross': {'EURJPY': (np.float64(1.005), 144), 'GBPJPY': (np.float64(0.997), 145), 'EURGBP': (np.float64(1.189), 142), 'AUDJPY': (np.float64(0.748), 151), 'EURCHF': (np.float64(0.575), 142)}, 'cross_dipilih': ['EURGBP'], 'qB': 0.7, 'skor': {'None': (-2, 5, -10, 0.4417), '0.9': (-2, 4, -11, 0.4146), '0.8': (-2, 5, -10, 0.4901), '0.7': (-1, 5, -10, 0.6311)}, 'n_buang_semua': 254, 'n_cross_uji': 58} 2 dtk
+jendela 2 {'pf_is_cross': {'EURJPY': (np.float64(1.031), 191), 'GBPJPY': (np.float64(1.289), 190), 'EURGBP': (np.float64(1.139), 200), 'AUDJPY': (np.float64(0.899), 201), 'EURCHF': (np.float64(0.585), 178)}, 'cross_dipilih': ['GBPJPY', 'EURGBP'], 'qB': 0.7, 'skor': {'None': (-2, 4, -11, 0.4119), '0.9': (-3, 4, -12, 0.4134), '0.8': (-2, 4, -11, 0.432), '0.7': (-1, 4, -11, 0.4316)}, 'n_buang_semua': 243, 'n_cross_uji': 99} 2 dtk
+jendela 3 {'pf_is_cross': {'EURJPY': (np.float64(0.964), 244), 'GBPJPY': (np.float64(1.143), 244), 'EURGBP': (np.float64(1.053), 245), 'AUDJPY': (np.float64(0.867), 263), 'EURCHF': (np.float64(0.598), 225)}, 'cross_dipilih': ['GBPJPY'], 'qB': 0.7, 'skor': {'None': (-2, 3, -12, 0.3097), '0.9': (-3, 3, -12, 0.3137), '0.8': (-3, 4, -13, 0.3487), '0.7': (-1, 4, -13, 0.3746)}, 'n_buang_semua': 227, 'n_cross_uji': 48} 2 dtk
+
+== P3 direproduksi
+P3                                             n1258 WR 47% PF 1.36 %/thn +12.4 DD 13.6% runtun 10 mgg 3.05 minus [] lolos 7/7 thn {2019: np.float64(0.1), 2020: np.float64(10.2), 2021: np.float64(8.4), 2022: np.float64(29.2), 2023: np.float64(2.9), 2024: np.float64(12.7), 2025: np.float64(8.1), 2026: np.float64(26.1)}
+   stres                                       n1258 WR 45% PF 1.17 %/thn +6.4 DD 16.6% runtun 10 mgg 3.05 minus [2019, 2023] lolos 5/7 thn {2019: np.float64(-5.3), 2020: np.float64(5.3), 2021: np.float64(2.5), 2022: np.float64(23.7), 2023: np.float64(-4.0), 2024: np.float64(6.1), 2025: np.float64(2.3), 2026: np.float64(20.0)}
+   versi terakhir data penuh                   n1887 WR 47% PF 1.36 %/thn +13.6 DD 13.8% runtun 10 mgg 3.15 minus [] lolos 7/7 thn {2015: np.float64(14.4), 2016: np.float64(16.6), 2017: np.float64(20.0), 2018: np.float64(5.7), 2019: np.float64(2.0), 2020: np.float64(12.4), 2021: np.float64(7.1), 2022: np.float64(26.7), 2023: np.float64(4.2), 2024: np.float64(13.4), 2025: np.float64(8.1), 2026: np.float64(26.1)}
+   P_rasio {'2019+': 0.886, '2019+ stres': 0.743, '2023+': 0.976, '2023+ stres': 0.947, 'vsP3 2019+': 0.5, 'vsP3 2019+ stres': 0.5}
+   TARGET WF {'T1': True, 'T2': False, 'T3': True, 'T4': True, 'T5': True, 'T6': True, 'T7': True, 'T8': True, 'T9': False} | T1 stres False | runtun stres 10 | lolos 7 /9
+
+== P5 (P3 + cross WF + buang SUS biaya tinggi di vol rendah)
+P5                                             n1318 WR 45% PF 1.23 %/thn +9.7 DD 16.9% runtun 12 mgg 3.19 minus [2019, 2023] lolos 4/7 thn {2019: np.float64(-2.8), 2020: np.float64(7.3), 2021: np.float64(3.2), 2022: np.float64(31.6), 2023: np.float64(-2.8), 2024: np.float64(4.7), 2025: np.float64(3.7), 2026: np.float64(31.4)}
+   stres                                       n1318 WR 42% PF 1.08 %/thn +3.4 DD 24.9% runtun 15 mgg 3.19 minus [2019, 2021, 2023, 2024, 2025] lolos 2/7 thn {2019: np.float64(-7.8), 2020: np.float64(1.9), 2021: np.float64(-2.6), 2022: np.float64(25.5), 2023: np.float64(-11.2), 2024: np.float64(-2.1), 2025: np.float64(-2.3), 2026: np.float64(25.7)}
+   versi terakhir data penuh                   n1951 WR 45% PF 1.35 %/thn +14.6 DD 15.9% runtun 12 mgg 3.25 minus [] lolos 6/7 thn {2015: np.float64(14.6), 2016: np.float64(19.7), 2017: np.float64(15.8), 2018: np.float64(8.5), 2019: np.float64(5.1), 2020: np.float64(8.8), 2021: np.float64(11.9), 2022: np.float64(38.7), 2023: np.float64(1.6), 2024: np.float64(7.5), 2025: np.float64(3.7), 2026: np.float64(31.4)}
+   P_rasio {'2019+': 0.396, '2019+ stres': 0.204, '2023+': 0.619, '2023+ stres': 0.443, 'vsP3 2019+': 0.098, 'vsP3 2019+ stres': 0.054}
+   TARGET WF {'T1': False, 'T2': False, 'T3': True, 'T4': True, 'T5': False, 'T6': True, 'T7': False, 'T8': True, 'T9': False} | T1 stres False | runtun stres 15 | lolos 4 /9
+selesai 6 dtk
