@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-18 04:49 WIB",
+ "tanggal": "2026-12-19 04:44 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -8,8 +8,8 @@
    "butir": {
     "A1": {
      "status": "gagal",
-     "bukti": "versi live gagal T1, T2, T5, T7, T9",
-     "tindakan": "riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen"
+     "bukti": "versi live gagal T1, T5, T7, T9",
+     "tindakan": "riset manajer bot: tutup T1, T5, T7, T9 lalu minta audit independen"
     },
     "A2": {
      "status": "ok",
@@ -23,12 +23,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 2.6/6 mgg, 20/30 trade (±7.7/mgg)",
+     "bukti": "uji maju baru 2.7/6 mgg, 22/30 trade (±8.0/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 11 Jan 2027)"
     },
     "B5": {
      "status": "ok",
-     "bukti": "live -4.70R vs ekspektasi +1.10R (z -1.20)",
+     "bukti": "live -6.70R vs ekspektasi +1.21R (z -1.60)",
      "tindakan": ""
     },
     "B6": {
@@ -92,8 +92,8 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 2.6/6 mgg, 8/30 trade (±3.1/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 06 Feb 2027)"
+     "bukti": "uji maju baru 2.7/6 mgg, 8/30 trade (±2.9/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 09 Feb 2027)"
     },
     "B5": {
      "status": "ok",
@@ -139,7 +139,7 @@
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B6 ditambal; uji maju paling cepat 06 Feb 2027"
+   "perkiraan": "setelah celah A1, A3, B6 ditambal; uji maju paling cepat 09 Feb 2027"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -162,7 +162,7 @@
     },
     "B4": {
      "status": "ok",
-     "bukti": "7.9 mgg, 56 trade sejak 24 Oct",
+     "bukti": "8.0 mgg, 56 trade sejak 24 Oct",
      "tindakan": ""
     },
     "B5": {
@@ -232,8 +232,8 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 6.9/6 mgg, 28/30 trade (±4.0/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 21 Dec 2026)"
+     "bukti": "uji maju baru 7.1/6 mgg, 28/30 trade (±4.0/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 22 Dec 2026)"
     },
     "B5": {
      "status": "ok",
@@ -279,7 +279,7 @@
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A2, B6, C9 ditambal; uji maju paling cepat 21 Dec 2026"
+   "perkiraan": "setelah celah A2, B6, C9 ditambal; uji maju paling cepat 22 Dec 2026"
   }
  }
 }

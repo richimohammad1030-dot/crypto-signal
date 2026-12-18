@@ -1,40 +1,42 @@
 {
- "diperbarui": "2026-12-18 04:49",
+ "diperbarui": "2026-12-19 04:44",
  "alarm": {
   "xau": [
+   "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 27 Nov",
    "KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
   ],
   "fx": [
    "KINERJA: SUS rugi 2 minggu berturut-turut (-0.52R, -0.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
-   "PENANTANG SIAP (6, P ≥ 0,90): F027 ACAK lintas F012x5 w0.67 + F026 jeda- #2026121423-36 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (5, P ≥ 0,90): F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026121601-12 → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
   "crypto": [],
   "intraday": [
    "KINERJA: modul B rugi 2 minggu berturut-turut (-2.41R, -0.76R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
    "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot",
-   "PENANTANG SIAP (5, P ≥ 0,90): IM015 ACAK klaster-bshort besar K2 w0.25 A1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (2, P ≥ 0,90): IM015 ACAK klaster-bshort besar K2 w0.75 A1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
   ]
  },
  "info": {
   "xau": [
-   "live: minggu lalu -4.82R · minggu ini +3.59R",
-   "saringan malam: 524 varian",
-   "sesi riset terakhir 2026-12-18"
+   "data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.19",
+   "live: minggu lalu -4.82R · minggu ini +1.59R",
+   "saringan malam: 479 varian",
+   "sesi riset terakhir 2026-12-19"
   ],
   "fx": [
    "live: minggu lalu -2.00R · minggu ini +0.00R",
-   "saringan malam: 583 varian",
-   "sesi riset terakhir 2026-12-13"
+   "saringan malam: 584 varian",
+   "sesi riset terakhir 2026-12-18"
   ],
   "crypto": [
    "live: minggu lalu +3.23R · minggu ini +1.67R",
    "saringan malam: 169 varian",
-   "sesi riset terakhir 2026-12-15"
+   "sesi riset terakhir 2026-12-18"
   ],
   "intraday": [
    "live: minggu lalu -0.76R · minggu ini +0.00R",
    "saringan malam: 573 varian",
-   "sesi riset terakhir 2026-12-12"
+   "sesi riset terakhir 2026-12-18"
   ]
  },
  "dikirim": [
