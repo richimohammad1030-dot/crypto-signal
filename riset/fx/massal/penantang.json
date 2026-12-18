@@ -3113,5 +3113,83 @@
   "oos": 0.6999991056031919,
   "minus": [],
   "status": "penantang"
+ },
+ "F012 ACAK snr1/1.25 SUS+N3 rng5 atas q0.85 w0.5 SUS+N3 rng5 bawah q0.15 w0 monPF pair 730h<0.9": {
+  "sejak": "2026-12-18",
+  "is_": 1.645386431730005,
+  "oos": 0.4863634916660867,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda7 #2026121811-34": {
+  "sejak": "2026-12-18",
+  "is_": 1.1763547278589663,
+  "oos": 0.7628376139276782,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.75/1.25 N3 mom20 bawah q0.1 w0 monPF pair 365h<1.0": {
+  "sejak": "2026-12-18",
+  "is_": 1.1623210637705206,
+  "oos": 0.4400101519322879,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.5 + F026 jeda8 #2026121811-22": {
+  "sejak": "2026-12-18",
+  "is_": 1.1358273705988418,
+  "oos": 0.7241263381545183,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026121811-18": {
+  "sejak": "2026-12-18",
+  "is_": 1.1182734152387177,
+  "oos": 0.6020188626482391,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026121811-34": {
+  "sejak": "2026-12-18",
+  "is_": 1.0812761552835715,
+  "oos": 0.7300774762609902,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026121811-32": {
+  "sejak": "2026-12-18",
+  "is_": 1.0811360684860747,
+  "oos": 0.7385529526086354,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026121811-8": {
+  "sejak": "2026-12-18",
+  "is_": 1.0744409684470586,
+  "oos": 0.9051426229404547,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K20 #2026121811-17": {
+  "sejak": "2026-12-18",
+  "is_": 1.0214743780647026,
+  "oos": 0.689667670292814,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026121811-37": {
+  "sejak": "2026-12-18",
+  "is_": 1.003202842794358,
+  "oos": 0.6591547273371523,
+  "minus": [],
+  "status": "penantang"
  }
 }

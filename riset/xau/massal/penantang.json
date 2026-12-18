@@ -3240,5 +3240,80 @@
    2019
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.8 w_rez0.5 mon_hari180 mon_amb1 mon_w0.25 mon_n20 oco_hari365 oco_amb1.2 oco_n20": {
+  "sejak": "2026-12-18",
+  "is_": 0.47213897654783954,
+  "oos": 1.5889585488066595,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X020 ACAK pdr2 s1.5 tp3.0 jam7 buf0.25 w1.0 kunciNone": {
+  "sejak": "2026-12-18",
+  "is_": 0.40550491108311604,
+  "oos": 2.0487191411434273,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.25 mr_q0.7 k6_q0.7 w_rez0.75 mon_hari180 mon_amb1 mon_w0.5 mon_n20 oco_hari365 oco_amb1.5 oco_n12": {
+  "sejak": "2026-12-18",
+  "is_": 0.3284712933887488,
+  "oos": 1.7267342435319584,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X020 ACAK pdr2 s1.5 tpNone jam10 buf0.25 w0.5 kunci(3, 0.75, 0.2)": {
+  "sejak": "2026-12-18",
+  "is_": 0.5998792374231148,
+  "oos": 1.6803030959786194,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+IDw0.75 rezim(0, 0) kunci(4, 0.75, 0.2)": {
+  "sejak": "2026-12-18",
+  "is_": 0.5459691619679023,
+  "oos": 2.3283627996386245,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl1.75 mr_q0.7 k6_q0.8 w_rez0.75 mon_hari270 mon_amb1 mon_w0 mon_n30 oco_hari365 oco_amb1.3 oco_n20": {
+  "sejak": "2026-12-18",
+  "is_": 0.487952712249911,
+  "oos": 1.843890613857757,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+PDR-ikut-1.0-Nonew1.0 rezim(0, 0) kunci(5, 0.75, 0.2)": {
+  "sejak": "2026-12-18",
+  "is_": 0.48306706831928403,
+  "oos": 2.1271789741076113,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.7 w_rez0.75 mon_hari365 mon_amb0.9 mon_w0 mon_n15 oco_hari365 oco_amb1.2 oco_n12": {
+  "sejak": "2026-12-18",
+  "is_": 0.4819553225677557,
+  "oos": 1.7782829870493182,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.3 mon(120, 0.8, 0.5) kombo1.0": {
+  "sejak": "2026-12-18",
+  "is_": 0.47723122802747303,
+  "oos": 2.0148491288430095,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }
