@@ -1002,3 +1002,15 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   (catatan: x0,5 sudah gagal tipis, jadi x0,75 dihitung pasca-hoc, bukan klaim); cek T9 bayangan/Setra untuk #130.
 - Total ide XAU diuji: 98 (+#132).
 
+## 18 Des 2026 d — Integrasi sesi push pemilik (Jumat sore WIB; #133, #134)
+- Pemilik menjalankan sesi riset manual 18 Des sore (branch claude/push-riset-2026-12-18, tidak cocok pola workflow). Sesi direktur ini
+  memeriksa angka utama terhadap hasil_push_2026_12_18_{c,p2_a}.txt (cocok) dan menyalin file baru; RAPOR/log/status branch itu lebih tua,
+  jadi hanya baris RAPOR "18 Des (push)" yang ditambahkan.
+- #133c (push_2026_12_18_c.py): #130 + monitor T2 #131 + risiko ex-ante per tahun dari DD latih (target 15%, batas 0,8%) → WF 2015+
+  0 minus normal & stres, +13,4%/thn (stres 10,9%), DD 11,5% (stres 14,8%), runtun 10, 5,3/mgg = T1-T8 ✅ normal & stres. T9 ❌ P 0,70.
+  Pilihan kombinasi per tahun identik dengan #130 sesi pagi (cek silang).
+- #134 PDR dipilih WF: GAGAL (minus 2019, stres DD 26%, P 0,27).
+- Vonis: versi XAU terbaik = #133c (T1-T8 lolos normal & stres, T9 belum). Jalan T9: uji maju bayangan (ATURAN B.4, pemilik boleh
+  mempersingkat), Setra asli di sesi project, atau sumber edge tak berkorelasi (XAG lengkap/portofolio). Ide berikutnya mulai #135.
+- Total ide XAU diuji: 100 (+#133, #134).
+

@@ -79,3 +79,22 @@ GAGAL: menu besar membuat WF
   trading -> T5/T8 jatuh
 Kandidat terkuat tetap #130
 Total ide XAU diuji: 98</pre>
+
+
+<b>SESI PUSH PEMILIK (SORE) · #133 #134</b>
+────────────────────
+<pre>Diperiksa & diintegrasikan
+#133c = #130 + monitor T2
+  + risiko ex-ante dari DD
+  latih (target 15%, maks 0,8%)
+WF 2015+: 0 minus, juga stres
+  PF 1,28 WR 47% +13,4%/thn
+  (stres 10,9%) DD 11,5/14,8%
+  runtun 10, 5,3/mgg
+  = T1-T8 LOLOS normal & stres
+T9 X P 0,70 (Feb25+ 0,64)
+#134 modul PDR via WF: GAGAL
+  (minus 2019, P 0,27)
+Jalan T9: uji maju bayangan,
+  Setra asli, edge baru
+Total ide XAU diuji: 100</pre>

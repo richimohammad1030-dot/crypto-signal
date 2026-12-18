@@ -1,10 +1,10 @@
 {
   "nama": "XAU (emas)",
   "risiko": 0.5,
-  "t2": false,
+  "t2": true,
   "t9": null,
-  "keyakinan": 45,
-  "fokus": "18 Des siang: kandidat terkuat tetap #130 (WF tahan-stres, 0 tahun minus 2015+ normal & stres; normal 7/7, stres T5 8,9%; P 0,66). #132 monitor T2 di dalam WF + risiko s.d. 1,25% gagal (T5 9,8%, P 0,55). Belum lolos: T2, T5 stres, T9. XAU s.d. 22 Des 23:59 WIB.",
+  "keyakinan": 55,
+  "fokus": "18 Des sore (sesi push pemilik, diintegrasikan): versi terbaik #133c = #130 + monitor T2 #131 + risiko ex-ante dari DD latih (target 15%, batas 0,8%): WF 2015+ T1-T8 ✅ normal & stres (+13,4%/thn, stres 10,9%; DD 11,5/14,8%; runtun 10; 5,3/mgg). T9 ❌ P_rasio 0,70 (Feb25+ 0,64). #134 PDR gagal. Berikutnya: T9 (uji maju bayangan, Setra asli, edge tak berkorelasi), ide mulai #135. XAU s.d. 22 Des 23:59 WIB.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -452,6 +452,12 @@
       "jenis": "opex",
       "durasi_menit": 30,
       "target": "#132 monitor T2 di dalam WF + R0 s.d. 1,25%: gagal (T5 9,8%, P 0,55)"
+    },
+    {
+      "tanggal": "2026-12-18",
+      "jenis": "opex",
+      "durasi_menit": 20,
+      "target": "integrasi sesi push pemilik: #133c T1-T8 normal & stres, T9 P 0,70; #134 gagal"
     }
   ]
 }
