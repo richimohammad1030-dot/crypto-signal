@@ -4,7 +4,7 @@
   "t2": true,
   "t9": null,
   "keyakinan": 55,
-  "fokus": "19 Des pagi: versi terbaik tetap #133c (T1-T8 ✅ normal & stres, T9 ❌ P 0,70). Perak tidak bisa diunduh di sesi (host diblok); #136 efek pergantian bulan gagal layar (Sharpe −0,13/+0,38). T9 butuh edge tak berkorelasi Sharpe ≥ ±1 (#135a). Status akhir XAU 22 Des 23:59 WIB lalu FX.",
+  "fokus": "19 Des siang: versi terbaik tetap #133c (T1-T8 ✅ normal & stres, T9 ❌ P 0,70). Sleeve T9 belum ditemukan: #136 TOM dan #137 pembalikan mingguan gagal layar. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -478,6 +478,12 @@
       "jenis": "opex",
       "durasi_menit": 25,
       "target": "#136 TOM gagal layar; perak terblokir jaringan"
+    },
+    {
+      "tanggal": "2026-12-19",
+      "jenis": "opex",
+      "durasi_menit": 20,
+      "target": "#137 pembalikan mingguan gagal layar"
     }
   ]
 }

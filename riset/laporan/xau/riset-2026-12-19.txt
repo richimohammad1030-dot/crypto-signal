@@ -60,3 +60,16 @@ T9: belum ada jalan di data
  XAU. Kandidat: perak lengkap
  (perlu jaringan), Setra asli
 Total ide XAU diuji: 103</pre>
+
+
+<b>SESI 10 (SIANG) · #137</b>
+────────────────────
+<pre>Pembalikan mingguan (lawan
+ arah minggu lalu, tiap hari
+ 07-23 WIB)
+Sharpe 05-14 -0,85
+ 15-26 -1,10 -> GAGAL
+Cermin momentum: +-0
+Biaya per trade memakan
+ edge kecil harian
+Total ide XAU diuji: 104</pre>

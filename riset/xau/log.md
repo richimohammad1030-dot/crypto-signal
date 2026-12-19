@@ -1034,3 +1034,9 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   (4) FOMC (butuh tabel tanggal; pengumuman jatuh di luar jendela 07-23 WIB).
 - Total ide XAU diuji: 103 (+#136).
 
+## 19 Des 2026 c — Sesi direktur riset 10 (Sabtu siang WIB; tugas Duet, ±20 menit)
+- #137 pembalikan mingguan (pra-registrasi, gerbang layar #136): Sharpe 2005-14 −0,85, 2015-26 −1,10 → GAGAL; cermin momentum −0,52/+0,03.
+- Pelajaran: trade harian 07-23 WIB tanpa filter hampir acak; biaya 0,40 USD (±0,04R pada skala ATR x4) memakan edge kecil apa pun.
+  Sleeve T9 yang layak harus punya edge besar per trade atau sedikit trade; layar harian murah tidak menjanjikan.
+- Total ide XAU diuji: 104 (+#137).
+
