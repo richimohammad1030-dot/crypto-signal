@@ -30,3 +30,19 @@ T9 X      | X P 0,70</pre>
 <pre>Status akhir XAU 22 Des,
  lalu pindah ke FX
 Total ide XAU diuji: 107</pre>
+
+
+<b>SESI 13 (PAGI) · #141 KETAHANAN #133c</b>
+────────────────────
+<pre>Biaya +0,03R (resmi): 7/7
+ +10,9%/thn DD 14,8%
+Biaya +0,05R: 2019 -12,5%
+ +6,4%/thn DD 27,1%  GAGAL
+Biaya +0,08R: 5 thn minus
+Batas risiko 0,6%: 7/7
+ +11,6%/thn DD 9,3%
+Sub 2019-22: +9,0%/thn
+=> edge tipis; usulan live
+ hanya bila biaya nyata
+ <= 0,03R/trade
+Total ide XAU diuji: 108</pre>

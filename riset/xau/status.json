@@ -3,8 +3,8 @@
   "risiko": 0.5,
   "t2": true,
   "t9": null,
-  "keyakinan": 55,
-  "fokus": "20 Des: versi terbaik #133c (alternatif #138) — T1-T8 ✅ normal & stres, T9 ❌ (P 0,69-0,72). Ide kalender #136/#139/#140 gagal layar. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
+  "keyakinan": 50,
+  "fokus": "20 Des pagi: versi terbaik #133c (T1-T8 ✅ normal & stres −0,03R, T9 ❌ P 0,70). #141 ketahanan: rapuh terhadap biaya — −0,05R/trade → 2019 −12,5%, DD 27%; batas risiko 0,6-0,7% tetap 7/7. Syarat usulan live: biaya nyata ≤ 0,03R/trade. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -496,6 +496,12 @@
       "jenis": "opex",
       "durasi_menit": 20,
       "target": "#139/#140 ide kalender gagal layar"
+    },
+    {
+      "tanggal": "2026-12-20",
+      "jenis": "opex",
+      "durasi_menit": 25,
+      "target": "#141 ketahanan #133c: gagal di biaya -0,05R"
     }
   ]
 }

@@ -1053,3 +1053,13 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Semua ide kalender/musiman (#136, #139, #140) tak berkorelasi dengan juara tetapi Sharpe < 0,5; jauh dari kebutuhan #135a (±1).
 - Total ide XAU diuji: 107 (+#139, #140).
 
+## 20 Des 2026 b — Sesi direktur riset 13 (Minggu pagi WIB; tugas Duet, ±25 menit)
+- #141 uji ketahanan #133c (pra-registrasi, bukan seleksi; pilihan per tahun tetap aturan #133c):
+  acuan 7/7 +13,4%/thn DD 11,5%; −0,03R 7/7 +10,9%/thn DD 14,8%; −0,05R minus 2019 (−12,5%), +6,4%/thn, DD 27,1% (4/7);
+  −0,08R 5 tahun minus (2/7). Batas risiko 0,7% 7/7 +12,7%; 0,6% 7/7 +11,6% DD 9,3% (stres 6/7, 9,4%).
+  Sub-periode: 2015-18 +15,7%/thn P 0,69; 2019-22 +9,0%/thn (6/7) P 0,65; 2023-26 +15,7%/thn P 0,55.
+- Vonis ketahanan (kriteria pra-registrasi): GAGAL di biaya −0,05R. Edge #133c tipis: perbedaan 0,02R/trade biaya memindahkan 2019 dari
+  +6% ke −12,5% (kunci laba tahunan tidak aktif di tahun buruk, risiko penuh sepanjang tahun). Untuk laporan akhir: #133c layak hanya
+  bila biaya nyata (spread + slip) ≤ 0,03R/trade; perlu cek biaya live Exness/Setra di sesi project sebelum usulan.
+- Total ide XAU diuji: 108 (+#141).
+

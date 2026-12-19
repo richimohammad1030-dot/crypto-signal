@@ -1,0 +1,11 @@
+acuan #133c              | minus [] PF 1.28 +13.4%/thn DD 11.5% runtun 10 mgg 5.3 lolos 7/7 | thn min (2020, np.float64(6.0))
+   sub 2015-2019: +15.7%/thn DD 8.8% lolos 7/7 P 0.693
+   sub 2019-2023: +9.0%/thn DD 11.4% lolos 6/7 P 0.645
+   sub 2023-skrg: +15.7%/thn DD 11.5% lolos 7/7 P 0.549
+stres -0,03              | minus [] PF 1.21 +10.9%/thn DD 14.8% runtun 10 mgg 5.3 lolos 7/7 | thn min (2020, np.float64(4.0))
+stres -0,05              | minus [2019] PF 1.11 +6.4%/thn DD 27.1% runtun 10 mgg 5.3 lolos 4/7 | thn min (2019, np.float64(-12.5))
+stres -0,08              | minus [2017, 2018, 2019, 2020, 2023] PF 1.02 +1.4%/thn DD 43.2% runtun 12 mgg 5.3 lolos 2/7 | thn min (2018, np.float64(-20.1))
+batas 0,7%               | minus [] PF 1.28 +12.7%/thn DD 10.8% runtun 10 mgg 5.3 lolos 7/7 | thn min (2020, np.float64(5.7))
+batas 0,6%               | minus [] PF 1.28 +11.6%/thn DD 9.3% runtun 10 mgg 5.3 lolos 7/7 | thn min (2020, np.float64(4.9))
+batas 0,6% stres -0,03   | minus [] PF 1.21 +9.4%/thn DD 12.1% runtun 10 mgg 5.3 lolos 6/7 | thn min (2020, np.float64(3.3))
+SELESAI
