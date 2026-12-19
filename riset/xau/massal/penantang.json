@@ -3458,5 +3458,84 @@
    2019
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.7 k6_q0.9 w_rez0.5 mon_hari180 mon_amb0.9 mon_w0.25 mon_n20 oco_hari365 oco_amb1.5 oco_n12": {
+  "sejak": "2026-12-20",
+  "is_": 0.3664303726945578,
+  "oos": 2.192298215923588,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N3 b0.6 k0.15 mon(365, 1.0, 0.0) kombo1.5": {
+  "sejak": "2026-12-20",
+  "is_": 0.6956597779673811,
+  "oos": 1.4913086335821812,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.75 k0.3 mon(365, 1.0, 0.0) kombo1.0": {
+  "sejak": "2026-12-20",
+  "is_": 0.6359905859992798,
+  "oos": 1.597214433616788,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N6 b0.4 k0.15 mon(365, 1.0, 0.25) kombo1.0": {
+  "sejak": "2026-12-20",
+  "is_": 0.5947231186531811,
+  "oos": 1.6122763566836662,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N6 b0.5 k0.15 mon(180, 0.8, 0.0) kombo1.25": {
+  "sejak": "2026-12-20",
+  "is_": 0.5724184889935173,
+  "oos": 1.8193021479624585,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N3 b0.75 k0.15 mon(365, 0.9, 0.0) kombo1.0": {
+  "sejak": "2026-12-20",
+  "is_": 0.5617292553354785,
+  "oos": 1.5015157452576207,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.4 k0.15 mon(180, 0.9, 0.25) kombo1.5": {
+  "sejak": "2026-12-20",
+  "is_": 0.5431162449892538,
+  "oos": 1.6998459260276386,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.5+PDR-ikut-1.0-Nonew0.5 rezim(0, 1) kunci(4, 0.75, 0.2)": {
+  "sejak": "2026-12-20",
+  "is_": 0.5319539005317158,
+  "oos": 2.1234152594028215,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.5 k0.15 monNone kombo1.25": {
+  "sejak": "2026-12-20",
+  "is_": 0.5208791285835808,
+  "oos": 1.9008285504238418,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }
