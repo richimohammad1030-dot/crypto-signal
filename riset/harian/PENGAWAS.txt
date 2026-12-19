@@ -1,18 +1,18 @@
-🛰 <b>PENGAWAS HARIAN</b> · Sat 19 Dec 04:44 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Sun 20 Dec 03:57 WIB
 
-🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.19 · live: minggu lalu -4.82R · minggu ini +1.59R · saringan malam: 479 varian · sesi riset terakhir 2026-12-19
-• DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 27 Nov
+🟠 <b>XAU</b> · data Setra vs Dukascopy 21 hari: korelasi 0.002, selisih median $30.30 · live: minggu lalu -4.82R · minggu ini +1.59R · saringan malam: 482 varian · sesi riset terakhir 2026-12-20
+• DATA: Setra XAU menyimpang dari Dukascopy (korelasi 0.00, selisih $30.30)
+🔴 BARU DATA: Setra XAU bolong 3 hari bursa (diisi Dukascopy oleh #97): 30 Nov, 07 Dec, 14 Dec
 • KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
 
-🟠 <b>FX</b> · live: minggu lalu -2.00R · minggu ini +0.00R · saringan malam: 584 varian · sesi riset terakhir 2026-12-18
+🟠 <b>FX</b> · live: minggu lalu -2.00R · minggu ini +0.00R · saringan malam: 580 varian · sesi riset terakhir 2026-12-18
 • KINERJA: SUS rugi 2 minggu berturut-turut (-0.52R, -0.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
-• PENANTANG SIAP (5, P ≥ 0,90): F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026121601-12 → sesi berikutnya WAJIB walk-forward + bayangan
+• PENANTANG SIAP (6, P ≥ 0,90): F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026121700-15 → sesi berikutnya WAJIB walk-forward + bayangan
 
-✅ <b>Crypto swing</b> · live: minggu lalu +3.23R · minggu ini +1.67R · saringan malam: 169 varian · sesi riset terakhir 2026-12-18
+✅ <b>Crypto swing</b> · live: minggu lalu +3.23R · minggu ini +1.84R · saringan malam: 170 varian · sesi riset terakhir 2026-12-18
 
 🟠 <b>Crypto intraday</b> · live: minggu lalu -0.76R · minggu ini +0.00R · saringan malam: 573 varian · sesi riset terakhir 2026-12-18
 • KINERJA: modul B rugi 2 minggu berturut-turut (-2.41R, -0.76R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
 • BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot
-• PENANTANG SIAP (2, P ≥ 0,90): IM015 ACAK klaster-bshort besar K2 w0.75 A1.5 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
 
 🚀 Layak automation: belum ada

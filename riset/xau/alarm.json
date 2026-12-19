@@ -1,13 +1,14 @@
 {
- "tanggal": "2026-12-18",
+ "tanggal": "2026-12-19",
  "alarm": [
-  "DATA: Setra XAU bolong 1 hari bursa (diisi Dukascopy oleh #97): 27 Nov",
+  "DATA: Setra XAU menyimpang dari Dukascopy (korelasi 0.00, selisih $30.30)",
+  "DATA: Setra XAU bolong 3 hari bursa (diisi Dukascopy oleh #97): 30 Nov, 07 Dec, 14 Dec",
   "KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
  ],
  "info": [
-  "data Setra vs Dukascopy 21 hari: korelasi 0.997, selisih median $0.19",
+  "data Setra vs Dukascopy 21 hari: korelasi 0.002, selisih median $30.30",
   "live: minggu lalu -4.82R · minggu ini +1.59R",
-  "saringan malam: 479 varian",
-  "sesi riset terakhir 2026-12-19"
+  "saringan malam: 482 varian",
+  "sesi riset terakhir 2026-12-20"
  ]
 }
