@@ -20,19 +20,19 @@
    "pend": [
     1,
     1726.0,
-    1546.8744423443782
+    1559.531163780659
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.378,
-    "ext": 4.975,
-    "trend": 0.003,
-    "dist": 7.486,
-    "mom20": -5.179,
+    "slpct": 9.645,
+    "ext": 5.969,
+    "trend": 0.22,
+    "dist": 7.214,
+    "mom20": -4.412,
     "rank": 1,
     "btc": 0,
-    "skor": 1
+    "skor": 0
    }
   },
   "BNB": {
@@ -86,28 +86,24 @@
   "TRX": {
    "pend": [
     1,
-    0.3011,
-    0.29518650340758634
+    0.3005,
+    0.295415509783009
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 1.964,
-    "ext": 5.976,
-    "trend": 2.367,
-    "dist": 25.433,
-    "mom20": -5.648,
+    "slpct": 1.692,
+    "ext": 7.609,
+    "trend": 2.816,
+    "dist": 27.692,
+    "mom20": -5.794,
     "rank": 5,
     "btc": 0,
     "skor": 1
    }
   },
   "ZEC": {
-   "pend": [
-    -1,
-    593.6,
-    692.527406354205
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -141,35 +137,38 @@
    "pend": [
     1,
     9.462,
-    8.605147959927235
+    8.67982280517185
    ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 9.056,
-    "ext": 5.812,
-    "trend": 0.44,
-    "dist": 13.678,
-    "mom20": -12.448,
+    "slpct": 8.267,
+    "ext": 5.908,
+    "trend": 0.68,
+    "dist": 15.199,
+    "mom20": -13.875,
     "rank": 9,
     "btc": 0,
     "skor": -1
    }
   },
   "ADA": {
-   "pend": null,
+   "pend": [
+    1,
+    0.1525,
+    0.14049565614742315
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 13.712,
-    "ext": 4.447,
-    "trend": 0.329,
-    "dist": 1.444,
-    "mom20": 20.443,
+    "slpct": 7.872,
+    "ext": 5.865,
+    "trend": 0.411,
+    "dist": 11.596,
+    "mom20": -5.722,
     "rank": 10,
-    "btc": 1,
-    "skor": 0,
-    "fund": 5.690998611111112e-06
+    "btc": 0,
+    "skor": 0
    }
   },
   "NEAR": {
@@ -222,19 +221,19 @@
    "pend": [
     1,
     44.61,
-    40.32587626930234
+    40.39799724405311
    ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 9.604,
-    "ext": 5.403,
-    "trend": 1.513,
-    "dist": 3.343,
-    "mom20": -1.969,
+    "slpct": 9.442,
+    "ext": 5.907,
+    "trend": 1.645,
+    "dist": 2.754,
+    "mom20": -0.645,
     "rank": 14,
     "btc": 0,
-    "skor": 0
+    "skor": -1
    }
   },
   "UNI": {
@@ -404,16 +403,16 @@
    "pend": [
     1,
     72.21,
-    65.05833779340728
+    65.97703914300044
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 9.904,
-    "ext": 3.968,
-    "trend": 1.058,
-    "dist": 6.387,
-    "mom20": 6.588,
+    "slpct": 8.632,
+    "ext": 3.843,
+    "trend": 1.272,
+    "dist": 7.881,
+    "mom20": 5.174,
     "rank": 6,
     "btc": 0,
     "skor": 2
@@ -588,16 +587,16 @@
    "pend": [
     1,
     1.8,
-    1.6259011921926296
+    1.5985861086582074
    ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 9.672,
-    "ext": 9.815,
-    "trend": 1.702,
-    "dist": 9.696,
-    "mom20": 0.697,
+    "slpct": 11.19,
+    "ext": 10.433,
+    "trend": 1.737,
+    "dist": 6.037,
+    "mom20": 5.438,
     "rank": 35,
     "btc": 0,
     "skor": -2
@@ -623,16 +622,16 @@
    "pend": [
     1,
     0.1763,
-    0.16586355435552255
+    0.16645056736641192
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 5.92,
-    "ext": 5.102,
-    "trend": 2.43,
-    "dist": 10.555,
-    "mom20": 9.625,
+    "slpct": 5.587,
+    "ext": 4.674,
+    "trend": 2.557,
+    "dist": 11.729,
+    "mom20": 8.982,
     "rank": 37,
     "btc": 0,
     "skor": 0
@@ -817,7 +816,7 @@
    }
   }
  },
- "last_ts": 1797656400,
+ "last_ts": 1797663600,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -829,12 +828,22 @@
   "new": [
    "ETHUSDT",
    "ZECUSDT",
-   "LINKUSDT"
+   "LINKUSDT",
+   "ADAUSDT"
   ],
-  "upd": {},
+  "upd": {
+   "TRXUSDT": [
+    0.3011,
+    0.29518650340758634
+   ]
+  },
   "cancel": [
    [
     "BTCUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ZECUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1426,7 +1435,7 @@
    0.503
   ]
  ],
- "digest_key": "2026-12-19-1",
+ "digest_key": "2026-12-19-2",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1514,25 +1523,25 @@
     "sym": "ETHUSDT",
     "d": 1
    },
-   "ZEC": {
-    "id": "swing-e25f74100bb1",
-    "t": 1797652995,
-    "sym": "ZECUSDT",
-    "d": -1
-   },
    "LINK": {
     "id": "swing-293fca58fc61",
     "t": 1797652995,
     "sym": "LINKUSDT",
     "d": 1
+   },
+   "ADA": {
+    "id": "swing-d75ba1bb54d0",
+    "t": 1797667392,
+    "sym": "ADAUSDT",
+    "d": 1
    }
   },
-  "t": 1797660191
+  "t": 1797667392
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.658,
   "n": 65,
-  "t": 1797660191
+  "t": 1797667392
  }
 }
