@@ -622,5 +622,23 @@
   "P_semua": 0.475,
   "P_oos": 0.319,
   "siap": false
+ },
+ "IM013 ACAK snr-keluar L dua n2 u30 b1.0 k0.1 p0.5 buf0.25 +I51": {
+  "tanggal": "2026-12-19",
+  "P_semua": 0.774,
+  "P_oos": 0.43,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar L dua n3 u60 b0.5 k0.1 p1.0 buf0.25 +I51": {
+  "tanggal": "2026-12-19",
+  "P_semua": 0.512,
+  "P_oos": 0.318,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar B dua n3 u30 bNone k0.1 p0.5 buf0.1 +I51": {
+  "tanggal": "2026-12-19",
+  "P_semua": 0.776,
+  "P_oos": 0.454,
+  "siap": false
  }
 }
