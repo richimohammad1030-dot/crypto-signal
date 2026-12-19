@@ -4,7 +4,7 @@
   "t2": true,
   "t9": null,
   "keyakinan": 55,
-  "fokus": "19 Des siang: versi terbaik tetap #133c (T1-T8 ✅ normal & stres, T9 ❌ P 0,70). Sleeve T9 belum ditemukan: #136 TOM dan #137 pembalikan mingguan gagal layar. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
+  "fokus": "19 Des sore: versi terbaik #133c (alternatif #138 ensemble jendela, 7/7 normal & stres) — T1-T8 ✅, T9 ❌ (P 0,69-0,72). Variasi seleksi/ensemble tidak menaikkan P; butuh edge baru tak berkorelasi. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -484,6 +484,12 @@
       "jenis": "opex",
       "durasi_menit": 20,
       "target": "#137 pembalikan mingguan gagal layar"
+    },
+    {
+      "tanggal": "2026-12-19",
+      "jenis": "opex",
+      "durasi_menit": 30,
+      "target": "#138 ensemble jendela: T1-T8 normal & stres, P 0,69"
     }
   ]
 }

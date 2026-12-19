@@ -1,0 +1,8 @@
+anggota N6 | normal minus [] PF 1.28 WR 47% +13.4%/thn DD 12.8% runtun 10 mgg 5.3 lolos 7/7 | P 0.615
+anggota N8 | normal minus [] PF 1.28 WR 47% +13.8%/thn DD 12.1% runtun 10 mgg 5.3 lolos 7/7 | P 0.720
+anggota N10 | normal minus [] PF 1.26 WR 47% +14.0%/thn DD 12.8% runtun 10 mgg 5.3 lolos 7/7 | P 0.658
+#138 ensemble 6/8/10 | normal minus [] PF 1.27 WR 47% +13.8%/thn DD 12.2% runtun 10 mgg 5.3 lolos 7/7 | P 0.692 rasio 10.47 vs 12.76
+    thn {2015: 12.7, 2016: 22.8, 2017: 16.2, 2018: 9.4, 2019: 5.8, 2020: 5.7, 2021: 8.9, 2022: 13.9, 2023: 9.6, 2024: 18.2, 2025: 20.5, 2026: 20.2}
+    STRES minus [] PF 1.19 WR 46% +10.5%/thn DD 14.0% runtun 10 mgg 5.3 lolos 7/7 | P stres vs juara stres 0.724
+    stres thn {2015: 10.3, 2016: 19.0, 2017: 12.9, 2018: 6.3, 2019: 3.9, 2020: 3.4, 2021: 5.6, 2022: 9.2, 2023: 4.7, 2024: 14.1, 2025: 17.0, 2026: 18.8}
+SELESAI

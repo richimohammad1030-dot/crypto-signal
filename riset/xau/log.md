@@ -1040,3 +1040,11 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   Sleeve T9 yang layak harus punya edge besar per trade atau sedikit trade; layar harian murah tidak menjanjikan.
 - Total ide XAU diuji: 104 (+#137).
 
+## 19 Des 2026 d — Sesi direktur riset 11 (Sabtu sore WIB; tugas Duet, ±30 menit)
+- Saringan malam 19 Des: 484 varian, 116 penantang; "siap" hanya 2 lama (X021 ID, seleksi data penuh, P_oos 0,86-0,94). Tidak ada yang baru.
+- #138 ensemble jendela 6/8/10 (pra-registrasi): 7/7 normal DAN stres (+13,8%/thn, stres 10,5%; DD 12,2/14,0%; runtun 10) tetapi
+  P_rasio 0,692 (stres 0,724) → T9 gagal. Anggota P 0,62/0,72/0,66. Catatan: monitor di sini dihitung dari riwayat kombinasi sendiri
+  (bukan deret WF sambungan) sehingga anggota N8 sedikit beda dari #133c (13,8% vs 13,4%, P 0,72 vs 0,70).
+- Kesimpulan T9: variasi seleksi/risiko/ensemble di atas basis yang sama memberi P 0,65-0,75; butuh sumber edge baru (#135a).
+- Total ide XAU diuji: 105 (+#138).
+
