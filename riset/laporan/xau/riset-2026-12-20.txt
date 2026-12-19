@@ -1,0 +1,32 @@
+<b>RISET XAU</b>
+Minggu, 20 Des 2026 · sesi direktur riset 12 (dini hari, singkat)
+────────────────────
+
+<b>#139 #140 IDE KALENDER (SLEEVE T9)</b>
+────────────────────
+<pre>#139 BUY tiap Jumat 07-23
+ Sharpe 05-14 +0,19
+ 15-26 +0,38 -> GAGAL
+#140 BUY sebelum libur AS
+ Sharpe 05-14 +0,20
+ 15-26 +0,52 -> GAGAL
+Tak berkorelasi dengan juara
+ tapi terlalu lemah (butuh +-1)</pre>
+
+<b>MILESTONE (v2 / #133c WF)</b>
+────────────────────
+<pre>T1 X v2 | V (stres V)
+T2 X    | V
+T3 V 1,21 | 1,28
+T4 V 47%  | 47%
+T5 ~ 10,0 | V 13,4 (stres 10,9)
+T6 V 11,3 | 11,5
+T7 X 15   | V 10
+T8 V 5,3  | 5,3
+T9 X      | X P 0,70</pre>
+
+<b>BERIKUTNYA</b>
+────────────────────
+<pre>Status akhir XAU 22 Des,
+ lalu pindah ke FX
+Total ide XAU diuji: 107</pre>

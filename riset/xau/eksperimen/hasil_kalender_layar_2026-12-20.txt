@@ -1,0 +1,2 @@
+#139 JUMAT-BUY | 2005-2014: n 519 WR 52% rata +0.022R Sharpe +0.19 rho -0.02 | 2015-2026: n 605 WR 55% rata +0.048R Sharpe +0.38 rho +0.02
+#140 PRA-LIBUR AS | 2005-2014: n 80 WR 51% rata +0.052R Sharpe +0.20 rho -0.01 | 2015-2026: n 94 WR 57% rata +0.145R Sharpe +0.52 rho +0.01

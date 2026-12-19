@@ -1048,3 +1048,8 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Kesimpulan T9: variasi seleksi/risiko/ensemble di atas basis yang sama memberi P 0,65-0,75; butuh sumber edge baru (#135a).
 - Total ide XAU diuji: 105 (+#138).
 
+## 20 Des 2026 — Sesi direktur riset 12 (Minggu dini hari WIB; tugas Duet, ±20 menit, singkat)
+- #139 Jumat-BUY: Sharpe 2005-14 +0,19, 2015-26 +0,38 → gagal layar. #140 pra-libur AS: +0,20 / +0,52 (8-9 trade/thn) → gagal layar.
+- Semua ide kalender/musiman (#136, #139, #140) tak berkorelasi dengan juara tetapi Sharpe < 0,5; jauh dari kebutuhan #135a (±1).
+- Total ide XAU diuji: 107 (+#139, #140).
+

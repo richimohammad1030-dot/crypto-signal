@@ -4,7 +4,7 @@
   "t2": true,
   "t9": null,
   "keyakinan": 55,
-  "fokus": "19 Des sore: versi terbaik #133c (alternatif #138 ensemble jendela, 7/7 normal & stres) — T1-T8 ✅, T9 ❌ (P 0,69-0,72). Variasi seleksi/ensemble tidak menaikkan P; butuh edge baru tak berkorelasi. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
+  "fokus": "20 Des: versi terbaik #133c (alternatif #138) — T1-T8 ✅ normal & stres, T9 ❌ (P 0,69-0,72). Ide kalender #136/#139/#140 gagal layar. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -183,7 +183,7 @@
       "status": "jalan"
     }
   ],
-  "sesi_terakhir": "2026-12-18",
+  "sesi_terakhir": "2026-12-20",
   "_catatan": "2026-12-14 Status xau untuk dashboard. Diperbarui sesi riset xau (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
   "mitigasi_sl": [
     {
@@ -490,6 +490,12 @@
       "jenis": "opex",
       "durasi_menit": 30,
       "target": "#138 ensemble jendela: T1-T8 normal & stres, P 0,69"
+    },
+    {
+      "tanggal": "2026-12-20",
+      "jenis": "opex",
+      "durasi_menit": 20,
+      "target": "#139/#140 ide kalender gagal layar"
     }
   ]
 }
