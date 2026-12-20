@@ -1,0 +1,35 @@
+<b>RISET XAU</b>
+Senin, 21 Des 2026 · sesi direktur riset 16 (dini hari)
+────────────────────
+
+<b>#144 META-LABELING WF</b>
+────────────────────
+<pre>Model logistik menilai tiap
+ sinyal juara (RSI2, ATR,
+ tren, jarak SL, biaya/R)
+Sinyal peluang rendah
+ dilewati (sepertiga bawah)
+WR 48% -> 51%, tapi
+ PF 1,20 -> 1,15
+ +4,8%/thn, 3,2 trade/mgg
+ minus 2023, P 0,10
+GAGAL: yang dibuang justru
+ trade dengan R besar</pre>
+
+<b>MILESTONE (v2 / #133c WF)</b>
+────────────────────
+<pre>T1 X v2 | V (stres V)
+T2 X    | V
+T3 V 1,21 | 1,28
+T4 V 47%  | 47%
+T5 ~ 10,0 | V 13,4 (stres 10,9)
+T6 V 11,3 | 11,5
+T7 X 15   | V 10
+T8 V 5,3  | 5,3
+T9 X      | X P 0,70</pre>
+
+<b>BERIKUTNYA</b>
+────────────────────
+<pre>Status akhir XAU 22 Des,
+ lalu pindah ke FX
+Total ide XAU diuji: 111</pre>

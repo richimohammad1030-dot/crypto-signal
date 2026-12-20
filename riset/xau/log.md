@@ -1075,3 +1075,9 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   2005-14 +6,2/+4,2/+3,5%; tahun minus tidak berubah; P_rasio vs juara 0,14-0,22 → GAGAL. Edge juara bergantung pada SL ketat.
 - Total ide XAU diuji: 110 (+#143).
 
+## 21 Des 2026 — Sesi direktur riset 16 (Senin dini hari WIB; tugas Duet, ±25 menit)
+- #144 meta-labeling WF (pra-registrasi; logistik numpy, sklearn tidak terpasang): WR sinyal yang dilewati lebih rendah di 10/12 tahun
+  (mis. 2018 0,31 vs 0,52), tetapi deret: PF 1,15, WR 51%, +4,8%/thn, DD 14,4%, 3,2 trade/mgg, minus 2023; stres minus 2020/21/23; P 0,10.
+  GAGAL: label menang/kalah mengabaikan besar R; trade WR rendah (MR) membawa laba besar.
+- Total ide XAU diuji: 111 (+#144).
+
