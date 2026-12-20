@@ -1,0 +1,18 @@
+2015 uji 245 dilewati 62 r rata dilewati +0.451 dipakai +0.011
+2016 uji 247 dilewati 67 r rata dilewati +0.135 dipakai +0.108
+2017 uji 235 dilewati 96 r rata dilewati +0.118 dipakai +0.099
+2018 uji 233 dilewati 72 r rata dilewati -0.004 dipakai -0.010
+2019 uji 240 dilewati 88 r rata dilewati +0.293 dipakai -0.083
+2020 uji 235 dilewati 39 r rata dilewati -0.043 dipakai +0.072
+2021 uji 242 dilewati 29 r rata dilewati -0.192 dipakai -0.009
+2022 uji 242 dilewati 32 r rata dilewati -0.218 dipakai +0.217
+2023 uji 239 dilewati 21 r rata dilewati +0.183 dipakai +0.003
+2024 uji 246 dilewati 19 r rata dilewati +0.358 dipakai +0.173
+2025 uji 244 dilewati 13 r rata dilewati +0.063 dipakai +0.176
+2026 uji 223 dilewati 16 r rata dilewati +0.214 dipakai +0.093
+normal: juara minus [2018, 2021] PF 1.20 WR 48% +10.6%/thn DD 11.6% runtun 10 mgg 4.6 lolos 6/7
+normal: #145  minus [2018, 2019, 2021] PF 1.17 WR 46% +7.5%/thn DD 15.4% runtun 9 mgg 3.7 lolos 5/7 | P 0.030
+   thn {2015: 1.0, 2016: 9.7, 2017: 6.9, 2018: -0.8, 2019: -6.3, 2020: 7.1, 2021: -1.0, 2022: 22.8, 2023: 0.3, 2024: 19.6, 2025: 20.3, 2026: 9.6}
+stres: juara minus [2018, 2021, 2023] PF 1.13 WR 47% +7.0%/thn DD 14.1% runtun 10 mgg 4.6 lolos 5/7
+stres: #145  minus [2015, 2018, 2019, 2021, 2023] PF 1.10 WR 46% +4.6%/thn DD 19.9% runtun 10 mgg 3.7 lolos 5/7 | P 0.040
+   thn {2015: -1.8, 2016: 7.0, 2017: 4.8, 2018: -3.2, 2019: -8.6, 2020: 4.1, 2021: -4.2, 2022: 19.7, 2023: -2.9, 2024: 16.2, 2025: 16.8, 2026: 6.5}

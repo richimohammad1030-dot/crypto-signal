@@ -1081,3 +1081,9 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   GAGAL: label menang/kalah mengabaikan besar R; trade WR rendah (MR) membawa laba besar.
 - Total ide XAU diuji: 111 (+#144).
 
+## 21 Des 2026 b — Sesi direktur riset 17 (Senin pagi WIB; tugas Duet, ±15 menit)
+- #145 meta-model target r (ridge WF, pra-registrasi): GAGAL — trade dilewati ber-r lebih tinggi di 8/12 tahun; minus 2018/2019/2021,
+  +7,5%/thn, P 0,03. Bersama #144: fitur saat sinyal (RSI2, ATR, tren, jarak SL, biaya/R, strategi) tidak punya daya ramal untuk hasil
+  trade juara di luar sampel → jalur penyaring berbasis model ditutup.
+- Total ide XAU diuji: 112 (+#145).
+

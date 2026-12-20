@@ -4,7 +4,7 @@
   "t2": true,
   "t9": null,
   "keyakinan": 50,
-  "fokus": "21 Des: versi terbaik #133c (T1-T8 ✅ normal & −0,03R, T9 ❌ P 0,70; rapuh di biaya −0,05R). #144 meta-labeling WF gagal (P 0,10). Status akhir XAU 22 Des 23:59 WIB lalu FX.",
+  "fokus": "21 Des pagi: versi terbaik #133c (T1-T8 ✅ normal & −0,03R, T9 ❌ P 0,70; rapuh di biaya −0,05R). Penyaring berbasis model #144/#145 gagal. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -520,6 +520,12 @@
       "jenis": "opex",
       "durasi_menit": 25,
       "target": "#144 meta-labeling WF gagal"
+    },
+    {
+      "tanggal": "2026-12-21",
+      "jenis": "opex",
+      "durasi_menit": 15,
+      "target": "#145 meta-model R gagal"
     }
   ]
 }

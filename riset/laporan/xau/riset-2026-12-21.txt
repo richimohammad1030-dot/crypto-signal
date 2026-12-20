@@ -33,3 +33,14 @@ T9 X      | X P 0,70</pre>
 <pre>Status akhir XAU 22 Des,
  lalu pindah ke FX
 Total ide XAU diuji: 111</pre>
+
+
+<b>SESI 17 (PAGI) · #145</b>
+────────────────────
+<pre>Meta-model target R (ridge)
+Trade yang dilewati justru
+ lebih untung di 8/12 tahun
+minus 2018/2019/2021, P 0,03
+GAGAL: fitur sinyal tidak
+ meramalkan hasil trade
+Total ide XAU diuji: 112</pre>
