@@ -1063,3 +1063,10 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   bila biaya nyata (spread + slip) ≤ 0,03R/trade; perlu cek biaya live Exness/Setra di sesi project sebelum usulan.
 - Total ide XAU diuji: 108 (+#141).
 
+## 20 Des 2026 c — Sesi direktur riset 14 (Minggu siang WIB; tugas Duet, ±25 menit)
+- #142 seleksi tahan-biaya (pra-registrasi: riwayat seleksi + DD latih di −0,05R): WF memilih kunci laba ketat (L2-3, wlo0,25) tiap tahun.
+  Normal 7/7 +10,2%/thn (2020 +1,3%), P 0,48; −0,03R 6/7 +8,0%; −0,05R 0 minus +6,2% (6/7); −0,08R 5 minus → GAGAL kriteria.
+- Pelajaran: di basis XAU ini laba turun ±2,5%/thn per +0,01R biaya per trade; tidak ada pilihan WF yang tahan −0,05R sekaligus T5 ≥ 10%.
+  Untuk laporan akhir: #133c tetap versi terbaik dengan syarat biaya nyata ≤ 0,03R/trade.
+- Total ide XAU diuji: 109 (+#142).
+

@@ -46,3 +46,17 @@ Sub 2019-22: +9,0%/thn
  hanya bila biaya nyata
  <= 0,03R/trade
 Total ide XAU diuji: 108</pre>
+
+
+<b>SESI 14 (SIANG) · #142</b>
+────────────────────
+<pre>Seleksi WF dinilai di biaya
+ +0,05R (agar tahan biaya)
+Normal: 7/7 tapi +10,2%/thn
+ P 0,48 (turun)
++0,03R: 6/7 (+8,0%)
++0,05R: 0 minus, +6,2%
+GAGAL: tahan biaya dibeli
+ dengan laba. Tetap #133c
+ (syarat biaya <= 0,03R)
+Total ide XAU diuji: 109</pre>
