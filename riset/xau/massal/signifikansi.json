@@ -1138,5 +1138,35 @@
   "P_semua": 0.686,
   "P_oos": 0.47,
   "siap": false
+ },
+ "X011 ACAK kombo_sl2 mr_q0.7 k6_q0.6 w_rez0.75 mon_hari365 mon_amb1 mon_w0 mon_n20 oco_hari540 oco_amb9e+09 oco_n8": {
+  "tanggal": "2026-12-20",
+  "P_semua": 0.478,
+  "P_oos": 0.409,
+  "siap": false
+ },
+ "X019 ACAK kunci-runtun N6 b0.4 k0.15 mon(540, 0.8, 0.5) kombo1.25": {
+  "tanggal": "2026-12-20",
+  "P_semua": 0.839,
+  "P_oos": 0.191,
+  "siap": false
+ },
+ "X019 ACAK kunci-runtun N5 b0.6 k0.2 mon(180, 0.8, 0.25) kombo1.5": {
+  "tanggal": "2026-12-20",
+  "P_semua": 0.828,
+  "P_oos": 0.41,
+  "siap": false
+ },
+ "X019 ACAK kunci-runtun N4 b0.5 k0.2 mon(365, 1.0, 0.25) kombo1.0": {
+  "tanggal": "2026-12-20",
+  "P_semua": 0.63,
+  "P_oos": 0.295,
+  "siap": false
+ },
+ "X019 ACAK kunci-runtun N5 b0.6 k0.3 mon(180, 0.8, 0.5) kombo1.5": {
+  "tanggal": "2026-12-20",
+  "P_semua": 0.837,
+  "P_oos": 0.383,
+  "siap": false
  }
 }
