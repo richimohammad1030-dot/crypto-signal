@@ -1,41 +1,36 @@
 {
- "diperbarui": "2026-12-20 03:57",
+ "diperbarui": "2026-12-21 04:12",
  "alarm": {
   "xau": [
-   "DATA: Setra XAU menyimpang dari Dukascopy (korelasi 0.00, selisih $30.30)",
-   "DATA: Setra XAU bolong 3 hari bursa (diisi Dukascopy oleh #97): 30 Nov, 07 Dec, 14 Dec",
-   "KINERJA: OCO rugi 2 minggu berturut-turut (-4.20R, -3.85R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
+   "KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
   ],
   "fx": [
-   "KINERJA: SUS rugi 2 minggu berturut-turut (-0.52R, -0.92R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
-   "PENANTANG SIAP (6, P ≥ 0,90): F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026121700-15 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (5, P ≥ 0,90): F027 ACAK lintas F012x1 w0.5 + F026 jeda8 #2026121811-22 → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
   "crypto": [],
   "intraday": [
-   "KINERJA: modul B rugi 2 minggu berturut-turut (-2.41R, -0.76R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
    "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot"
   ]
  },
  "info": {
   "xau": [
-   "data Setra vs Dukascopy 21 hari: korelasi 0.002, selisih median $30.30",
-   "live: minggu lalu -4.82R · minggu ini +1.59R",
-   "saringan malam: 482 varian",
-   "sesi riset terakhir 2026-12-20"
+   "live: minggu lalu +1.59R · minggu ini +0.00R",
+   "saringan malam: 489 varian",
+   "sesi riset terakhir 2026-12-21"
   ],
   "fx": [
-   "live: minggu lalu -2.00R · minggu ini +0.00R",
-   "saringan malam: 580 varian",
+   "live: minggu lalu +0.00R · minggu ini +0.00R",
+   "saringan malam: 585 varian",
    "sesi riset terakhir 2026-12-18"
   ],
   "crypto": [
-   "live: minggu lalu +3.23R · minggu ini +1.84R",
+   "live: minggu lalu +1.84R · minggu ini +0.00R",
    "saringan malam: 170 varian",
    "sesi riset terakhir 2026-12-18"
   ],
   "intraday": [
-   "live: minggu lalu -0.76R · minggu ini +0.00R",
-   "saringan malam: 573 varian",
+   "live: minggu lalu +0.00R · minggu ini +0.00R",
+   "saringan malam: 570 varian",
    "sesi riset terakhir 2026-12-18"
   ]
  },
@@ -54,6 +49,7 @@
   "fx|DATA: USDJPY kurang candle di # hari bursa",
   "fx|KINERJA: SUS rugi # minggu berturut-turut (#R# #R) → WAJIB AKSI (audit# kecilkan/ganti# at",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK NFP w# atas ACAK lintas F#x# w# + F# jeda- ## → sesi ber",
+  "fx|PENANTANG SIAP (# P ≥ #): F# ACAK lintas F#x# w# + F# jeda# ### → sesi berikutnya WAJIB wa",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK lintas F#x# w# + F# jeda- ### → sesi berikutnya WAJIB wa",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# B# mom# atas q# w# monPF p → se",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# SUS rng# atas q# w# → sesi beri",
@@ -82,6 +78,7 @@
   "xau|DATA: Setra XAU menyimpang dari Dukascopy (korelasi # selisih $#)",
   "xau|KINERJA: MR rugi # minggu berturut-turut (#R# #R) → WAJIB AKSI (audit# kecilkan/ganti# atu",
   "xau|KINERJA: OCO rugi # minggu berturut-turut (#R# #R) → WAJIB AKSI (audit# kecilkan/ganti# at",
+  "xau|KINERJA: REV rugi # minggu berturut-turut (#R# #R) → WAJIB AKSI (audit# kecilkan/ganti# at",
   "xau|PENANTANG SIAP (# P ≥ #): X# ACAK modul# IDw# rezim(# #) kunci(# # #) → sesi berikutnya WA",
   "xau|PENANTANG SIAP (# P ≥ #): X# ACAK modul# IDw# rezim(# #) kunciNone → sesi berikutnya WAJIB"
  ]

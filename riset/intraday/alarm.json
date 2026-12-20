@@ -1,12 +1,11 @@
 {
- "tanggal": "2026-12-19",
+ "tanggal": "2026-12-20",
  "alarm": [
-  "KINERJA: modul B rugi 2 minggu berturut-turut (-2.41R, -0.76R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)",
   "BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot"
  ],
  "info": [
-  "live: minggu lalu -0.76R · minggu ini +0.00R",
-  "saringan malam: 573 varian",
+  "live: minggu lalu +0.00R · minggu ini +0.00R",
+  "saringan malam: 570 varian",
   "sesi riset terakhir 2026-12-18"
  ]
 }

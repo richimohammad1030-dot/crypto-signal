@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-20 03:57 WIB",
+ "diperbarui": "2026-12-21 04:12 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -17,7 +17,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 2.9,
+   "minggu": 3.0,
    "trade": 22,
    "R": -6.7,
    "pf": 0.49,
@@ -41,7 +41,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 2.9,
+   "minggu": 3.0,
    "trade": 8,
    "R": -2.52,
    "pf": 0.55,
@@ -62,7 +62,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 8.2,
+   "minggu": 8.3,
    "trade": 58,
    "R": 16.88,
    "pf": 2.31,
@@ -80,7 +80,7 @@
    },
    "gagal_T": [],
    "T10": false,
-   "minggu": 7.2,
+   "minggu": 7.4,
    "trade": 28,
    "R": 3.99,
    "pf": 1.48,
