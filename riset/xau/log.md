@@ -1070,3 +1070,8 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   Untuk laporan akhir: #133c tetap versi terbaik dengan syarat biaya nyata ≤ 0,03R/trade.
 - Total ide XAU diuji: 109 (+#142).
 
+## 20 Des 2026 d — Sesi direktur riset 15 (Minggu sore WIB; tugas Duet, ±20 menit)
+- #143 SL lebar (pra-registrasi f = 1,5 utama): biaya rata 0,057/0,047/0,040 R/trade untuk x1,0/1,25/1,5, tetapi 2015-26 +10,6/+8,3/+7,5%/thn,
+  2005-14 +6,2/+4,2/+3,5%; tahun minus tidak berubah; P_rasio vs juara 0,14-0,22 → GAGAL. Edge juara bergantung pada SL ketat.
+- Total ide XAU diuji: 110 (+#143).
+

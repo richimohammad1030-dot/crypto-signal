@@ -60,3 +60,12 @@ GAGAL: tahan biaya dibeli
  dengan laba. Tetap #133c
  (syarat biaya <= 0,03R)
 Total ide XAU diuji: 109</pre>
+
+
+<b>SESI 15 (SORE) · #143</b>
+────────────────────
+<pre>SL juara x1,25 / x1,5
+ biaya/R 0,057 -> 0,040
+ tapi 2015+ +10,6 -> +7,5%
+ P 0,14-0,22  GAGAL
+Total ide XAU diuji: 110</pre>

@@ -4,7 +4,7 @@
   "t2": true,
   "t9": null,
   "keyakinan": 50,
-  "fokus": "20 Des siang: versi terbaik #133c (T1-T8 ✅ normal & −0,03R, T9 ❌ P 0,70); rapuh pada biaya −0,05R. #142 seleksi tahan-biaya gagal (T5 turun, P 0,48). Syarat usulan live: biaya nyata ≤ 0,03R/trade. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
+  "fokus": "20 Des sore: versi terbaik #133c (T1-T8 ✅ normal & −0,03R, T9 ❌ P 0,70; rapuh di biaya −0,05R). #142 seleksi tahan-biaya dan #143 SL lebar gagal. Status akhir XAU 22 Des 23:59 WIB lalu FX.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -508,6 +508,12 @@
       "jenis": "opex",
       "durasi_menit": 25,
       "target": "#142 seleksi tahan-biaya gagal"
+    },
+    {
+      "tanggal": "2026-12-20",
+      "jenis": "opex",
+      "durasi_menit": 20,
+      "target": "#143 SL lebar gagal"
     }
   ]
 }
