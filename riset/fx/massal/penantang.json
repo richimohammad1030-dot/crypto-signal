@@ -3503,5 +3503,91 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.67 + F026 jeda- #2026122021-21": {
+  "sejak": "2026-12-21",
+  "is_": 1.184949386295833,
+  "oos": 0.5928438086900208,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.25 SUS+N3 er5 atas q0.85 w0 SUS+N3 mom20 bawah q0.3 w0.5 monPF pair 180h<1.0": {
+  "sejak": "2026-12-21",
+  "is_": 1.1459695855226484,
+  "oos": 0.40982291756597233,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122021-29": {
+  "sejak": "2026-12-21",
+  "is_": 1.1358022007521076,
+  "oos": 0.8061603379664793,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026122021-16": {
+  "sejak": "2026-12-21",
+  "is_": 1.1357874696107144,
+  "oos": 0.4961414158099477,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x5 w0.5 + F026 jeda- #2026122021-38": {
+  "sejak": "2026-12-21",
+  "is_": 1.1314057137582811,
+  "oos": 0.5854808461662356,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026122021-36": {
+  "sejak": "2026-12-21",
+  "is_": 1.1235702650389376,
+  "oos": 0.7040652404638529,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026122021-33": {
+  "sejak": "2026-12-21",
+  "is_": 1.1148467335830292,
+  "oos": 0.7278537825019399,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026122021-12": {
+  "sejak": "2026-12-21",
+  "is_": 1.114755609740671,
+  "oos": 0.71264125622726,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026122021-37": {
+  "sejak": "2026-12-21",
+  "is_": 1.1127928647154672,
+  "oos": 0.6828966009284619,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026122021-24": {
+  "sejak": "2026-12-21",
+  "is_": 1.0578588026215263,
+  "oos": 0.5460643889281944,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
  }
 }
