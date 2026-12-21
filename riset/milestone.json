@@ -1,6 +1,6 @@
 {
  "_catatan": "Rencana GLOBAL (target, minggu, blocker lintas bot, jadwal). Status per bot ada di riset/<bot>/status.json (diperbarui sesi bot itu). Dibaca riset/dashboard/bangun.py.",
- "diperbarui": "2026-12-03T10:00:00+07:00",
+ "diperbarui": "2026-12-21T09:50:00+07:00",
  "mulai": "2026-11-24",
  "tenggat": "2026-12-31",
  "target": [
@@ -95,7 +95,41 @@
      "teks": "Keluarga ide pemotong kalah beruntun (T7)",
      "status": "selesai"
     }
-   ]
+   ],
+   "sasaran": "Bangun mesin kerja cepat supaya ratusan ide bisa diuji tiap malam tanpa menunggu sesi.",
+   "target": [
+    {
+     "bot": "semua",
+     "teks": "Saringan massal malam berjalan untuk 4 bot",
+     "status": "tercapai"
+    },
+    {
+     "bot": "semua",
+     "teks": "Dashboard monitoring riset tersedia",
+     "status": "tercapai"
+    }
+   ],
+   "cara": [
+    {
+     "bot": "semua",
+     "teks": "Mesin saringan massal malam 4 bot",
+     "kapan": "24–30 Nov",
+     "status": "selesai"
+    },
+    {
+     "bot": "semua",
+     "teks": "Dashboard monitoring realtime",
+     "kapan": "24–30 Nov",
+     "status": "selesai"
+    },
+    {
+     "bot": "semua",
+     "teks": "Keluarga ide pemotong kalah beruntun (T7)",
+     "kapan": "24–30 Nov",
+     "status": "selesai"
+    }
+   ],
+   "hasil": "Fondasi selesai: saringan massal malam, dashboard, dan keluarga ide pemotong kalah beruntun (T7) aktif."
   },
   {
    "mulai": "2026-12-01",
@@ -117,13 +151,92 @@
      "teks": "Desain monitor edge T2 final",
      "status": "belum"
     }
-   ]
+   ],
+   "sasaran": "Setiap bot punya penantang yang berjalan di bayangan di samping bot live.",
+   "target": [
+    {
+     "bot": "semua",
+     "teks": "≥ 1 penantang per bot di bayangan",
+     "status": "tercapai"
+    },
+    {
+     "bot": "semua",
+     "teks": "Desain monitor edge T2 final",
+     "status": "tercapai"
+    }
+   ],
+   "cara": [
+    {
+     "bot": "semua",
+     "teks": "Penantang dari saringan malam dimasukkan ke MENU bayangan harian",
+     "kapan": "1–7 Des",
+     "status": "selesai"
+    },
+    {
+     "bot": "semua",
+     "teks": "Monitor edge (risiko turun bila PF 12 bln < 1) dirancang dan diuji walk-forward",
+     "kapan": "1–7 Des",
+     "status": "selesai"
+    },
+    {
+     "bot": "semua",
+     "teks": "SNR: tiap bot punya ≥ 1 cara pakai berstatus kandidat",
+     "kapan": "1–7 Des",
+     "status": "gagal",
+     "hasil": "T10 dijadikan add-on oleh pemilik (3 Des)"
+    }
+   ],
+   "hasil": "Penantang dan monitor edge berjalan. Fokus SNR (T10) diturunkan menjadi add-on."
   },
   {
    "mulai": "2026-12-08",
    "selesai": "2026-12-14",
    "judul": "Serang celah",
-   "item": []
+   "item": [],
+   "sasaran": "Serang celah target yang paling dekat lolos, satu bot per waktu (intraday dulu).",
+   "target": [
+    {
+     "bot": "intraday",
+     "teks": "Tutup celah revenge/susulan & funding (T8, T9)",
+     "status": "tercapai"
+    },
+    {
+     "bot": "crypto",
+     "teks": "Kalah beruntun ≤ 10 tanpa memangkas laba (T7)",
+     "status": "tercapai"
+    },
+    {
+     "bot": "xau",
+     "teks": "Tahun minus & drawdown (T1, T6)",
+     "status": "tercapai"
+    },
+    {
+     "bot": "fx",
+     "teks": "Tahun minus & frekuensi (T1, T8)",
+     "status": "jalan"
+    }
+   ],
+   "cara": [
+    {
+     "bot": "semua",
+     "teks": "Prioritas satu bot per waktu (keputusan pemilik 3 Des): intraday → crypto → XAU → FX",
+     "kapan": "8–14 Des",
+     "status": "selesai"
+    },
+    {
+     "bot": "xau",
+     "teks": "Data Setra/Dukascopy diperbaiki (#120), uji OCO relatif & edge baru",
+     "kapan": "14 Des",
+     "status": "selesai"
+    },
+    {
+     "bot": "crypto",
+     "teks": "Audit K4: drawdown mark-to-market & stres PIT",
+     "kapan": "8–14 Des",
+     "status": "selesai"
+    }
+   ],
+   "hasil": "Intraday mendekati lolos; crypto, XAU, FX tinggal sedikit celah yang dibawa ke uji penuh."
   },
   {
    "mulai": "2026-12-15",
@@ -140,7 +253,79 @@
      "teks": "Tiap bot punya versi lolos T1-T9",
      "status": "belum"
     }
-   ]
+   ],
+   "sasaran": "Setiap bot punya satu versi yang lolos T1–T9 di backtest + walk-forward, termasuk uji stres biaya.",
+   "target": [
+    {
+     "bot": "intraday",
+     "teks": "Lolos T1–T9",
+     "status": "tercapai",
+     "catatan": "Ditetapkan LOLOS oleh pemilik 18 Des (v3 + monitor T2 + revenge A)"
+    },
+    {
+     "bot": "crypto",
+     "teks": "Lolos T1–T9",
+     "status": "jalan",
+     "catatan": "T1–T8 lolos (K4 @0,54%); T9 PIT 39,0 < 42,7 → lewat uji maju"
+    },
+    {
+     "bot": "xau",
+     "teks": "Lolos T1–T9",
+     "status": "jalan",
+     "catatan": "T1–T8 lolos normal & stres (#133c); T9 P 0,70 < 0,90"
+    },
+    {
+     "bot": "fx",
+     "teks": "Lolos T1–T9",
+     "status": "jalan",
+     "catatan": "7/9 (P3); T2 & T9 P 0,886 < 0,90"
+    }
+   ],
+   "cara": [
+    {
+     "bot": "semua",
+     "teks": "Push riset Jumat bersama pemilik: tetapkan versi terbaik tiap bot",
+     "kapan": "18 Des",
+     "status": "selesai",
+     "hasil": "Intraday lolos; risiko crypto 0,54% disetujui; uji maju boleh dipersingkat"
+    },
+    {
+     "bot": "xau",
+     "teks": "Putaran lanjutan di atas mesin lama (XAU #134, FX P4–P6, filter umur listing crypto)",
+     "kapan": "18 Des",
+     "status": "gagal",
+     "hasil": "Lapisan tambahan tidak menutup T9"
+    },
+    {
+     "bot": "xau",
+     "teks": "Cari sumber edge baru tak berkorelasi untuk T9 (ide #135–#145)",
+     "kapan": "19–21 Des",
+     "status": "gagal",
+     "hasil": "12 ide gagal; T9 butuh edge baru ±1 Sharpe"
+    },
+    {
+     "bot": "xau",
+     "teks": "Uji ketahanan biaya #133c (#141–#142)",
+     "kapan": "20 Des",
+     "status": "selesai",
+     "hasil": "Layak hanya bila biaya nyata ≤ 0,03R/trade"
+    },
+    {
+     "bot": "semua",
+     "teks": "Pasang versi terbaik di bayangan sebagai awal uji maju (jalur T9)",
+     "kapan": "19–20 Des",
+     "status": "jalan",
+     "hasil": "Crypto K4 sudah di bayangan; bot lain belum terkonfirmasi di log"
+    },
+    {
+     "bot": "xau",
+     "teks": "Cek #133c di data Setra asli + data perak (XAG)",
+     "kapan": "19–22 Des",
+     "status": "belum",
+     "hasil": "Terhambat: data Setra tidak ada di repo, unduhan XAG diblok di sesi Duet"
+    }
+   ],
+   "hasil": "1 dari 4 bot lolos (intraday). Tiga bot tertahan di T9 (uji data baru); jalurnya uji maju atau sumber edge baru."
   },
   {
    "mulai": "2026-12-22",
@@ -162,7 +347,75 @@
      "teks": "MILESTONE: semua bot lolos di backtest+WF & di bayangan",
      "status": "belum"
     }
-   ]
+   ],
+   "sasaran": "Semua bot lolos T1–T9 tanpa melonggarkan target, lalu paket bukti diserahkan ke pemilik.",
+   "target": [
+    {
+     "bot": "xau",
+     "teks": "Tutup T9 (P_rasio ≥ 0,90)",
+     "status": "belum"
+    },
+    {
+     "bot": "fx",
+     "teks": "Tutup T2 & T9 (P ≥ 0,90), jaga T1 & T8",
+     "status": "belum"
+    },
+    {
+     "bot": "crypto",
+     "teks": "Tutup T9 lewat uji maju (≥ 40 trade K4)",
+     "status": "jalan"
+    },
+    {
+     "bot": "intraday",
+     "teks": "Uji maju 30 trade (B4)",
+     "status": "jalan",
+     "catatan": "28/30 trade"
+    },
+    {
+     "bot": "semua",
+     "teks": "Paket usulan + rapor lengkap ke pemilik",
+     "status": "belum"
+    }
+   ],
+   "cara": [
+    {
+     "bot": "xau",
+     "teks": "Tetapkan status akhir XAU, lalu fokus pindah ke FX",
+     "kapan": "22 Des 23:59",
+     "status": "belum"
+    },
+    {
+     "bot": "xau",
+     "teks": "Cek biaya nyata Exness/Setra (syarat #133c ≤ 0,03R) dan data XAG di sesi project",
+     "kapan": "22–24 Des",
+     "status": "belum"
+    },
+    {
+     "bot": "fx",
+     "teks": "Pasang P3 di mesin FX, validasi data M5 + spread Exness asli; satu aturan pra-daftar untuk 2019 & cadangan T8",
+     "kapan": "23–27 Des",
+     "status": "belum"
+    },
+    {
+     "bot": "intraday",
+     "teks": "Selesaikan uji maju B4 (target 30 trade)",
+     "kapan": "21–28 Des",
+     "status": "jalan"
+    },
+    {
+     "bot": "semua",
+     "teks": "Laporan uji maju apa adanya (crypto, XAU, FX)",
+     "kapan": "22 & 29 Des",
+     "status": "belum"
+    },
+    {
+     "bot": "semua",
+     "teks": "Paket usulan: bukti per bot + permintaan keputusan mempersingkat uji maju",
+     "kapan": "30–31 Des",
+     "status": "belum"
+    }
+   ],
+   "hasil": ""
   }
  ],
  "blocker": [
@@ -206,5 +459,6 @@
   "fx": 4,
   "crypto": 6,
   "intraday": 8
- }
+ },
+ "_catatan_strategi": "minggu[] = strategi mingguan yang tampil di Ruang Owner. Tiap minggu: sasaran (1 kalimat), target[] {bot, teks, status: tercapai|jalan|gagal|belum, catatan}, cara[] {bot, teks, kapan, status: selesai|jalan|gagal|belum, hasil}, hasil (evaluasi akhir minggu). Sesi riset WAJIB memperbarui status & hasil setiap kali ada kemajuan."
 }
