@@ -1,0 +1,2 @@
+#146 SELL jelang fix AM | 2005-2014: n 2599 WR 39% rata -0.0318R Sharpe -3.20 rho +0.02 | 2015-2026: n 3074 WR 41% rata -0.0303R Sharpe -3.11 rho -0.01
+cermin BUY | 2005-2014: n 2599 WR 36% rata -0.0440R Sharpe -4.45 rho -0.01 | 2015-2026: n 3074 WR 42% rata -0.0274R Sharpe -2.80 rho +0.01

@@ -1103,3 +1103,8 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Riset: unduh_xau.py kini menyusun xau.json dari Dukascopy (bibit repo + M1 harian + tick jam); harian.py tanpa Setra; pengawas cek
   kelengkapan Dukascopy. Uji jalan bot (salinan state, tanpa kirim): normal; Hyperliquid mengisi jam yang belum terbit (selisih vs Exness ±0,3).
 
+## 21 Des 2026 c — Sesi direktur riset 18 (Senin sore WIB; tugas Duet, ±15 menit)
+- #146 fix emas AM London (SELL 1 jam jelang fix): Sharpe −3,20/−3,11; cermin BUY −4,45/−2,80 → GAGAL layar (gerak 1 jam < biaya).
+- KOREKSI JUJUR: #136 (19 Des) mengulang #86 TOM-BUY (26 Nov, gagal); cek duplikat di ide.md terlewat. Hasil keduanya konsisten (gagal).
+- Total ide XAU diuji: 113 (+#146; #136 dihitung sebagai ulangan).
+

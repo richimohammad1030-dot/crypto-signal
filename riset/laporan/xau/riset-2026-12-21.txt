@@ -44,3 +44,14 @@ minus 2018/2019/2021, P 0,03
 GAGAL: fitur sinyal tidak
  meramalkan hasil trade
 Total ide XAU diuji: 112</pre>
+
+
+<b>SESI 18 (SORE) · #146</b>
+────────────────────
+<pre>SELL 1 jam jelang fix emas
+ AM London: Sharpe -3,2
+ (arah BUY juga negatif)
+GAGAL: gerak 1 jam < biaya
+Koreksi: #136 ternyata
+ mengulang #86 (gagal juga)
+Total ide XAU diuji: 113</pre>

@@ -526,6 +526,12 @@
       "jenis": "opex",
       "durasi_menit": 15,
       "target": "#145 meta-model R gagal"
+    },
+    {
+      "tanggal": "2026-12-21",
+      "jenis": "opex",
+      "durasi_menit": 15,
+      "target": "#146 fix AM gagal layar; koreksi #136 = ulangan #86"
     }
   ]
 }
