@@ -90,8 +90,11 @@ def xau():
     if not ok or "BEDA" in r: peringatan.append("XAU: replay TIDAK IDENTIK / gagal — cek riset/harian/xau.md")
     r, ok = jalan("Penyebab SL 7 hari", ["riset/xau/sebab_sl.py", ".", f"{DATA}/xau.json", "7", f"{DATA}/xau_2004.json"]); bag.append(r)
     if not ok: peringatan.append("XAU: sebab_sl gagal")
-    r, ok = jalan("Bayangan (live vs menu)", ["riset/xau/bayangan.py", ".", f"{DATA}/xau.json", f"{DATA}/xau_panjang.json"]); bag.append(r)
-    if not ok: peringatan.append("XAU: bayangan gagal")
+    if any("unduh Setra gagal" in x for x in peringatan):     # 21 Des 2026: tanpa Setra, 21 hari terakhir = data pengisi -> angka palsu
+        bag.append("### Bayangan (live vs menu) DILEWATI\nSetra gagal diunduh: 21 hari terakhir tidak punya data asli, angka bayangan tidak sah.\n")
+    else:
+        r, ok = jalan("Bayangan (live vs menu)", ["riset/xau/bayangan.py", ".", f"{DATA}/xau.json", f"{DATA}/xau_panjang.json"]); bag.append(r)
+        if not ok: peringatan.append("XAU: bayangan gagal")
     return bag
 
 

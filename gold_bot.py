@@ -56,7 +56,9 @@ V2_FILE = os.path.join(HERE, "gold_v2.json")   # tabel ambang ER20 per tahun + b
 V2_BIAYA = 0.40
 V2_W_REZ = 0.5                                  # MR / K6 0,5x bila ER20 > ambang tahun itu (rezim tren efisien)
 V2_MON = (365, 1.0, 0.5, 20)                   # monitor per strategi: hari, ambang PF, bobot, min trade
-V2_OCO = (365, 1.2, 8)                          # OCO aktif bila PF bayangan OCO 365 hari >= 1,2 (min 8 trade)
+V2_OCO = (365, float("inf"), 8)                 # 21 Des 2026 (audit, perintah pemilik): OCO adaptif DIMATIKAN -> selalu mesin dasar.
+# Sebelumnya ambang PF 1,2: OCO aktif sejak 30 Nov dan rugi -6,0R/15 trade (WR 20%); 2005-2026 lapisan OCO netral (+0,1 R/thn,
+# DD & tahun minus sama). OCO tetap disimulasikan di bayangan (sh) untuk dipantau; menyalakan lagi = ubah ambang ini + mesin_v2.
 CLOSE_HOUR_UTC = 15     # jam BUKA candle H1 (UTC) yang close 23:00 WIB
 SYM = "XAUUSD"
 LINE = "━━━━━━━━━━━━━━━━━━"

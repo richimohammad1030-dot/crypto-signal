@@ -1087,3 +1087,12 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
   trade juara di luar sampel → jalur penyaring berbasis model ditutup.
 - Total ide XAU diuji: 112 (+#145).
 
+## 21 Des 2026 — Audit live (perintah pemilik: "2 minggu kinerja sangat jelek") → OCO adaptif dimatikan
+- Live v2 sejak 30 Nov: 22 trade −6,7R (OCO 15 trade −6,0R WR 20%, REV 7 trade −0,7R). Live = replay (harian IDENTIK).
+- Akar: OCO adaptif memakai PF 365 hari (1,38-1,46) yang tertopang bulan tren 2025-26 → tidak bereaksi saat emas berbalik/menyamping.
+- Uji pra-registrasi (/home/claude/kerja/oco_guard.py, data Dukascopy 2004-Nov + Setra Des): V0 2005+ +18,2 R/thn DD 29,0R minus 6 thn;
+  penjaga 60h/30h/90h tidak mengubah Des (PF OCO 60 hari masih ≥ 1); OCO mati 2005+ +18,1 R/thn DD 29,0R PF 1,22 minus sama, sejak 30 Nov +2,4R.
+- Aksi: OCO adaptif dimatikan (bot + mesin_v2), replay IDENTIK. Posisi OCO hari ini (21 Des) dibiarkan selesai sesuai aturan 23:00.
+- Perbaikan pipa: unduh_xau.py tidak lagi menulis file kosong saat Setra gagal; harian melewati bayangan bila Setra gagal
+  (21 Des pagi bayangan melaporkan "LIVE v2 +10,46R" palsu karena 21 hari terakhir hanya data pengisi).
+

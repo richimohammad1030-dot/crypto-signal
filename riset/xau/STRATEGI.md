@@ -1,5 +1,13 @@
 # Strategi XAU · v2 = #93v2 + OCO ADAPTIF (dipasang pemilik 27 Nov 2026, berlaku sinyal Senin 30 Nov 2026)
 
+
+**21 Des 2026 — OCO ADAPTIF DIMATIKAN (audit live atas perintah pemilik, berlaku sinyal Selasa 22 Des 07:00 WIB).**
+Sejak 30 Nov OCO aktif setiap hari (PF OCO 365 hari 1,38-1,46, terangkat tren emas 2025-pertengahan 2026) dan live rugi −6,7R/22 trade
+(OCO −6,0R/15 trade, WR 20%; REV −0,7R). Mesin dasar di periode sama +2,4R (replay Dukascopy + Setra Des). 2005-2026: lapisan OCO netral
+(+18,2 vs +18,1 R/thn, DD 29,0R sama, tahun minus sama, PF 1,21 vs 1,22); penjaga cepat PF 30/60/90 hari tidak menolong Des. Kandidat
+"#93v2 tanpa OCO" dulu P 0,93 (vs 0,90 dengan OCO). `gold_bot.V2_OCO` & `mesin_v2.OCO_AMB` = inf; OCO tetap disimulasikan di bayangan.
+Replay IDENTIK 3.247/3.247 (2015 s.d. 19 Des). Uji maju auditor B4 XAU dihitung ulang mulai 22 Des 2026.
+
 **v2 (ide #93/#94, persetujuan pemilik 27 Nov 2026 — "opsi 1")** — acuan `riset/xau/eksperimen/mesin_v2.py`, bot `gold_bot.GoldV2`
 (replay IDENTIK Setra 484/484 & Dukascopy 2015-26 2.858/2.858). Di atas mesin dasar di bawah:
 1. KOMBO SL **2,0 × ATR** (sebelumnya 1,5).

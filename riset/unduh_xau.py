@@ -24,5 +24,7 @@ while True:
     start = nxt
 now = time.time()
 out = [rows[k] for k in sorted(rows) if k + 3600 <= now]
+if not out:      # 21 Des 2026: Setra tidak merespons -> jangan tulis file kosong (bayangan harian jadi angka palsu)
+    sys.exit("Setra tidak mengirim candle (API gagal/timeout); xau.json tidak ditulis")
 json.dump(out, open(path, "w"))
 print("XAU candle:", len(out), "mulai", time.strftime("%Y-%m-%d", time.gmtime(out[0][0])), "s.d.", time.strftime("%Y-%m-%d %H:%M", time.gmtime(out[-1][0])))

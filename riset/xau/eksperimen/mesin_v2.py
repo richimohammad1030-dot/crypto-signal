@@ -24,7 +24,7 @@ KOMBO_SL = 2.0
 BIAYA = 0.40
 MR_Q, K6_Q, W_REZ = 0.6, 0.8, 0.5
 MON_HARI, MON_AMB, MON_W, MON_N = 365, 1.0, 0.5, 20
-OCO_HARI, OCO_AMB, OCO_N = 365, 1.2, 8
+OCO_HARI, OCO_AMB, OCO_N = 365, float("inf"), 8   # 21 Des 2026: OCO adaptif dimatikan (audit live; sama dengan gold_bot.V2_OCO)
 REV_SL, REV_TP, REV_JAM_MAKS = 4.0, 3.0, 7      # revenge: SL ATR, TP R, jam BUKA candle keputusan terakhir (UTC; close 15:00 WIB)
 
 
