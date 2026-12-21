@@ -20,16 +20,16 @@
    "pend": [
     1,
     1726.0,
-    1602.5584063352037
+    1599.5971012947666
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 7.152,
-    "ext": 2.426,
-    "trend": 1.443,
-    "dist": 13.072,
-    "mom20": -10.552,
+    "slpct": 7.323,
+    "ext": 0.609,
+    "trend": 1.318,
+    "dist": 14.509,
+    "mom20": -12.431,
     "rank": 1,
     "btc": -1,
     "skor": 2
@@ -84,11 +84,7 @@
    }
   },
   "TRX": {
-   "pend": [
-    1,
-    0.2947,
-    0.28765375263811516
-   ],
+   "pend": null,
    "pos": null,
    "conv": "HIGH",
    "feat": {
@@ -103,19 +99,23 @@
    }
   },
   "ZEC": {
-   "pend": null,
+   "pend": [
+    -1,
+    593.6,
+    666.4732427296477
+   ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "HIGH",
    "feat": {
-    "slpct": 16.666,
-    "ext": 0.192,
-    "trend": 1.741,
-    "dist": 7.052,
-    "mom20": 5.923,
+    "slpct": 12.276,
+    "ext": 3.033,
+    "trend": 1.286,
+    "dist": 6.071,
+    "mom20": 22.964,
     "rank": 7,
-    "btc": 0,
-    "skor": 0,
-    "fund": 1.1219091666666667e-05
+    "btc": 1,
+    "skor": 2,
+    "fund": 1.227532638888889e-05
    }
   },
   "DOGE": {
@@ -136,28 +136,24 @@
   "LINK": {
    "pend": [
     1,
-    9.421,
-    8.855553169822496
+    9.332,
+    8.774915688340805
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 6.002,
-    "ext": 3.897,
-    "trend": 1.969,
-    "dist": 22.043,
-    "mom20": -16.056,
+    "slpct": 5.97,
+    "ext": 2.017,
+    "trend": 1.927,
+    "dist": 22.948,
+    "mom20": -16.606,
     "rank": 9,
     "btc": -1,
     "skor": 1
    }
   },
   "ADA": {
-   "pend": [
-    1,
-    0.1524,
-    0.14292501266089908
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -172,19 +168,23 @@
    }
   },
   "NEAR": {
-   "pend": null,
+   "pend": [
+    -1,
+    2.119,
+    2.3603132943516214
+   ],
    "pos": null,
-   "conv": "LOW",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 13.407,
-    "ext": 7.075,
-    "trend": 2.126,
-    "dist": 1.408,
-    "mom20": 10.333,
+    "slpct": 11.388,
+    "ext": 4.42,
+    "trend": 1.812,
+    "dist": 4.807,
+    "mom20": 30.786,
     "rank": 11,
     "btc": 1,
-    "skor": -1,
-    "fund": 6.427138888888891e-07
+    "skor": 1,
+    "fund": 1.2471983333333333e-05
    }
   },
   "XLM": {
@@ -411,16 +411,16 @@
    "pend": [
     1,
     72.21,
-    65.53240498379417
+    65.51325303889382
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.247,
-    "ext": 2.928,
-    "trend": 1.449,
-    "dist": 6.457,
-    "mom20": -3.244,
+    "slpct": 9.274,
+    "ext": 2.431,
+    "trend": 1.412,
+    "dist": 6.845,
+    "mom20": -5.123,
     "rank": 6,
     "btc": -1,
     "skor": 1
@@ -543,7 +543,7 @@
    "pos": [
     1,
     3.87e-06,
-    3.71e-06,
+    3.72e-06,
     1797505200,
     5.831490277586366e-07
    ],
@@ -644,11 +644,7 @@
    }
   },
   "ALGO": {
-   "pend": [
-    1,
-    0.1405,
-    0.12146730827399652
-   ],
+   "pend": null,
    "pos": null,
    "conv": "LOW",
    "feat": {
@@ -679,19 +675,23 @@
    }
   },
   "JUP": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.1681,
+    0.1832609241591015
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.366,
-    "ext": 1.558,
-    "trend": 2.347,
-    "dist": 9.211,
-    "mom20": 23.378,
+    "slpct": 9.019,
+    "ext": 3.117,
+    "trend": 0.082,
+    "dist": 11.767,
+    "mom20": 23.687,
     "rank": 40,
     "btc": 1,
     "skor": 1,
-    "fund": 1.221166666666668e-07
+    "fund": 1.6150888888888892e-06
    }
   },
   "RENDER": {
@@ -826,7 +826,7 @@
    }
   }
  },
- "last_ts": 1797843600,
+ "last_ts": 1797850800,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -835,7 +835,11 @@
  "recap_week": "2026-12-14T00:00:00+07:00",
  "day_log": {
   "date": "2026-12-21",
-  "new": [],
+  "new": [
+   "ZECUSDT",
+   "NEARUSDT",
+   "JUPUSDT"
+  ],
   "upd": {
    "TRXUSDT": [
     0.2969,
@@ -850,7 +854,20 @@
     0.14192010994926876
    ]
   },
-  "cancel": []
+  "cancel": [
+   [
+    "TRXUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ADAUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ALGOUSDT",
+    "trend sudah tidak searah (EMA)"
+   ]
+  ]
  },
  "hist": [
   [
@@ -1503,12 +1520,6 @@
     "sym": "MORPHOUSDT",
     "d": 1
    },
-   "TRX": {
-    "id": "swing-f5010f19661a",
-    "t": 1797537837,
-    "sym": "TRXUSDT",
-    "d": 1
-   },
    "HYPE": {
     "id": "swing-f893f34523d6",
     "t": 1797537837,
@@ -1527,25 +1538,31 @@
     "sym": "LINKUSDT",
     "d": 1
    },
-   "ADA": {
-    "id": "swing-d75ba1bb54d0",
-    "t": 1797667392,
-    "sym": "ADAUSDT",
-    "d": 1
+   "ZEC": {
+    "id": "swing-e25f74100bb1",
+    "t": 1797854588,
+    "sym": "ZECUSDT",
+    "d": -1
    },
-   "ALGO": {
-    "id": "swing-4445432e70c5",
-    "t": 1797753777,
-    "sym": "ALGOUSDT",
-    "d": 1
+   "NEAR": {
+    "id": "swing-5866c0a421cd",
+    "t": 1797854588,
+    "sym": "NEARUSDT",
+    "d": -1
+   },
+   "JUP": {
+    "id": "swing-e7408f74241a",
+    "t": 1797854588,
+    "sym": "JUPUSDT",
+    "d": -1
    }
   },
-  "t": 1797847379
+  "t": 1797854588
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.658,
   "n": 65,
-  "t": 1797847379
+  "t": 1797854585
  }
 }
