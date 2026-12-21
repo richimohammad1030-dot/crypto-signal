@@ -32,20 +32,15 @@ def hari_bursa(d): return time.gmtime(d * 86400).tm_wday < 5
 
 # ---------------- A. data ----------------
 def cek_data():
-    # XAU Setra mentah vs Dukascopy
-    s = jl(os.path.join(DATA, "xau_setra_mentah.json")); k = jl(os.path.join(DATA, "xau_panjang.json"))
-    if s and k:
-        S = {x[0]: x for x in s if x[0] >= NOW - 21 * 86400}; K = {x[0]: x for x in k}
-        ts = [t for t in S if t in K]
-        if len(ts) > 50:
-            a = [np.log(S[t][4] / S[t][1]) for t in ts]; b = [np.log(K[t][4] / K[t][1]) for t in ts]
-            kor = float(np.corrcoef(a, b)[0, 1]); sel = float(np.median([abs(S[t][4] - K[t][4]) for t in ts]))
-            info["xau"].append(f"data Setra vs Dukascopy 21 hari: korelasi {kor:.3f}, selisih median ${sel:.2f}")
-            if kor < 0.95 or sel > 1.0: alarm["xau"].append(f"DATA: Setra XAU menyimpang dari Dukascopy (korelasi {kor:.2f}, selisih ${sel:.2f})")
+    # XAU (21 Des 2026: Setra dihapus) -> cek kelengkapan Dukascopy 21 hari (bot = Dukascopy + selisih Exness)
+    k = jl(os.path.join(DATA, "xau_panjang.json"))
+    if k:
         n = {}
-        for t in S: n[t // 86400] = n.get(t // 86400, 0) + 1
-        kurang = [d for d in range(int(NOW // 86400) - 21, int(NOW // 86400)) if hari_bursa(d) and n.get(d, 0) < 20]
-        if kurang: alarm["xau"].append(f"DATA: Setra XAU bolong {len(kurang)} hari bursa (diisi Dukascopy oleh #97): "
+        for x in k:
+            if x[0] >= NOW - 22 * 86400: n[x[0] // 86400] = n.get(x[0] // 86400, 0) + 1
+        kurang = [d for d in range(int(NOW // 86400) - 21, int(NOW // 86400) - 1) if hari_bursa(d) and n.get(d, 0) < 20]
+        info["xau"].append(f"data Dukascopy XAU 21 hari: {len(kurang)} hari bursa < 20 candle")
+        if kurang: alarm["xau"].append(f"DATA: Dukascopy XAU bolong {len(kurang)} hari bursa: "
                                        + ", ".join(time.strftime("%d %b", time.gmtime(d * 86400)) for d in kurang[-6:]))
     # FX: repo + cache
     cache = jl(os.path.join(REPO, "fx_cache.json"), {}) or {}

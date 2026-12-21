@@ -1,5 +1,5 @@
 """Unduh candle H1 XAU/USD dari Dukascopy (harga BID) sejak 2015 untuk riset jangka panjang. Inkremental per bulan.
-Bot live tetap memakai Setra (riset/unduh_xau.py). Dukascopy vs Setra (Mar 2025): selisih close per jam ±0,22 USD
+Bot live memakai Dukascopy + selisih Exness sejak 21 Des 2026 (Setra dihapus). Dukascopy vs Setra (Mar 2025): selisih close per jam ±0,22 USD
 (bid vs mid), rentang candle hampir identik. Candle akhir pekan yang datar (o=h=l=c) dibuang.
 Bibit data sampai bulan sebelumnya disimpan di riset/data/xau_dukascopy_h1.json.gz (hanya sisa bulan yang diunduh).
 Pemakaian: python unduh_xau_panjang.py <data_dir> [tahun_mulai]  -> <data_dir>/xau_panjang.json ([[open_s, o, h, l, c], ...])"""

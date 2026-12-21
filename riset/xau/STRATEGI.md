@@ -1,6 +1,13 @@
 # Strategi XAU · v2 = #93v2 + OCO ADAPTIF (dipasang pemilik 27 Nov 2026, berlaku sinyal Senin 30 Nov 2026)
 
 
+
+**21 Des 2026 — SUMBER DATA: Setra DIHAPUS (tidak gratis lagi, perintah pemilik).** Bot: Dukascopy BID (repo -> cache -> M1 harian ->
+tick per jam) -> Hyperliquid xyz:GOLD -> Yahoo GC=F (keduanya dikalibrasi ke Dukascopy), lalu semua harga + `EXNESS_OFF` 0,17 USD agar
+sama dengan Bid Exness akun pemilik (XAUUSDc). Kalibrasi lewat Claude in Chrome (WebTerminal Exness, 1.213 candle H1 7 Okt-21 Des):
+Exness - Dukascopy median +0,165 (p10 -0,05 / p90 +0,33, stabil per minggu); Exness - Hyperliquid -1,44 (bergeser); Exness - Yahoo -16,4;
+Exness - Setra -0,03. Riset (`unduh_xau.py`, `harian.py`) = Dukascopy saja; geseran konstan tidak mengubah indikator/R.
+
 **21 Des 2026 — OCO ADAPTIF DIMATIKAN (audit live atas perintah pemilik, berlaku sinyal Selasa 22 Des 07:00 WIB).**
 Sejak 30 Nov OCO aktif setiap hari (PF OCO 365 hari 1,38-1,46, terangkat tren emas 2025-pertengahan 2026) dan live rugi −6,7R/22 trade
 (OCO −6,0R/15 trade, WR 20%; REV −0,7R). Mesin dasar di periode sama +2,4R (replay Dukascopy + Setra Des). 2005-2026: lapisan OCO netral

@@ -1096,3 +1096,10 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Perbaikan pipa: unduh_xau.py tidak lagi menulis file kosong saat Setra gagal; harian melewati bayangan bila Setra gagal
   (21 Des pagi bayangan melaporkan "LIVE v2 +10,46R" palsu karena 21 hari terakhir hanya data pengisi).
 
+## 21 Des 2026 b — Setra dihapus, harga disamakan dengan Exness (perintah pemilik)
+- Kalibrasi Claude in Chrome: ekspor 1.213 candle H1 Bid XAUUSDc dari WebTerminal Exness (tvWidget.exportData). Selisih close
+  Exness - sumber: Dukascopy +0,165 (n 888, p10/p90 -0,05/+0,33), Setra -0,03, Hyperliquid -1,44 (per minggu -0,56..-2,14), Yahoo GC=F -16,4.
+- gold_bot: fetch_xau = Dukascopy + cadangan HL/Yahoo terkalibrasi + EXNESS_OFF 0,17; pesan/peringatan era Setra dihapus.
+- Riset: unduh_xau.py kini menyusun xau.json dari Dukascopy (bibit repo + M1 harian + tick jam); harian.py tanpa Setra; pengawas cek
+  kelengkapan Dukascopy. Uji jalan bot (salinan state, tanpa kirim): normal; Hyperliquid mengisi jam yang belum terbit (selisih vs Exness ±0,3).
+

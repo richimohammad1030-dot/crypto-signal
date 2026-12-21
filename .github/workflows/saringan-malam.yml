@@ -43,7 +43,7 @@ jobs:
           C=$(python -c "import signal_bot as s; print(' '.join(s.COINS))")
           timeout 45m python riset/unduh_crypto.py /tmp/data "$C" > /dev/null
           timeout 45m python riset/unduh_intraday.py /tmp/data "$C" > /dev/null
-      - name: Data XAU terbaru (Setra)
+      - name: Data XAU terbaru (Dukascopy; Setra dihapus 21 Des 2026)
         continue-on-error: true
         run: python riset/unduh_xau.py /tmp/data
       - name: Saringan per bot

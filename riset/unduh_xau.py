@@ -1,30 +1,35 @@
-"""Unduh candle H1 XAU/USD dari Setra (sumber yang sama dengan bot), inkremental.
-Pemakaian: python unduh_xau.py <data_dir>   -> <data_dir>/xau.json  ([[open_s, o, h, l, c], ...])"""
-import json, os, sys, time, urllib.request, datetime as dt
+"""Data XAU/USD H1 untuk riset: <data_dir>/xau.json ([[open_s, o, h, l, c], ...]).
+21 Des 2026: Setra tidak gratis lagi -> sumber = Dukascopy BID (sama dengan bot gold_bot.py, yang menambah selisih konstan
+EXNESS_OFF agar sama dengan harga Exness; indikator & R tidak berubah oleh geseran konstan).
+Susunan: bibit repo riset/data/xau_dukascopy_h1.json.gz (2015 s.d. akhir bulan lalu) + hari setelahnya dari file M1 harian Dukascopy
+(cache <data_dir>/xau_duka_hari.json) + jam hari ini dari file tick per jam. File xau.json lama (era Setra) selalu DITIMPA.
+Pemakaian: python unduh_xau.py <data_dir>"""
+import gzip, json, os, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
+sys.path.insert(0, REPO)
+import gold_bot as g
+
 DATA = sys.argv[1]; os.makedirs(DATA, exist_ok=True)
-path = f"{DATA}/xau.json"
-rows = {r[0]: r for r in (json.load(open(path)) if os.path.exists(path) else [])}
-start = (max(rows) - 7 * 86400) * 1000 if rows else int(dt.datetime(2018, 1, 1, tzinfo=dt.timezone.utc).timestamp() * 1000)
-while True:
-    url = f"https://setra.id/api/md/candles?symbol=XAU%2FUSD&tf=1h&limit=1000&start={start}"
-    d = None
-    for t in range(4):
-        try:
-            d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60)).get("data", [])
-            break
-        except Exception:
-            time.sleep(3 * (t + 1))
-    if not d:
-        break
-    for c in d:
-        rows[c["t"] // 1000] = [c["t"] // 1000, c["o"], c["h"], c["l"], c["c"]]
-    nxt = d[-1]["t"] + 3600 * 1000
-    if nxt <= start or len(d) < 2 or d[-1]["t"] / 1000 > time.time() - 7200:
-        break
-    start = nxt
+seed = json.load(gzip.open(os.path.join(HERE, "data", "xau_dukascopy_h1.json.gz"), "rt"))
+rows = {r[0]: r[:5] for r in seed}
+cpath = f"{DATA}/xau_duka_hari.json"
+cache = json.load(open(cpath)) if os.path.exists(cpath) else {}
+d0 = max(rows) // 86400 + 1; d1 = int(time.time() // 86400); gagal = []
+for d in range(d0, d1):
+    if time.gmtime(d * 86400).tm_wday == 5: continue                 # Sabtu: pasar tutup
+    isi = cache.get(str(d))
+    if isi is None:
+        isi = g._duka_hari_xau(d)
+        if isi is None: gagal.append(d); continue
+        if isi: cache[str(d)] = isi
+    for r in isi: rows[r[0]] = r
+json.dump(cache, open(cpath, "w"))
+akhir = max(rows)
+for r in g.fetch_dukascopy(akhir): rows[r[0]] = r                  # jam hari ini (file tick per jam)
 now = time.time()
-out = [rows[k] for k in sorted(rows) if k + 3600 <= now]
-if not out:      # 21 Des 2026: Setra tidak merespons -> jangan tulis file kosong (bayangan harian jadi angka palsu)
-    sys.exit("Setra tidak mengirim candle (API gagal/timeout); xau.json tidak ditulis")
-json.dump(out, open(path, "w"))
-print("XAU candle:", len(out), "mulai", time.strftime("%Y-%m-%d", time.gmtime(out[0][0])), "s.d.", time.strftime("%Y-%m-%d %H:%M", time.gmtime(out[-1][0])))
+out = [rows[k] for k in sorted(rows) if k + 3600 <= now and not (rows[k][1] == rows[k][2] == rows[k][3] == rows[k][4])]
+if not out:
+    sys.exit("Data Dukascopy XAU kosong; xau.json tidak ditulis")
+json.dump(out, open(f"{DATA}/xau.json", "w"))
+print("XAU (Dukascopy) candle:", len(out), "mulai", time.strftime("%Y-%m-%d", time.gmtime(out[0][0])), "s.d.",
+      time.strftime("%Y-%m-%d %H:%M", time.gmtime(out[-1][0])), f"· hari gagal {len(gagal)}" if gagal else "")

@@ -42,8 +42,7 @@ TREND_EMA = 200        # EMA close H1 penentu arah order utama (K6)
 MR_N, MR_BUY, MR_SELL, MR_SL_ATR = 2, 43.76, 85.0, 3.0   # MR_SELL 71,22 -> 85 sejak 6 Nov 2026 (ide #40): RSI 71-85 -> K6
 KOMBO_RSI_BUY, KOMBO_RSI_SELL, KOMBO_SL_ATR = 30.0, 70.0, 2.0   # ide #58; SL 1,5 -> 2,0 ATR sejak 30 Nov 2026 (v2, ide #94)
 TREND_D1_N, MR_SELL_TURUN, MR_BUY_TURUN = 100, 70.0, 15.0   # hibrida ide #42b (cermin Connors saat tren harian turun)
-C07_SEED = os.path.join(HERE, "gold_c07_seed.json")          # riwayat close 07:00 WIB Setra (bibit SMA 100 hari)
-GANTI_S = 48 * 3600   # saat Setra macet: 48 jam terakhir Setra diganti Dukascopy (ujung data macet bisa berisi candle buruk, ide #47)
+C07_SEED = os.path.join(HERE, "gold_c07_seed.json")          # riwayat close 07:00 WIB (bibit SMA 100 hari; Setra lama = harga Exness)
 STALE_S = 2 * 3600     # data dianggap macet bila candle H1 terakhir yang close lebih tua dari 2 jam (hari bursa)
 LATE_S = 3 * 3600      # sinyal 07:00 dianggap TERLAMBAT bila baru diproses >= 10:00 WIB (close candle + 3 jam): tidak dicatat
 SUS_BUY, SUS_SELL, SUS_SL_ATR, SUS_TP_R = 25.41, 77.10, 3.0, 1.0   # susulan: kuantil 35%/65% RSI(2) jam keputusan 2015-2021
@@ -113,26 +112,30 @@ def _jam_tutup(k):
     return w.hour == 17 or w.weekday() == 5 or (w.weekday() == 4 and w.hour >= 17) or (w.weekday() == 6 and w.hour < 18)
 
 
-def fetch_xau(n=1000):
-    """Candle H1 XAU/USD (Setra/MT5). Return list [open_time_s, o, h, l, c] yang SUDAH close (tanpa jam pasar tutup)."""
-    # 18 Des 2026: Setra timeout di run 23:05 WIB 17 Des -> http_json (5 x 60 dtk) menghabiskan 6 menit lalu bot tanpa data.
-    # Sekarang maks 3 x 20 dtk, lalu bot lanjut dengan cadangan (Dukascopy -> Hyperliquid -> Yahoo).
-    d, err = None, None
-    for k in range(3):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(
-                    f"https://setra.id/api/md/candles?symbol=XAU%2FUSD&tf=1h&limit={n}", headers={"User-Agent": "Mozilla/5.0"}),
-                    timeout=20) as r:
-                d = json.load(r); break
-        except Exception as e:
-            err = e; time.sleep(3 * (k + 1))
-    if d is None:
-        raise RuntimeError(f"Setra tidak merespons ({err})")
-    rows = [[c["t"] // 1000, c["o"], c["h"], c["l"], c["c"]] for c in d.get("data", []) if not _jam_tutup(c["t"] // 1000)]
-    now = time.time()
-    rows = [r for r in rows if r[0] + 3600 <= now]          # buang candle yang belum close
-    dedup = {r[0]: r for r in rows}
-    return [dedup[k] for k in sorted(dedup)]
+# 21 Des 2026 (pemilik): Setra tidak lagi gratis -> DIHAPUS. Sumber XAU: Dukascopy BID (utama) -> Hyperliquid xyz:GOLD -> Yahoo GC=F
+# (keduanya dikalibrasi ke Dukascopy), lalu SEMUA harga digeser ke harga Exness (akun pemilik, Bid XAUUSDc).
+# Kalibrasi lewat Claude in Chrome 21 Des 2026: 1.213 candle H1 Bid Exness WebTerminal (7 Okt - 21 Des) vs Dukascopy 888 candle
+# tumpang tindih: Exness - Dukascopy median +0,165 USD (p10 -0,05 / p90 +0,33; per minggu +0,07..+0,22). Hyperliquid -1,44 (bergeser
+# -0,56..-2,14 per minggu), Yahoo GC=F -16,4 -> hanya cadangan terkalibrasi. Setra lama = Exness -0,03 (sumber yang sama).
+EXNESS_OFF = 0.17      # USD: harga Exness = Dukascopy BID + EXNESS_OFF (perbarui bila kalibrasi ulang menunjukkan selisih lain)
+
+
+def fetch_xau(now=None):
+    """Candle H1 XAU/USD (harga Exness). Riwayat JENDELA_HARI: Dukascopy BID dari file repo riset/data -> cache gold_cache.json
+    -> file M1 harian; jam setelah candle terakhir: file tick per jam Dukascopy. Jam yang masih hilang diisi Hyperliquid/Yahoo
+    (terkalibrasi ke Dukascopy). Return (rows [[open_s, o, h, l, c]], info dict)."""
+    now = now or time.time()
+    rows, diisi, gagal = isi_lubang([], now=now)
+    ekor = fetch_dukascopy(rows[-1][0] if rows else now - 3 * 86400)
+    ada = {r[0] for r in rows}
+    rows = sorted(rows + [c for c in ekor if c[0] not in ada], key=lambda r: r[0])
+    pakai = {}
+    try:
+        rows, pakai = isi_cadangan(rows, now)
+    except Exception as e:
+        print("Cadangan Hyperliquid/Yahoo gagal:", e)
+    rows = [[r[0]] + [round(v + EXNESS_OFF, 3) for v in r[1:5]] for r in rows]
+    return rows, {"gagal_hari": gagal, "cadangan": pakai}
 
 
 def _duka_get(url, timeout=60, coba=6):
@@ -151,7 +154,7 @@ def _duka_get(url, timeout=60, coba=6):
 
 # ---- #97 (29-30 Nov 2026): API Setra kehilangan banyak candle Senin & Selasa di riwayat -> isi dari Dukascopy (BID, M1 harian) ----
 ISI_FILE = os.path.join(HERE, "gold_cache.json")   # {hari_utc: [[open_s, o, h, l, c], ...]} candle Dukascopy pengisi lubang
-ISI_MIN = 20                                       # hari bursa UTC (Senin-Jumat) dengan < 20 candle Setra = bolong
+ISI_MIN = 20                                       # hari bursa UTC dengan < 20 candle = bolong
 # (definisi SETRA_HARI / JENDELA_HARI di bawah)
 
 
@@ -173,7 +176,7 @@ def _duka_hari_xau(day):
     return [bars[k] for k in sorted(bars) if not (bars[k][1] == bars[k][2] == bars[k][3] == bars[k][4])]
 
 
-SETRA_HARI = 21        # riwayat Setra lebih tua dari ini RUSAK (30 Nov 2026: 78% jam beda >$1 vs unduhan 27 Nov) -> Dukascopy
+SETRA_HARI = 21        # jendela pengecekan jam hilang (nama lama dipertahankan; Setra sudah tidak dipakai sejak 21 Des 2026)
 JENDELA_HARI = 70      # panjang riwayat H1 yang dipakai bot (indikator: EMA200 H1, Alligator, MACD, ER20)
 
 
@@ -200,7 +203,6 @@ def isi_lubang(rows, maks_s=240, now=None):
     ada = {r[0] for r in setra}; tambah, diisi, gagal = [], [], []; batas = time.time() + maks_s
     d1 = int(now // 86400)
     for d in range(mulai, d1):
-        if time.gmtime(d * 86400).tm_wday > 4 and d * 86400 >= potong: continue      # akhir pekan bagian Setra: apa adanya
         if d * 86400 >= potong and hitung.get(d, 0) >= ISI_MIN: continue
         isi = repo.get(d) or cache.get(str(d))
         if isi is None and time.gmtime(d * 86400).tm_wday == 5: continue             # Sabtu: pasar tutup
@@ -228,7 +230,7 @@ def _tepi_pekan(k):
 
 
 def fetch_dukascopy(after_ts):
-    """CADANGAN saat Setra macet: candle H1 XAU/USD Dukascopy (harga BID) yang sudah close dan open > after_ts.
+    """Ujung data (jam setelah riwayat harian): candle H1 XAU/USD Dukascopy (harga BID) yang sudah close dan open > after_ts.
     Hanya jam pasar buka yang diminta. Hari dengan > 8 jam dibutuhkan (dan sudah lewat) memakai file M1 harian, selain itu
     file tick per jam. Berhenti di unduhan pertama yang gagal agar tidak ada candle yang terlewat (lubang)."""
     import lzma, struct
@@ -294,7 +296,7 @@ def jam_hilang(rows, now=None, hari=SETRA_HARI):
 
 
 def isi_cadangan(rows, now=None):
-    """Sumber ke-3 & ke-4 (cadangan.py): isi jam yang masih hilang setelah Setra + Dukascopy dengan Hyperliquid xyz:GOLD,
+    """Sumber ke-3 & ke-4 (cadangan.py): isi jam yang masih hilang setelah Dukascopy dengan Hyperliquid xyz:GOLD,
     lalu Yahoo GC=F; keduanya dikalibrasi ke data utama. Return (rows_baru, {sumber: jumlah candle})."""
     import cadangan
     pakai = {}
@@ -638,78 +640,36 @@ def main():
     cstate = json.load(open(CRYPTO_STATE)) if os.path.exists(CRYPTO_STATE) else {}
     target = cstate.get("gold_channel_id")      # None -> kirim ke chat pribadi pemilik
     import html
+    for k in ("setra_err", "stale_warn", "isi_warn", "isi_log", "cad_log"):     # sisa era Setra (dihapus 21 Des 2026)
+        state.pop(k, None)
     try:
-        rows = fetch_xau()
-        state.pop("setra_err", None)
+        rows, info = fetch_xau()
     except Exception as e:
-        rows = []
-        # pesan HTML: teks galat wajib di-escape (17 Des 2026: "<urlopen error ...>" membuat Telegram menolak pesan -> diam)
-        if not state.get("setra_err"):
-            tg_send("⚠️ <b>Setra tidak merespons</b> — bot XAU memakai data cadangan (Dukascopy → Hyperliquid → Yahoo).\n"
-                    f"<code>{html.escape(str(e))[:300]}</code>")
-        state["setra_err"] = int(time.time())
-    # data macet? (hari bursa: Senin 07:00 s.d. Jumat 23:00 WIB; bot hanya dijadwalkan di jam itu)
+        rows, info = [], {}
+        print("Ambil data XAU gagal:", e)
     now_ = time.time()
-    last_ok = rows[-1][0] + 3600 if rows else 0
     w_now = dt.datetime.fromtimestamp(now_, dt.timezone.utc) + dt.timedelta(hours=7)
     hari_bursa = w_now.weekday() < 5 and w_now.hour >= 7
-    if hari_bursa and now_ - last_ok > STALE_S and rows:
-        # ide #47: ujung data Setra yang macet bisa berisi candle buruk (2 Nov 2026: candle Jumat 21:00 UTC -> RSI 1,8, data final
-        # 80,3). Ganti GANTI_S terakhir Setra dengan Dukascopy bila cadangan sampai melewati ujung Setra; selain itu sambung saja.
-        dari = rows[-1][0] - GANTI_S
-        cad = fetch_dukascopy(dari)
-        if cad and cad[-1][0] > rows[-1][0] and cad[0][0] <= dari + 24 * 3600:
-            rows = [r for r in rows if r[0] <= dari] + cad
-        else:
-            cad = [c for c in cad if c[0] > rows[-1][0]]
-            rows = rows + cad
-        state["cad_log"] = [[int(c[0])] + [round(v, 3) for v in c[1:]] for c in cad][-30:]   # audit: candle cadangan yang dipakai
-        state["cad_aktif"] = bool(cad)
-        tag = f"{last_ok}|{bool(cad)}"          # kirim peringatan sekali per kejadian macet / perubahan status cadangan
-        if state.get("stale_warn") != tag:
-            akhir = (dt.datetime.fromtimestamp(last_ok, dt.timezone.utc) + dt.timedelta(hours=7)).strftime("%a %d %b %H:%M WIB")
-            tg_send("⚠️ <b>DATA XAU SETRA MACET</b>\n"
-                    f"Candle terakhir Setra close {akhir}.\n" +
-                    (f"Bot memakai data cadangan Dukascopy (BID, selisih ±0,3 USD) untuk {len(cad)} candle sampai Setra pulih."
-                     if cad else "Data cadangan Dukascopy juga belum tersedia. Sinyal bisa terlambat atau tidak terkirim."))
-            state["stale_warn"] = tag
-    elif state.get("stale_warn") and now_ - last_ok <= STALE_S:
-        tg_send("✅ Data XAU Setra sudah pulih. Bot kembali memakai Setra.")
-        state.pop("stale_warn", None)
-    if not (hari_bursa and now_ - last_ok > STALE_S):
-        state.pop("cad_aktif", None)
-    # #97: isi hari bursa yang bolong di riwayat Setra dengan Dukascopy (BID) + peringatan ke pemilik
-    try:
-        rows, diisi, gagal_isi = isi_lubang(rows)
-        tag = f"{len(diisi)}|{len(gagal_isi)}|{diisi[-1] if diisi else 0}"
-        if (diisi or gagal_isi) and state.get("isi_warn") != tag and not state.get("setra_err"):
-            hari = lambda ds: ", ".join(time.strftime("%d %b", time.gmtime(d * 86400)) for d in ds[-8:])
-            tg_send("ℹ️ <b>Data XAU Setra bolong</b> (#97): " +
-                    (f"{len(diisi)} hari bursa diisi candle Dukascopy ({hari(diisi)}). " if diisi else "") +
-                    (f"{len(gagal_isi)} hari belum terisi (dicoba lagi run berikutnya): {hari(gagal_isi)}." if gagal_isi else ""))
-            state["isi_warn"] = tag
-        state["isi_log"] = {"diisi": diisi[-30:], "gagal": gagal_isi[-30:]}
-    except Exception as e:
-        print("Isi lubang gagal:", e)
-    # Setra gagal total -> ujung data (hari ini) dari Dukascopy dulu (sama dengan blok macet di atas)
-    if not state.get("cad_aktif") and rows and hari_bursa and now_ - (rows[-1][0] + 3600) > STALE_S and (state.get("setra_err") or not last_ok):
-        cad = [c for c in fetch_dukascopy(rows[-1][0]) if c[0] > rows[-1][0]]
-        if cad:
-            rows = rows + cad; state["cad_aktif"] = True
-    # Sumber ke-3/ke-4 (18 Des 2026): jam yang masih hilang -> Hyperliquid xyz:GOLD -> Yahoo GC=F (terkalibrasi)
-    try:
-        rows, pakai = isi_cadangan(rows)
-        if pakai:
-            state["cad_aktif"] = True
-            if not state.get("cad2_warn"):          # sekali per kejadian (sampai data utama lengkap lagi)
-                tg_send("ℹ️ <b>Data XAU cadangan</b>: " + ", ".join(f"{v} candle dari {k}" for k, v in pakai.items()) +
-                        " (Setra & Dukascopy belum lengkap; harga dikalibrasi ke data utama).")
-            state["cad2_warn"] = int(time.time())
-        else:
-            state.pop("cad2_warn", None)
-        state["cad2_log"] = pakai
-    except Exception as e:
-        print("Cadangan ke-3 gagal:", e)
+    pakai = info.get("cadangan") or {}
+    state["cad_aktif"] = bool(pakai)
+    state["cad2_log"] = pakai
+    if pakai:
+        if not state.get("cad2_warn"):          # sekali per kejadian (sampai Dukascopy lengkap lagi)
+            tg_send("ℹ️ <b>Data XAU cadangan</b>: " + ", ".join(f"{v} candle dari {k}" for k, v in pakai.items()) +
+                    " (Dukascopy belum terbit; harga dikalibrasi ke Dukascopy + selisih Exness).")
+        state["cad2_warn"] = int(now_)
+    else:
+        state.pop("cad2_warn", None)
+    last_ok = rows[-1][0] + 3600 if rows else 0
+    if hari_bursa and now_ - last_ok > STALE_S:
+        tag = str(last_ok)
+        if state.get("data_warn") != tag:
+            akhir = wib(last_ok) if last_ok else "-"
+            tg_send(f"⚠️ <b>DATA XAU TERTINGGAL</b>\nCandle terakhir close {akhir} (Dukascopy/Hyperliquid/Yahoo belum ada yang baru). "
+                    "Sinyal bisa terlambat; bot mencoba lagi run berikutnya.")
+            state["data_warn"] = tag
+    elif state.pop("data_warn", None):
+        tg_send("✅ Data XAU sudah lengkap lagi.")
     if len(rows) < 100:
         tg_send("⚠️ Bot XAU: data harga tidak cukup."); sys.exit(1)
     first = state.get("last_ts", 0) == 0
