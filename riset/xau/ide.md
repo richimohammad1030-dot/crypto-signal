@@ -148,3 +148,17 @@ Riset literatur (agen CAPEX, tanpa backtest). Target: edge intraday XAU yang tid
 | 5 | X026 NFP-DRIFT | Pasca-NFP (19:30/20:30 WIB Jumat pertama): ikut arah 1 jam pertama s/d 23:00 | Literatur reaksi berita makro (Andersen dkk. 2003, AER, "Micro Effects of Macro Announcements") — sumber tidak diverifikasi ulang di sesi ini | Penyesuaian harga pasca-rilis tidak instan; momentum pasca berita | Close M5/H1 1 jam setelah rilis: ikut arah bila |ret| > 0,5 ATR H1; tutup 23:00 | Berita ada setiap tahun, tak tergantung tren | 12/thn; slippage tinggi saat rilis → masuk 1 jam setelahnya |
 
 Catatan: X022 + X024 paling layak (data sudah ada, mekanisme struktural, berkorelasi rendah dengan v2/PDR). Pra-registrasi ≤ 12 varian per keluarga.
+
+## STATUS AKHIR XAU 2026 (22 Des 2026, batas 23:59 WIB) — ide belum diuji / butuh sumber daya di luar sesi riset
+| # | Ide | Kenapa belum | Butuh |
+|---|---|---|---|
+| A | XAG/USD lengkap 2005-2026 sebagai sleeve tak berkorelasi untuk T9 (#135a: butuh Sharpe ≥ ±1-1,5 pada vol 0,5x) | unduhan Dukascopy diblok jaringan sesi; data XAG repo hanya 2015-21 | riset/unduh_xag.py lewat Actions / sesi project |
+| B | #133c di data Setra asli Feb 2025-skrg + replay identik (tahap 3 / syarat F.8) | data Setra XAU tidak ada di repo (hanya di Actions) | sesi project |
+| C | Uji maju #133c di bayangan ≥ 6 mgg & ≥ 20 trade (ATURAN B.4) | pemilik 18 Des: tidak dipersingkat; selesai setelah 31 Des | pasang #133c di bayangan.py |
+| D | Filter/jalur FOMC & CPI | tidak ada tabel tanggal historis (sumber diblok); pengumuman FOMC di luar jendela 07-23 WIB | tabel tanggal |
+| E | Biaya nyata live (spread + slip) per trade vs 0,03R (#141: #133c rapuh di −0,05R) | data eksekusi live di luar folder riset | sesi project |
+| F | Bug geser data Setra B-XAU-SETRA17 (pasang setra_aman.py di harian.py) | di luar riset/xau | sesi project |
+| G | Portofolio lintas aset (T9 dinilai per bot; diversifikasi antar bot) | di luar lingkup satu bot | keputusan pemilik |
+Jalur yang sudah ditutup untuk T9 (semua gagal): kalender #86/#136/#139/#140, pembalikan #137, fix AM #146, rem DD #135b, ensemble #133B/#138,
+tahan-biaya #142, SL lebar #143, meta-model #144/#145, modul PDR #134, monitor di dalam WF #132.
+

@@ -1,0 +1,54 @@
+<b>RISET XAU · STATUS AKHIR 2026</b>
+Selasa, 22 Des 2026 · batas XAU 23:59 WIB
+────────────────────
+
+<b>VONIS</b>
+────────────────────
+<pre>XAU TIDAK lolos T1-T9.
+Versi terbaik #133c lolos
+ T1-T8 di walk-forward,
+ biaya normal & stres.
+T9 gagal (P 0,70 < 0,90).</pre>
+
+<b>#133c (WF 2015+)</b>
+────────────────────
+<pre>Seleksi WF tahan-stres
+ + monitor T2 + risiko
+ ex-ante (maks 0,8%)
+0 tahun minus (stres juga)
+PF 1,28 WR 47%
++13,4%/thn (stres 10,9%)
+DD 11,5% (stres 14,8%)
+runtun 10, 5,3 trade/mgg</pre>
+
+<b>MILESTONE (v2 / #133c)</b>
+────────────────────
+<pre>T1 X v2 | V (stres V)
+T2 X    | V
+T3 V 1,21 | 1,28
+T4 V 47%  | 47%
+T5 ~ 10,0 | V 13,4
+T6 V 11,3 | 11,5
+T7 X 15   | V 10
+T8 V 5,3  | 5,3
+T9 X      | X P 0,70</pre>
+
+<b>PERINGATAN</b>
+────────────────────
+<pre>Rapuh bila biaya nyata
+ > 0,03R/trade (biaya
+ +0,05R: 2019 -12,5%)
+Uji maju bayangan wajib
+ (>= 6 mgg, >= 20 trade)</pre>
+
+<b>BELUM DIUJI (butuh sesi project)</b>
+────────────────────
+<pre>Perak lengkap 2005-26,
+ Setra asli, uji maju,
+ FOMC/CPI, biaya live,
+ bug Setra, portofolio</pre>
+
+<b>BERIKUTNYA</b>
+────────────────────
+<pre>Pindah ke FX mulai 23 Des
+Total ide XAU diuji: 113</pre>
