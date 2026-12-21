@@ -943,5 +943,33 @@
   "oos": 2.199341095988286,
   "minus": [],
   "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 A lawan1 searah1.25 +I51": {
+  "sejak": "2026-12-21",
+  "is_": 4.717523520213184,
+  "oos": 2.3211607011598425,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM015 ACAK klaster-bshort besar K3 w0.25 A1.5 +I51": {
+  "sejak": "2026-12-21",
+  "is_": 4.704652338923375,
+  "oos": 2.404966076081682,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM011 ACAK snr-tp swing n3 u30 b0.1 f0.7 semua +I51": {
+  "sejak": "2026-12-21",
+  "is_": 4.686562755309341,
+  "oos": 2.2886899077057548,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar F b1.0 k0.2 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-21",
+  "is_": 4.681796088548522,
+  "oos": 2.2128640822586343,
+  "minus": [],
+  "status": "penantang"
  }
 }

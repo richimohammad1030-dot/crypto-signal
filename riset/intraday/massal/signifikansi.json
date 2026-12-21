@@ -664,5 +664,29 @@
   "P_semua": 0.871,
   "P_oos": 0.659,
   "siap": false
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 A lawan1 searah1.25 +I51": {
+  "tanggal": "2026-12-21",
+  "P_semua": 0.922,
+  "P_oos": 0.922,
+  "siap": true
+ },
+ "IM015 ACAK klaster-bshort besar K3 w0.25 A1.5 +I51": {
+  "tanggal": "2026-12-21",
+  "P_semua": 0.966,
+  "P_oos": 0.926,
+  "siap": true
+ },
+ "IM011 ACAK snr-tp swing n3 u30 b0.1 f0.7 semua +I51": {
+  "tanggal": "2026-12-21",
+  "P_semua": 0.883,
+  "P_oos": 0.86,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar F b1.0 k0.2 p0.5 buf0.25 +I51": {
+  "tanggal": "2026-12-21",
+  "P_semua": 0.658,
+  "P_oos": 0.397,
+  "siap": false
  }
 }
