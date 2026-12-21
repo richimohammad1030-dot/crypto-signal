@@ -1158,11 +1158,8 @@
     "d": -1
    }
   },
-  "t": 1797833202
+  "t": 1797833866
  },
- "cad2_log": {
-  "Hyperliquid": 6
- },
- "cad_aktif": true,
- "cad2_warn": 1797833178
+ "cad2_log": {},
+ "cad_aktif": false
 }
