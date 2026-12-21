@@ -5,206 +5,96 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Ruang Owner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
+<link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root[data-theme="terang"]{color-scheme:light;--bg:#f3f4f7;--kartu:#fff;--kartu2:#f6f7fa;--garis:#e3e6ec;--teks:#161a23;--teks2:#5a6273;--hijau:#0f8a57;--merah:#d43d3d;--kuning:#b97700;--biru:#2f6fde;
-  --xau:#d99a00;--fx:#2f6fde;--crypto:#e0662f;--intraday:#16a374;--semua:#5a6273}
-:root[data-theme="gelap"]{color-scheme:dark;--bg:#12151c;--kartu:#1b1f29;--kartu2:#232836;--garis:#2c3242;--teks:#eef0f5;--teks2:#9aa2b4;--hijau:#3cc48a;--merah:#f06262;--kuning:#e9a83a;--biru:#5b93f0;
-  --xau:#e3a91c;--fx:#5b93f0;--crypto:#ec7745;--intraday:#2cbf8a;--semua:#9aa2b4}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--teks);font:400 15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit;color:inherit}
-h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em}
-.wadah{max-width:760px;margin:0 auto;padding:0 16px 90px}
-.redup{color:var(--teks2)}.kecil{font-size:13px}
-/* kepala */
-.atas{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--garis)}
-.atas .wadah{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:0;flex-wrap:wrap}
-.atas b{font-size:17px;font-weight:800}
-.ikon{border:1px solid var(--garis);background:var(--kartu);border-radius:999px;height:36px;min-width:36px;padding:0 12px;cursor:pointer;font-size:13.5px;font-weight:600}
-.tabs{display:flex;gap:4px;width:100%;overflow-x:auto;scrollbar-width:none;margin-top:8px}
-.tabs button{flex:none;background:none;border:0;border-bottom:2.5px solid transparent;padding:10px 10px 11px;font-weight:600;color:var(--teks2);cursor:pointer;display:flex;align-items:center;gap:6px}
-.tabs button.aktif{color:var(--teks);border-bottom-color:var(--teks)}
-.lencana{background:var(--merah);color:#fff;border-radius:999px;font-size:11.5px;min-width:19px;height:19px;display:inline-grid;place-items:center;padding:0 5px}
-/* umum */
-.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:18px}
-.tumpuk{display:grid;gap:14px;margin-top:18px}
-.judul-bag{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:26px 0 10px}
-.judul-bag h2{font-size:16px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{font-weight:500;color:var(--teks2);text-align:left;padding:6px 8px;font-size:12.5px;border-bottom:1px solid var(--garis)}
-.tbl td{padding:10px 8px;border-bottom:1px solid var(--garis);vertical-align:top}
-.tbl tr:last-child td{border-bottom:0}
-.tbl .r{text-align:right;white-space:nowrap}
-.gulir{overflow-x:auto}
-#isiBot,#isiBot *{overflow-wrap:anywhere}
-details>summary{cursor:pointer;color:var(--teks2);font-weight:600;font-size:14px;list-style:none;padding:4px 0}
-details>summary::-webkit-details-marker{display:none}
-details>summary::before{content:"▸ ";}
-details[open]>summary::before{content:"▾ ";}
-.kosong{padding:22px;text-align:center;color:var(--teks2);background:var(--kartu);border:1px dashed var(--garis);border-radius:16px}
-.galat{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--merah) 14%,var(--kartu));color:var(--teks)}
-/* ringkasan */
-.pahlawan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.angka{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:16px}
-.angka span{font-size:13px;color:var(--teks2)}
-.angka b{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}
-.angka b small{font-size:15px;color:var(--teks2);font-weight:600}
-.batang{height:6px;border-radius:6px;background:var(--kartu2);overflow:hidden;margin-top:10px}
-.batang i{display:block;height:100%;border-radius:6px;background:var(--teks)}
-.ajak{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:14px 16px;border-radius:16px;cursor:pointer;border:1.5px solid var(--merah);background:color-mix(in srgb,var(--merah) 10%,var(--kartu));font-weight:600;width:100%;text-align:left}
-.ajak.aman{border-color:var(--garis);background:var(--kartu);cursor:default;font-weight:500;color:var(--teks2)}
-.baris-bot{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--garis);cursor:pointer}
-.baris-bot:last-child{border-bottom:0;padding-bottom:2px}.baris-bot:first-child{padding-top:2px}
-.baris-bot .nm{font-weight:700;display:flex;align-items:center;gap:8px}
-.baris-bot .nm i{width:10px;height:10px;border-radius:50%;background:var(--w)}
-.baris-bot .skor{font-weight:800;font-size:17px;text-align:right}
-.baris-bot .skor small{font-size:12.5px;color:var(--teks2);font-weight:600}
-.baris-bot .fk{grid-column:1/-1;font-size:13.5px;color:var(--teks2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.titik{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap}
-.titik span{width:26px;height:22px;border-radius:6px;font-size:10.5px;font-weight:700;display:grid;place-items:center;background:var(--kartu2);color:var(--teks2)}
-.titik span.live{background:var(--hijau);color:#fff}
-.titik span.calon{box-shadow:inset 0 0 0 1.5px var(--hijau);color:var(--hijau)}
-.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--teks2);margin-top:12px}
-.legenda i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:5px;background:var(--kartu2)}
-.legenda i.live{background:var(--hijau)}.legenda i.calon{box-shadow:inset 0 0 0 1.5px var(--hijau);background:none}
-/* keputusan */
-.kp{border-left:4px solid var(--w)}
-.kp .meta{font-size:12.5px;color:var(--teks2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pil{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:color-mix(in srgb,var(--w) 18%,var(--kartu));color:var(--teks)}
-.kp h3{font-size:16px;margin:8px 0 6px}
-.kp .det{font-size:14px;color:var(--teks2);white-space:pre-line}
-.kp textarea{width:100%;min-height:56px;margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--garis);background:var(--kartu2);resize:vertical}
-.aksi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.aksi button{border:0;border-radius:10px;padding:11px;font-weight:700;cursor:pointer}
-.aksi .ya{background:var(--hijau);color:#fff}.aksi .tolak{background:var(--merah);color:#fff}
-.aksi .cat{grid-column:1/-1;background:var(--kartu2);border:1px solid var(--garis)}
-.aksi button:disabled{opacity:.5}
-.sudah{margin-top:10px;font-size:13.5px;color:var(--hijau);font-weight:600}
-/* bot */
-.chip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:18px}
-.chip button{flex:none;border:1px solid var(--garis);background:var(--kartu);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center}
-.chip button i{width:9px;height:9px;border-radius:50%;background:var(--w)}
-.chip button.aktif{background:var(--teks);color:var(--bg);border-color:var(--teks)}
-.kepala-bot{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.kepala-bot h2{font-size:20px}
-.kepala-bot .skor{font-size:30px;font-weight:800;line-height:1}
-.kepala-bot .skor small{font-size:14px;color:var(--teks2)}
-.info3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.info3 div{background:var(--kartu2);border-radius:10px;padding:9px 10px;font-size:12.5px;color:var(--teks2)}
-.info3 b{display:block;font-size:15px;color:var(--teks)}
-.tanda{font-weight:700}.tanda.ya{color:var(--hijau)}.tanda.tdk{color:var(--merah)}
-.tahap{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
-.tahap div{padding:8px 4px;border-radius:10px;background:var(--kartu2);text-align:center;font-size:12px;color:var(--teks2)}
-.tahap div.lulus{background:color-mix(in srgb,var(--hijau) 16%,var(--kartu));color:var(--hijau);font-weight:600}
-.tahap div.kini{box-shadow:inset 0 0 0 2px var(--w);color:var(--teks);font-weight:600}
-/* masuk */
+.atas .isi{justify-content:space-between}
 .masuk{max-width:380px;margin:12vh auto 0;display:grid;gap:12px}
-.masuk input{padding:12px;border-radius:10px;border:1px solid var(--garis);background:var(--kartu2)}
-.masuk button{border:0;border-radius:10px;padding:12px;font-weight:700;background:var(--teks);color:var(--bg);cursor:pointer}
-.bot-xau{--w:var(--xau)}.bot-fx{--w:var(--fx)}.bot-crypto{--w:var(--crypto)}.bot-intraday{--w:var(--intraday)}.bot-semua{--w:var(--semua)}
-@media(max-width:520px){.pahlawan .angka b{font-size:25px}.info3 b{font-size:14px}}
+.masuk input{font:inherit;padding:12px;border-radius:var(--r-kecil);border:1px solid var(--garis);background:var(--lantai2);color:var(--tinta)}
+.kputus{display:grid;gap:12px}
+.kartu{background:var(--lantai);border-radius:var(--r-besar);padding:16px;border-left:4px solid var(--w);display:grid;gap:8px}
+.kartu textarea{font:inherit;width:100%;min-height:64px;padding:10px;border-radius:var(--r-kecil);border:1px solid var(--garis);background:var(--lantai2);color:var(--tinta);resize:vertical}
+.aksi{display:flex;gap:8px;flex-wrap:wrap}
+.aksi button{border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.b-ya{background:var(--baik);color:#fff}.b-tolak{background:var(--kritis);color:#fff}.b-cat{background:var(--lantai2);border:1px solid var(--garis)!important}
+.terkirim{color:var(--baik);font-weight:600;font-size:14px}
+.panel{width:100%;border:0;display:block;min-height:70vh}
+.bot-crypto{--w:var(--b-swing)} .bot-semua{--w:var(--tinta2)}
+.tabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--garis)}
+.tabs button{font:600 15px inherit;font-family:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:10px 6px;color:var(--tinta2);cursor:pointer}
+.tabs button.aktif{color:var(--tinta);border-bottom-color:var(--tinta)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 18px}
+.angka div{background:var(--lantai);border-radius:var(--r-besar);padding:14px}
+.angka b{display:block;font:800 22px var(--f-tampil);margin-top:4px}
+.rinci>summary{cursor:pointer;color:var(--tinta2);font-weight:600;font-size:14px;padding:2px 0}
+.tabel.rw td,.tabel.rw th{text-align:left!important;font-family:var(--f-teks)!important;white-space:nowrap}
+.tabel.rw td.topik{white-space:normal;min-width:240px;width:100%}
+.panel{border-radius:var(--r-besar)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--lantai2);border:1px solid var(--garis)}
 </style>
 </head>
 <body>
-<header class="atas"><div class="wadah">
-  <b>Ruang Owner</b>
-  <div style="display:flex;gap:8px;align-items:center">
-    <button class="ikon" id="keluar" style="display:none" onclick="keluar()">Keluar</button>
-    <button class="ikon" aria-label="Ganti tema" onclick="tema()">◐</button>
-  </div>
-  <nav class="tabs" id="tabs" style="display:none">
-    <button data-t="ringkas" class="aktif">Ringkasan</button>
-    <button data-t="keputusan">Keputusan <span class="lencana" id="nKep" style="display:none"></span></button>
-    <button data-t="bot">Per bot</button>
-    <button data-t="biaya">Biaya</button>
-  </nav>
-</div></header>
+<header class="atas"><div class="isi"><b style="font:800 17px var(--f-tampil)">Ruang Owner</b>
+  <div style="display:flex;gap:8px;align-items:center"><span class="kecil redup" id="siapa"></span>
+  <button class="tombol" id="keluar" style="display:none;padding:7px 12px" onclick="keluar()">Keluar</button>
+  <button class="tema" style="margin-left:0" aria-label="Ganti tema" onclick="tema()">◐</button></div></div></header>
 
-<main class="wadah" id="gerbang" style="display:none">
-  <form class="masuk kartu" onsubmit="return masuk(event)">
+<main class="hal" id="gerbang" style="display:none">
+  <form class="masuk pelat" onsubmit="return masuk(event)">
     <h2>Masuk</h2>
     <p class="kecil redup" style="margin:0">Gunakan akun yang sama dengan jurnal trading Anda.</p>
     <input id="email" type="email" placeholder="Email" autocomplete="username" required>
     <input id="sandi" type="password" placeholder="Password" autocomplete="current-password" required>
-    <button>Masuk</button>
-    <div class="galat" id="galat-masuk" style="display:none"></div>
+    <button class="tombol utama" style="justify-content:center">Masuk</button>
+    <div class="galat" id="galat-masuk"></div>
   </form>
 </main>
 
-<main class="wadah" id="isi" style="display:none">
-  <div id="galat" class="galat" style="display:none;margin-top:16px">Gagal memuat data riset. Coba muat ulang.</div>
-
-  <!-- RINGKASAN -->
-  <section id="tab-ringkas">
-    <div class="pahlawan">
-      <div class="angka"><span>Target milestone lolos</span><b id="hLolos">–</b><div class="batang"><i id="bLolos"></i></div></div>
-      <div class="angka"><span>Sisa waktu ke 31 Des</span><b id="hSisa">–</b><div class="batang"><i id="bSisa"></i></div></div>
-    </div>
-    <button class="ajak" id="ajak" onclick="tab('keputusan')"></button>
-    <div class="judul-bag"><h2>Status per bot</h2><span class="kecil redup" id="segar"></span></div>
-    <div class="kartu" id="daftarBot"></div>
-    <div class="legenda"><span><i class="live"></i>Lolos di bot live</span><span><i class="calon"></i>Lolos di versi uji</span><span><i></i>Belum lolos</span></div>
-    <div class="judul-bag"><h2>Aktivitas terbaru</h2></div>
-    <div class="kartu"><table class="tbl" id="aktivitas"></table></div>
-    <p class="kecil redup" style="margin-top:22px"><a href="dashboard.html" target="_blank" rel="noopener" style="color:inherit">Buka dashboard riset lengkap ↗</a></p>
+<main class="hal" id="isi" style="display:none">
+  <nav class="tabs"><button id="t-riset" class="aktif" onclick="tab('riset')">Riset & keputusan</button><button id="t-biaya" onclick="tab('biaya')">Biaya</button></nav>
+  <div id="tab-riset">
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+      <h1>Butuh keputusan Anda</h1><span class="kecil redup" id="segar"></span></div>
+    <p class="redup" style="margin:6px 0 14px">Jawaban tersimpan dan dibaca oleh rutinitas riset berikutnya.</p>
+    <div class="kputus" id="keputusan"><div class="kosong">Memuat…</div></div>
   </section>
-
-  <!-- KEPUTUSAN -->
-  <section id="tab-keputusan" style="display:none">
-    <div class="judul-bag" style="margin-top:20px"><h2>Butuh keputusan Anda</h2></div>
-    <p class="kecil redup" style="margin:-4px 0 0">Jawaban tersimpan dan dibaca oleh rutinitas riset berikutnya.</p>
-    <div class="tumpuk" id="keputusan"><div class="kosong">Memuat…</div></div>
-    <div class="judul-bag"><h2>Riwayat keputusan</h2></div>
-    <div class="kartu gulir"><table class="tbl" id="riwayat"></table></div>
+  <section class="bagian pelat">
+    <h2>Riwayat keputusan</h2>
+    <div class="gulir" style="margin-top:10px"><table class="tabel rw" id="riwayat"></table></div><div id="riwayat-lain"></div>
   </section>
-
-  <!-- PER BOT -->
-  <section id="tab-bot" style="display:none">
-    <div class="chip" id="chip"></div>
-    <div id="isiBot" class="tumpuk"></div>
+  <section class="bagian">
+    <h2 style="margin-bottom:10px">Dashboard riset lengkap</h2>
+    <iframe class="panel" id="panel" src="dashboard.html" title="Dashboard riset"></iframe>
   </section>
-
-  <!-- BIAYA -->
-  <section id="tab-biaya" style="display:none">
-    <div class="pahlawan" id="b-ringkas"></div>
-    <p class="kecil redup" style="margin:10px 2px 0">Sejak <span id="b-mulai"></span> · setara harga API Claude, dirupiahkan. Infrastruktur Rp0 (GitHub Actions, Cloudflare, Netlify).</p>
-    <div class="judul-bag"><h2>Per bulan</h2></div>
-    <div class="kartu gulir"><table class="tbl" id="b-bulan"></table></div>
-    <div class="judul-bag"><h2>Rincian</h2></div>
-    <div class="kartu"><details><summary>Lihat semua pekerjaan & biaya</summary>
-      <p class="kecil redup">✅ terukur · ≈ perkiraan (rentang).</p>
-      <div class="gulir"><table class="tbl" id="keuangan"></table></div>
-      <p class="kecil redup" id="keu-catatan"></p></details></div>
-  </section>
+  </div>
+  <div id="tab-biaya" style="display:none">
+    <section>
+      <h1>Biaya proyek bot</h1>
+      <p class="redup" style="margin:6px 0 4px">Dari awal proyek (<span id="b-mulai"></span>) sampai sekarang. Satuan: setara harga API Claude, dirupiahkan.</p>
+      <div class="angka" id="b-ringkas"></div>
+      <p class="redup kecil" id="keu-catatan"></p>
+    </section>
+    <section class="bagian pelat"><h2>Per bulan</h2><div class="gulir" style="margin-top:10px"><table class="tabel" id="b-bulan"></table></div></section>
+    <section class="bagian pelat"><h2>Riwayat pekerjaan & biaya</h2><p class="redup kecil" style="margin:6px 0 10px">✅ terukur · ≈ perkiraan (rentang). Peristiwa = apa yang dibangun (biayanya termasuk di chat/sesi pada hari itu).</p>
+      <div class="gulir"><table class="tabel" id="keuangan"></table></div></section>
+  </div>
 </main>
 
 <script>
 var SUPA = "https://nhbyarsjourxjxtigmrb.supabase.co", KUNCI = "sb_publishable_aHGGKQv3cCWOJVWjdeIGMQ_NlyjAxLR";
 var RAW = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/docs/data.json";
-var KEU = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/riset/keuangan.json";
 var OWNER = "permainan2link@gmail.com";
 var sb = supabase.createClient(SUPA, KUNCI);
-var URUT = ["intraday", "crypto", "xau", "fx"];
-var NAMA = {xau: "XAU", fx: "FX major", crypto: "Crypto Swing", intraday: "Crypto Intraday", semua: "Semua bot"};
+var NAMA = {xau: "XAU", fx: "FX", crypto: "Crypto Swing", intraday: "Crypto Intraday", semua: "Semua bot"};
 var LABEL = {setuju: "Setujui", tolak: "Tolak", catatan: "Catatan"};
-var T9 = ["T1","T2","T3","T4","T5","T6","T7","T8","T9"];
-var D = null, JAWAB = [], BOT = "intraday";
 function $(i) { return document.getElementById(i); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-function tema() { var t = document.documentElement.dataset.theme === "gelap" ? "terang" : "gelap"; document.documentElement.dataset.theme = t; try { localStorage.setItem("tema", t); } catch (e) {} }
+function tema() { var t = document.documentElement.dataset.theme === "gelap" ? "terang" : "gelap"; document.documentElement.dataset.theme = t; try { localStorage.setItem("tema", t); } catch (e) {} samakan(); }
 function waktu(t) { return new Date(t).toLocaleString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) + " WIB"; }
-function relatif(t) { var m = Math.round((Date.now() - t) / 60000); return m < 60 ? m + " mnt lalu" : m < 1440 ? Math.round(m / 60) + " jam lalu" : Math.round(m / 1440) + " hari lalu"; }
-function tab(n) {
-  ["ringkas", "keputusan", "bot", "biaya"].forEach(function (x) { $("tab-" + x).style.display = x === n ? "block" : "none"; });
-  document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.toggle("aktif", b.dataset.t === n); });
-  scrollTo(0, 0);
-}
-document.querySelectorAll("#tabs button").forEach(function (b) { b.onclick = function () { tab(b.dataset.t); }; });
 
-/* --- login --- */
 function masuk(e) {
   e.preventDefault(); $("galat-masuk").style.display = "none";
   sb.auth.signInWithPassword({email: $("email").value.trim(), password: $("sandi").value}).then(function (r) {
@@ -219,120 +109,16 @@ function mulai(s) {
     if (s) { sb.auth.signOut(); $("galat-masuk").textContent = "Akun ini tidak punya akses."; $("galat-masuk").style.display = "block"; }
     $("gerbang").style.display = "block"; $("isi").style.display = "none"; return;
   }
-  $("gerbang").style.display = "none"; $("isi").style.display = "block"; $("tabs").style.display = "flex"; $("keluar").style.display = "inline-block";
+  $("gerbang").style.display = "none"; $("isi").style.display = "block"; $("keluar").style.display = "inline-flex"; $("siapa").textContent = s.user.email;
   muat();
 }
 
-/* --- data --- */
-function muat() {
-  Promise.all([fetch(RAW + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }),
-               sb.from("owner_keputusan").select("*").order("created_at", {ascending: false}).limit(100)])
-    .then(function (x) { D = x[0]; JAWAB = x[1].data || []; $("galat").style.display = "none"; ringkas(); keputusan(); riwayat(); bot(); keuangan(D.bot); })
-    .catch(function () { $("galat").style.display = "block"; });
-}
-function hitung(b) {
-  var j = b.lolos_juara || {}, t = b.lolos_terbaik || {}, live = 0, uji = 0;
-  T9.forEach(function (k) { if (j[k]) live++; if (j[k] || t[k]) uji++; });
-  return {live: live, uji: uji};
-}
-function menunggu() {
-  var L = [];
-  (D.milestone.blocker || []).forEach(function (b) { L.push(Object.assign({bot: b.bot || "semua"}, b)); });
-  Object.keys(D.bot).forEach(function (k) { (D.bot[k].status.blocker || []).forEach(function (b) { L.push(Object.assign({bot: k}, b)); }); });
-  return L.filter(function (b) { return b.status === "menunggu"; });
-}
 
-function ringkas() {
-  var r = D.ringkas, w = D.waktu;
-  $("hLolos").innerHTML = r.lolos + " <small>/ " + r.lolos_maks + "</small>";
-  $("bLolos").style.width = (r.lolos / r.lolos_maks * 100) + "%";
-  $("hSisa").innerHTML = w.sisa + " <small>hari</small>";
-  $("bSisa").style.width = (100 - w.persen) + "%";
-  $("segar").textContent = "Data " + waktu(D.dibangun);
-  var n = menunggu().length;
-  $("nKep").textContent = n; $("nKep").style.display = n ? "inline-grid" : "none";
-  var a = $("ajak");
-  if (n) { a.className = "ajak"; a.innerHTML = "<span>⚠️ " + n + " keputusan menunggu jawaban Anda</span><span>Jawab →</span>"; a.disabled = false; }
-  else { a.className = "ajak aman"; a.innerHTML = "<span>✓ Tidak ada keputusan yang menunggu</span>"; a.disabled = true; }
-  $("daftarBot").innerHTML = URUT.filter(function (k) { return D.bot[k]; }).map(function (k) {
-    var b = D.bot[k], h = hitung(b), j = b.lolos_juara || {}, t = b.lolos_terbaik || {};
-    return '<div class="baris-bot bot-' + k + '" onclick="pilihBot(\'' + k + '\');tab(\'bot\')">' +
-      '<div class="nm"><i></i>' + NAMA[k] + '</div><div class="skor">' + h.uji + '<small>/9</small></div>' +
-      '<div class="titik">' + T9.map(function (x) { return '<span class="' + (j[x] ? "live" : t[x] ? "calon" : "") + '">' + x + '</span>'; }).join("") + '</div>' +
-      '<div class="fk">' + esc(b.status.fokus) + '</div></div>';
-  }).join("");
-  $("aktivitas").innerHTML = (D.aktivitas || []).slice(0, 6).map(function (x) {
-    return '<tr><td class="kecil redup" style="white-space:nowrap">' + relatif(x.t * 1000) + '</td><td>' + esc(x.pesan) + '</td></tr>'; }).join("") ||
-    '<tr><td class="redup">Belum ada aktivitas.</td></tr>';
-}
-
-function keputusan() {
-  var L = menunggu();
-  $("keputusan").innerHTML = L.length ? L.map(kartu).join("") : '<div class="kosong">Tidak ada keputusan yang menunggu. 👍</div>';
-}
-function kunci(b) { return b.bot + ":" + b.id; }
-function kartu(b) {
-  var k = kunci(b), sudah = JAWAB.filter(function (j) { return j.blocker_id === k; })[0];
-  return '<div class="kartu kp bot-' + esc(b.bot) + '" data-k="' + esc(k) + '" data-bot="' + esc(b.bot) + '" data-judul="' + esc(b.judul) + '">' +
-    '<div class="meta"><span class="pil">' + (NAMA[b.bot] || esc(b.bot)) + '</span><span>sejak ' + esc(b.sejak || "-") + '</span><span>' + esc(b.id) + '</span></div>' +
-    '<h3>' + esc(b.judul) + '</h3>' +
-    '<details><summary>Lihat penjelasan</summary><div class="det">' + esc(b.detail) + '</div></details>' +
-    (sudah ? '<div class="sudah">✓ Sudah dijawab: ' + LABEL[sudah.keputusan] + (sudah.catatan ? ' — “' + esc(sudah.catatan) + '”' : "") + ' · ' + waktu(sudah.created_at) + (sudah.ditindaklanjuti ? " · diproses" : " · menunggu diproses") + '</div>' : "") +
-    '<textarea placeholder="Catatan / instruksi (opsional)"></textarea>' +
-    '<div class="aksi"><button class="ya" onclick="jawab(this,\'setuju\')">Setujui</button><button class="tolak" onclick="jawab(this,\'tolak\')">Tolak</button>' +
-    '<button class="cat" onclick="jawab(this,\'catatan\')">Kirim catatan saja</button></div></div>';
-}
-function jawab(btn, kep) {
-  var el = btn.closest(".kp"), cat = el.querySelector("textarea").value.trim();
-  if (kep === "catatan" && !cat) { el.querySelector("textarea").focus(); return; }
-  el.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
-  sb.from("owner_keputusan").insert({blocker_id: el.dataset.k, bot: el.dataset.bot, judul: el.dataset.judul, keputusan: kep, catatan: cat || null})
-    .then(function (r) {
-      if (r.error) { alert("Gagal menyimpan: " + r.error.message); el.querySelectorAll("button").forEach(function (b) { b.disabled = false; }); return; }
-      muat();
-    });
-}
-function riwayat() {
-  $("riwayat").innerHTML = JAWAB.length ? '<tr><th>Waktu</th><th>Topik</th><th class="r">Keputusan</th></tr>' + JAWAB.map(function (j) {
-    return '<tr><td class="kecil redup" style="white-space:nowrap">' + waktu(j.created_at) + '<br>' + (NAMA[j.bot] || esc(j.bot)) + '</td><td>' + esc(j.judul) +
-      (j.catatan ? '<div class="kecil redup">' + esc(j.catatan) + '</div>' : "") + '</td><td class="r">' + LABEL[j.keputusan] +
-      '<div class="kecil redup">' + (j.ditindaklanjuti ? "Diproses" : "Menunggu") + '</div></td></tr>';
-  }).join("") : '<tr><td class="redup">Belum ada keputusan tercatat.</td></tr>';
-}
-
-/* --- per bot --- */
-function pilihBot(k) { BOT = k; bot(); }
-function bot() {
-  $("chip").innerHTML = URUT.filter(function (k) { return D.bot[k]; }).map(function (k) {
-    return '<button class="bot-' + k + (k === BOT ? " aktif" : "") + '" onclick="pilihBot(\'' + k + '\')"><i></i>' + NAMA[k] + '</button>'; }).join("");
-  var b = D.bot[BOT], s = b.status, h = hitung(b), j = b.lolos_juara || {}, t = b.lolos_terbaik || {};
-  var rap = (b.rapor || []), akhir = rap[rap.length - 1] || {};
-  var nama = {}; (D.milestone.target || []).forEach(function (x) { nama[x.id] = x.nama; });
-  function tanda(v) { return v ? '<span class="tanda ya">✓</span>' : '<span class="tanda tdk">✗</span>'; }
-  function bersih(v) { return String(v || "").replace(/^[✅❌🟡]\s*/u, ""); }
-  var sk = s.skill || {}, TH = ["Definisi", "Paham", "Bisa pakai", "Live"];
-  $("isiBot").innerHTML =
-    '<div class="kartu bot-' + BOT + '"><div class="kepala-bot"><div><h2>' + esc(s.nama || NAMA[BOT]) + '</h2>' +
-      '<div class="kecil redup">Sesi terakhir ' + esc(s.sesi_terakhir || "-") + '</div></div><div class="skor">' + h.uji + '<small>/9</small></div></div>' +
-      '<div class="info3"><div>Lolos live<b>' + h.live + '/9</b></div><div>Risiko<b>' + esc(s.risiko) + '%</b></div><div>Keyakinan<b>' + esc(s.keyakinan) + '%</b></div></div>' +
-      '<p style="margin:14px 0 0;font-size:14.5px">' + esc(s.fokus) + '</p></div>' +
-    '<div class="kartu"><h2 style="font-size:16px;margin-bottom:6px">Target T1–T9</h2><div class="gulir"><table class="tbl">' +
-      '<tr><th>Target</th><th class="r">Live</th><th class="r">Uji</th></tr>' +
-      T9.map(function (x) { return '<tr><td><b>' + x + '</b> ' + esc(nama[x] || "") + (bersih(akhir[x]) ? '<div class="kecil redup">' + esc(bersih(akhir[x])) + '</div>' : "") + '</td><td class="r">' + tanda(j[x]) + '</td><td class="r">' + tanda(j[x] || t[x]) + '</td></tr>'; }).join("") +
-      '</table></div>' + (b.terbaik_nama ? '<p class="kecil redup" style="margin:10px 0 0">Versi uji terbaik: ' + esc(b.terbaik_nama) + '</p>' : "") + '</div>' +
-    (sk.nama ? '<div class="kartu bot-' + BOT + '"><h2 style="font-size:16px">Skill ' + esc(sk.nama) + '</h2>' +
-      '<div class="tahap">' + TH.map(function (n, i) { return '<div class="' + (i < sk.tahap ? "lulus" : i === sk.tahap ? "kini" : "") + '">' + n + '</div>'; }).join("") + '</div>' +
-      '<details><summary>Catatan skill</summary><p class="kecil redup">' + esc(sk.status) + (sk.berikutnya ? "<br><br><b>Berikutnya:</b> " + esc(sk.berikutnya) : "") + '</p></details></div>' : "") +
-    (rap.length ? '<div class="kartu"><details><summary>Riwayat rapor (' + rap.length + ' catatan)</summary><div class="gulir"><table class="tbl">' +
-      '<tr><th>Tanggal</th><th>Versi</th><th>Catatan</th></tr>' + rap.slice().reverse().map(function (x) {
-        return '<tr><td class="kecil" style="white-space:nowrap">' + esc(x["Tanggal"]) + '</td><td class="kecil">' + esc(String(x["Versi terbaik"] || "").replace(/\*/g, "")) + '</td><td class="kecil redup">' + esc(x["Celah dikerjakan / catatan"]) + '</td></tr>'; }).join("") +
-      '</table></div></details></div>' : "");
-}
-
-/* --- biaya --- */
+var KEU = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/riset/keuangan.json";
 function rp(x) { return "Rp" + Math.round(x).toLocaleString("id-ID"); }
 function usd(x) { return "$" + x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
 function ribu(x) { return Math.round(x).toLocaleString("id-ID"); }
+function tab(n) { ["riset", "biaya"].forEach(function (x) { $("tab-" + x).style.display = x === n ? "block" : "none"; $("t-" + x).className = x === n ? "aktif" : ""; }); }
 function keuangan(bots) {
   fetch(KEU + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (k) {
     var t = k.tarif, kurs = t.kurs_idr, M = 1e6, R = [];
@@ -352,24 +138,77 @@ function keuangan(bots) {
       var m = x.tanggal.slice(0, 7); bulan[m] = bulan[m] || [0, 0, 0]; bulan[m][0] += x.usd_min; bulan[m][1] += x.usd_max; bulan[m][2]++; });
     function rent(a, b) { return Math.abs(a - b) < 0.005 ? usd(a) : usd(a) + "–" + usd(b); }
     function rentRp(a, b) { return Math.abs(a - b) < 0.005 ? rp(a * kurs) : rp(a * kurs) + "–" + rp(b * kurs); }
-    function rpJt(x) { return x >= 1e6 ? (x / 1e6).toLocaleString("id-ID", {maximumFractionDigits: 1}) + " jt" : ribu(x / 1e3) + " rb"; }
     $("b-mulai").textContent = new Date(k.proyek_mulai).toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric"});
-    $("b-ringkas").innerHTML =
-      '<div class="angka"><span>Total perkiraan</span><b>Rp' + rpJt(lo * kurs) + (Math.abs(hi - lo) > 0.01 ? "–" + rpJt(hi * kurs) : "") + '</b><span>' + rent(lo, hi) + '</span></div>' +
-      '<div class="angka"><span>Sudah terukur</span><b>Rp' + rpJt(ukur * kurs) + '</b><span>' + usd(ukur) + '</span></div>' +
-      '<div class="angka"><span>Chat interaktif</span><b>' + nC + '</b><span>percakapan</span></div>' +
-      '<div class="angka"><span>Sesi riset otomatis</span><b>' + nS + '</b><span>sesi terjadwal</span></div>';
-    $("b-bulan").innerHTML = '<tr><th>Bulan</th><th class="r">Pos</th><th class="r">Rupiah</th></tr>' + Object.keys(bulan).sort().reverse().map(function (m) {
-      var v = bulan[m]; return "<tr><td>" + new Date(m + "-01").toLocaleDateString("id-ID", {month: "long", year: "numeric"}) + '</td><td class="r">' + v[2] + '</td><td class="r">' + rentRp(v[0], v[1]) + '<div class="kecil redup">' + rent(v[0], v[1]) + "</div></td></tr>"; }).join("");
+    $("b-ringkas").innerHTML = '<div><span class="redup kecil">Total (perkiraan)</span><b>' + rentRp(lo, hi) + '</b><span class="kecil redup">' + rent(lo, hi) + '</span></div>' +
+      '<div><span class="redup kecil">Sudah terukur</span><b>' + rp(ukur * kurs) + '</b><span class="kecil redup">' + usd(ukur) + '</span></div>' +
+      '<div><span class="redup kecil">Chat interaktif</span><b>' + nC + '</b><span class="kecil redup">percakapan</span></div>' +
+      '<div><span class="redup kecil">Sesi riset otomatis</span><b>' + nS + '</b><span class="kecil redup">sesi terjadwal</span></div>' +
+      '<div><span class="redup kecil">Infrastruktur</span><b>Rp0</b><span class="kecil redup">GitHub Actions, Cloudflare, Netlify</span></div>';
+    $("b-bulan").innerHTML = '<tr><th>Bulan</th><th>Pos</th><th>USD</th><th>Rupiah</th></tr>' + Object.keys(bulan).sort().reverse().map(function (m) {
+      var v = bulan[m]; return "<tr><td>" + new Date(m + "-01").toLocaleDateString("id-ID", {month: "long", year: "numeric"}) + "</td><td>" + v[2] + "</td><td>" + rent(v[0], v[1]) + "</td><td>" + rentRp(v[0], v[1]) + "</td></tr>"; }).join("");
     var lab = {peristiwa: "Dibangun", chat: "Chat", sesi: "Sesi otomatis", capex: "Sesi dorong"};
-    $("keuangan").innerHTML = '<tr><th>Tanggal</th><th>Pekerjaan</th><th class="r">Biaya</th></tr>' + R.map(function (x) {
+    $("keuangan").innerHTML = '<tr><th>Tanggal</th><th>Jenis</th><th>Pekerjaan</th><th>Biaya</th></tr>' + R.map(function (x) {
       var bi = x.usd_min == null ? "—" : (x.terukur ? "✅ " : "≈ ") + rentRp(x.usd_min, x.usd_max);
-      return '<tr><td class="kecil" style="white-space:nowrap">' + esc(x.tanggal) + '</td><td>' + esc(x.judul) + '<div class="kecil redup">' + esc(lab[x.jenis] || x.jenis) + '</div></td><td class="r kecil">' + esc(bi) + "</td></tr>"; }).join("");
+      return "<tr><td>" + esc(x.tanggal) + '</td><td><span class="tag">' + esc(lab[x.jenis] || x.jenis) + "</span></td><td>" + esc(x.judul) + "</td><td>" + esc(bi) + "</td></tr>"; }).join("");
     $("keu-catatan").textContent = "Tarif " + t.model + ": input $" + t.input + ", cache baca $" + t.cache_baca + ", cache tulis $" + t.cache_tulis + ", output $" + t.output +
       " per 1 juta token · kurs " + rp(kurs) + "/USD (" + t.kurs_sumber + "). " + k.model_perkiraan.dasar + " " + t.catatan;
   }).catch(function () { $("keuangan").innerHTML = '<tr><td>Gagal memuat buku keuangan.</td></tr>'; });
 }
 
+var JAWAB = [];
+function muat() {
+  Promise.all([fetch(RAW + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }),
+               sb.from("owner_keputusan").select("*").order("created_at", {ascending: false}).limit(100)])
+    .then(function (x) {
+      var d = x[0]; JAWAB = (x[1].data || []);
+      var L = [];
+      (d.milestone.blocker || []).forEach(function (b) { L.push(Object.assign({bot: b.bot || "semua"}, b)); });
+      Object.keys(d.bot).forEach(function (k) { (d.bot[k].status.blocker || []).forEach(function (b) { L.push(Object.assign({bot: k}, b)); }); });
+      var tunggu = L.filter(function (b) { return b.status === "menunggu"; });
+      $("segar").textContent = "Data riset " + waktu(d.dibangun);
+      $("keputusan").innerHTML = tunggu.length ? tunggu.map(kartu).join("") : '<div class="kosong">Tidak ada keputusan yang menunggu. 👍</div>';
+      riwayat(); keuangan(d.bot);
+    }).catch(function () { $("keputusan").innerHTML = '<div class="galat" style="display:block">Gagal memuat data riset.</div>'; });
+}
+function kunci(b) { return b.bot + ":" + b.id; }
+function kartu(b) {
+  var k = kunci(b), sudah = JAWAB.filter(function (j) { return j.blocker_id === k; })[0];
+  return '<div class="kartu bot-' + esc(b.bot) + '" data-k="' + esc(k) + '" data-bot="' + esc(b.bot) + '" data-judul="' + esc(b.judul) + '">' +
+    '<div class="kecil redup">' + (NAMA[b.bot] || esc(b.bot)) + ' · sejak ' + esc(b.sejak || "-") + ' · ' + esc(b.id) + '</div>' +
+    '<h3 style="font-size:17px">' + esc(b.judul) + '</h3><details class="rinci"><summary>Lihat penjelasan</summary><div style="color:var(--tinta2);font-size:14.5px;white-space:pre-line;margin-top:6px">' + esc(b.detail) + '</div></details>' +
+    (sudah ? '<div class="terkirim">✓ Sudah dijawab: ' + LABEL[sudah.keputusan] + (sudah.catatan ? ' — “' + esc(sudah.catatan) + '”' : "") + ' · ' + waktu(sudah.created_at) + (sudah.ditindaklanjuti ? " · sudah diproses" : " · menunggu diproses") + '</div>' : "") +
+    '<textarea placeholder="Catatan / instruksi (opsional)"></textarea>' +
+    '<div class="aksi"><button class="b-ya" onclick="jawab(this,\'setuju\')">Setujui</button><button class="b-tolak" onclick="jawab(this,\'tolak\')">Tolak</button>' +
+    '<button class="b-cat" onclick="jawab(this,\'catatan\')">Kirim catatan saja</button></div></div>';
+}
+function jawab(btn, kep) {
+  var el = btn.closest(".kartu"), cat = el.querySelector("textarea").value.trim();
+  if (kep === "catatan" && !cat) { el.querySelector("textarea").focus(); return; }
+  el.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+  sb.from("owner_keputusan").insert({blocker_id: el.dataset.k, bot: el.dataset.bot, judul: el.dataset.judul, keputusan: kep, catatan: cat || null})
+    .then(function (r) {
+      if (r.error) { alert("Gagal menyimpan: " + r.error.message); el.querySelectorAll("button").forEach(function (b) { b.disabled = false; }); return; }
+      muat();
+    });
+}
+function riwayat() {
+  function baris(j) {
+    return '<tr><td>' + waktu(j.created_at) + '</td><td>' + (NAMA[j.bot] || esc(j.bot)) + '</td><td class="topik">' + esc(j.judul) +
+      (j.catatan ? '<div class="kecil redup">' + esc(j.catatan) + '</div>' : "") + '</td><td>' + LABEL[j.keputusan] + '</td><td>' + (j.ditindaklanjuti ? "Diproses" : "Menunggu") + '</td></tr>';
+  }
+  var kepala = '<tr><th>Waktu</th><th>Bot</th><th>Topik</th><th>Keputusan</th><th>Status</th></tr>';
+  if (!JAWAB.length) { $("riwayat").innerHTML = '<tr><td colspan="5" class="redup">Belum ada keputusan tercatat.</td></tr>'; $("riwayat-lain").innerHTML = ""; return; }
+  $("riwayat").innerHTML = kepala + JAWAB.slice(0, 5).map(baris).join("");
+  $("riwayat-lain").innerHTML = JAWAB.length > 5 ? '<details class="rinci" style="margin-top:8px"><summary>Lihat ' + (JAWAB.length - 5) + ' keputusan lebih lama</summary><div class="gulir"><table class="tabel rw">' + kepala + JAWAB.slice(5).map(baris).join("") + '</table></div></details>' : "";
+}
+
+var fr = $("panel");
+function samakan() {
+  try { var d = fr.contentDocument; if (!d || !d.documentElement) return;
+    d.documentElement.dataset.theme = document.documentElement.dataset.theme;
+    var h = d.documentElement.scrollHeight; if (Math.abs(fr.offsetHeight - h) > 4) fr.style.height = h + "px"; } catch (e) {}
+}
+fr.addEventListener("load", samakan); setInterval(samakan, 800);
 sb.auth.getSession().then(function (r) { mulai(r.data.session); });
 setInterval(function () { if (!document.hidden && $("isi").style.display === "block") muat(); }, 300000);
 </script>
