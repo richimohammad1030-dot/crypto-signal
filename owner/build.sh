@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Ruang Owner (Netlify, base directory "owner"): salin gaya MyTradePro + dashboard riset internal ke dist/.
+# Ruang Owner (Netlify, base directory "owner"): halaman owner + dashboard riset internal ke dist/.
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf dist && mkdir -p dist
-cp index.html dist/ && cp ../web/style.css dist/style.css
+cp index.html dist/
 python3 - <<'PY'
 s = open("../docs/index.html", encoding="utf-8").read()
 css = ("<meta name=\"robots\" content=\"noindex,nofollow\"><style>.kepala h1,.kepala .tema{display:none!important}.kepala{margin-bottom:8px!important}"
