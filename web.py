@@ -187,7 +187,7 @@ def items_intraday(state, data):
         sl = e - d * o["r0"]
         ex = []                     # publik: tanpa detail strategi
         out[f"{o['c']}-{o['m']}-{o['t0']}"] = dict(
-            symbol=o["c"] + "USDT", d=d, side=("BUY" if d == 1 else "SELL") + ("" if o["live"] == "open" else " LIMIT"),
+            symbol=o["c"] + "USDT", d=d, side=("BUY" if d == 1 else "SELL") + ("" if o["live"] == "open" else (" MARKET" if o["m"] == "R" else " LIMIT")),
             tf="M15", entry=e, sl=sl, tp=o.get("tp"), status="aktif" if o["live"] == "open" else "pending",
             candles=cand, t=o["t0"], analisa=analisa(d, e, sl, o.get("tp"), ctx, ex))
     return out

@@ -485,3 +485,10 @@ ukuran = R×0,5 untuk order A/B/revenge cr > q×MED, revenge I-51 dari posisi ya
 - Paket keputusan pemilik K1-K6 di push-2026-12-18.md (tidak dipasang): K1 tetapkan lolos nominal, K2 SZ1.5 jadi versi milestone,
   K3 SZ1.5 di intraday_bot.py mode log, K4 SZ1.5 live (tunggu uji maju s.d. 15 Jan 2027), K5 I-51 tetap bayangan, K6 sumber funding B9.
 - 18 Des malam: pemilik SETUJU paket K1-K6. K1 tercatat (lolos nominal). K3 (intraday_bot.py mode log) dan K2 (audit independen) menunggu sesi project; K4 tunggu 15 Jan 2027; K5 tetap bayangan; K6 opsi (b) = pekerjaan riset berikutnya. Blocker B-INTRA-K16.
+
+## 21 Des 2026 · versi milestone dipasang LIVE (keputusan pemilik)
+- Pemilik memilih "I-51 + SZ1.5 live" (menggantikan K4/K5 18 Des). `intraday_bot.py` VERSI intraday-v3-ms.
+- Paritas replay 2020-sekarang: juara tidak berubah (2.713 sama, 3 beda lama 2020-21), revenge 81/81 identik dengan rev_i51, SZ 0,5x 41,9%.
+- Uji maju B4 direset ke 21 Des 11:00 WIB; infrastruktur.json intraday revenge_susulan_live = true (A2).
+- sebab_sl.py & bayangan.py: kesetaraan juara mengabaikan trade revenge (m = "R").
+

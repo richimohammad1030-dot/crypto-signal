@@ -16,7 +16,7 @@ MIN_MINGGU, MIN_TRADE = 6, 30
 MULAI_VERSI = {"xau": dt.datetime(2026, 11, 30, tzinfo=WIB),        # v2 (#93v2 + OCO adaptif)
                "fx": dt.datetime(2026, 11, 30, tzinfo=WIB),         # sumber data Setra -> Dukascopy (data lama tidak andal)
                "crypto": dt.datetime(2026, 10, 24, tzinfo=WIB),     # swing v2
-               "intraday": dt.datetime(2026, 10, 30, 16, tzinfo=WIB)}   # intraday v3
+               "intraday": dt.datetime(2026, 12, 21, 11, tzinfo=WIB)}   # intraday v3 + I-51 + SZ1.5 (keputusan pemilik 21 Des; v3 sejak 30 Okt)
 NAMA = {"xau": "XAU (emas)", "fx": "FX major", "crypto": "Crypto swing", "intraday": "Crypto intraday"}
 STATE = {"xau": "gold_state.json", "fx": "fx_state.json", "crypto": "state.json", "intraday": "intraday_state.json"}
 TUJUAN = {"xau": "MT5 EA (Exness)", "fx": "MT5 EA (Exness)", "crypto": "eksekutor Binance", "intraday": "eksekutor Binance"}

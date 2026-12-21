@@ -11,5 +11,5 @@
             "saldo": "±$12 Binance", "revenge_susulan_live": false, "ukuran_minimum_ok": null, "pengaman_ok": null},
  "intraday": {"jenis": "eksekutor Binance", "eksekutor": "eksekutor/eksekutor.py", "eksekutor_teruji": true, "tempat_jalan_siap": false,
               "catatan_tempat": "VPS belum ada — project doc claude/eksekutor-binance.md", "saldo": "±$12 Binance",
-              "revenge_susulan_live": false, "ukuran_minimum_ok": null, "pengaman_ok": null}
+              "revenge_susulan_live": true, "ukuran_minimum_ok": null, "pengaman_ok": null}
 }

@@ -131,7 +131,7 @@ w_raw = lambda o: float(np.clip(drel(o["t"]), 0.5, 2.0))
 norm = np.mean([w_raw(o) for o in ref if o["t"] < bi.IS_END])
 
 hist = json.load(open(os.path.join(REPO, "intraday_state.json"))).get("hist", [])
-live = [h for h in hist if h[3] >= LIVE_START and h[4] < now]
+live = [h for h in hist if h[3] >= LIVE_START and h[4] < now and h[1] != "R"]   # juara saja; revenge I-51 live sejak 21 Des
 rep = [o for o in ref if o["t_fill"] >= LIVE_START and o["t_exit"] < now]
 wk = lambda t: (dt.datetime.fromtimestamp(t, dt.timezone.utc) + dt.timedelta(hours=7)).strftime("%G-W%V")
 print(f"Sejak {time.strftime('%d %b %Y %H:%M', time.gmtime(LIVE_START + 7 * 3600))} WIB · normalisasi bobot I-25 = {norm:.3f}")

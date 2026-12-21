@@ -17,7 +17,7 @@ import backtest_intraday as bi, signal_bot as sb
 VERSI_SEJAK = "2026-10-30T09:00"   # UTC; juara v3 live (30 Okt 16:00 WIB). Perbarui tiap aturan bot berubah.
 v0 = calendar.timegm(time.strptime(VERSI_SEJAK, "%Y-%m-%dT%H:%M"))
 wib = lambda t: (dt.datetime.fromtimestamp(t, dt.timezone.utc) + dt.timedelta(hours=7)).strftime("%a %d %b %H:%M")
-grup = lambda m, d: "A-long" if m == "A" else ("B-long" if d == 1 else "B-short")
+grup = lambda m, d: "A-long" if m == "A" else "R-long" if m == "R" else ("B-long" if d == 1 else "B-short")
 
 hist = json.load(open(os.path.join(REPO, "intraday_state.json"))).get("hist", [])
 now = time.time(); batas = now - HARI * 86400
@@ -48,7 +48,7 @@ base_m = collections.defaultdict(lambda: [0, 0])
 for k, (n, s) in hist_k.items(): base_m[k[0]][0] += n; base_m[k[0]][1] += s
 
 # ------------------------------------------------------------------ cek DATA untuk SEMUA trade live sejak versi ini
-live_v = [h for h in hist if h[3] >= v0 and h[4] < now - 1800]
+live_v = [h for h in hist if h[3] >= v0 and h[4] < now - 1800 and h[1] != "R"]   # revenge I-51 (live 21 Des) dicek di replay_intraday.py
 beda = []
 for h in live_v:
     r = rep.get((h[0], int(h[3])))

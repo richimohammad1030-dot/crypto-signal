@@ -6,6 +6,20 @@ Kesetaraan mesin live vs backtest: `riset/replay_intraday.py`. Parameter juara: 
 Perubahan juara hanya lewat riset + persetujuan pemilik. Riwayat: v1 (27 Okt) → v2 (27 Okt, fill 71%) → **v3** (30 Okt, pilihan pemilik
 "strategi #2" setelah uji koin sesuai masanya menunjukkan modul A v2 tanpa edge di 2024-skrg).
 
+
+## Versi milestone LIVE (21 Des 2026, keputusan pemilik)
+Pemilik memilih memasang versi milestone lengkap ke live: **v3 + monitor T2 + I-51 revenge A + SZ1.5** (`intraday_bot.py`, VERSI `intraday-v3-ms`).
+Keputusan ini menggantikan K4 (SZ1.5 live tunggu 15 Jan 2027) dan K5 (I-51 tetap bayangan) dari 18 Des. Uji maju auditor B4 dihitung ulang
+mulai 21 Des 2026 11:00 WIB (`riset/kelayakan.py` MULAI_VERSI).
+- **I-51**: posisi modul A live kena SL -> MARKET LONG di open candle 15m berikutnya, SL 1,0 ATR H1, TP 1,0R, tutup paksa 8 jam,
+  slot sendiri maks 1 (tidak memakan slot juara). Label publik "Sinyal pemulihan".
+- **SZ1.5**: risiko 0,5x bila biaya/R ex-ante > 1,5 x 0,0204 (A/B memakai harga limit, revenge memakai close candle pemicu).
+  Dikalikan dengan faktor monitor T2, minimum 0,25x. Di channel tampil "Risiko: 50% dari biasa". R di `hist` tetap R sinyal (tanpa bobot);
+  bobot dicatat di jurnal (`bobot`).
+- Uji paritas `riset/replay_intraday.py` (data 2020 s.d. 21 Des 2026): juara 2.713/2.716 sama (3 beda 2020-21 sudah ada sebelumnya),
+  revenge 81/81 sama (selisih R maks 0,00005, total +13,43R), SZ 0,5x 41,9% trade (riset 42%).
+- Catatan jujur tetap berlaku: P_rasio WF I-51 0,669 (< gerbang 0,90); SZ1.5 = pengurangan risiko (R/thn −16%), audit independen K2 belum.
+
 ## Aturan
 Data: Binance spot, 49 koin bot crypto (`signal_bot.COINS`, urut market cap), candle 15 menit + H1. Waktu dalam WIB. Risiko **1% per trade**.
 
