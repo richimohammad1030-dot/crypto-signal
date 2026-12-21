@@ -146,8 +146,19 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
 /* tata letak baca: ringkasan → status bot → strategi → keputusan */
 .atas3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
 .atas3 .p{display:grid;gap:4px;align-content:start}
-.ringkas .kalimat{font:500 19px/1.4 var(--f-tampil);color:var(--tinta);margin-top:4px}
-.ringkas .kalimat b{font-weight:700}
+.rk{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.m3h{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 10px}
+.m3h div{background:var(--lantai2);border-radius:var(--r-kecil);padding:7px 10px}
+.m3h b{display:block;font:700 20px/1.15 var(--f-angka)}
+.m3h span{font:500 10.5px var(--f-angka);color:var(--redup);text-transform:uppercase;letter-spacing:.04em}
+.dt2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dt2 .lbl{font:700 10.5px var(--f-angka);text-transform:uppercase;letter-spacing:.06em;color:var(--redup)}
+.dt2 .lbl.ok{color:var(--baik)}
+.dt2 ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px;font-size:13px;color:var(--tinta2)}
+.dt2 li{position:relative;padding-left:14px;line-height:1.4}
+.dt2 li::before{content:"•";position:absolute;left:2px;color:var(--redup)}
+#hariCapai li::before{content:"✓";color:var(--baik);font-weight:700;left:0}
+.dt2 li.kosong3{color:var(--redup);padding-left:0}.dt2 li.kosong3::before{content:none}
 .angka1 b{font:700 30px/1.1 var(--f-angka);letter-spacing:-.02em}
 .angka1 b small{font:600 14px var(--f-angka);color:var(--redup)}
 .atas3 .sub{font:500 11.5px var(--f-angka);color:var(--redup)}
@@ -205,7 +216,7 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
 .prog .bar i{background:var(--baik)}
 .hasilF{margin-top:4px;padding:10px 12px;border-left:3px solid var(--tinta2);background:var(--lantai2);font-size:13px;color:var(--tinta2);border-radius:0 var(--r-kecil) var(--r-kecil) 0}
 @media(max-width:1100px){.atas3{grid-template-columns:repeat(2,minmax(0,1fr))}.ringkas{grid-column:1/-1}.g84,.dua{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.sb .fk,.sb td:nth-child(3),.sb th:nth-child(3),.sb .dt{display:none}.sb th:nth-child(4){display:none}.pk .leg{display:none}.sb .sel9{gap:2px}.ringkas .kalimat{font-size:17px}}
+@media(max-width:640px){.dt2{grid-template-columns:1fr}.m3h b{font-size:17px}.sb .fk,.sb td:nth-child(3),.sb th:nth-child(3),.sb .dt{display:none}.sb th:nth-child(4){display:none}.pk .leg{display:none}.sb .sel9{gap:2px}.ringkas .kalimat{font-size:17px}}
 </style>
 </head>
 <body>
@@ -233,8 +244,9 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
     <div class="galat" id="galat">Gagal memuat data riset. Halaman mencoba lagi tiap 5 menit.</div>
     <!-- 1. ringkasan -->
     <div class="atas3">
-      <section class="p ringkas"><span class="alis">Ringkasan hari ini</span><div class="kalimat" id="kalimat">Memuat…</div>
-        <div class="bar" style="margin-top:10px"><i id="kLolosBar"></i></div><span class="sub" id="kLolosSub"></span></section>
+      <section class="p ringkas"><div class="rk"><span class="alis" id="hariJudul">Hari ini</span><span class="sub" id="kLolosSub"></span></div>
+        <div class="m3h" id="hariAngka"></div>
+        <div class="dt2"><div><span class="lbl">Dikerjakan</span><ul id="hariKerja"></ul></div><div><span class="lbl ok">Tercapai</span><ul id="hariCapai"></ul></div></div></section>
       <section class="p angka1"><span class="alis">Sisa waktu ke 31 Des</span><b id="kSisa">–</b><span class="sub" id="kSisaSub"></span><div class="bar"><i id="kSisaBar"></i></div></section>
       <section class="p angka1" id="kKepBox"><span class="alis">Belum Anda jawab</span><b id="kKep">–</b><span class="sub" id="kKepSub"></span></section>
     </div>
@@ -276,7 +288,7 @@ var NAMA = {xau: "XAU", fx: "FX major", crypto: "Crypto Swing", intraday: "Crypt
 var SINGKAT = {xau: "XAU", fx: "FX", crypto: "Swing", intraday: "Intra"};
 var LABEL = {setuju: "Setujui", tolak: "Tolak", catatan: "Catatan"};
 var T9 = ["T1","T2","T3","T4","T5","T6","T7","T8","T9"];
-var D = null, JAWAB = [], TARGET = {}, KP = [];
+var MILS = null, D = null, JAWAB = [], TARGET = {}, KP = [];
 function $(i) { return document.getElementById(i); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
 function tema() { var t = document.documentElement.dataset.theme === "gelap" ? "terang" : "gelap"; document.documentElement.dataset.theme = t; try { localStorage.setItem("tema", t); } catch (e) {} }
@@ -315,7 +327,7 @@ function muat() {
                fetch(MIL + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).catch(function () { return null; })])
     .then(function (x) {
       D = x[0]; JAWAB = x[1].data || []; $("galat").style.display = "none";
-      if (x[2] && x[2].minggu) D.milestone.minggu = x[2].minggu;  // strategi mingguan langsung dari sumber (tanpa menunggu data.json dibangun ulang)
+      MILS = x[2]; if (x[2] && x[2].minggu) D.milestone.minggu = x[2].minggu;  // strategi mingguan langsung dari sumber (tanpa menunggu data.json dibangun ulang)
       TARGET = {}; (D.milestone.target || []).forEach(function (t) { TARGET[t.id] = t; });
       $("segar").innerHTML = "<i></i>Data riset " + waktu(D.dibangun);
       kpi(); statusBot(); strategi(); keputusan(); aktivitas(); keuangan(D.bot);
@@ -337,10 +349,7 @@ function kpi() {
   B.forEach(function (k) { var h = hitung(D.bot[k]), q = kurang(D.bot[k]); live += h.live; uji += h.uji;
     if (!q.length) lolos.push(NAMA[k]); else sisa.push('<b>' + NAMA[k] + '</b> ' + q.join(", ")); });
   var w = D.waktu;
-  $("kalimat").innerHTML = '<b>' + lolos.length + ' dari ' + B.length + ' bot</b> sudah lolos milestone' + (lolos.length ? ' (' + lolos.join(", ") + ')' : "") + '. ' +
-    (sisa.length ? 'Masih kurang: ' + sisa.join(" · ") + '.' : 'Semua bot lolos.');
-  $("kLolosBar").style.width = (uji / n * 100) + "%";
-  $("kLolosSub").textContent = uji + "/" + n + " target lolos di versi uji · " + live + " di bot live · " + ribu(D.ringkas.varian_total) + " ide sudah diuji";
+  ringkasHari(uji, n, live);
   $("kSisa").innerHTML = w.sisa + " <small>hari</small>";
   $("kSisaSub").textContent = "terpakai " + w.hari_lewat + " dari " + w.hari_total + " hari";
   $("kSisaBar").style.width = w.persen + "%";
@@ -349,6 +358,24 @@ function kpi() {
   $("kKepSub").textContent = belum.length ? "ketuk untuk menjawab" + (proses ? " · " + proses + " lain menunggu diproses riset" : "") : (proses ? proses + " sudah dijawab, menunggu diproses riset" : "tidak ada yang menunggu");
   $("kKepBox").className = "p angka1" + (belum.length ? " awas" : "");
   $("kKepBox").onclick = belum.length ? function () { bukaKeputusan(belum[0]); } : null;
+}
+function ringkasHari(uji, n, live) {
+  var hi = hariIni(), H = (MILS && MILS.harian) || [], h = H.filter(function (x) { return x.tanggal === hi; })[0], lama = !h && H[0];
+  h = h || H[0] || {dikerjakan: [], tercapai: []};
+  var hariLabel = new Date((h.tanggal || hi) + "T00:00:00+07:00").toLocaleDateString("id-ID", {weekday: "long", day: "numeric", month: "short"});
+  $("hariJudul").textContent = (lama ? "Terakhir · " : "Hari ini · ") + hariLabel;
+  $("kLolosSub").textContent = uji + "/" + n + " target lolos · " + live + " di live";
+  var tg = h.tanggal || hi, kemarin = new Date(new Date(tg + "T00:00:00Z").getTime() - 864e5).toISOString().slice(0, 10);
+  var sesi = (D.aktivitas || []).filter(function (x) { return x.jenis === "sesi" && new Date(x.t * 1000 + 7 * 3600e3).toISOString().slice(0, 10) === tg; }).length;
+  var ide = 0, ok = 0, tot = 0;
+  daftarBot().forEach(function (k) { var b = D.bot[k], m = b.massal, hr = b.harian;
+    if (m && (m.tanggal === tg || m.tanggal === kemarin)) ide += m.n_varian || 0;
+    if (hr && hr.langkah) hr.langkah.forEach(function (l) { tot++; if (l.ok) ok++; }); });
+  $("hariAngka").innerHTML = '<div><b>' + sesi + '</b><span>sesi riset</span></div><div><b>' + ribu(ide) + '</b><span>ide diuji</span></div>' +
+    '<div><b style="color:' + (tot && ok < tot ? "var(--kritis)" : "var(--baik)") + '">' + ok + '/' + tot + '</b><span>rutinitas ok</span></div>';
+  function li(a, kosong) { a = (a || []).slice(0, 3); return a.length ? a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") : '<li class="kosong3">' + kosong + "</li>"; }
+  $("hariKerja").innerHTML = li(h.dikerjakan, "Belum ada catatan");
+  $("hariCapai").innerHTML = li(h.tercapai, "Belum ada yang tercapai");
 }
 function statusBot() {
   $("statusBot").innerHTML = '<tr><th>Bot</th><th>Status</th><th>Target T1–T9</th><th>Fokus riset sekarang</th><th></th></tr>' + daftarBot().map(function (k) {

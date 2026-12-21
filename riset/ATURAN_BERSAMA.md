@@ -114,7 +114,7 @@ juara (filter/bobot/TP/SL) yang secara statistik hampir mustahil lolos P_rasio �
    pemilik menjawab di chat project Trading Bot **atau di Ruang Owner** (situs Netlify terpisah, tombol Setujui/Tolak/Catatan,
    tersimpan di Supabase `owner_keputusan`, `blocker_id` = `<bot>:<id>`). **Awal tiap sesi WAJIB** menjalankan
    `python riset/keputusan_owner.py` (atau query MCP di docstring-nya), menindaklanjuti jawaban untuk bot sesi itu, lalu
-   `--tandai <id>` dan ubah blocker terkait di status.json. Rencana global & blocker lintas bot: `riset/milestone.json` — termasuk **strategi mingguan** `minggu[]` (sasaran, target per bot, cara + status/hasil) yang tampil di Ruang Owner; perbarui status & hasilnya setiap ada kemajuan
+   `--tandai <id>` dan ubah blocker terkait di status.json. Rencana global & blocker lintas bot: `riset/milestone.json` — termasuk **strategi mingguan** `minggu[]` (sasaran, target per bot, cara + status/hasil) yang tampil di Ruang Owner; perbarui status & hasilnya setiap ada kemajuan, dan ringkasan harian `harian[]` (dikerjakan/tercapai hari itu, butir pendek)
    (diubah dari chat project, bukan sesi bot). Web publik MyTradePro TIDAK boleh memuat nama strategi/riset (pemilik 1 Des).
    **Integrasi web publik (pemilik 1 Des 2026), WAJIB:** (a) setiap kali MEMASANG perubahan ke bot live, tambahkan entri
    Changelog lewat `python riset/changelog.py --bot <xau|fx|swing|intraday|semua> --judul ... --isi ...` (bahasa profesional,

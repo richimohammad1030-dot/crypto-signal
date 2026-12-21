@@ -460,5 +460,36 @@
   "crypto": 6,
   "intraday": 8
  },
- "_catatan_strategi": "minggu[] = strategi mingguan yang tampil di Ruang Owner. Tiap minggu: sasaran (1 kalimat), target[] {bot, teks, status: tercapai|jalan|gagal|belum, catatan}, cara[] {bot, teks, kapan, status: selesai|jalan|gagal|belum, hasil}, hasil (evaluasi akhir minggu). Sesi riset WAJIB memperbarui status & hasil setiap kali ada kemajuan."
+ "_catatan_strategi": "minggu[] = strategi mingguan yang tampil di Ruang Owner. Tiap minggu: sasaran (1 kalimat), target[] {bot, teks, status: tercapai|jalan|gagal|belum, catatan}, cara[] {bot, teks, kapan, status: selesai|jalan|gagal|belum, hasil}, hasil (evaluasi akhir minggu). Sesi riset WAJIB memperbarui status & hasil setiap kali ada kemajuan.",
+ "harian": [
+  {
+   "tanggal": "2026-12-21",
+   "dikerjakan": [
+    "XAU: 2 ide penyaring berbasis model (#144, #145)",
+    "Ruang Owner: strategi mingguan & ringkasan harian"
+   ],
+   "tercapai": [
+    "XAU: jalur penyaring berbasis model diuji tuntas dan ditutup"
+   ]
+  },
+  {
+   "tanggal": "2026-12-20",
+   "dikerjakan": [
+    "XAU: 5 ide edge baru (#139–#143)",
+    "XAU: uji ketahanan biaya #133c"
+   ],
+   "tercapai": [
+    "XAU: syarat biaya #133c ditetapkan (≤ 0,03R/trade)"
+   ]
+  },
+  {
+   "tanggal": "2026-12-19",
+   "dikerjakan": [
+    "XAU: 4 ide untuk T9 (#135–#138)",
+    "Cek data perak (XAG) & Setra"
+   ],
+   "tercapai": []
+  }
+ ],
+ "_catatan_harian": "harian[] = ringkasan per hari di Ruang Owner (terbaru di atas): tanggal, dikerjakan[] (maks 3 butir pendek), tercapai[] (maks 3). Sesi riset WAJIB menambah/memperbarui butir hari itu."
 }
