@@ -173,3 +173,8 @@
 - Putaran 6 validasi M5 (4 pair 2020+): angka TURUN, 5/9 s.d. 7/9, 2023 −0,5% bila trade tanpa padanan dibuang, P 2019+ 0,73-0,85.
 - Vonis: belum ada versi FX lolos T1-T9 di WF. P3 = kandidat bayangan (perlu-data). Sisa jalur: sumber edge baru, bukan tambalan filter.
 
+
+## 21 Des 2026 — Harga FX disamakan dengan Exness (perintah pemilik)
+- Kalibrasi Claude in Chrome: ekspor H1 Bid WebTerminal Exness (EURUSDc dst., 300 candle) vs Dukascopy BID fx_cache (297-298 candle tumpang tindih).
+- Median Exness - Dukascopy (pip): EURUSD -0,2 · GBPUSD -0,1 · USDJPY -0,3 · AUDUSD 0 · USDCAD -0,2 · USDCHF -0,3 · NZDUSD -0,3 (p10/p90 dalam ±0,6 pip).
+- fx_bot.ke_exness: geseran konstan per pair sebelum mesin; cache & riset tetap Dukascopy mentah (indikator/R tidak berubah).

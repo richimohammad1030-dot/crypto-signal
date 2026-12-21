@@ -5,7 +5,7 @@ Bot sinyal FX MAJOR (EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD) -> 
   SUSULAN 15:00 WIB: pasang ulang level untuk pair yang UTAMA-nya tidak terisi, berlaku s/d 23:00 WIB.
   LANJUT  setelah UTAMA/SUSULAN kena TP: market searah.
   Semua ditutup 23:00 WIB. Risiko 0,75%/posisi.
-Mesin = forex_major/fx_live.py (fungsi backtest yang sama -> live identik dengan riset). Tiap run: unduh H1 Setra 7 pair,
+Mesin = forex_major/fx_live.py (fungsi backtest yang sama -> live identik dengan riset). Tiap run: unduh H1 Dukascopy 7 pair (+ selisih Exness EXNESS_OFF_FX),
 hitung ulang hari ini dari awal, kirim kejadian yang belum pernah dikirim (kunci di fx_state.json["sent"]).
 Tujuan pesan: FX_TUJUAN=kanal (bawaan workflow sejak 20 Nov 2026) -> channel XAU (state.json gold_channel_id); selain itu chat pribadi.
 Bot hanya membaca data publik & mengirim pesan; tidak punya akses ke akun broker.
@@ -43,6 +43,19 @@ def fetch_setra(pair, days=HIST_DAYS):
 
 
 # ---- Sumber data sejak 29 Nov 2026: DUKASCOPY BID (sama dengan data backtest forex_major/data) ----
+# 21 Des 2026 (pemilik): harga disamakan dengan Exness (Bid akun pemilik, simbol ...c). Kalibrasi Claude in Chrome: ekspor H1 WebTerminal
+# Exness vs Dukascopy BID (fx_cache, 297-298 candle tumpang tindih per pair, 1-21 Des): median Exness - Dukascopy dalam pip
+# EURUSD -0,2 (p10/p90 -0,4/0) · GBPUSD -0,1 (-0,4/+0,2) · USDJPY -0,3 (-0,6/-0,1) · AUDUSD 0 (-0,2/+0,2) · USDCAD -0,2 (-0,5/0)
+# USDCHF -0,3 (-0,5/0) · NZDUSD -0,3 (-0,4/-0,1). Geseran konstan: indikator, level relatif & R tidak berubah (riset tetap Dukascopy).
+EXNESS_OFF_FX = {"EURUSD": -0.00002, "GBPUSD": -0.00001, "USDJPY": -0.003, "AUDUSD": 0.0,
+                 "USDCAD": -0.00002, "USDCHF": -0.00003, "NZDUSD": -0.00003}
+
+
+def ke_exness(pair, rows):
+    off, nd = EXNESS_OFF_FX.get(pair, 0.0), digits(pair)
+    return rows if not off else [[r[0]] + [round(v + off, nd) for v in r[1:5]] for r in rows]
+
+
 CACHE_FILE = os.path.join(HERE, "fx_cache.json")      # candle Dukascopy setelah akhir file repo (dibuat bot, di-commit workflow)
 DUKA = "https://datafeed.dukascopy.com/datafeed"
 _BATAS = None          # batas waktu unduh Dukascopy untuk SELURUH run (semua pair)
@@ -263,7 +276,7 @@ def run():
     cache = json.load(open(CACHE_FILE)) if os.path.exists(CACHE_FILE) else {}
     for p in F.PAIRS:
         try:
-            rows = fetch(p, cache=cache)
+            rows = ke_exness(p, fetch(p, cache=cache))      # cache tetap harga Dukascopy mentah
             if len(rows) < 2000: raise RuntimeError(f"data kurang ({len(rows)} candle)")
             data.append(B.Pair(p, rows))
         except Exception as e:
