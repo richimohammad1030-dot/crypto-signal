@@ -170,7 +170,7 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
     <div class="kpi">
       <div class="p"><span class="alis">Target lolos (versi uji)</span><b id="kLolos">–</b><span class="sub" id="kLolosSub"></span><div class="bar"><i id="kLolosBar"></i></div></div>
       <div class="p"><span class="alis">Sisa waktu ke 31 Des</span><b id="kSisa">–</b><span class="sub" id="kSisaSub"></span><div class="bar"><i id="kSisaBar"></i></div></div>
-      <div class="p" id="kKepBox"><span class="alis">Keputusan menunggu</span><b id="kKep">–</b><span class="sub" id="kKepSub"></span></div>
+      <div class="p" id="kKepBox"><span class="alis">Belum Anda jawab</span><b id="kKep">–</b><span class="sub" id="kKepSub"></span></div>
       <div class="p"><span class="alis">Ide diuji (saringan)</span><b id="kVar">–</b><span class="sub" id="kVarSub"></span></div>
     </div>
     <div class="g2">
@@ -276,11 +276,11 @@ function kpi() {
   $("kSisa").innerHTML = w.sisa + " <small>hari</small>";
   $("kSisaSub").textContent = "terpakai " + w.hari_lewat + " dari " + w.hari_total + " hari";
   $("kSisaBar").style.width = w.persen + "%";
-  var m = menunggu().length;
-  $("kKep").textContent = m;
-  $("kKepSub").textContent = m ? "ketuk untuk menjawab" : "semua sudah dijawab";
-  $("kKepBox").className = "p" + (m ? " awas" : "");
-  $("kKepBox").onclick = m ? function () { bukaKeputusan(menunggu()[0]); } : null;
+  var semua = menunggu(), belum = semua.filter(function (b) { return !sudahDijawab(b); }), proses = semua.length - belum.length;
+  $("kKep").textContent = belum.length;
+  $("kKepSub").textContent = belum.length ? "ketuk untuk menjawab" + (proses ? " · " + proses + " lain menunggu diproses riset" : "") : (proses ? proses + " sudah dijawab, menunggu diproses riset" : "tidak ada yang menunggu");
+  $("kKepBox").className = "p" + (belum.length ? " awas" : "");
+  $("kKepBox").onclick = belum.length ? function () { bukaKeputusan(belum[0]); } : null;
   $("kVar").textContent = ribu(D.ringkas.varian_total);
   $("kVarSub").textContent = ribu(D.ringkas.penantang_total) + " lolos jadi penantang";
 }
