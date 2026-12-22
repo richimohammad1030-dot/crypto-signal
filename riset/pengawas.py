@@ -46,7 +46,7 @@ def cek_data():
     cache = jl(os.path.join(REPO, "fx_cache.json"), {}) or {}
     for p in ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD"):
         rows = []
-        for f in sorted(glob.glob(os.path.join(REPO, "forex_major", "data", f"{p}_h1_2026.json.gz"))): rows += json.load(gzip.open(f, "rt"))
+        for f in sorted(glob.glob(os.path.join(REPO, "forex_major", "data", f"{p}_h1_*.json.gz")))[-2:]: rows += json.load(gzip.open(f, "rt"))
         rows += cache.get(p, [])
         if not rows: alarm["fx"].append(f"DATA: {p} tanpa data"); continue
         n = {}

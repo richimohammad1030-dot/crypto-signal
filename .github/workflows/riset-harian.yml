@@ -54,4 +54,4 @@ jobs:
             fi
           done
       - name: Simpan hasil
-        run: bash alat/simpan.sh "rutinitas harian riset $(date -u +%Y-%m-%d)" riset/harian riset/kelayakan.json riset/pengawas.json riset/*/alarm.json riset/auditor/vonis.json riset/laporan/auditor riset/data/xau_dukascopy_h1.json.gz riset/crypto/kesetaraan_langkah.json
+        run: bash alat/simpan.sh "rutinitas harian riset $(date -u +%Y-%m-%d)" riset/harian riset/kelayakan.json riset/pengawas.json riset/*/alarm.json riset/auditor/vonis.json riset/laporan/auditor riset/data/xau_dukascopy_h1.json.gz riset/crypto/kesetaraan_langkah.json forex_major/data

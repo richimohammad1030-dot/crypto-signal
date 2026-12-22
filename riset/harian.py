@@ -8,7 +8,7 @@ Per bot (urutan; satu langkah gagal tidak menghentikan langkah lain, kegagalan d
   crypto   : unduh H1 + funding koin bot -> sebab_sl 7 hari -> bayangan
   intraday : unduh 15 menit koin bot -> sebab_sl 7 hari -> bayangan
   fx       : riset/fx/harian_fx.py (replay IDENTIK, penyebab SL 7 hari + kesehatan, bayangan)
-Keluaran: riset/harian/<bot>.md (terbaru) + riset/harian/arsip/<bot>-YYYY-MM-DD.md (disimpan 21 hari),
+Keluaran: riset/harian/<bot>.md (terbaru) + riset/harian/arsip/<bot>-YYYY-MM-DD.md (disimpan 14 hari),
           riset/harian/PERINGATAN.txt bila ada replay BEDA / langkah gagal (workflow mengirimnya ke Telegram pribadi pemilik).
 Pemakaian: python riset/harian.py <repo> <data_dir> [xau crypto intraday]"""
 import datetime as dt, glob, gzip, json, os, subprocess, sys, time
@@ -92,6 +92,26 @@ def perbarui_bibit():
         with gzip.open(p, "wt") as f: json.dump(rows, f)
 
 
+def perbarui_bibit_fx(sekarang=None):
+    """Pindahkan candle bulan yang sudah penuh dari fx_cache.json ke forex_major/data/<pair>_h1_<tahun>.json.gz (23 Des 2026).
+    Tanpa ini cache bot (maks 40 hari bursa) terpotong sekitar akhir Januari dan riwayat bot FX berlubang sejak 28 Nov."""
+    s = sekarang or now; batas = dt.datetime(s.year, s.month, 1, tzinfo=dt.timezone.utc).timestamp(); n = 0
+    cp = os.path.join(REPO, "fx_cache.json"); cache = json.load(open(cp)) if os.path.exists(cp) else {}
+    for pair, rows in cache.items():
+        per = {}
+        for r in rows:
+            if r[0] < batas: per.setdefault(time.gmtime(r[0]).tm_year, {})[r[0]] = r[:5]
+        for th, baru in per.items():
+            f = os.path.join(REPO, "forex_major", "data", f"{pair}_h1_{th}.json.gz")
+            lama = {r[0]: r for r in json.load(gzip.open(f, "rt"))} if os.path.exists(f) else {}
+            tambah = [k for k in baru if k not in lama]
+            if not tambah: continue
+            for k in tambah: lama[k] = baru[k]
+            with gzip.open(f, "wt") as g: json.dump([lama[k] for k in sorted(lama)], g)
+            n += len(tambah)
+    return n
+
+
 def crypto(C):
     bag = []
     r, ok = jalan("Unduh H1 + funding", ["riset/unduh_crypto.py", DATA, C], 2400); bag.append(r)
@@ -123,6 +143,10 @@ def intraday(C):
 
 def fx():
     """Bot FX MAJOR (live 20 Nov 2026): replay kesetaraan + penyebab SL 7 hari + kesehatan + bayangan (riset/fx/harian_fx.py)."""
+    try:
+        n = perbarui_bibit_fx()
+        if n: print("bibit FX +", n, "candle")
+    except Exception as e: peringatan.append(f"FX: bibit data tidak bisa diperbarui ({e})")
     r, ok = jalan("Replay · penyebab SL · kesehatan · bayangan", ["riset/fx/harian_fx.py", ".", "7"], 1800)
     if not ok: peringatan.append("FX: rutinitas harian gagal")
     elif "BEDA" in r: peringatan.append("FX: replay TIDAK IDENTIK — cek riset/harian/fx.md")
@@ -142,7 +166,7 @@ for bot in BOTS:
             + "\n".join(bag))
     open(os.path.join(OUT, f"{bot}.md"), "w").write(teks)
     open(os.path.join(ARSIP, f"{bot}-{TGL}.md"), "w").write(teks)
-batas = (now - dt.timedelta(days=21)).strftime("%Y-%m-%d")
+batas = (now - dt.timedelta(days=14)).strftime("%Y-%m-%d")
 for p in glob.glob(os.path.join(ARSIP, "*.md")):
     if os.path.basename(p).rsplit("-", 3)[-3:] and "-".join(os.path.basename(p)[:-3].split("-")[-3:]) < batas: os.remove(p)
 pw = os.path.join(OUT, "PERINGATAN.txt")

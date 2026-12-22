@@ -53,7 +53,7 @@ jobs:
           for b in xau fx intraday crypto; do
             if [ -f riset/massal/$b.py ]; then
               timeout 80m python riset/massal/jalan.py $b /tmp/data 70 $FLAG || echo "⚠️ saringan $b gagal" >> /tmp/ringkas.txt
-              [ -f /tmp/saringan_$b.txt ] && cat /tmp/saringan_$b.txt >> /tmp/ringkas.txt
+              if [ -f /tmp/saringan_$b.txt ]; then cat /tmp/saringan_$b.txt >> /tmp/ringkas.txt; fi
             fi
           done
       - name: Kirim ringkasan
