@@ -128,3 +128,9 @@ HASIL H8 (IS): UTAMA 7/7 normal (+16,0%/thn, DD 8,7, runtun 6, WR .62, 3,3/mgg, 
  Karena silang bertambah, cap digeneralkan: maks 3 posisi terbuka yang searah pada MATA UANG yang sama (USD, EUR, JPY, ...); minyak tidak dihitung.
  Lainnya persis H8 (TP 1,0R, biaya/R <= 0,10, s.d. 21:00 WIB, DIP15, risiko sama per trade <= 0,75%, DD stres IS <= 15%).
  Gerbang sama: utama 7/7 normal IS DAN >= 6/9 kisi -> OOS 2019-26 dibuka SEKALI. Gagal di OOS -> FX berhenti di data ini.
+HASIL H9 (IS): 11 pair silang baru +0,018R/trade, Sharpe 0,15 -> edge SUSULAN TIDAK menular ke silang; milik pair mayor USD. Kisi 2/9, utama 6/7 -> gerbang gagal, OOS tertutup. H8 (sebagian ditopang silang JPY) karena itu dianggap lemah.
+## H10 (sebelum hasil; TERAKHIR hari ini): tiga gaya berbeda di instrumen yang edge-nya terbukti:
+ SUS+LANJUT 7 mayor (TP 1,0R, biaya/R <= 0,10, s.d. 21:00 WIB, cap 3 searah USD) + DIP15 (US500, USTEC) + NOISE USTEC 1x sehari DENGAN SL KERAS -1R (R = 0,5% harga; dulu tanpa SL sehingga
+ risiko nyata bisa > batas) dan kunci (+0,6R -> +0,2R). Risiko sama per trade <= 0,75%, DD stres IS <= 15%.
+ Kisi 9: TP {0,75; 1,0; 1,25} x kunci noise {(0,6;0,2), (1,0;0,3), (1,0;0,5)}. Gerbang: utama 7/7 normal IS DAN >= 6/9 -> OOS 2019-26 dibuka SEKALI.
+ Kontaminasi diakui: OOS SUS (TP asli), DIP 8 indeks, dan noise tanpa SL sudah pernah terlihat terpisah. Hasil apa pun = kandidat bayangan, bukan T9.
