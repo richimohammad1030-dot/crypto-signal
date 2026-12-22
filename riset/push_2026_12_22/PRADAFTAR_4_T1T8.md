@@ -6,3 +6,6 @@ Karena T9 (data baru) menjadi ujian akhir, putaran perbaikan T1-T8 boleh berulan
 Komponen: basis #130 (6) + TX = tren emas multi-hari (tanda jumlah 20/60/120 hari, SL 3 ATR20 D1, keluar saat berbalik) berbobot risiko {0;0,5;1;1,5}
 x kunci-ytd (36) x jeda bayangan setelah {-, 6, 8} rugi beruntun. Tiap tahun Y dipilih HANYA dari [Y-8, Y) dengan skor GABUNGAN DUA SUMBER:
 (jumlah target lolos normal+stres di kedua sumber, -jumlah tahun minus, rasio stres terkecil). Lalu monitor #131 + risiko ex-ante 15%/DD stres latih, maks 0,8%.
+Hasil X1: Dukascopy 5/7 normal & stres (gagal T5 8,8%, T7 12; 0 tahun minus), HistData 4/7 (T1 2018 -2,0; T5 6,8%; T7 11). Dekat, belum lolos.
+## XAU putaran X2 (sebelum hasil)
+Tambah komponen DI = beli koreksi 8 indeks (trade PORT, SL 3 ATR) berbobot risiko {0; 0,25; 0,5; 1} R; TX {0; 0,5; 1}; target DD latih 18% (batas 0,8% tetap). Lainnya = X1.
