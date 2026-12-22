@@ -52,3 +52,11 @@ Hasil P5: level trade menurunkan PORT (IS 0,59). FX + PORT (w = 1/akar5): P 2019
 Hipotesis: parameter K4 (jendela tembus 480 jam dst.) dipilih di 2020-23 -> R/thn 2020-23 terangkat bias seleksi, OOS tidak -> T9 tampak menurun.
 ENS3: tiga buku K 240/480/960 jam (risiko 1/3 masing-masing, slot 10 per buku, aturan K4 lain sama), TANPA memilih. T9 dihitung aturan 4 Des apa adanya.
 T7 dihitung dari semua trade buku; info: digabung per koin. Kepekaan (info): trailing 48/96, SL 6/10.
+
+---
+Hasil P6: ENS3 GAGAL (rasio 0,63; runtun 28). Kepekaan: trailing 48 jam (T48) kebetulan melewati semua angka T1-T9 normal & stres (PIT 40,3 >= 39,8;
+bot 40,1), tetapi itu dilihat SETELAH OOS, 1 dari 6 kepekaan, margin 0,3-0,5 R/thn -> BUKAN lolos.
+# P6.2 (aturan ditulis sebelum pilihan dihitung): apakah T48 terpilih TANPA melihat masa depan?
+WF berjangkar aturan #114: 7 varian (K4, K240, K960, T48, T96, S6, S10); latih 2020-21 / 2020-23 / 2020-25 -> uji 2022-23 / 2024-25 / 2026.
+Skor latih = jumlah target T1,T3-T7 lolos (bot+PIT, normal+stres, risiko 0,54%), seri: runtun stres maks terkecil, lalu DD stres terkecil, lalu R/thn PIT terbesar.
+Lolos hanya bila deret WF: T1,T3-T7 normal+stres lolos DAN T9: R/thn 2024-26 PIT & bot >= 0,7 x R/thn 2020-23 daftar bot varian yang terpilih di latih s.d. 2023.
