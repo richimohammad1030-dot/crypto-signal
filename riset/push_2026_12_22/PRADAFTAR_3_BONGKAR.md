@@ -14,3 +14,14 @@ B4 NOISE-AREA indeks intraday (sesi kas AS 09:30-16:00 NY, cek tiap 30 menit, le
 B5 AKHIR-BULAN indeks: long hari dagang terakhir s.d. ke-3 bulan baru (8 indeks) [lit McConnell & Xu 2008].
 Saringan IS: Sharpe bersih >= 0,60 dan positif 2010-14 & 2015-18 -> SEMUA yang lolos dibuka OOS sekali dan SEMUANYA dipakai (tanpa pilih).
 Gabungan: tiap sleeve lolos diberi risiko vol sama (vol dihitung IS); lalu dinilai T1-T9 level trade.
+
+---
+# PUTARAN 4 (setelah melihat IS putaran 3 & OOS B4 saja; OOS sleeve lain BELUM pernah dibuka)
+Hasil put. 3: hanya B4 lolos (IS +0,61, OOS +0,56) -> nyata tetapi kecil. Ide berikut = DIVERSIFIKASI, bukan mencari satu edge kuat.
+P4.1 PORT: semua sleeve non-valas dengan Sharpe IS > 0,25 digabung bobot vol SAMA, tanpa pilih/bobot optimasi:
+     B1x tren XAU, B1i tren indeks, B1c tren minyak+perak, B2i dip indeks, B4 noise indeks. Dibuka OOS SEKALI, apa pun hasilnya.
+     Lolos bila Sharpe OOS >= 0,8 dan DENGAN swap >= 0,6.
+P4.2 Bot FX baru = P3-M5 (WF, apa adanya) + PORT, kontribusi vol sama (vol diukur IS), risiko total ex-ante: DD stres IS -> 15%.
+P4.3 XAU: v2 live dengan trade K6 & SUS TIDAK ditutup 23:00 (tahan maks 5 hari dagang, SL mengikuti 1 x r0 dari harga terbaik H1, TP dihapus);
+     MR/REV tetap. Satu varian. IS 2005-2018: harus menaikkan R/thn DAN rasio R/DD di IS, baru dibuka 2019+.
+P4.4 Crypto: peluang uji maju K4 mencapai 40 trade pada 31 Des dihitung dari laju historis (info, bukan uji).
