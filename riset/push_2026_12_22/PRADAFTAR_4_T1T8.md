@@ -216,3 +216,8 @@ HASIL M4 (data 2023 diperbaiki, biaya indeks nyata, latih sejak 2003): 2015-26 6
  SUS TP {0,75;1,0;1,5} · NOISE kunci {(0,6;0,2),(1;0,3),(1;0,5)} · DIP RSI {5;10;15} · BS z {1,5;2;2,5} · ML {turun;semua;trend} · K1..K8 tiga/dua variannya. Gaya tanpa varian (SX, OIL, N, Q) tetap. Penambang S/SI dibuang (tanpa edge di 2001-18).
  Trade varian pada pair sama yang waktunya tumpang tindih = SATU posisi bertahap: r = jumlah r / banyak varian. Risiko per posisi tetap <= 0,75%.
  Mesin WF, DD 15%, ambang 0,3, meluas, latih 2003 = sama dengan M4. Syarat lolos sama (utama 7/7 di dua jendela, >= 7/12 dataran).
+HASIL M5: 2015-26 5/7, 2019-26 4/7 (lebih buruk dari M4) -> ensembel DITOLAK. Acuan tetap M4.
+## M6 (sebelum hasil): M4 dengan SATU perubahan berdasar FAKTA biaya terukur: pemilihan gaya & bobot memakai hasil biaya NYATA (bukan stres), ambang Sharpe 0,5. Batas DD masa lalu tetap dihitung dari hasil STRES (15%).
+ Alasan: stres 0,05R pada SL 0,5 ATR = +-2 pip tambahan di USDJPY padahal spread asli 1,05 pip; K2 (Sharpe 1,48 di 2001-10, 0,82 di 2011-18) jadi tidak pernah terpilih.
+ Kolam = M4 tanpa S/SI. Dataran 12: DD {12;15;18} x jendela {meluas;6} x ambang {0,3;0,5}.
+## DATA PENGUJI KEDUA (dikunci sebelum diunduh): 7 mayor 2019-2026 dibangun ulang dari TICK ASLI akun Cent Exness (bid + spread saat itu). Dilaporkan berdampingan dengan HistData seperti XAU-T8 (dua sumber); LOLOS harus di KEDUANYA.
