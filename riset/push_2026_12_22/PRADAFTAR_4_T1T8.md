@@ -208,3 +208,5 @@ BAHAN: HistData 2000-2009 untuk 7 mayor + EURJPY GBPJPY AUDJPY EURGBP EURCHF (be
    Untuk indeks (US500, USTEC; data 2010+) kisi sama, jam {0,...,18}.
  M4 = mesin M3 (DD 15%, meluas, ambang 0,3) dengan: biaya indeks baru, pelatihan FX sejak 2003, kolam M3 + S (FX) + SI (indeks). Tidak ada perubahan lain.
  Dataran 12 & syarat lolos sama dengan M3.
+CACAT DATA DITEMUKAN (sebelum M4): HistData 20 Feb - Jul 2023 kehilangan jam selang-seling mulai +-10 UTC (30-55% candle) di SEMUA instrumen. Semua hasil 2023 hari ini (F1-M3) tidak sah.
+Perbaikan dikunci sebelum hasil: Feb-Jul 2023 diganti penuh dengan M5 bid dari tick resmi Exness (UTC); indeks/komoditas disamakan skala dengan rasio median candle yang sama. Dipakai apa pun arah pengaruhnya. Semua hasil 2019-26 dihitung ulang.
