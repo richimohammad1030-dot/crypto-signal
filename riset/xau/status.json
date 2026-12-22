@@ -3,8 +3,8 @@
   "risiko": 0.5,
   "t2": true,
   "t9": false,
-  "keyakinan": 10,
-  "fokus": "22 Des (push pemilik): mesin live v2 terverifikasi di M5 & sumber data kedua (PF 1,19-1,23). #133c T1-T8 hanya di Dukascopy; di HistData T5 & T7 gagal → rapuh. T9 P 0,63 vs mesin live. 7 sumber edge baru gagal. #133c di bayangan (uji maju sejak 22 Des).",
+  "keyakinan": 55,
+  "fokus": "22 Des: XAU-T8 (emas saja) lolos T1-T8 di DUA sumber data pada risiko nyata 1,0%/trade (Dukascopy +12,2%/thn DD 10,4; HistData +10,4% DD 9,0; runtun 9; 0 tahun minus). Di batas sekarang 0,8% hanya T5 yang kurang (9,6%). Stres T5 9,0%. Uji maju bayangan sejak 22 Des. #133c dipensiunkan (risiko nyata ternyata sampai 1,6%).",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -181,6 +181,14 @@
       "detail": "22 Des: #133c sudah di bayangan harian, uji maju mulai 22 Des (≥ 6 mgg & ≥ 20 trade → paling cepat 2 Feb 2027). Catatan: rapuh terhadap sumber data. · 18 Des: pemilik MENOLAK mempersingkat uji maju #133c (ATURAN B.4: >= 6 mgg dan >= 20 trade di bayangan). Akibatnya T9 lewat uji maju tidak selesai sebelum 31 Des; T9 2026 hanya bisa lewat P_rasio >= 0,90 (mis. sumber edge tak berkorelasi). Langkah: pasang #133c di bayangan XAU untuk uji maju penuh (perlu deret WF + risiko ex-ante di data Setra; dikerjakan sesi riset/project), ide riset berikut mulai #135.",
       "sejak": "2026-12-18",
       "status": "jalan"
+    },
+    {
+      "id": "B-XAU-RISIKO10",
+      "bot": "xau",
+      "judul": "Naikkan batas risiko XAU 0,8% → 1,0%",
+      "detail": "Satu-satunya syarat agar XAU-T8 lolos T1-T8 di dua sumber data. DD terburuk backtest 10,4% (target ≤ 20%). Lihat riset/push_2026_12_22/LAPORAN_T1T8.md.",
+      "sejak": "2026-12-22",
+      "status": "menunggu"
     }
   ],
   "sesi_terakhir": "2026-12-22",

@@ -12,10 +12,11 @@ for ic, c in enumerate(C):
         for y, Y in enumerate(YY):
             for n, N in enumerate((8, 10)): ST[ic, a, y, n] = Q.stat(A["t0"], A["t1"], w, A["y1"], X.TS(Y - N), X.TS(Y), .5, A["ot"])
 print("bahan siap", len(C), flush=True)
+BATAS = float(os.environ.get('BATAS', '0.8')); MX = np.array([BATAS / c[3][0] for c in C])      # risiko nyata per trade = R0 x m <= BATAS
 def aturan(n, KE, TDD, sk, rs, ok):
     out = {q: [] for q in SS}; sa = [0, 1, 2, 3] if sk == "gab" else [0, 1]
     for y, Y in enumerate(YY):
-        S = ST[:, :, y, n]; dd = S[:, 1, 4] if rs == "duka" else np.maximum(S[:, 1, 4], S[:, 3, 4]); m = np.minimum(1.6, TDD / np.maximum(dd, 1e-6)); q = S[:, sa]; mm = m[:, None]
+        S = ST[:, :, y, n]; dd = S[:, 1, 4] if rs == "duka" else np.maximum(S[:, 1, 4], S[:, 3, 4]); m = np.minimum(MX, TDD / np.maximum(dd, 1e-6)); q = S[:, sa]; mm = m[:, None]
         lol = ((q[:, :, 7] == 0).astype(int) + (q[:, :, 1] > 1.1) + (q[:, :, 2] >= .4) + (q[:, :, 3] * mm >= 10) + (q[:, :, 4] * mm <= 20) + (q[:, :, 5] <= 10) + (q[:, :, 6] >= 3)).sum(1)
         ord_ = np.lexsort((-(q[:, :, 3] / np.maximum(q[:, :, 4], 1e-6)).min(1), q[:, :, 7].sum(1), -lol)); top = [i for i in ord_ if ok[i]][:KE]
         for a, sq in enumerate(SS):
@@ -33,6 +34,6 @@ if __name__ == "__main__":
         for n, KE, TDD, sk, rs in itertools.product((0, 1), (1, 3, 5, 10), (14, 16, 18), ("gab", "duka"), ("gab", "duka")):
             r, o = aturan(n, KE, TDD, sk, rs, ok); H.append((kn, n, KE, TDD, sk, rs, {q: (v["n_lolos"], [k for k, z in v["lolos"].items() if not z], round(v["persen"], 1), round(v["dd"], 1), v["beruntun"], v["minus"]) for q, v in r.items()}))
         Z = [h for h in H if h[0] == kn]; print(kn, len(Z), {f"{q[0]}{'-stres' if q[1] else ''}": f"{np.mean([h[6][q][0] == 7 for h in Z]):.0%}" for q in SS}, "duka normal+stres", f"{np.mean([h[6][SS[0]][0] == 7 and h[6][SS[1]][0] == 7 for h in Z]):.0%}", "gagal:", {f"{q[0]}{q[1]}": dict(collections.Counter(x for h in Z for x in h[6][q][1])) for q in SS}, flush=True)
-    pickle.dump(H, open(T.EXT + "/x5.pkl", "wb"))
+    pickle.dump(H, open(T.EXT + "/x5b.pkl", "wb"))
     for h in H:
         if h[1:4] == (0, 5, 16): print(h[0], h[4], h[5], {f"{q[0]}{q[1]}": v for q, v in h[6].items()})

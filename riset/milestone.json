@@ -354,13 +354,13 @@
      "bot": "xau",
      "teks": "Tutup T9 (P_rasio ≥ 0,90)",
      "status": "jalan",
-     "catatan": "P 0,63; uji maju mulai 22 Des, paling cepat 2 Feb 2027"
+     "catatan": "T1–T8 lolos @1,0% (menunggu izin); T9 uji maju sejak 22 Des"
     },
     {
      "bot": "fx",
      "teks": "Tutup T2 & T9 (P ≥ 0,90), jaga T1 & T8",
      "status": "gagal",
-     "catatan": "4/9 di data 5 menit; tidak realistis sebelum 31 Des"
+     "catatan": "T1–T8 belum lolos; penghalang tahun 2023"
     },
     {
      "bot": "crypto",
@@ -482,13 +482,13 @@
   {
    "tanggal": "2026-12-22",
    "dikerjakan": [
-    "20 sumber edge baru + 9 gaya multi-hari/multi-aset diuji",
-    "FX, XAU, crypto dirakit ulang dan diuji walk-forward",
-    "Bug SL ke entry FX dipasang di bot live"
+    "Fokus T1–T8 keempat bot: 13 putaran XAU & FX",
+    "Koreksi risiko nyata XAU #133c (ternyata sampai 1,6%)",
+    "Versi baru XAU masuk uji maju"
    ],
    "tercapai": [
-    "Portofolio multi-aset: untung 16 dari 17 tahun (perlu akun bebas swap)",
-    "Crypto tinggal selisih tipis di T9"
+    "XAU lolos T1–T8 di dua sumber data (butuh izin risiko 1,0%)",
+    "FX: modul minyak lolos data baru"
    ]
   },
   {
