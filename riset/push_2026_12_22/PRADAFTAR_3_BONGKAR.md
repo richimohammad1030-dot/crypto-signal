@@ -25,3 +25,17 @@ P4.2 Bot FX baru = P3-M5 (WF, apa adanya) + PORT, kontribusi vol sama (vol diuku
 P4.3 XAU: v2 live dengan trade K6 & SUS TIDAK ditutup 23:00 (tahan maks 5 hari dagang, SL mengikuti 1 x r0 dari harga terbaik H1, TP dihapus);
      MR/REV tetap. Satu varian. IS 2005-2018: harus menaikkan R/thn DAN rasio R/DD di IS, baru dibuka 2019+.
 P4.4 Crypto: peluang uji maju K4 mencapai 40 trade pada 31 Des dihitung dari laju historis (info, bukan uji).
+
+---
+# Hasil put. 4 & PUTARAN 5 (ditulis sebelum hasil put. 5)
+Hasil: PORT Sharpe IS 0,72 / OOS 0,75 (tanpa swap), 0,39 / 0,48 (dengan swap) -> ambang internal P4.1 (0,8 / 0,6) TIDAK tercapai tipis, tetapi tidak
+menurun dari IS. P4.2 (P3-M5 + PORT, harian): P 2019+ 0,969 · 2023+ 0,994 (stres 0,887 / 0,967), +16,2%/thn, 2019 -1,6%, DD 25,8% -> T9 lolos, T1 & T6 belum.
+OOS PORT kini SUDAH terbuka -> semua perbaikan berikut = kontaminasi tingkat-2, keputusan hanya dari IS (2011-2018).
+P5.1 PORT-T (level trade, bisa dijadikan sinyal): tren = tanda jumlah(20/60/120), ukuran dikunci saat masuk, keluar saat berbalik, SL 3xATR20 D1;
+     dip & noise = trade alaminya. Ukuran sleeve = vol sama di IS.
+P5.2 ENSEMBEL parameter (tanpa memilih): tren 3 set {10/40/100, 20/60/120, 40/90/200}; dip ambang {5,10,15}; noise lebar {0,75;1;1,25}, rata-rata.
+     Dipakai hanya bila Sharpe IS >= PORT dasar.
+P5.3 Risiko total ex-ante per tahun uji Y: 14% / DD stres (harian, semua data s.d. akhir Y-1, min 2015-06), batas 1x bobot awal tahun sebelumnya x1,25.
+P5.4 T7: aturan yang sudah dipakai proyek (kunci saat runtun): setelah k=5 rugi beruntun, posisi multi-hari berjalan yang untung >= +0,5R ditutup separuh
+     di 07:00 berikutnya (biaya penuh). k tetap.
+Penilaian T1-T9 lengkap 2019-2026 normal+stres, P_rasio vs mesin live M5.
