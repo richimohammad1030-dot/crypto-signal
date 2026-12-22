@@ -189,3 +189,5 @@ F1-F7 gagal; edge SUSULAN terkonfirmasi di 2010-14 & minyak; penghalang 2023. Ri
 G1-G4 (22 Des siang): gagal; terdekat FX + noise US100 6/7 di IS (T7 runtun 15). SUSULAN kadaluarsa 21:00 WIB membaik di OOS (PF 1,22), belum diusulkan live.
 
 22 Des sore: H1-H12 mesin baru WR >= 55% (SUS TP 1R + dip US500/USTEC + noise ber-SL & rem). IS 7/7, OOS 4/7 -> gagal. Rincian LAPORAN_T1T8.md. Silang tidak punya edge SUSULAN.
+
+22 Des 16:00: K1-K8 + M1-M3. Terbaik M3 6/7 (T1 gagal). Rincian & tabel di LAPORAN_T1T8.md; data trade data/fx_kolam_m3.json.gz.

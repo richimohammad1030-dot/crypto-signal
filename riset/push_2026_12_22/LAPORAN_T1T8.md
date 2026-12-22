@@ -50,3 +50,17 @@ Butuh: satu sumber edge baru yang untung di tahun breakout palsu (2023) dengan W
 ## Akun Exness (dicek 22 Des di PA + pusat bantuan resmi)
 Standard Cent MT5. Bebas swap untuk semua instrumen (Indonesia) -> skenario biaya swap XAU-T8 tidak berlaku selama status ini tetap. Indeks tersedia hanya USTECc, US500c, US30c; tidak ada DAX/FTSE/Nikkei/HSI/ASX
 -> PORT 8 indeks tidak bisa dipasang di akun ini. Lot minimum 0,01 lot cent: sebelum XAU-T8 live, cek apakah risiko lot minimum emas masih <= 1,0% saldo.
+
+## FX babak 4 (K1-K8, M1-M3; edge arus dana dari literatur + walk-forward otomatis): 6/7, T1 belum
+| Uji 2019-26 @maks 0,75%/trade | %/thn | DD | tahun minus | T1-T8 |
+|---|---|---|---|---|
+| Mesin live (tanpa revenge) | +9,7 | 33,3 | - | gagal |
+| H12 | +9,0 | 22,4 | 2020, 2023 (-18,8), 2025 (-10,4) | 4/7 |
+| M1 (H12 + gotobi + akhir bulan + selisih saham) | +15,1 | 24,7 | 2023 (-18,8), 2025 (-0,6) | 5/7 |
+| M2 (walk-forward otomatis, DD target 10) | +6,7 | 8,9 | 2023 (-2,9), 2025 (-0,4) | 5/7 |
+| **M3 (M2 + 5 gaya, DD target 15)** | **+10,2** | **17,5** | **2023 (-9,0), 2025 (-2,0)** | **6/7 (T1)** |
+(Skor /7 = T1, T3-T8; T2 terpenuhi di M2/M3 karena bobot walk-forward + monitor PF 365 hari.)
+- Temuan terkuat: GOTOBI (BUY USDJPY 18:00 UTC -> 00:55 UTC pada tanggal 5/10/15/20/25/30): Sharpe 2,03 di 2011-18, 0,97 di 2019-26 (belum pernah dilihat), 7 dari 8 tahun untung; melemah 2023-26. Balik sesudah fixing: 0,82 / 0,85.
+- Gagal: pasca-fix London, pra-fix ECB, kejutan data AS, 30 menit terakhir indeks, fix Tokyo harian, risiko menular ke yen; akhir bulan lolos IS tetapi gagal di uji.
+- Kelemahan: tidak tahan stres biaya (+0,03-0,05R): M3 stres +2,3%/thn. Spread nyata USDJPY jam 01:00 & 07:55 WIB harus diukur dulu.
+- 2023 & 2025 dilihat berkali-kali hari ini; versi apa pun yang "lolos" sesudah ini di data yang sama tidak bisa dipercaya. Bukti berikutnya harus dari data baru (bayangan).

@@ -193,3 +193,5 @@ HASIL M2: 2019-26 5/7 normal (gagal T1: 2023 -2,9, 2025 -0,4; T5 +6,7%), DD 8,9,
  Q4 MINGGU OPSI: BUY US500 & USTEC Senin 09:35 NY -> Kamis 15:55 NY pada minggu Jumat ke-3, SL 2 ATR. [Stivers & Sun 2013]
  Q5 SIKLUS FOMC: BUY US500 & USTEC pada minggu 0, 2, 4, 6 sejak FOMC (hari -1 s.d. +3 dst.), SL 2 ATR. [Cieslak dkk 2019; data 2015+]
  Dataran 12: DD {12;15;18} x jendela {meluas;6} x ambang {0;0,3}. Syarat lolos sama dengan M2 (utama 7/7 di 2019-26 dan 2015-26; >= 7/12 dataran 7/7 di 2015-26).
+HASIL M3: 2019-26 6/7 normal, gagal HANYA T1 (2023 -9,0; 2025 -2,0): +10,2%/thn, DD 17,5, runtun 9, WR .58, PF 1,22, 7,7/mgg, Sharpe 1,13. Stres 3/7 (+2,3%/thn, DD 22,8).
+2015-26 5/7 (T1; T7 runtun 13 di 2015-18). Dataran 0/12; 2023 & 2025 minus di SEMUA 24 titik dataran M2+M3 (satu titik M2: hanya 2023) -> GAGAL. FX BERHENTI di data ini sesuai pra-daftar.
