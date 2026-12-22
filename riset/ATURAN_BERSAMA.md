@@ -126,7 +126,7 @@ juara (filter/bobot/TP/SL) yang secara statistik hampir mustahil lolos P_rasio �
    `akan_datang` / `disetujui` (disetujui bersyarat, belum dikerjakan) / `selesai`.
 8. **Persetujuan di muka (pemilik, 25 Nov 2026):** (a) monitor edge T2 di semua bot — boleh langsung dipasang sesi bot itu bila
    lolos walk-forward (netral/lebih baik), P_rasio tidak memburuk, dan replay identik; (b) risiko XAU 0,5% → ±0,8% — boleh
-   dipasang bila versi dengan monitor edge lolos WF + P_rasio dan DD ≤ 20% pada risiko baru. Setelah memasang: tulis di
+   dipasang bila versi dengan monitor edge lolos WF + P_rasio dan DD ≤ 20% pada risiko baru. **22 Des 2026: pemilik menyetujui batas risiko XAU 1,0% nyata per trade (R0 x m) khusus versi XAU-T8.** Setelah memasang: tulis di
    ringkasan Telegram, ubah blocker jadi `selesai`. Perubahan strategi lain tetap butuh persetujuan.
 
 ## G. ANTI-OPTIMIS & MITIGASI SL (pemilik, 26 Nov 2026) — berlaku SEMUA bot, mengalahkan aturan lama yang bertentangan

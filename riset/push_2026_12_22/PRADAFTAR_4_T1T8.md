@@ -58,3 +58,10 @@ Hasil F6: gagal (T1, T5). Info penting: aturan TETAP tanpa pilihan (SUSULAN + LA
 ## FX putaran F7 (eksplorasi terbuka, BUKAN pra-daftar bebas bias): aturan tetap di atas + penyeimbang {DI, NO1, TR} pada bobot tetap; dinilai 16 tahun 2011-2026.
 KOREKSI PENTING (ditemukan sendiri sebelum klaim): kunci-ytd memakai R0 sebagai risiko dasar (R0/0,5), jadi risiko nyata per trade = R0 x m, sampai 1,6%, bukan 0,8% seperti
 tertulis di #133c (18 Des) dan X1-X5. Batas pemilik = 0,8%. X5 diulang dengan batas benar: m <= 0,8 / R0 (X5b). F1-F6 FX juga sampai 1,5% (batas 0,75%) dan TETAP gagal.
+
+---
+# FX BABAK 2 (22 Des 14:00, pemilik: kerjakan sampai lolos). XAU risiko 1,0% DISETUJUI.
+## G1 (sebelum hasil): bedah breakout palsu pada SUSULAN 7 pair, HANYA 2010-2018 (M5). Ciri yang dicek (semua diketahui saat order dipasang):
+arah vs tren D1 20/60/120; momentum keranjang USD 5 & 20 hari searah; ATR14/ATR100; rng5; jarak level/ATR; gerak hari ini sampai 15:00/ATR; biaya/R; hari; jumlah pair
+yang juga dekat level searah USD; umur level (hari sejak high/low minggu lalu); tutup D1 kemarin di sisi mana SMA50.
+Ciri dipakai hanya bila selisih R/trade tertil atas-bawah searah di 2010-14 DAN 2015-18 dan |t| gabungan >= 2,0. Lalu 2019-26 dibuka sekali.
