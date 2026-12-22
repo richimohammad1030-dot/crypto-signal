@@ -4,7 +4,7 @@
   "t2": true,
   "t9": true,
   "keyakinan": 85,
-  "fokus": "18 Des (sesi push pemilik): versi milestone (juara v3 + monitor T2 + I-51 bayangan) LOLOS T1-T9 nominal; stres PIT 2025 −0,6R dan DD MTM stres 23,1R gagal. SZ1.5 tahan stres (DD MTM 15,5-16,0R, 0 minus). Paket keputusan pemilik K1-K6 menunggu.",
+  "fokus": "22 Des: versi LIVE lolos T1-T9 (dihitung ulang dari data mentah, stres juga lolos tipis). Uji maju versi live dihitung sejak 21 Des.",
   "skill": {
     "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
     "tahap": 2,
@@ -138,9 +138,9 @@
       "id": "B-INTRA-K16",
       "bot": "intraday",
       "judul": "Paket keputusan K1-K6 (sesi push 18 Des)",
-      "detail": "18 Des: pemilik SETUJU paket K1-K6 sesuai rekomendasi di push-2026-12-18.md: K1 intraday LOLOS milestone 2026 nominal (catatan stres PIT); K2 SZ1.5 jadi versi milestone di bayangan setelah auditor independen membaca hasil 18 Des; K3 SZ1.5 di intraday_bot.py mode log dulu (bot live → menunggu sesi project); K4 SZ1.5 live tunggu uji maju bayangan >= 6 mgg (15 Jan 2027) dan B4; K5 I-51 tetap bayangan; K6 opsi (b) catat funding Hyperliquid untuk riset (riset ulang juara ±1 sesi).",
+      "detail": "18 Des: pemilik SETUJU paket K1-K6 sesuai rekomendasi di push-2026-12-18.md: K1 intraday LOLOS milestone 2026 nominal (catatan stres PIT); K2 SZ1.5 jadi versi milestone di bayangan setelah auditor independen membaca hasil 18 Des; K3 SZ1.5 di intraday_bot.py mode log dulu (bot live → menunggu sesi project); K4 SZ1.5 live tunggu uji maju bayangan >= 6 mgg (15 Jan 2027) dan B4; K5 I-51 tetap bayangan; K6 opsi (b) catat funding Hyperliquid untuk riset (riset ulang juara ±1 sesi). · 21 Des: versi milestone dipasang LIVE atas keputusan pemilik.",
       "sejak": "2026-12-18",
-      "status": "disetujui pemilik, menunggu pemasangan"
+      "status": "selesai"
     }
   ],
   "sesi_terakhir": "2026-12-18",
@@ -351,10 +351,10 @@
   "revenge_susulan": true,
   "revenge_susulan_catatan": "Versi milestone = juara v3 + I-51 revenge A (BAYANGAN sejak 3 Des), lolos T1-T9 di backtest + WF. LIVE belum: gerbang live tetap P_rasio ≥ 0,90 + uji maju (pemilik 3 Des: tidak dilonggarkan). WF saat ini P 0,669.",
   "versi_milestone": {
-    "nama": "juara v3 + I-51 revenge A (bayangan)",
-    "diukur": "2026-12-03",
+    "nama": "v3 + monitor + revenge + SZ1.5 (LIVE sejak 21 Des)",
+    "diukur": "2026-12-22",
     "bukti": "eksperimen/hasil_2026-12-03.log (PIT 2020-26 + WF 2022-26)",
-    "angka": "semua periode PF 1,28 · WR 63,1% · DD 15,2R (=15,2% @1%) · runtun 9 · 0 tahun minus · ±40%/thn · WF rasio 8,67 vs 8,05",
+    "angka": "22 Des dihitung ulang dari data mentah (227 koin PIT): +34,2R/thn, WR 63%, PF 1,31, runtun 9, DD tutup 12,3R, MTM maks 17,4R, 0 tahun minus; stres 0 tahun minus, MTM maks 19,7R. Sebelumnya: semua periode PF 1,28 · WR 63,1% · DD 15,2R (=15,2% @1%) · runtun 9 · 0 tahun minus · ±40%/thn · WF rasio 8,67 vs 8,05",
     "lolos": {
       "T1": true,
       "T3": true,
@@ -370,7 +370,8 @@
       "vonis": "LOLOS-DENGAN-CATATAN",
       "ringkas": "Tereproduksi persis (PIT PF 1,28, WR 63,1%, DD 15,2R harian / 15,4R per trade = 14,8% komp, runtun 9, 0 tahun minus). Tidak ada look-ahead di gen_REV/rev_i51. Catatan: WF 'lebih baik' hanya pada subset pemicu A (P_rasio 0,669); WF semua hipotesis P 0,199; revenge sendiri minus di 2025/2026 (syarat pra-daftar 'positif di tahun uji' tidak terpenuhi). Stres -0,03R: 2025 -0,6R dan DD 21,5% (T1/T6 tidak tahan stres). T1-T9 nominal tetap lolos (juara saja sudah lolos).",
       "file": "riset/AUDIT_2026-12-03.md"
-    }
+    },
+    "resmi": true
   },
   "biaya": [
     {

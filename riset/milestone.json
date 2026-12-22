@@ -1,6 +1,6 @@
 {
  "_catatan": "Rencana GLOBAL (target, minggu, blocker lintas bot, jadwal). Status per bot ada di riset/<bot>/status.json (diperbarui sesi bot itu). Dibaca riset/dashboard/bangun.py.",
- "diperbarui": "2026-12-22T10:30:00+07:00",
+ "diperbarui": "2026-12-22T17:35:00+07:00",
  "mulai": "2026-11-24",
  "tenggat": "2026-12-31",
  "target": [
@@ -73,7 +73,7 @@
    "risiko": 0.75
   }
  },
- "keyakinan_semua": 10,
+ "keyakinan_semua": 1,
  "minggu": [
   {
    "mulai": "2026-11-24",
@@ -354,13 +354,13 @@
      "bot": "xau",
      "teks": "Tutup T9 (P_rasio ≥ 0,90)",
      "status": "jalan",
-     "catatan": "T1–T8 lolos di Dukascopy; sumber kedua gagal T7 (runtun 12) setelah data 2023 diperbaiki; T9 uji maju"
+     "catatan": "XAU-T8 di bayangan sejak 23 Des; T7 gagal di sumber data kedua (runtun 12)"
     },
     {
      "bot": "fx",
-     "teks": "Tutup T2 & T9 (P ≥ 0,90), jaga T1 & T8",
+     "teks": "FX lolos T1–T9",
      "status": "gagal",
-     "catatan": "T1–T8 belum lolos: M4 6/7 (T1), di bayangan sejak 23 Des"
+     "catatan": "M4: T1 gagal (2023 −2,5%, 2025 −3,1%); uji maju paling cepat selesai akhir Feb 2027"
     },
     {
      "bot": "crypto",
@@ -372,7 +372,7 @@
      "bot": "intraday",
      "teks": "Uji maju 30 trade (B4)",
      "status": "jalan",
-     "catatan": "28/30 trade"
+     "catatan": "Direset 21 Des 11:00 karena versi live baru: 6 minggu + 30 trade lagi"
     },
     {
      "bot": "semua",
@@ -385,24 +385,27 @@
      "bot": "xau",
      "teks": "Tetapkan status akhir XAU, lalu fokus pindah ke FX",
      "kapan": "22 Des 23:59",
-     "status": "belum"
+     "status": "selesai",
+     "hasil": "XAU-T8 menggantikan #133c; risiko 1,0% disetujui; di bayangan sejak 23 Des"
     },
     {
      "bot": "xau",
      "teks": "Cek biaya nyata Exness/Setra (syarat #133c ≤ 0,03R) dan data XAG di sesi project",
      "kapan": "22–24 Des",
-     "status": "belum"
+     "status": "selesai",
+     "hasil": "Spread asli Exness: emas 0,23 USD (asumsi 0,40), EURUSD 0,9 pip, USTEC 0,4 bp; akun bebas swap"
     },
     {
      "bot": "fx",
      "teks": "Pasang P3 di mesin FX, validasi data M5 + spread Exness asli; satu aturan pra-daftar untuk 2019 & cadangan T8",
      "kapan": "23–27 Des",
-     "status": "belum"
+     "status": "gagal",
+     "hasil": "P3 turun ke 4/9 di data 5 menit; diganti M4 (6/7)"
     },
     {
      "bot": "intraday",
      "teks": "Selesaikan uji maju B4 (target 30 trade)",
-     "kapan": "21–28 Des",
+     "kapan": "21 Des – awal Feb 2027",
      "status": "jalan"
     },
     {
@@ -428,8 +431,14 @@
      "bot": "semua",
      "teks": "Bongkar total: tanpa wajib tutup 23:00, tambah indeks, minyak, perak",
      "kapan": "22 Des",
-     "status": "jalan",
-     "hasil": "Belum ada yang lolos T1–T9; dilanjutkan sesi riset harian"
+     "status": "selesai",
+     "hasil": "FX naik ke 6/7 (M4), belum lolos T1; pencarian di data sejarah dihentikan"
+    },
+    {
+     "bot": "fx",
+     "teks": "Bayangan M4 tiap malam memakai harga asli Exness (syarat: ≥ 60 trade & 8 minggu, DD ≤ 10%, lebih baik dari live)",
+     "kapan": "23 Des – akhir Feb 2027",
+     "status": "jalan"
     }
    ],
    "hasil": ""
@@ -482,13 +491,14 @@
   {
    "tanggal": "2026-12-22",
    "dikerjakan": [
-    "Fokus T1–T8 keempat bot: 13 putaran XAU & FX",
-    "Koreksi risiko nyata XAU #133c (ternyata sampai 1,6%)",
-    "Versi baru XAU masuk uji maju"
+    "FX dibongkar total: ±35 rancangan + pola arus dana dari literatur",
+    "2 cacat data ditemukan & diperbaiki (candle 2023 hilang, DAX tertukar)",
+    "Diuji ulang di harga & spread asli akun Exness"
    ],
    "tercapai": [
-    "XAU lolos T1–T8 di dua sumber data (butuh izin risiko 1,0%)",
-    "FX: modul minyak lolos data baru"
+    "FX M4: 6/7, tinggal T1 (2023 & 2025 minus); masuk bayangan",
+    "XAU-T8: setelan dipilih ulang; KOREKSI hanya lolos di 1 dari 2 sumber data",
+    "Intraday versi live dihitung ulang: tetap lolos T1–T9"
    ]
   },
   {

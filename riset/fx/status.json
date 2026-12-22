@@ -1,9 +1,9 @@
 {
   "nama": "FX major",
   "risiko": 0.75,
-  "t2": false,
+  "t2": true,
   "t9": false,
-  "keyakinan": 5,
+  "keyakinan": 1,
   "fokus": "M4 di BAYANGAN sejak 23 Des 2026 (harga & spread asli akun Exness Cent). Syarat lulus: >= 60 trade & 8 minggu, total > 0, PF > 1,1, DD <= 10%, lebih baik dari live. Backtest 6/7 (T1 gagal). 14 Nov-21 Des (data baru, tidak dihitung): 21 trade -3,2%.",
   "skill": {
     "nama": "SNR",
@@ -366,5 +366,23 @@
       "durasi_menit": 55,
       "target": "WF: tidak ada target naik; T1/T2/T7/T9 tetap ❌. 7 penantang siap F027 dinyatakan bias seleksi (hemat: tidak masuk bayangan palsu); audit SUSULAN (aturan H) + 2 ide ditolak (#40, #41); F028 ke malam"
     }
-  ]
+  ],
+  "versi_milestone": {
+    "nama": "M4 (gabungan 9 gaya, bobot walk-forward beku, bayangan sejak 23 Des)",
+    "diukur": "2026-12-22",
+    "resmi": true,
+    "bukti": "riset/push_2026_12_22/LAPORAN_T1T8.md",
+    "angka": "2015-26: harga & spread asli Exness +14,3%/thn, DD 16,1%, runtun 10, WR 58%, PF 1,24; HistData +15,1%/thn. Minus 2023 (-2,5%) & 2025 (-3,1%). Stres biaya hanya +3,9%/thn. Data baru 14 Nov-21 Des: 21 trade -3,2% (tidak dihitung).",
+    "lolos": {
+      "T1": false,
+      "T3": true,
+      "T4": true,
+      "T5": true,
+      "T6": true,
+      "T7": true,
+      "T8": true,
+      "T9": false
+    },
+    "status": "T1 GAGAL (2023, 2025). T2 = bobot dipilih walk-forward + monitor PF 365 hari. T9 menunggu uji maju (>= 60 trade & 8 minggu)."
+  }
 }

@@ -3,7 +3,7 @@
   "risiko": 0.5,
   "t2": true,
   "t9": false,
-  "keyakinan": 55,
+  "keyakinan": 5,
   "fokus": "22 Des KOREKSI: XAU-T8 lolos T1-T8 di Dukascopy (+12,7%/thn, DD 11,3, runtun 9) tetapi di sumber kedua yang datanya sudah diperbaiki GAGAL T7 (runtun 12). Klaim dua sumber dicabut. Setelan 2026 & 2027 sudah dipilih ulang dgn data bersih (4 dari 5 tetap); uji maju dihitung sejak 23 Des.",
   "skill": {
     "nama": "SNR",
@@ -178,9 +178,9 @@
       "id": "B-XAU-UJIMAJU133",
       "bot": "xau",
       "judul": "Uji maju #133c tidak dipersingkat",
-      "detail": "22 Des: #133c sudah di bayangan harian, uji maju mulai 22 Des (≥ 6 mgg & ≥ 20 trade → paling cepat 2 Feb 2027). Catatan: rapuh terhadap sumber data. · 18 Des: pemilik MENOLAK mempersingkat uji maju #133c (ATURAN B.4: >= 6 mgg dan >= 20 trade di bayangan). Akibatnya T9 lewat uji maju tidak selesai sebelum 31 Des; T9 2026 hanya bisa lewat P_rasio >= 0,90 (mis. sumber edge tak berkorelasi). Langkah: pasang #133c di bayangan XAU untuk uji maju penuh (perlu deret WF + risiko ex-ante di data Setra; dikerjakan sesi riset/project), ide riset berikut mulai #135.",
+      "detail": "22 Des: #133c sudah di bayangan harian, uji maju mulai 22 Des (≥ 6 mgg & ≥ 20 trade → paling cepat 2 Feb 2027). Catatan: rapuh terhadap sumber data. · 18 Des: pemilik MENOLAK mempersingkat uji maju #133c (ATURAN B.4: >= 6 mgg dan >= 20 trade di bayangan). Akibatnya T9 lewat uji maju tidak selesai sebelum 31 Des; T9 2026 hanya bisa lewat P_rasio >= 0,90 (mis. sumber edge tak berkorelasi). Langkah: pasang #133c di bayangan XAU untuk uji maju penuh (perlu deret WF + risiko ex-ante di data Setra; dikerjakan sesi riset/project), ide riset berikut mulai #135. · 22 Des: #133c dipensiunkan (risiko nyata sampai 1,6%/trade), diganti XAU-T8.",
       "sejak": "2026-12-18",
-      "status": "jalan"
+      "status": "selesai"
     },
     {
       "id": "B-XAU-RISIKO10",
@@ -547,5 +547,23 @@
       "durasi_menit": 15,
       "target": "status akhir XAU ditulis; pindah ke FX"
     }
-  ]
+  ],
+  "versi_milestone": {
+    "nama": "XAU-T8 (risiko maks 1,0%, bayangan sejak 23 Des)",
+    "diukur": "2026-12-22",
+    "resmi": true,
+    "bukti": "riset/push_2026_12_22/LAPORAN_T1T8.md",
+    "angka": "2015-26: Dukascopy 7/7 +12,7%/thn, DD 11,3%, runtun 9, 0 tahun minus. Sumber kedua (HistData, data 2023 diperbaiki) +11,5%, DD 11,1%, runtun 12 -> T7 GAGAL. Stres T5 gagal (9,6%). Spread emas asli akun Exness Nov 2026 0,23 USD (asumsi riset 0,40).",
+    "lolos": {
+      "T1": true,
+      "T3": true,
+      "T4": true,
+      "T5": true,
+      "T6": true,
+      "T7": false,
+      "T8": true,
+      "T9": false
+    },
+    "status": "T7 ditandai GAGAL karena sumber data kedua (runtun 12 > 10). T9 menunggu uji maju."
+  }
 }

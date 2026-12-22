@@ -18,6 +18,8 @@
   "linimasa": [
     ["24 Nov 2026", "Program pengembangan dimulai", "Seluruh sistem diukur terhadap 10 standar kualitas."],
     ["Desember 2026", "Pengujian & penyempurnaan berkelanjutan", "Versi kandidat diuji setiap hari; hanya yang lolos standar yang dirilis."],
+    ["22 Des 2026", "Validasi data harga diperketat", "Data historis diperiksa silang antar sumber dan disesuaikan dengan kondisi harga serta spread broker."],
+    ["23 Des 2026", "Versi kandidat emas dan forex diuji pada data baru", "Berjalan di luar sinyal live; hanya dirilis bila memenuhi standar."],
     ["31 Des 2026", "Evaluasi akhir tahun", "Penilaian akhir pencapaian standar setiap sistem."],
     ["2027", "Peningkatan tahap berikutnya", "Penerapan analisa teknikal lanjutan secara bertahap pada sistem live."]
   ]
