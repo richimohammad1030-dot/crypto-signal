@@ -1,19 +1,23 @@
 {
  "coins": {
   "BTC": {
-   "pend": null,
+   "pend": [
+    -1,
+    40832.87,
+    43851.67464192549
+   ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 10.33,
-    "ext": 0.889,
-    "trend": 1.599,
-    "dist": 9.31,
-    "mom20": 22.959,
+    "slpct": 7.393,
+    "ext": 0.792,
+    "trend": 0.88,
+    "dist": 13.308,
+    "mom20": 23.397,
     "rank": 0,
     "btc": 1,
-    "skor": 3,
-    "fund": 8.228180555555556e-06
+    "skor": 4,
+    "fund": 8.529452777777777e-06
    }
   },
   "ETH": {
@@ -32,11 +36,7 @@
    }
   },
   "BNB": {
-   "pend": [
-    -1,
-    398.65,
-    422.8010620460224
-   ],
+   "pend": null,
    "pos": null,
    "conv": "HIGH",
    "feat": {
@@ -52,19 +52,23 @@
    }
   },
   "XRP": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.6461,
+    0.6915915480406551
+   ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 8.433,
-    "ext": 0.071,
-    "trend": 0.449,
-    "dist": 9.155,
-    "mom20": 10.743,
+    "slpct": 7.041,
+    "ext": 2.662,
+    "trend": 0.564,
+    "dist": 19.467,
+    "mom20": 20.008,
     "rank": 3,
     "btc": 1,
-    "skor": 3,
-    "fund": 2.176819444444445e-06
+    "skor": 4,
+    "fund": 8.128013888888889e-06
    }
   },
   "SOL": {
@@ -102,16 +106,16 @@
    "pend": [
     -1,
     593.6,
-    660.9782953194432
+    668.7860759219757
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.351,
-    "ext": 7.182,
-    "trend": 1.717,
-    "dist": 1.971,
-    "mom20": 26.193,
+    "slpct": 12.666,
+    "ext": 5.118,
+    "trend": 1.644,
+    "dist": 2.852,
+    "mom20": 22.177,
     "rank": 7,
     "btc": 1,
     "skor": 0,
@@ -137,16 +141,16 @@
    "pend": [
     1,
     9.039,
-    8.508134787645291
+    8.526077224852592
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 5.873,
-    "ext": 1.412,
-    "trend": 1.719,
-    "dist": 20.224,
-    "mom20": -13.614,
+    "slpct": 5.675,
+    "ext": 1.9,
+    "trend": 1.701,
+    "dist": 20.432,
+    "mom20": -13.274,
     "rank": 9,
     "btc": -1,
     "skor": 1
@@ -171,20 +175,20 @@
    "pend": [
     -1,
     2.119,
-    2.3349694804269787
+    2.332768021930314
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.192,
-    "ext": 7.337,
-    "trend": 2.331,
-    "dist": 2.148,
-    "mom20": 30.889,
+    "slpct": 10.088,
+    "ext": 7.916,
+    "trend": 2.482,
+    "dist": 1.347,
+    "mom20": 30.573,
     "rank": 11,
     "btc": 1,
     "skor": 0,
-    "fund": 1.1621812500000002e-05
+    "fund": 1.1124479166666667e-05
    }
   },
   "XLM": {
@@ -411,16 +415,16 @@
    "pend": [
     1,
     68.41,
-    61.8717053848087
+    62.145118895656
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.558,
-    "ext": 0.822,
-    "trend": 1.279,
-    "dist": 3.866,
-    "mom20": -3.761,
+    "slpct": 9.158,
+    "ext": 0.954,
+    "trend": 1.25,
+    "dist": 3.92,
+    "mom20": -1.936,
     "rank": 6,
     "btc": -1,
     "skor": 1
@@ -688,16 +692,16 @@
    "pend": [
     -1,
     0.945,
-    1.0299854891602218
+    1.0270709744873256
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.993,
-    "ext": 3.752,
-    "trend": 0.309,
-    "dist": 5.93,
-    "mom20": 21.556,
+    "slpct": 8.685,
+    "ext": 3.531,
+    "trend": 0.449,
+    "dist": 6.336,
+    "mom20": 21.094,
     "rank": 41,
     "btc": 1,
     "skor": 1,
@@ -820,7 +824,7 @@
    }
   }
  },
- "last_ts": 1797901200,
+ "last_ts": 1797908400,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -830,7 +834,9 @@
  "day_log": {
   "date": "2026-12-22",
   "new": [
-   "RENDERUSDT"
+   "RENDERUSDT",
+   "BTCUSDT",
+   "XRPUSDT"
   ],
   "upd": {
    "HYPEUSDT": [
@@ -846,6 +852,10 @@
    [
     "JUPUSDT",
     "funding rate tidak positif (filter SELL)"
+   ],
+   [
+    "BNBUSDT",
+    "trend sudah tidak searah (EMA)"
    ]
   ]
  },
@@ -1527,25 +1537,31 @@
     "sym": "NEARUSDT",
     "d": -1
    },
-   "BNB": {
-    "id": "swing-453250889e1d",
-    "t": 1797868986,
-    "sym": "BNBUSDT",
-    "d": -1
-   },
    "RENDER": {
     "id": "swing-c87cb277e857",
     "t": 1797883385,
     "sym": "RENDERUSDT",
     "d": -1
+   },
+   "BTC": {
+    "id": "swing-8ddf599aad78",
+    "t": 1797912189,
+    "sym": "BTCUSDT",
+    "d": -1
+   },
+   "XRP": {
+    "id": "swing-a5d0c4f107c7",
+    "t": 1797912189,
+    "sym": "XRPUSDT",
+    "d": -1
    }
   },
-  "t": 1797904994
+  "t": 1797912189
  },
  "monitor": {
   "faktor": 1.0,
-  "pf": 1.658,
-  "n": 65,
-  "t": 1797904994
+  "pf": 1.571,
+  "n": 66,
+  "t": 1797912186
  }
 }
