@@ -195,3 +195,16 @@ HASIL M2: 2019-26 5/7 normal (gagal T1: 2023 -2,9, 2025 -0,4; T5 +6,7%), DD 8,9,
  Dataran 12: DD {12;15;18} x jendela {meluas;6} x ambang {0;0,3}. Syarat lolos sama dengan M2 (utama 7/7 di 2019-26 dan 2015-26; >= 7/12 dataran 7/7 di 2015-26).
 HASIL M3: 2019-26 6/7 normal, gagal HANYA T1 (2023 -9,0; 2025 -2,0): +10,2%/thn, DD 17,5, runtun 9, WR .58, PF 1,22, 7,7/mgg, Sharpe 1,13. Stres 3/7 (+2,3%/thn, DD 22,8).
 2015-26 5/7 (T1; T7 runtun 13 di 2015-18). Dataran 0/12; 2023 & 2025 minus di SEMUA 24 titik dataran M2+M3 (satu titik M2: hanya 2023) -> GAGAL. FX BERHENTI di data ini sesuai pra-daftar.
+
+# FX BABAK 5 (perintah pemilik 22 Des 15:59: lanjut maksimal). M3 = "penutup" untuk DATA LAMA; babak ini memakai BAHAN BARU, ditulis sebelum hasil.
+FAKTA BIAYA (diukur dari arsip tick resmi Exness, akun Standard Cent): FX mayor 2023-26 EURUSD 0,9 GBPUSD 1,1 USDJPY 1,05 AUDUSD 1,15 NZDUSD 1,7 USDCAD 1,7 USDCHF 1,3 pip -> asumsi lama BENAR (tidak diubah).
+ Indeks: US500c 0,54 bp, USTECc 0,40 bp, US30c 0,21 bp (Nov 2026); asumsi lama 1,5 bp terlalu mahal untuk SEKARANG. CATATAN JUJUR: akun Standard dulu 3-5 bp (2019-24), 1,0 bp (2025).
+ -> biaya normal indeks = 0,8 bp (sekarang + slip); biaya STRES indeks tetap 1,5 bp + 0,03R. Jam 20-23 UTC spread JPY melebar 3-8 pip: tidak ada order di jam itu.
+BAHAN: HistData 2000-2009 untuk 7 mayor + EURJPY GBPJPY AUDJPY EURGBP EURCHF (belum pernah dipakai).
+ V1 VALIDASI: SUS/LANJUT (H4), K1, K2 di 2001-2010 apa adanya, tanpa mengubah aturan. Dilaporkan apa pun hasilnya.
+ S PENAMBANG MUSIMAN (WF penuh, tanpa pilihan saya): tiap 1 Januari, dari semua data masa lalu (mulai 2001), uji semua kombinasi
+   pair (12) x jenis hari {semua; Sen..Jum; gotobi; hari kerja terakhir bulan; hari kerja 1-3} x jam masuk {0,2,...,18 UTC} x lama {2,4,6,8 jam; keluar <= 20 UTC} x arah; biaya bersih;
+   ambil t-stat bersih >= 3,5 dengan >= 100 kejadian, urut t, buang yang tumpang tindih jam di pair & jenis hari yang sama, maks 10. SL 1 ATR.
+   Untuk indeks (US500, USTEC; data 2010+) kisi sama, jam {0,...,18}.
+ M4 = mesin M3 (DD 15%, meluas, ambang 0,3) dengan: biaya indeks baru, pelatihan FX sejak 2003, kolam M3 + S (FX) + SI (indeks). Tidak ada perubahan lain.
+ Dataran 12 & syarat lolos sama dengan M3.
