@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # menyalakan fx-pantau.yml
 
 concurrency:
   group: fx-state
@@ -25,6 +26,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Nyalakan pemantau sinyal (tiap jam; run ganda mengantre)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(date -u +%-H); D=$(date -u +%u)
+          if [ $D -ge 2 ] && [ $D -le 5 ] && [ $H -le 13 ]; then gh workflow run fx-pantau.yml --ref main; fi
       - name: Pasang pustaka
         run: pip install -q numpy
       - name: Jalankan bot FX

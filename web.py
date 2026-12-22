@@ -233,7 +233,7 @@ def items_fx(r, Pm, nama, conv, last, d, selesai):
     for bot, per in r["orders"].items():
         if bot == "B3":
             continue                                        # order MARKET lanjutan: langsung terisi -> tampil sebagai posisi
-        if bot == "N3" and (last >= d * 86400 + 6 * 3600 or len(r["trades"]["N3"]) >= 2):
+        if bot == "N3" and not r.get("kirim") and (last >= d * 86400 + 6 * 3600 or len(r["trades"]["N3"]) >= 2):
             continue                                        # UTAMA kadaluarsa 14:00 WIB / kuota 2 posisi penuh
         for pair, lst in per.items():
             P = Pm.get(pair)

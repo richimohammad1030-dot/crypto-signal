@@ -1,8 +1,8 @@
 """
 Bot sinyal FX MAJOR (EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD) -> Telegram, label [FX MAJOR].
 3 bot saling menutup celah (pemilik, 20 Nov 2026; riset forex_major/ putaran 1-7; strategi: riset/fx/STRATEGI.md):
-  UTAMA   07:00 WIB (Selasa-Jumat): breakout level minggu lalu, OCO per pair, berlaku s/d 14:00 WIB, maks 2 posisi/hari.
-  SUSULAN 15:00 WIB: pasang ulang level untuk pair yang UTAMA-nya tidak terisi, berlaku s/d 23:00 WIB.
+  UTAMA/SUSULAN (Selasa-Jumat): breakout level minggu lalu. SEJAK 23 Des 2026 order hanya dikirim fx_pantau.py saat harga sudah dekat level
+          (<= 0,1 ATR, dicek tiap 15 menit 07:00-21:00 WIB), berlaku s/d 23:00; bot ini melacak terisi/SL/TP-nya.
   LANJUT  setelah UTAMA/SUSULAN kena TP: market searah.
   Semua ditutup 23:00 WIB. Risiko 0,75%/posisi.
 Mesin = forex_major/fx_live.py (fungsi backtest yang sama -> live identik dengan riset). Tiap run: unduh H1 Dukascopy 7 pair (+ selisih Exness EXNESS_OFF_FX),
@@ -22,6 +22,7 @@ import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
 
 STATE_FILE = os.path.join(HERE, "fx_state.json")
 CRYPTO_STATE = os.path.join(HERE, "state.json")
+SINYAL_FILE = os.path.join(HERE, "fx_sinyal.json")     # sinyal yang sudah dikirim fx_pantau.py
 HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 BULAN = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 BAR = "━━━━━━━━━━━━━━━━━━━━"
@@ -338,7 +339,10 @@ def run():
         # data belum mengejar (unduhan Dukascopy belum lengkap): JANGAN kirim sinyal dari data basi; cache tetap tersimpan
         print(f"Data tertinggal {(time.time() - last - 3600) / 3600:.1f} jam -> tidak ada sinyal run ini")
         json.dump(dict(state, sent=sent_l[-3000:]), open(STATE_FILE, "w"), indent=1); return
-    r = F.day(data, d)
+    # Aturan kirim 22 Des 2026: order baru HANYA dari fx_pantau.py (harga sudah dekat level); di sini sinyal yang sudah dikirim dilacak hasilnya.
+    SIN = json.load(open(SINYAL_FILE)) if os.path.exists(SINYAL_FILE) else {"sinyal": {}, "cek": {}}
+    sinyal = SIN["sinyal"].get(str(d), [])
+    r = F.day_kirim(data, d, sinyal) if d >= F.MULAI_KIRIM else F.day(data, d)
     selesai = last >= d * 86400 + 15 * 3600              # candle 22:00-23:00 WIB sudah close
     Pm = {P.name: P for P in data}
 
@@ -349,31 +353,16 @@ def run():
         for p, lst in r["orders"][bot].items():
             for o in lst: conv.setdefault((p, o["side"]), F.conviction(Pm[p], d, o["side"])[0])
     cv = lambda t: conv.get((t["pair"], t["side"]))
-    # 1) sinyal UTAMA (sekali per hari)
-    if r["orders"]["N3"]:
-        send(f"SIG|N3|{d}", T.signal("SINYAL UTAMA · 07:00", d * 86400, r["orders"]["N3"], now_px, conv, "14:00 WIB",
-             ["🛡 Untung +0,5R → geser SL ke entry",
-              "📦 Maks <b>2 posisi</b>/hari · 1 per pair · maks 2 searah USD"], risk))
-    # 2) terisi + kuota
+    # 2) terisi
     for bot in ("N3", "SUS", "B3"):
         for t in r["trades"][bot]:
             send(f"FILL|{key(t)}", T.fill(F.NAMA[bot], t, cv(t)))
-    if len(r["trades"]["N3"]) >= 2:
-        send(f"KUOTA|{d}", T.info("KUOTA UTAMA PENUH", last + 3600, ["🔒 2 posisi UTAMA hari ini sudah terisi → <b>batalkan semua order UTAMA lain</b>"]))
-    blok = [t for t in r["raw_utama"] if key(t) not in {key(x) for x in r["trades"]["N3"]}]
-    for t in blok:
-        if len(r["trades"]["N3"]) < 2:
-            send(f"BLOK|{key(t)}", T.info("ORDER TIDAK DIAMBIL", last + 3600, [f"⛔ {t['pair']} {arah(t['side'])} (UTAMA): sudah ada 2 posisi searah USD → batalkan order {t['pair']}"]))
-    # 3) kadaluarsa UTAMA 14:00 WIB
-    if r["orders"]["N3"] and last >= d * 86400 + 6 * 3600:
-        isi = {t["pair"] for t in r["trades"]["N3"]}
-        sisa = [p for p in r["orders"]["N3"] if p not in isi]
-        if sisa: send(f"EXP|N3|{d}", T.info("ORDER UTAMA KADALUARSA", d * 86400 + 7 * 3600,
-                      [f"⌛ Batalkan order UTAMA yang belum terisi: <b>{', '.join(sorted(sisa))}</b>", "🔁 Sinyal susulan dikirim setelah candle 15:00 WIB"]))
-    # 4) sinyal SUSULAN (15:00 WIB)
-    if r["orders"]["SUS"]:
-        send(f"SIG|SUS|{d}", T.signal("SINYAL SUSULAN · 15:00", d * 86400 + 8 * 3600, r["orders"]["SUS"], now_px, conv, "23:00 WIB",
-             ["🔁 Pengganti order UTAMA yang tidak terisi"], risk))
+    # hari tanpa sinyal: beri tahu sekali setelah pengecekan terakhir (21:00 WIB)
+    if d >= F.MULAI_KIRIM and w >= 1 and not sinyal and last >= d * 86400 + 14 * 3600:
+        n_cek = len(SIN["cek"].get(str(d), []))
+        if n_cek >= 40: send(f"KOSONG|{d}", T.info("TIDAK ADA SINYAL HARI INI", last + 3600, ["Harga tidak mendekati level entry mana pun → tidak ada order yang perlu dipasang"]))
+        if n_cek < 40 and state.get("pantau_warn") != d:
+            tg_send(f"⚠️ Pemantau FX hanya berjalan {n_cek} dari 57 pengecekan hari ini. Cek workflow fx-pantau."); state["pantau_warn"] = int(d)
     # 5) LANJUT (market setelah TP)
     for pair, lst in r["orders"]["B3"].items():
         for o in lst:
@@ -401,7 +390,11 @@ def run():
                 sl = t["entry"] if bot == "N3" and be_aktif(Pm[t["pair"]], t, last) is not None else t["sl"]
                 buka.append((F.NAMA[bot], t, now_px[t["pair"]], sl))
         if buka: send(f"RUN|{d}|{jam_wib}", T.berjalan(last + 3600, buka, risk))
-    if selesai and any(r["trades"].values()):
+    if selesai and sinyal:
+        isi = {t["pair"] for b in ("N3", "SUS") for t in r["trades"][b]}; sisa = sorted({x["pair"] for x in sinyal} - isi)
+        send(f"TUTUP|{d}", T.info("TUTUP HARIAN", d * 86400 + 16 * 3600, ["🔚 Semua posisi FX MAJOR hari ini ditutup"] +
+                                  ([f"⌛ Tidak terisi, hapus bila masih terpasang: <b>{', '.join(sisa)}</b>"] if sisa else [])))
+    elif selesai and any(r["trades"].values()):
         send(f"TUTUP|{d}", T.info("TUTUP HARIAN", d * 86400 + 16 * 3600, ["🔚 Semua order & posisi FX MAJOR hari ini ditutup"]))
     rekap(w, selesai, hist)
     try: web.sync(state, "fx", web.items_fx(r, Pm, F.NAMA, conv, last, d, selesai), hist=hist, ri=6)

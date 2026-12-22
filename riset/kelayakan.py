@@ -14,7 +14,7 @@ WIB = dt.timezone(dt.timedelta(hours=7))
 MIN_MINGGU, MIN_TRADE = 6, 30
 # mulai versi live yang sedang berjalan (uji maju dihitung ulang setiap versi berubah)
 MULAI_VERSI = {"xau": dt.datetime(2026, 12, 22, 7, tzinfo=WIB),     # v2 tanpa OCO adaptif (audit 21 Des; v2 sejak 30 Nov)
-               "fx": dt.datetime(2026, 11, 30, tzinfo=WIB),         # sumber data Setra -> Dukascopy (data lama tidak andal)
+               "fx": dt.datetime(2026, 12, 23, 7, tzinfo=WIB),      # aturan kirim order dekat (pemilik 22 Des; versi sebelumnya sejak 30 Nov)
                "crypto": dt.datetime(2026, 10, 24, tzinfo=WIB),     # swing v2
                "intraday": dt.datetime(2026, 12, 21, 11, tzinfo=WIB)}   # intraday v3 + I-51 + SZ1.5 (keputusan pemilik 21 Des; v3 sejak 30 Okt)
 NAMA = {"xau": "XAU (emas)", "fx": "FX major", "crypto": "Crypto swing", "intraday": "Crypto intraday"}

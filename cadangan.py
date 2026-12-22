@@ -73,6 +73,18 @@ def yahoo(sym, hari=30, now=None):
         return []
 
 
+def yahoo5(sym):
+    """Candle 5 menit Yahoo hari ini & kemarin TERMASUK yang sedang berjalan: [open_s, o, h, l, c]. [] bila gagal."""
+    for host in ("query1", "query2"):
+        d = _get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{sym}?interval=5m&range=2d", coba=2)
+        try:
+            res = d["chart"]["result"][0]; q = res["indicators"]["quote"][0]
+            return [[int(t), *map(float, v)] for t, *v in zip(res["timestamp"], q["open"], q["high"], q["low"], q["close"]) if None not in v]
+        except Exception:
+            continue
+    return []
+
+
 def kalibrasi(ref, alt, n=72, minimal=10):
     """Selisih median close (alt - ref) pada candle tumpang tindih terakhir. None bila tumpang tindih < minimal."""
     R = {r[0]: r[4] for r in ref}

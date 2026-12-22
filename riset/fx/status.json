@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 1,
-  "fokus": "M4 di BAYANGAN sejak 23 Des 2026 (harga & spread asli akun Exness Cent). Syarat lulus: >= 60 trade & 8 minggu, total > 0, PF > 1,1, DD <= 10%, lebih baik dari live. Backtest 6/7 (T1 gagal). 14 Nov-21 Des (data baru, tidak dihitung): 21 trade -3,2%.",
+  "fokus": "22 Des: aturan KIRIM bot live diganti (permintaan pemilik): order hanya dikirim saat harga dekat level (<= 0,1 ATR, cek 15 menit), terjemput 81-83% (dulu 5%). Uji maju versi ini sejak 23 Des. M4 di BAYANGAN sejak 23 Des 2026 (harga & spread asli akun Exness Cent). Syarat lulus: >= 60 trade & 8 minggu, total > 0, PF > 1,1, DD <= 10%, lebih baik dari live. Backtest 6/7 (T1 gagal). 14 Nov-21 Des (data baru, tidak dihitung): 21 trade -3,2%.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,

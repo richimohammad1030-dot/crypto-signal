@@ -14,9 +14,9 @@ import fx_live as F, backtest as B, riset_putaran6 as P6
 from fx_bot import fetch, ke_exness
 
 # ekspektasi backtest Dukascopy 2015-2026 (riset putaran 7, spread Exness): R rata-rata/trade & win rate per bot
-EKSPEKTASI = {"N3": (0.07, 0.22), "SUS": (0.12, 0.48), "B3": (0.14, 0.66)}
+EKSPEKTASI = {"N3": (0.035, 0.22), "SUS": (0.11, 0.50), "B3": (0.07, 0.61)}      # aturan kirim dekat, M5 Exness 2019-26 (22 Des 2026)
 MENU = {   # bayangan: nama -> (UK, SK, pakai_susulan, pakai_lanjut, balas)
-    "LIVE (juara)": (F.UK, F.SK, True, True, None),
+    "Aturan kirim lama (semua order 07:00/15:00)": (F.UK, F.SK, True, True, None),
     "Tanpa pecah (UTAMA s/d 23:00, tanpa susulan)": (dict(F.UK, exp=16), F.SK, False, True, None),
     "Dengan Senin": (dict(F.UK, dow="none"), F.SK, True, True, None),
     "LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR)": (F.UK, F.SK, True, True, dict(dir="balik", entry="market", atr="d1", sl=0.15, tp=0.3)),
@@ -44,6 +44,9 @@ hist = st.get("hist", []); start = st.get("live_start", int(time.time()))
 # 22 Des 2026 (fx-harian-cache, disetujui pemilik): mulai dari cache bot (candle yang dilihat bot live). Tanpa cache, seluruh bulan berjalan diunduh
 # ulang dan berhenti di kegagalan pertama -> trade "BEDA" palsu. Cache hanya dibaca di sini, tidak ditulis.
 _cache = json.load(open(os.path.join(REPO, "fx_cache.json"))) if os.path.exists(os.path.join(REPO, "fx_cache.json")) else {}
+_sin = json.load(open(os.path.join(REPO, "fx_sinyal.json")))["sinyal"] if os.path.exists(os.path.join(REPO, "fx_sinyal.json")) else {}
+# sejak 23 Des 2026 (F.MULAI_KIRIM) bot live = sinyal yang dikirim fx_pantau.py; hari sebelumnya = aturan lama
+hari_live = lambda d: F.day_kirim(data, d, _sin.get(str(d), [])) if d >= F.MULAI_KIRIM else F.day(data, d)
 data = [B.Pair(p, ke_exness(p, fetch(p, 400, cache=_cache))) for p in F.PAIRS]
 DIKETAHUI = {("NZDUSD", "N3", -1, 1795737600): "27 Nov: mesin lama membiarkan posisi tanpa SL setelah SL pindah ke entry (R -3,3; seharusnya -1,1); diperbaiki 22 Des"}
 last = max(int(P.t[-1]) for P in data)
@@ -55,7 +58,7 @@ print(f"Live sejak {time.strftime('%d %b %Y', time.gmtime(start))} · {len(done)
 print("## 1. Replay kesetaraan (wajib IDENTIK)")
 rep = []
 for d in done:
-    for bot, tr in F.day(data, d)["trades"].items(): rep += [dict(t, bot=bot) for t in tr]
+    for bot, tr in hari_live(d)["trades"].items(): rep += [dict(t, bot=bot) for t in tr]
 L = {(h[0], h[7], h[1], h[2]): h[6] for h in hist if h[3] // 86400 in done}
 Rr = {(t["pair"], t["bot"], t["side"], t["t"]): float(t["R"]) for t in rep}
 beda = sorted(set(L) ^ set(Rr)) + [k for k in set(L) & set(Rr) if abs(L[k] - Rr[k]) > 0.05]

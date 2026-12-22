@@ -54,6 +54,68 @@ def day(data, d):
     return out
 
 
+# ---------------- ATURAN KIRIM (pemilik, 22 Des 2026; riset/fx/eksperimen/kirim_dekat_pradaftar.md) ----------------
+# Order dikirim HANYA bila harga sudah <= X_KIRIM x ATR harian dari level (EURUSD +-5 pip), dicek tiap 15 menit 07:00-21:00 WIB Selasa-Jumat.
+# Sekali kirim berlaku s.d. 23:00, tidak dihapus/dipasang ulang 14:00-15:00. SL/TP mengikuti jam kirim: sebelum 14:00 = UTAMA, sesudahnya = SUSULAN.
+# Level yang sudah tersentuh hari itu tidak dikirim. Batas: 1 per pair, 2 searah USD, 4 sinyal per hari (dihitung saat kirim -> tidak ada order yang perlu dibatalkan).
+MULAI_KIRIM = 20810                     # hari UTC pertama aturan ini: 23 Des 2026
+X_KIRIM, LEWAT, LANGKAH, AWAL, AKHIR = 0.1, 0.1, 900, 0, 14 * 3600
+
+
+def level_hari(P, d):
+    """Level minggu lalu yang masih berlaku untuk hari d: [{pair, side, price, a}]. Hanya memakai candle sebelum hari d."""
+    if (d + 3) % 7 in (0, 5, 6) or libur.nama_utc("fx", d * 86400): return []
+    D = P.d1; hr = D["t"] // 86400; j = int((hr < d).sum()) - 1
+    if j < 110: return []
+    m = (hr + 3) // 7 == (d + 3) // 7 - 1
+    if not m.any(): return []
+    ph, pl, a = float(D["h"][m].max()), float(D["l"][m].min()), float(B.atr(D)[j]); out = []
+    if D["h"][j] < ph: out.append(dict(pair=P.name, side=1, price=ph, a=a))
+    if D["l"][j] > pl: out.append(dict(pair=P.name, side=-1, price=pl, a=a))
+    return out
+
+
+def putuskan(lv, harga, T, sudah):
+    """Sinyal yang dikirim pada waktu T. lv: hasil level_hari semua pair; harga {pair: (sekarang, high hari ini, low hari ini)};
+    sudah: sinyal yang sudah dikirim hari ini."""
+    d = T // 86400; jam = T - d * 86400
+    if not AWAL <= jam <= AKHIR: return []
+    pakai = {x["pair"] for x in sudah}; usd = {1: 0, -1: 0}
+    for x in sudah: usd[B.usd_dir(x["pair"], x["side"])] += 1
+    C = []
+    for z in lv:
+        if z["pair"] in pakai or z["pair"] not in harga: continue
+        px, hi, lo = harga[z["pair"]]; s = z["side"]; jr = (z["price"] - px) * s / z["a"]
+        if (hi >= z["price"] if s > 0 else lo <= z["price"]) or not 0 <= jr <= X_KIRIM: continue
+        C.append((jr, z["pair"], z))
+    out = []
+    for jr, p, z in sorted(C, key=lambda c: c[:2]):
+        g = B.usd_dir(p, z["side"])
+        if p in pakai or usd[g] >= 2 or len(pakai) >= 4: continue
+        pakai.add(p); usd[g] += 1; siang = jam < 7 * 3600; s = z["side"]
+        slm, tpm, be = (UK["slm"], UK["tpm"], UK["be"]) if siang else (SK["sl"], SK["tp"], 0.0)
+        out.append(dict(pair=p, side=s, kind="stop", price=z["price"], sl=z["price"] - s * slm * z["a"], tp=z["price"] + s * tpm * z["a"], be=be,
+                        strat="N3" if siang else "SUS", t=int(T), a=z["a"], jarak=round(float(jr), 4), px=float(harga[p][0])))
+    return out
+
+
+def day_kirim(data, d, sinyal):
+    """Pengganti day() sejak MULAI_KIRIM: order = sinyal yang benar-benar dikirim (fx_sinyal.json), dilacak di candle H1."""
+    out = dict(orders={"N3": {}, "SUS": {}, "B3": {}}, trades={"N3": [], "SUS": [], "B3": []}, raw_utama=[], kirim=True)
+    Pm = {P.name: P for P in data}
+    for x in sinyal:
+        P = Pm.get(x["pair"])
+        if P is None: continue
+        o = B.order(P.name, x["strat"], x["side"], "stop", x["price"], x["sl"], x["tp"], x["t"] // 3600 * 3600, oco=(x["strat"], d)); o["be"] = x["be"]
+        out["orders"][x["strat"]][P.name] = [o]
+        for t in _sim(P, [o], d): out["trades"][x["strat"]].append(dict(t, t=max(int(t["t"]), int(x["t"]))))
+    dasar = out["trades"]["N3"] + out["trades"]["SUS"]
+    for P in data:
+        lst = P7.bot3_gen(B3K, dasar)(P).get(d)
+        if lst: out["orders"]["B3"][P.name] = lst; out["trades"]["B3"] += _sim(P, lst, d)
+    return out
+
+
 def all_days(data):
     """Seluruh trade (semua bot) untuk semua hari di data — untuk replay & riset."""
     days = sorted({int(x) for P in data for x in P.days})

@@ -79,6 +79,26 @@ def signal(name, t, orders, now_px, conv, berlaku, catatan, risk):
     return "\n".join(L)
 
 
+def dekat(sinyal, now, risk, lewat):
+    """Sinyal order dekat (aturan kirim 22 Des 2026): harga sudah mendekati entry; berlaku s.d. 23:00."""
+    L = _title("SINYAL", now); rows = []
+    for x in sinyal:
+        p, s = x["pair"], x["side"]; batas = x["price"] + s * lewat * x["a"]
+        rows += [_head(x.get("conv"), p, "BUY STOP" if s > 0 else "SELL STOP"),
+                 f"   Harga : {px(p, x['px'])}  (sekarang)",
+                 f"   Entry : {px(p, x['price'])}  ({pip(p, x['price'], x['px'])} dari harga)",
+                 f"   SL    : {px(p, x['sl'])}  (-{pip(p, x['price'], x['sl'], False)})",
+                 f"   TP    : {px(p, x['tp'])}  (+{pip(p, x['tp'], x['price'], False)}, {_rp(round(abs(x['tp'] - x['price']) / abs(x['price'] - x['sl']), 1))}R)",
+                 f"   Lewat : {'BUY' if s > 0 else 'SELL'} MARKET bila harga {'<=' if s > 0 else '>='} {px(p, batas)}", ""]
+    L.append(_pre(rows[:-1]))
+    L += [LINE, "📍 Harga sudah dekat entry → pasang sekarang",
+          "↪️ Kalau harga sudah melewati Entry saat Anda memasang, masuk <b>MARKET</b> selama belum melewati batas <b>Lewat</b>; selebihnya abaikan",
+          "⏰ Berlaku s.d. <b>23:00 WIB</b>, tidak perlu diganti di tengah hari (isi <b>Expiry 23:00</b> agar terhapus sendiri)"]
+    if any(x["be"] for x in sinyal): L.append("🛡 Untung +0,5R → geser SL ke entry (bot mengirim pengingat)")
+    L += [f"⚖️ Risiko saran {_rp(risk)}% modal per order", LEGEND]
+    return "\n".join(L)
+
+
 def fill(bot, t, conv):
     p = t["pair"]; s = t["side"]
     L = _title(f"ORDER TERISI · {bot}", t["t"])
@@ -86,7 +106,6 @@ def fill(bot, t, conv):
                    f"   Entry : {px(p, t['entry'])}  ({jam(t['t'])})",
                    f"   SL    : {px(p, t['sl'])}  (-{pip(p, t['entry'], t['sl'], False)})",
                    f"   TP    : {px(p, t['tp'])}  (+{pip(p, t['tp'], t['entry'], False)})"]))
-    if bot != "LANJUT": L.append(f"↪️ Batalkan order pasangan (OCO) di <b>{p}</b>")
     if bot == "UTAMA": L.append("🛡 Untung +0,5R → geser SL ke entry (bot mengirim pengingat)")
     return "\n".join(L)
 

@@ -1,0 +1,51 @@
+name: Pemantau Sinyal FX
+
+# Tiap 15 menit 07:00-21:00 WIB (Selasa-Jumat) cek apakah harga sudah dekat level; hanya order dekat yang dikirim (pemilik, 22 Des 2026).
+# Satu run memantau +-50 menit. Penyala: fx.yml tiap jam (cron-job.org), run sebelumnya saat selesai, dan jadwal cadangan di bawah.
+# Penyala ganda aman: hanya satu yang berjalan, satu mengantre; tanda waktu yang sudah dicek dicatat di fx_sinyal.json.
+on:
+  workflow_dispatch:
+    inputs:
+      diagnosa:
+        description: "ya = uji harga tanpa mengirim"
+        default: ""
+  schedule:
+    - cron: "56 23 * * 1-4"
+    - cron: "26 0-13 * * 2-5"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fx-pantau
+  cancel-in-progress: false
+
+jobs:
+  pantau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - name: Pantau
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEB_URL: ${{ vars.WEB_URL }}
+          FX_RISK_PCT: ${{ vars.FX_RISK_PCT }}
+          FX_TUJUAN: ${{ vars.FX_TUJUAN || 'kanal' }}
+        run: |
+          git config user.name "signal-bot"
+          git config user.email "signal-bot@users.noreply.github.com"
+          if [ "${{ github.event.inputs.diagnosa }}" = "ya" ]; then python -u fx_pantau.py --diagnosa; else python -u fx_pantau.py; fi
+      - name: Sambung ke run berikutnya
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(date -u +%-H); D=$(date -u +%u)
+          if [ $D -ge 2 ] && [ $D -le 5 ] && [ $H -le 13 ]; then gh workflow run fx-pantau.yml --ref main; fi
