@@ -1,29 +1,28 @@
 🧾 <b>AUDIT KELAYAKAN AUTOMATION</b>
 
-🔴 <b>XAU (emas)</b>: BELUM · setelah celah A1, A3, B5, C7 ditambal
-• A1 versi live gagal T1, T5, T7, T9 → riset manajer bot: tutup T1, T5, T7, T9 lalu minta audit independen
+🔴 <b>XAU (emas)</b>: BELUM · setelah celah A1, A3, B5 ditambal
+• A1 versi live gagal T1, T2, T5, T7, T9 → riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen
 • A3 belum ada hasil stres −0,03R teraudit untuk versi live → manajer: laporkan stres −0,03R versi live/milestone + audit independen
-• B4 uji maju baru 0.0/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
-• B5 baru 0 trade live sejak versi ini → tunggu ≥ 5 trade
-• C7 DATA: Dukascopy XAU bolong 14 hari bursa: 11 Dec, 14 Dec, 15 Dec, 16 Dec, 17 Dec, 18 Dec → perbaiki sumber data (pengawas DATA)
+• B4 uji maju baru 0.1/6 mgg, 1/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
+• B5 baru 1 trade live sejak versi ini → tunggu ≥ 5 trade
+• D10 kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada (pemilik menunggu VPS untuk 4 bot + MT5) → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
 
-🔴 <b>FX major</b>: BELUM · setelah celah A1, A3, B6 ditambal; uji maju paling cepat 21 Feb 2027
+🔴 <b>FX major</b>: BELUM · setelah celah A1, A3, B5, B6 ditambal
 • A1 versi live gagal T1, T2, T6, T7, T9 → riset manajer bot: tutup T1, T2, T6, T7, T9 lalu minta audit independen
 • A3 belum ada hasil stres −0,03R teraudit untuk versi live → manajer: laporkan stres −0,03R versi live/milestone + audit independen
-• B4 uji maju baru 3.2/6 mgg, 8/30 trade (±2.5/mgg) → tunggu uji maju (perkiraan 21 Feb 2027)
+• B4 uji maju baru -0.0/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
+• B5 baru 0 trade live sejak versi ini → tunggu ≥ 5 trade
 • B6 replay harian BEDA/GAGAL → manajer: samakan mesin live &amp; riset (lihat riset/harian/fx.md)
-• D10 kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
 
-🔴 <b>Crypto swing</b>: BELUM · setelah celah A1, A2, A3, B6 ditambal
+🔴 <b>Crypto swing</b>: BELUM · setelah celah A1, A2, A3 ditambal
 • A1 versi live gagal T7, T9 → riset manajer bot: tutup T7, T9 lalu minta audit independen
 • A2 live belum punya revenge/susulan (ATURAN J) → pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan)
 • A3 belum ada hasil stres −0,03R teraudit untuk versi live → manajer: laporkan stres −0,03R versi live/milestone + audit independen
-• B6 replay harian BEDA/GAGAL → manajer: samakan mesin live &amp; riset (lihat riset/harian/crypto.md)
 • D10 kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada (GitHub Actions diblokir Binance; Oracle ditolak) — project doc claude/eksekutor-binance.md → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
+• D11 ukuran minimum broker vs saldo/risiko &amp; pengaman (batas rugi, STOP) belum diverifikasi → verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json
 
-🔴 <b>Crypto intraday</b>: BELUM · setelah celah B5, B6, C9 ditambal
-• B4 uji maju baru 0.1/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
+🔴 <b>Crypto intraday</b>: BELUM · setelah celah B5 ditambal
+• B4 uji maju baru 0.2/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
 • B5 baru 0 trade live sejak versi ini → tunggu ≥ 5 trade
-• B6 replay harian BEDA/GAGAL → manajer: samakan mesin live &amp; riset (lihat riset/harian/intraday.md)
-• C9 1 blocker menunggu: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay → jawab blocker di chat project Trading Bot
 • D10 kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada — project doc claude/eksekutor-binance.md → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
+• D11 ukuran minimum broker vs saldo/risiko &amp; pengaman (batas rugi, STOP) belum diverifikasi → verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json

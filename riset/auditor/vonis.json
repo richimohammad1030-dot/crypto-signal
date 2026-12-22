@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-22 07:20 WIB",
+ "tanggal": "2026-12-23 02:42 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -8,8 +8,8 @@
    "butir": {
     "A1": {
      "status": "gagal",
-     "bukti": "versi live gagal T1, T5, T7, T9",
-     "tindakan": "riset manajer bot: tutup T1, T5, T7, T9 lalu minta audit independen"
+     "bukti": "versi live gagal T1, T2, T5, T7, T9",
+     "tindakan": "riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen"
     },
     "A2": {
      "status": "ok",
@@ -23,12 +23,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.0/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.1/6 mgg, 1/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
      "status": "belum",
-     "bukti": "baru 0 trade live sejak versi ini",
+     "bukti": "baru 1 trade live sejak versi ini",
      "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
@@ -37,9 +37,9 @@
      "tindakan": ""
     },
     "C7": {
-     "status": "gagal",
-     "bukti": "DATA: Dukascopy XAU bolong 14 hari bursa: 11 Dec, 14 Dec, 15 Dec, 16 Dec, 17 Dec, 18 Dec",
-     "tindakan": "perbaiki sumber data (pengawas DATA)"
+     "status": "ok",
+     "bukti": "data bersih (pengawas)",
+     "tindakan": ""
     },
     "C8": {
      "status": "ok",
@@ -67,11 +67,10 @@
     "A3",
     "B4",
     "B5",
-    "C7",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5, C7 ditambal"
+   "perkiraan": "setelah celah A1, A3, B5 ditambal"
   },
   "fx": {
    "nama": "FX major",
@@ -94,13 +93,13 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 3.2/6 mgg, 8/30 trade (±2.5/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 21 Feb 2027)"
+     "bukti": "uji maju baru -0.0/6 mgg, 0/30 trade (±0.0/mgg)",
+     "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
-     "status": "ok",
-     "bukti": "live -2.52R vs ekspektasi +0.98R (z -0.96)",
-     "tindakan": ""
+     "status": "belum",
+     "bukti": "baru 0 trade live sejak versi ini",
+     "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
      "status": "gagal",
@@ -137,11 +136,12 @@
     "A1",
     "A3",
     "B4",
+    "B5",
     "B6",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B6 ditambal; uji maju paling cepat 21 Feb 2027"
+   "perkiraan": "setelah celah A1, A3, B5, B6 ditambal"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -164,18 +164,18 @@
     },
     "B4": {
      "status": "ok",
-     "bukti": "8.5 mgg, 58 trade sejak 24 Oct",
+     "bukti": "8.6 mgg, 61 trade sejak 24 Oct",
      "tindakan": ""
     },
     "B5": {
      "status": "ok",
-     "bukti": "live +16.88R vs ekspektasi +16.55R (z +0.05)",
+     "bukti": "live +15.25R vs ekspektasi +17.41R (z -0.29)",
      "tindakan": ""
     },
     "B6": {
-     "status": "gagal",
-     "bukti": "replay harian BEDA/GAGAL",
-     "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/crypto.md)"
+     "status": "ok",
+     "bukti": "live = replay",
+     "tindakan": ""
     },
     "C7": {
      "status": "ok",
@@ -207,11 +207,10 @@
     "A1",
     "A2",
     "A3",
-    "B6",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A2, A3, B6 ditambal"
+   "perkiraan": "setelah celah A1, A2, A3 ditambal"
   },
   "intraday": {
    "nama": "Crypto intraday",
@@ -234,7 +233,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.1/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.2/6 mgg, 0/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
@@ -243,9 +242,9 @@
      "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
-     "status": "gagal",
-     "bukti": "replay harian BEDA/GAGAL",
-     "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/intraday.md)"
+     "status": "ok",
+     "bukti": "live = replay",
+     "tindakan": ""
     },
     "C7": {
      "status": "ok",
@@ -258,9 +257,9 @@
      "tindakan": ""
     },
     "C9": {
-     "status": "gagal",
-     "bukti": "1 blocker menunggu: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay",
-     "tindakan": "jawab blocker di chat project Trading Bot"
+     "status": "ok",
+     "bukti": "tanpa blocker menunggu",
+     "tindakan": ""
     },
     "D10": {
      "status": "gagal",
@@ -276,12 +275,10 @@
    "celah": [
     "B4",
     "B5",
-    "B6",
-    "C9",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah B5, B6, C9 ditambal"
+   "perkiraan": "setelah celah B5 ditambal"
   }
  }
 }

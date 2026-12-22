@@ -1,13 +1,12 @@
 {
  "tanggal": "2026-12-22",
  "alarm": [
-  "DATA: Dukascopy XAU bolong 14 hari bursa: 11 Dec, 14 Dec, 15 Dec, 16 Dec, 17 Dec, 18 Dec",
   "KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
  ],
  "info": [
-  "data Dukascopy XAU 21 hari: 14 hari bursa < 20 candle",
-  "live: minggu lalu +1.59R · minggu ini -0.55R",
-  "saringan malam: 484 varian",
+  "data Dukascopy XAU 21 hari: 0 hari bursa < 20 candle",
+  "live: minggu lalu +1.59R · minggu ini +0.33R",
+  "saringan malam: 498 varian",
   "sesi riset terakhir 2026-12-22"
  ]
 }
