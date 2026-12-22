@@ -67,3 +67,5 @@ yang juga dekat level searah USD; umur level (hari sejak high/low minggu lalu); 
 Ciri dipakai hanya bila selisih R/trade tertil atas-bawah searah di 2010-14 DAN 2015-18 dan |t| gabungan >= 2,0. Lalu 2019-26 dibuka sekali.
 Hasil G1: dari 14 ciri hanya SATU lolos: JAM ISI (t -3,9; -3,4 di 2010-14, -2,1 di 2015-18): order yang terisi >= 14:00 UTC (21:00 WIB) rugi -0,08R, yang terisi 15-18 WIB +0,23R.
 Aturan ditetapkan dari IS: order SUSULAN kadaluarsa pada jam pertama yang rata-rata R-nya <= 0 di KEDUA paruh IS. Lalu 2019-26 dibuka sekali; aturan sama dipakai di MINYAK.
+Per jam: 14 UTC -0,19/+0,02 · 15 UTC +0,04/-0,17: tidak ada satu jam yang <= 0 di kedua paruh, tetapi blok 14-15 UTC <= 0 di keduanya (-0,10/-0,06) dan 13 UTC positif di keduanya
+-> kadaluarsa 21:00 WIB (14:00 UTC). FX saja (minyak: pola berbeda, tidak diubah). OOS dibuka sekarang.
