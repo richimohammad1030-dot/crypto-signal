@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-22 07:20 WIB",
+ "diperbarui": "2026-12-22 20:24 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -12,12 +12,13 @@
    },
    "gagal_T": [
     "T1",
+    "T2",
     "T5",
     "T7",
     "T9"
    ],
    "T10": false,
-   "minggu": 0.0,
+   "minggu": 0.1,
    "trade": 0,
    "R": 0,
    "pf": null,
@@ -41,7 +42,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 3.2,
+   "minggu": 3.3,
    "trade": 8,
    "R": -2.52,
    "pf": 0.55,
@@ -62,10 +63,10 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 8.5,
-   "trade": 58,
-   "R": 16.88,
-   "pf": 2.31,
+   "minggu": 8.6,
+   "trade": 61,
+   "R": 15.25,
+   "pf": 2.03,
    "tujuan": "eksekutor Binance",
    "mulai": "24 Oct 2026"
   },
@@ -80,7 +81,7 @@
    },
    "gagal_T": [],
    "T10": false,
-   "minggu": 0.1,
+   "minggu": 0.2,
    "trade": 0,
    "R": 0,
    "pf": null,
