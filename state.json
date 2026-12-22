@@ -4,20 +4,20 @@
    "pend": [
     -1,
     40832.87,
-    43851.67464192549
+    44040.93334282679
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 7.393,
-    "ext": 0.792,
-    "trend": 0.88,
-    "dist": 13.308,
-    "mom20": 23.397,
+    "slpct": 7.857,
+    "ext": 2.879,
+    "trend": 0.868,
+    "dist": 10.283,
+    "mom20": 25.309,
     "rank": 0,
     "btc": 1,
     "skor": 4,
-    "fund": 8.529452777777777e-06
+    "fund": 8.36498888888889e-06
    }
   },
   "ETH": {
@@ -36,39 +36,43 @@
    }
   },
   "BNB": {
-   "pend": null,
+   "pend": [
+    -1,
+    398.65,
+    425.6493589900409
+   ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 6.058,
-    "ext": 1.366,
-    "trend": 0.235,
-    "dist": 14.161,
-    "mom20": 22.003,
+    "slpct": 6.773,
+    "ext": 1.67,
+    "trend": 0.259,
+    "dist": 12.134,
+    "mom20": 22.809,
     "rank": 2,
     "btc": 1,
     "skor": 4,
-    "fund": 1.0119365277777778e-05
+    "fund": 8.5183875e-06
    }
   },
   "XRP": {
    "pend": [
     -1,
     0.6461,
-    0.6915915480406551
+    0.6966024183566523
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 7.041,
-    "ext": 2.662,
-    "trend": 0.564,
-    "dist": 19.467,
-    "mom20": 20.008,
+    "slpct": 7.817,
+    "ext": 4.524,
+    "trend": 0.633,
+    "dist": 15.239,
+    "mom20": 21.558,
     "rank": 3,
     "btc": 1,
-    "skor": 4,
-    "fund": 8.128013888888889e-06
+    "skor": 3,
+    "fund": 7.575262499999999e-06
    }
   },
   "SOL": {
@@ -106,19 +110,19 @@
    "pend": [
     -1,
     593.6,
-    668.7860759219757
+    670.2341918577558
    ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 12.666,
-    "ext": 5.118,
-    "trend": 1.644,
-    "dist": 2.852,
-    "mom20": 22.177,
+    "slpct": 12.91,
+    "ext": 7.116,
+    "trend": 1.742,
+    "dist": 0.438,
+    "mom20": 25.648,
     "rank": 7,
     "btc": 1,
-    "skor": 0,
+    "skor": -1,
     "fund": 1.2232791666666668e-05
    }
   },
@@ -138,11 +142,7 @@
    }
   },
   "LINK": {
-   "pend": [
-    1,
-    9.039,
-    8.526077224852592
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -225,13 +225,7 @@
   },
   "LTC": {
    "pend": null,
-   "pos": [
-    1,
-    44.38,
-    41.0,
-    1797786000,
-    3.8888693674983017
-   ],
+   "pos": null,
    "conv": "LOW",
    "feat": {
     "slpct": 8.763,
@@ -277,35 +271,43 @@
    }
   },
   "SUI": {
-   "pend": null,
-   "pos": null,
-   "conv": "LOW",
-   "feat": {
-    "slpct": 10.729,
-    "ext": 6.498,
-    "trend": 1.74,
-    "dist": 5.914,
-    "mom20": 14.22,
-    "rank": 17,
-    "btc": 1,
-    "skor": -1,
-    "fund": 9.478180555555557e-07
-   }
-  },
-  "HBAR": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.498,
+    0.5415229006650369
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.992,
-    "ext": 0.68,
-    "trend": 1.912,
-    "dist": 15.173,
-    "mom20": 16.792,
+    "slpct": 8.74,
+    "ext": 4.532,
+    "trend": 0.037,
+    "dist": 9.834,
+    "mom20": 17.895,
+    "rank": 17,
+    "btc": 1,
+    "skor": 0,
+    "fund": 8.368856944444445e-06
+   }
+  },
+  "HBAR": {
+   "pend": [
+    -1,
+    0.03958,
+    0.04254230306124672
+   ],
+   "pos": null,
+   "conv": "MEDIUM",
+   "feat": {
+    "slpct": 7.484,
+    "ext": 6.084,
+    "trend": 0.871,
+    "dist": 13.287,
+    "mom20": 12.505,
     "rank": 19,
     "btc": 1,
-    "skor": 1,
-    "fund": 5.684648611111111e-06
+    "skor": 0,
+    "fund": 1.25e-05
    }
   },
   "TAO": {
@@ -402,11 +404,7 @@
    }
   },
   "HYPE": {
-   "pend": [
-    1,
-    68.41,
-    62.145118895656
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -421,19 +419,23 @@
    }
   },
   "GRAM": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.626,
+    0.692260275087158
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 13.174,
-    "ext": 1.454,
-    "trend": 2.049,
-    "dist": 11.155,
-    "mom20": 23.133,
+    "slpct": 10.585,
+    "ext": 4.404,
+    "trend": 0.86,
+    "dist": 10.625,
+    "mom20": 27.291,
     "rank": 18,
     "btc": 1,
     "skor": 0,
-    "fund": 2.235079166666667e-06
+    "fund": 9.111723611111111e-06
    }
   },
   "PUMP": {
@@ -682,20 +684,20 @@
    "pend": [
     -1,
     0.945,
-    1.0270709744873256
+    1.0286477796317293
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.685,
-    "ext": 3.531,
-    "trend": 0.449,
-    "dist": 6.336,
-    "mom20": 21.094,
+    "slpct": 8.852,
+    "ext": 5.466,
+    "trend": 0.597,
+    "dist": 4.017,
+    "mom20": 23.31,
     "rank": 41,
     "btc": 1,
-    "skor": 1,
-    "fund": 1.2422355555555556e-05
+    "skor": 0,
+    "fund": 1.1969922222222223e-05
    }
   },
   "ATOM": {
@@ -814,7 +816,7 @@
    }
   }
  },
- "last_ts": 1797915600,
+ "last_ts": 1797922800,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -826,7 +828,11 @@
   "new": [
    "RENDERUSDT",
    "BTCUSDT",
-   "XRPUSDT"
+   "XRPUSDT",
+   "BNBUSDT",
+   "SUIUSDT",
+   "GRAMUSDT",
+   "HBARUSDT"
   ],
   "upd": {
    "HYPEUSDT": [
@@ -845,6 +851,14 @@
    ],
    [
     "BNBUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "HYPEUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "LINKUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1452,9 +1466,18 @@
    0.1195,
    0.1193,
    0.242
+  ],
+  [
+   "LTC",
+   1,
+   1797786000,
+   1797922800,
+   44.38,
+   41.0,
+   -0.869
   ]
  ],
- "digest_key": "2026-12-22-1",
+ "digest_key": "2026-12-22-2",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1494,28 +1517,10 @@
  "recap_month": "2026-11-01T00:00:00+07:00",
  "web": {
   "ids": {
-   "LTC": {
-    "id": "swing-e6f568dd10f4",
-    "t": 1797249887,
-    "sym": "LTCUSDT",
-    "d": 1
-   },
    "PEPE": {
     "id": "swing-be35dfe8b522",
     "t": 1797494694,
     "sym": "PEPEUSDT",
-    "d": 1
-   },
-   "HYPE": {
-    "id": "swing-f893f34523d6",
-    "t": 1797537837,
-    "sym": "HYPEUSDT",
-    "d": 1
-   },
-   "LINK": {
-    "id": "swing-293fca58fc61",
-    "t": 1797652995,
-    "sym": "LINKUSDT",
     "d": 1
    },
    "ZEC": {
@@ -1547,14 +1552,38 @@
     "t": 1797912189,
     "sym": "XRPUSDT",
     "d": -1
+   },
+   "BNB": {
+    "id": "swing-453250889e1d",
+    "t": 1797926579,
+    "sym": "BNBUSDT",
+    "d": -1
+   },
+   "SUI": {
+    "id": "swing-f378dab83a50",
+    "t": 1797926579,
+    "sym": "SUIUSDT",
+    "d": -1
+   },
+   "HBAR": {
+    "id": "swing-b78ac37d285f",
+    "t": 1797926579,
+    "sym": "HBARUSDT",
+    "d": -1
+   },
+   "GRAM": {
+    "id": "swing-6206e6dffe1f",
+    "t": 1797926579,
+    "sym": "GRAMUSDT",
+    "d": -1
    }
   },
-  "t": 1797919377
+  "t": 1797926579
  },
  "monitor": {
   "faktor": 1.0,
-  "pf": 1.571,
-  "n": 66,
-  "t": 1797919377
+  "pf": 1.584,
+  "n": 67,
+  "t": 1797926576
  }
 }

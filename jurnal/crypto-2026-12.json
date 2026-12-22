@@ -462,5 +462,30 @@
   "rank": 22,
   "btc": -1,
   "skor": -4
+ },
+ {
+  "waktu_tutup_wib": "2026-12-22 14:00",
+  "sym": "LTCUSDT",
+  "d": 1,
+  "t0": 1797786000,
+  "t1": 1797922800,
+  "entry": 44.38,
+  "exit": 41.0,
+  "R": -0.869,
+  "alasan": "kena SL",
+  "label": "LOW",
+  "mfe": 0.008,
+  "mae": -0.869,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 8.763,
+  "ext": 5.786,
+  "trend": 2.225,
+  "dist": 1.337,
+  "mom20": 1.816,
+  "rank": 14,
+  "btc": -1,
+  "skor": -2
  }
 ]
