@@ -13,3 +13,7 @@ Hasil X2: Dukascopy normal 6/7 (T7 12), stres 3/7; HistData 3/7. DI menumpuk 8 i
 ## XAU putaran X3 (sebelum hasil)
 (a) kunci saat runtun DI DALAM mesin (#109b): {-, setelah 3 atau 5 rugi, +0,3R -> +0,15R atau +0,5R -> +0,2R}; (b) DI maks 2 indeks bersamaan, bobot {0;0,25;0,5};
 (c) TX {0;0,5;1}; ID {0,5;1}; (d) pilihan = rata-rata 5 konfigurasi skor teratas (bobot 1/5, trade sama digabung) agar tidak bergantung satu konfigurasi; target DD latih 16%.
+Hasil X3: Dukascopy normal 7/7 (runtun 9, +11,4%/thn), stres 6/7 (T5 8,2); HistData 5/7 (2018 -10,8; T5 8,8), stres 4/7.
+Diagnosa tahan lewat 23:00: MR +0,15R/trade (t 3,8) & SUS +0,26R (t 3,4) di 2005-14; K6 & KOMBO tidak. Dipilih MR+SUS HANYA dari 2005-14
+(5 hari, trailing 1 x r0). Sesudahnya: MR 15-18 -0,04, 19-26 +0,07; SUS 15-18 +0,06/-0,10, 19-26 +0,02.
+## XAU putaran X4 (sebelum hasil): X3 + pilihan TAHAN {tidak, ya untuk MR & SUS}. Butuh akun bebas swap; kepekaan swap dilaporkan.
