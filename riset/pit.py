@@ -68,7 +68,10 @@ def swing(repo, data):
         h = json.load(open(f"{data}/funding_hl/{c}.json")) if os.path.exists(f"{data}/funding_hl/{c}.json") else []
         fund[c] = ([x[0] for x in f], [x[1] for x in f]); fund_hl[c] = ([x[0] for x in h], [x[1] for x in h])
     def funding_fn(coin, t):
-        for (ts, rs), need in ((fund.get(coin, ([], [])), 6), (fund_hl.get(coin, ([], [])), 24)):
+        import funding_hl as _fh                  # 22 Des 2026: Hyperliquid dulu = sumber bot live
+        v = _fh.rata72(coin, t)
+        if v is not None: return v
+        for (ts, rs), need in ((fund_hl.get(coin, ([], [])), 24), (fund.get(coin, ([], [])), 6)):
             a, b = bisect.bisect_right(ts, t - 72 * 3600), bisect.bisect_right(ts, t)
             if b - a >= need: return sum(rs[a:b]) / (b - a)
         return None

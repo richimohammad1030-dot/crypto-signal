@@ -5,6 +5,8 @@ persis seperti bot live bila aturan itu dipasang.
 Pemakaian modul: load(repo, data_dir) lalu replay(gate) -> DataFrame trade (coin, d, t0, t1, R)."""
 import bisect, json, os, sys, time
 import numpy as np, pandas as pd
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import funding_hl
 
 sb = None
 DATA, FUND, FUND_HL, IDX, REG = {}, {}, {}, {}, {}
@@ -35,14 +37,14 @@ def load(repo, data_dir):
 
 
 def funding_fn(coin, t):
-    """Sama persis dengan riset/backtest_crypto.py."""
-    ts, rs = FUND.get(coin, ([], []))
-    a, b = bisect.bisect_right(ts, t - 72 * 3600), bisect.bisect_right(ts, t)
-    if b - a >= 6:
-        return sum(rs[a:b]) / (b - a)
-    ts, rs = FUND_HL.get(coin, ([], []))
-    a, b = bisect.bisect_right(ts, t - 72 * 3600), bisect.bisect_right(ts, t)
-    return sum(rs[a:b]) / (b - a) if b - a >= 24 else None
+    """Syarat SELL = sumber bot live (22 Des 2026): Hyperliquid dulu, arsip Binance hanya bila HL belum mencatat koin itu.
+    Sama dengan riset/backtest_crypto.py dan riset/pit.py."""
+    v = funding_hl.rata72(coin, t)
+    if v is not None: return v
+    for (ts, rs), need in ((FUND_HL.get(coin, ([], [])), 24), (FUND.get(coin, ([], [])), 6)):
+        a, b = bisect.bisect_right(ts, t - 72 * 3600), bisect.bisect_right(ts, t)
+        if b - a >= need: return sum(rs[a:b]) / (b - a)
+    return None
 
 
 def btc_regime(t):

@@ -4,7 +4,7 @@ Pra-daftar & hasil tiap putaran: `PRADAFTAR_4_T1T8.md`. Putaran hari ini: XAU 6 
 | Bot | Versi | T1-T8 biaya normal | Stres | Status |
 |---|---|---|---|---|
 | Intraday | v3 + monitor + revenge + SZ1.5 (LIVE 21 Des) | LOLOS, DIHITUNG ULANG 22 Des (227 koin PIT, skrip 18 Des): +34,2R/thn, WR 63%, PF 1,31, runtun 9, DD tutup 12,3R, MTM maks 17,4R, 0 tahun minus | LOLOS, tipis (2025 +2,6R; MTM maks 19,7R) | live |
-| Crypto swing | K4 @0,54% | LOLOS: +22,8%/thn, DD 8,4, runtun 10 (PIT 2022-26, dihitung ulang) | LOLOS (runtun 10) | bayangan |
+| Crypto swing | K4 @0,54% | LOLOS: +20,6%/thn (ketat +19,7%), DD 8,1, runtun 10 (PIT 2022-26, funding Hyperliquid seperti live; lama +22,8%) | KOREKSI: GAGAL T1 (2025 -0,8% / -3,8%) | bayangan |
 | XAU | XAU-T8, risiko maks 1,0% | LOLOS di DUA sumber data | T5 9,0% (Dukascopy); HistData gagal T1, T5 | bayangan; risiko 1,0% DISETUJUI pemilik 22 Des (khusus XAU-T8) |
 | FX | - | TIDAK lolos | TIDAK | - |
 

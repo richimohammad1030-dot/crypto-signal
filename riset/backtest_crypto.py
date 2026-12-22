@@ -5,6 +5,8 @@ import bisect, csv, json, os, sys, time
 REPO, DATA, OUT = sys.argv[1:4]
 sys.path.insert(0, REPO)
 import signal_bot as sb
+sys.path.insert(1, os.path.join(REPO, "riset"))
+import funding_hl
 
 COINS = sb.COINS
 data, fund, fund_hl, idx, reg = {}, {}, {}, {}, {}
@@ -26,15 +28,14 @@ for c in COINS:
 print("koin dengan data:", len(data))
 
 def funding_fn(coin, t):
-    """Rata-rata funding 72 jam terakhir. Arsip Binance (proxy), atau Hyperliquid (sumber bot live) untuk
-    periode yang belum ada di arsip Binance. Filter short hanya memakai tandanya (> 0). None jika data kurang."""
-    ts, rs = fund.get(coin, ([], []))
-    a, b = bisect.bisect_right(ts, t - 72 * 3600), bisect.bisect_right(ts, t)
-    if b - a >= 6:
-        return sum(rs[a:b]) / (b - a)
-    ts, rs = fund_hl.get(coin, ([], []))
-    a, b = bisect.bisect_right(ts, t - 72 * 3600), bisect.bisect_right(ts, t)
-    return sum(rs[a:b]) / (b - a) if b - a >= 24 else None
+    """Syarat SELL = sumber bot live (22 Des 2026): Hyperliquid dulu, arsip Binance hanya bila HL belum mencatat koin itu.
+    Sama dengan riset/backtest_crypto.py dan riset/pit.py."""
+    v = funding_hl.rata72(coin, t)
+    if v is not None: return v
+    for (ts, rs), need in ((fund_hl.get(coin, ([], [])), 24), (fund.get(coin, ([], [])), 6)):
+        a, b = bisect.bisect_right(ts, t - 72 * 3600), bisect.bisect_right(ts, t)
+        if b - a >= need: return sum(rs[a:b]) / (b - a)
+    return None
 
 breadth_cache = {}
 def breadth(t, d):
