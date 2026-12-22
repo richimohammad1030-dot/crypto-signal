@@ -474,3 +474,5 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - Bagian 2 (bongkar total): P6: ensembel jendela gagal; T48 pasca-hoc lewat semua angka (tidak dihitung); WF 7 varian: T9 PIT 41,6 ≥ 41,4 ✅, daftar bot 38,8 ❌. Lihat riset/push_2026_12_22/LAPORAN.md bagian 2.
 
 - 22 Des malam: K4 diuji ulang dengan funding Hyperliquid (sumber bot live). T1-T8 normal tetap lolos, klaim stres dicabut (2025 minus), T9 PIT 32,4 < 44,1. Riset (pit.py, backtest_crypto.py, _replay.py) kini Hyperliquid dulu. Rincian: eksperimen/k4_funding_hl_pradaftar.md.
+
+- 22 Des malam: signal_bot.py: funding gagal diambil != tidak positif. Order SELL lama bertahan maks 6 cek (FUND_GAGAL_MAKS). Uji: kasus PUMP 12 Des benar, K4 & v2 backtest identik, 155 langkah live beda 0.

@@ -46,7 +46,11 @@ for c in sb.COINS:
     m = dict(ambil(c, MULAI - 4 * 86400)); k = sorted(m); HL[c] = (k, [m[x] for x in k])
 
 
+GAGAL = set()                        # koin yang fundingnya gagal diambil di run live langkah ini (state["fund_gagal"], sejak 22 Des 2026)
+
+
 def fund(c, t):
+    if c in GAGAL: return None
     ts, rs = HL[c]; a = (bisect.bisect_left if t < GANTI else bisect.bisect_right)(ts, t - 72 * 3600); b = bisect.bisect_right(ts, t)
     return sum(rs[a:b]) / (b - a) if b - a >= 24 else None
 
@@ -65,7 +69,7 @@ for h, _ in H:
     if prev and s["last_ts"] > prev["last_ts"]:
         n += 1
         if h not in catat:
-            baru += 1; q = copy.deepcopy(prev); n0 = len(q.get("hist", []))
+            baru += 1; GAGAL.clear(); GAGAL.update(s.get("fund_gagal", [])); q = copy.deepcopy(prev); n0 = len(q.get("hist", []))
             lihat = {c: {k: v[:bisect.bisect_right(d["T"], s["last_ts"])] for k, v in d.items()} for c, d in D.items()}
             sb.Engine(q, fund, lambda *a, **k: None).run(lihat, q["last_ts"]); X, Y = inti(s, n0), inti(q, n0)
             catat[h] = dict(t=s["last_ts"], tutup=len(s.get("hist", [])) - n0, beda={c: [X.get(c), Y.get(c)] for c in sorted(set(X) | set(Y)) if X.get(c) != Y.get(c)})

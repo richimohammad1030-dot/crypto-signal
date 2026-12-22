@@ -26,6 +26,7 @@ K, SL_ATR, TRAIL, EMA_F, EMA_S, ATR_N = 480, 8.0, 72, 100, 200, 14
 CHECK_HOURS_UTC = {3, 7, 11, 15, 19, 23}  # jam BUKA candle H1 (UTC); candle close = 03,07,11,15,19,23 WIB
 MAX_SLOTS = 10
 TP1_R, TP1_FRAC = 1.0, 0.25          # TP sebagian: 25% posisi di entry ± 1R
+FUND_GAGAL_MAKS = 6                  # order SELL lama bertahan maks 6 cek (24 jam) tanpa data funding, lalu dibatalkan
 STAG_DAYS, STAG_R = 2.0, -0.2        # cut-loss stagnan: umur >= 2 hari dan R berjalan < -0,2R
 DEFAULT_RISK_PCT = "1"
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
@@ -89,10 +90,11 @@ def fetch_funding_avg(coin, t_end):
     name = HL_NAME.get(coin, coin)
     try:
         d = http_json("https://api.hyperliquid.xyz/info", json.dumps({"type": "fundingHistory", "coin": name, "startTime": (t_end - 72 * 3600) * 1000}).encode())
-    except Exception:
+        # jendela (t-72j, t] = 72 nilai, sama dengan semua riset/replay (backtest_crypto, backtest_intraday.funding_avg72; I-45, 29 Nov 2026)
+        rates = [float(x["fundingRate"]) for x in d if t_end - 72 * 3600 < x["time"] // 1000 <= t_end]
+    except Exception as e:
+        print(f"Funding {coin} gagal diambil: {str(e)[-80:]}")
         return None
-    # jendela (t-72j, t] = 72 nilai, sama dengan semua riset/replay (backtest_crypto, backtest_intraday.funding_avg72; I-45, 29 Nov 2026)
-    rates = [float(x["fundingRate"]) for x in d if t_end - 72 * 3600 < x["time"] // 1000 <= t_end]
     return sum(rates) / len(rates) if len(rates) >= 24 else None
 
 def ema(src, n):
@@ -296,8 +298,14 @@ class Engine:
             f = self.funding_fn(coin, T)
             if f is not None and f > 0:
                 en = min(L[i - K + 1:i + 1]); new = [-1, en, en + SL_ATR * A[i]]
+            elif f is None and old and old[0] == -1 and cs.get("fund_gagal", 0) < FUND_GAGAL_MAKS:
+                # 22 Des 2026 (pemilik): data funding GAGAL diambil bukan berarti "tidak positif" -> order SELL lama dipertahankan apa adanya
+                # sampai cek berikutnya (12 Des 15:00 order PUMP batal karena ini). Order SELL baru tetap butuh funding > 0.
+                cs["fund_gagal"] = cs.get("fund_gagal", 0) + 1
+                return
             else:
-                reason = "funding rate tidak positif (filter SELL)"
+                reason = "funding rate tidak positif (filter SELL)" if f is not None else "data funding tidak tersedia (filter SELL)"
+        cs.pop("fund_gagal", None)
         if new and not allow_new(coin, old):
             new = None; reason = "slot penuh (maks 10 posisi/order)"
         if old and not new:
@@ -536,6 +544,7 @@ def main():
         last_check = max(t for t in data["BTC"]["T"] if (t // 3600) % 24 in CHECK_HOURS_UTC)
         since = last_check - 1
     eng.run(data, since)
+    state["fund_gagal"] = sorted({c for (c, _), v in fcache.items() if v is None})      # dipakai riset/crypto/kesetaraan_langkah.py
     import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
     web.sync(state, "swing", web.items_swing(state, data), hist=state.get("hist"), ri=6, sym_hist=lambda s: s[:-4])
     json.dump(state, open(STATE_FILE, "w"), indent=1)

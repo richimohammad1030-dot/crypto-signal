@@ -21,6 +21,6 @@ Semua wajib: >= 6 minggu DAN >= 30 trade tutup; total R bersih > 0; PF > 1,1; ru
 | XAU | 465 langkah (Okt-22 Des), 51 trade, kode bot sesuai tanggalnya | 463 sama; harga 51/51 trade cocok pasar. 2 Nov: data Jumat bolong → sinyal BUY, mesin SELL (penyebab paling mungkin; live +0,89R). 18 Des: harga cadangan 0,11 USD di bawah low Exness → SL tercatat 2 jam lebih awal, hasil akhir sama −1R |
 | Intraday | 26 trade live sejak 30 Okt | beda 0; hanya-replay 1 (ATOM 26 Nov, bug jendela funding, diperbaiki 29 Nov) |
 Alat: riset/crypto/kesetaraan_langkah.py (tiap malam), riset/xau/kesetaraan_langkah.py (manual), riset/fx/harian_fx.py (diperbaiki).
-TERBUKA: di bot live Swing, kegagalan ambil funding masih membatalkan order SELL (Intraday: melewati sinyal). Perbaikan menunggu persetujuan pemilik.
+DIPERBAIKI 22 Des malam (pemilik: oke): Swing mempertahankan order SELL lama bila data funding gagal diambil, maks 6 cek (24 jam). Intraday tidak diubah: funding gagal = sinyal short dilewati.
 ## No. 5 · TERCAPAI 22 Des: syarat XAU-T8 dikunci (di atas); FX M4 & Swing K4 sudah tertulis. Harus tetap jalan s.d. 31 Des.
 ## No. 6 · kode MARKET LIBUR baru benar-benar masuk main 22 Des ±20:40 WIB (commit 19:08 ternyata hanya memuat dokumentasi). Dinilai 25 Des.
