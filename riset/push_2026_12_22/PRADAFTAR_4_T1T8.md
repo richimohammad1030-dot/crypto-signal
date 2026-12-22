@@ -184,3 +184,12 @@ HASIL M1 OOS 2019-26 (dibuka sekali): 5/7, GAGAL T1 (2023 -18,8; 2025 -0,6) & T6
  Monitor T2: gaya dengan PF 365 hari < 1 (min 20 trade) -> 0,5x, dari trade yang sudah tutup.
  Dataran 12: DD {8;10;12} x jendela {meluas; 6 tahun} x ambang Sharpe {0; 0,3}. Dinilai 2019-26 dan 2015-26 (bobot 2015 dari 2011-14).
  LOLOS hanya bila utama 7/7 normal di 2019-26 DAN 2015-26, dan >= 7/12 dataran 7/7 di 2015-26.
+HASIL M2: 2019-26 5/7 normal (gagal T1: 2023 -2,9, 2025 -0,4; T5 +6,7%), DD 8,9, runtun 9; 2015-26 4/7; dataran 0/12 -> GAGAL. Tetapi DD 24,7 -> 8,9 dan 2023 -18,8 -> -2,9 tanpa pilihan manual.
+## M3 (sebelum hasil; PUTARAN PENUTUP - setelah ini FX berhenti di data ini apa pun hasilnya)
+ Mesin M2 persis; beda: DD target masa lalu 15% (utama; karena DD uji M2 ternyata < target, bukan 2x) dan kolam ditambah:
+ Q1 DIP5: US500 & USTEC tutup = terendah 5 hari & > MA200 -> BUY 00:00 UTC, keluar tutup > MA5 / 10 hari, SL 3 ATR. [Connors]
+ Q2 SELASA BALIK: Senin sesi NY turun & > MA200 -> BUY Senin 15:55 NY, keluar Selasa 15:55 NY, SL 1 ATR.
+ Q3 GOTOBI-BALIK SILANG: SELL EURJPY GBPJPY AUDJPY 00:55 -> 03:00 UTC, SL 0,5 ATR.
+ Q4 MINGGU OPSI: BUY US500 & USTEC Senin 09:35 NY -> Kamis 15:55 NY pada minggu Jumat ke-3, SL 2 ATR. [Stivers & Sun 2013]
+ Q5 SIKLUS FOMC: BUY US500 & USTEC pada minggu 0, 2, 4, 6 sejak FOMC (hari -1 s.d. +3 dst.), SL 2 ATR. [Cieslak dkk 2019; data 2015+]
+ Dataran 12: DD {12;15;18} x jendela {meluas;6} x ambang {0;0,3}. Syarat lolos sama dengan M2 (utama 7/7 di 2019-26 dan 2015-26; >= 7/12 dataran 7/7 di 2015-26).
