@@ -9,7 +9,8 @@ Strategi live (disetujui pemilik 20 Nov 2026, riset putaran 7; rincian riset/fx/
   LANJUT  setelah UTAMA/SUSULAN kena TP (sebelum 20:00 WIB): market searah di candle berikutnya, SL 0,4 ATR, TP 0,3 ATR.
   Semua ditutup 23:00 WIB."""
 import os, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.append(os.path.dirname(HERE))
+import libur
 import backtest as B
 import riset_putaran4 as R4
 import riset_putaran6 as P6          # memasang spread asli Exness Standard Cent
@@ -31,6 +32,8 @@ def day(data, d):
     """Semua order & trade satu hari (UTC day d = 07:00 WIB s.d. 23:00 WIB) memakai data yang ada (boleh hari berjalan).
     Return dict: orders{bot: {pair: [order]}}, raw_utama (sebelum kuota), trades{bot: [trade]}."""
     out = dict(orders={"N3": {}, "SUS": {}, "B3": {}}, trades={})
+    if libur.nama_utc("fx", d * 86400):                   # 25 Des & 1 Jan: pasar tutup (candle Dukascopy hari itu bukan harga broker)
+        return dict(out, raw_utama=[], trades={"N3": [], "SUS": [], "B3": []})
     raw = []
     for P in data:
         lst = P6.utama_gen(UK)(P).get(d)

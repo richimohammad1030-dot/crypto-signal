@@ -17,6 +17,7 @@ import fx_live as F
 import backtest as B
 from signal_bot import tg_send, http_json
 import commands
+import libur
 import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
 
 STATE_FILE = os.path.join(HERE, "fx_state.json")
@@ -272,6 +273,31 @@ def run():
         sent.add(k); sent_l.append(k); out.append(text)
         if not diam: tg_send(text, chat=target, markup=web.markup("fx") if k.split("|")[0] in ("SIG", "FILL", "BE", "EXIT", "RUN") else None)
 
+    def rekap(w, selesai, hist):
+        """Rekap mingguan Jumat 23:00 (+ cadangan Senin) & bulanan (tanggal 1-3, juga bila hari itu market libur)."""
+        now_wib = dt.datetime.now(commands.WIB)
+        this_wk, _ = commands.period_bounds("minggu", now_wib); wk, _ = commands.period_bounds("minggu", now_wib, previous=True)
+        if w == 4 and selesai and state.get("recap_week") != this_wk.isoformat():
+            tg_send(commands.build_recap(state, "minggu", True, risk, now_wib + dt.timedelta(days=3), lambda x: f"{x:g}").replace("REKAP", "REKAP FX MAJOR"), chat=target)
+            state["recap_week"] = this_wk.isoformat()
+        elif now_wib.weekday() == 0 and state.get("recap_week") not in (wk.isoformat(), this_wk.isoformat()) and hist:
+            tg_send(commands.build_recap(state, "minggu", True, risk, now_wib, lambda x: f"{x:g}").replace("REKAP", "REKAP FX MAJOR"), chat=target)
+            state["recap_week"] = wk.isoformat()
+        mo, _ = commands.period_bounds("bulan", now_wib, previous=True)
+        if now_wib.day <= 3 and state.get("recap_month") != mo.isoformat() and hist:
+            tg_send(commands.build_recap(state, "bulan", True, risk, now_wib, lambda x: f"{x:g}").replace("REKAP", "REKAP FX MAJOR"), chat=target)
+            state["recap_month"] = mo.isoformat()
+
+    # Hari libur penting (25 Des, 1 Jan): pasar FX tutup di Exness, tetapi Dukascopy tetap menerbitkan candle 07:00-15:00 WIB ->
+    # tanpa pengaman ini bot mengirim sinyal di hari libur (audit 22 Des 2026). Kirim MARKET LIBUR sekali, tidak ada sinyal.
+    tgl_ini = libur.hari_ini(time.time())
+    if libur.nama("fx", tgl_ini):
+        if state.get("libur") != tgl_ini.isoformat():
+            tg_send(libur.pesan("fx", tgl_ini), chat=target); state["libur"] = tgl_ini.isoformat()
+        rekap(None, False, state.get("hist", []))
+        print("Market libur:", libur.nama("fx", tgl_ini), "-> tidak ada sinyal")
+        json.dump(dict(state, sent=sent_l[-3000:]), open(STATE_FILE, "w"), indent=1); return
+
     data, gagal = [], []
     cache = json.load(open(CACHE_FILE)) if os.path.exists(CACHE_FILE) else {}
     for p in F.PAIRS:
@@ -377,19 +403,7 @@ def run():
         if buka: send(f"RUN|{d}|{jam_wib}", T.berjalan(last + 3600, buka, risk))
     if selesai and any(r["trades"].values()):
         send(f"TUTUP|{d}", T.info("TUTUP HARIAN", d * 86400 + 16 * 3600, ["🔚 Semua order & posisi FX MAJOR hari ini ditutup"]))
-    # 7) rekap mingguan Jumat 23:00 (+ cadangan Senin) & bulanan
-    now_wib = dt.datetime.now(commands.WIB)
-    this_wk, _ = commands.period_bounds("minggu", now_wib); wk, _ = commands.period_bounds("minggu", now_wib, previous=True)
-    if w == 4 and selesai and state.get("recap_week") != this_wk.isoformat():
-        tg_send(commands.build_recap(state, "minggu", True, risk, now_wib + dt.timedelta(days=3), lambda x: f"{x:g}").replace("REKAP", "REKAP FX MAJOR"), chat=target)
-        state["recap_week"] = this_wk.isoformat()
-    elif now_wib.weekday() == 0 and state.get("recap_week") not in (wk.isoformat(), this_wk.isoformat()) and hist:
-        tg_send(commands.build_recap(state, "minggu", True, risk, now_wib, lambda x: f"{x:g}").replace("REKAP", "REKAP FX MAJOR"), chat=target)
-        state["recap_week"] = wk.isoformat()
-    mo, _ = commands.period_bounds("bulan", now_wib, previous=True)
-    if now_wib.day <= 3 and state.get("recap_month") != mo.isoformat() and hist:
-        tg_send(commands.build_recap(state, "bulan", True, risk, now_wib, lambda x: f"{x:g}").replace("REKAP", "REKAP FX MAJOR"), chat=target)
-        state["recap_month"] = mo.isoformat()
+    rekap(w, selesai, hist)
     try: web.sync(state, "fx", web.items_fx(r, Pm, F.NAMA, conv, last, d, selesai), hist=hist, ri=6)
     except Exception as e: print("web gagal:", e)
     state["sent"] = sent_l[-3000:]; state["last"] = last

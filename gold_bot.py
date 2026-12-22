@@ -65,6 +65,7 @@ LINE = "━━━━━━━━━━━━━━━━━━"
 sys.path.insert(0, HERE)
 from signal_bot import tg_send, http_json, atr, upcoming_news          # pakai fungsi yang sama dengan bot crypto
 import commands
+import libur
 
 
 def ema(x, n):
@@ -134,7 +135,7 @@ def fetch_xau(now=None):
         rows, pakai = isi_cadangan(rows, now)
     except Exception as e:
         print("Cadangan Hyperliquid/Yahoo gagal:", e)
-    rows = [[r[0]] + [round(v + EXNESS_OFF, 3) for v in r[1:5]] for r in rows]
+    rows = [[r[0]] + [round(v + EXNESS_OFF, 3) for v in r[1:5]] for r in rows if not _libur(r[0])]
     return rows, {"gagal_hari": gagal, "cadangan": pakai}
 
 
@@ -273,7 +274,11 @@ def fetch_dukascopy(after_ts):
     return [out[k] for k in sorted(out) if k > after_ts and k + 3600 <= now and not (out[k][1] == out[k][2] == out[k][3] == out[k][4])]
 
 
-LIBUR_XAU = {(12, 25), (1, 1)}     # pasar emas tutup: candle sumber 24 jam (Hyperliquid) di hari ini tidak dipakai
+# Hari pasar emas tutup (libur.py: 25 Des, 1 Jan, Jumat Agung + pengganti): candle sumber 24 jam (Hyperliquid/Yahoo) tidak dipakai.
+def _libur(k):
+    """Candle (open k, UTC) di sesi libur? Hari bursa berganti 17:00 ET, jadi sesi libur mulai malam SEBELUMNYA: candle 23:00 UTC
+    (= dasar sinyal 07:00 WIB) sudah termasuk libur, dan candle 23:00 UTC di tanggal libur sudah sesi berikutnya."""
+    return libur.nama("xau", (dt.datetime.fromtimestamp(k, dt.timezone.utc).astimezone(NY) + dt.timedelta(hours=7)).date()) is not None
 
 
 def jam_hilang(rows, now=None, hari=SETRA_HARI):
@@ -288,8 +293,7 @@ def jam_hilang(rows, now=None, hari=SETRA_HARI):
     out = []
     for k in range(int(now - hari * 86400) // 3600 * 3600, akhir + 1, 3600):
         if k in ada or _jam_tutup(k) or _tepi_pekan(k): continue
-        g = time.gmtime(k)
-        if (g.tm_mon, g.tm_mday) in LIBUR_XAU: continue
+        if _libur(k): continue
         if k // 86400 < hari_ini - 1 and hitung.get(k // 86400, 0) < 10: continue
         out.append(k)
     return out
@@ -649,12 +653,16 @@ def main():
         print("Ambil data XAU gagal:", e)
     now_ = time.time()
     w_now = dt.datetime.fromtimestamp(now_, dt.timezone.utc) + dt.timedelta(hours=7)
-    hari_bursa = w_now.weekday() < 5 and w_now.hour >= 7
+    # Hari libur penting (22 Des 2026, pemilik): kirim MARKET LIBUR sekali; tidak ada sinyal, news, atau alarm data tertinggal.
+    tgl_ini = libur.hari_ini(now_); hari_libur = libur.nama("xau", tgl_ini)
+    if hari_libur and state.get("libur") != tgl_ini.isoformat():
+        tg_send(libur.pesan("xau", tgl_ini), chat=target); state["libur"] = tgl_ini.isoformat()
+    hari_bursa = w_now.weekday() < 5 and w_now.hour >= 7 and not hari_libur
     pakai = info.get("cadangan") or {}
     state["cad_aktif"] = bool(pakai)
     state["cad2_log"] = pakai
     if pakai:
-        if not state.get("cad2_warn"):          # sekali per kejadian (sampai Dukascopy lengkap lagi)
+        if not state.get("cad2_warn") and not hari_libur:          # sekali per kejadian (sampai Dukascopy lengkap lagi)
             tg_send("ℹ️ <b>Data XAU cadangan</b>: " + ", ".join(f"{v} candle dari {k}" for k, v in pakai.items()) +
                     " (Dukascopy belum terbit; harga dikalibrasi ke Dukascopy + selisih Exness).")
         state["cad2_warn"] = int(now_)
@@ -668,7 +676,7 @@ def main():
             tg_send(f"⚠️ <b>DATA XAU TERTINGGAL</b>\nCandle terakhir close {akhir} (Dukascopy/Hyperliquid/Yahoo belum ada yang baru). "
                     "Sinyal bisa terlambat; bot mencoba lagi run berikutnya.")
             state["data_warn"] = tag
-    elif state.pop("data_warn", None):
+    elif not hari_libur and state.pop("data_warn", None):
         tg_send("✅ Data XAU sudah lengkap lagi.")
     if len(rows) < 100:
         tg_send("⚠️ Bot XAU: data harga tidak cukup."); sys.exit(1)
@@ -720,7 +728,7 @@ def main():
     close_ts = (w.replace(hour=23, minute=0, second=0, microsecond=0) - dt.timedelta(hours=7)).replace(tzinfo=dt.timezone.utc).timestamp()
     sent = state.get("news_sent", [])
     news = [n for n in upcoming_news(now) if n[0] <= close_ts and f"{n[0]}|{n[1]}" not in sent]
-    if news:
+    if news and not hari_libur:
         nb = gt.news_bubble(news, state.get("pos"), state.get("pend"), px, now)
         buf.append(nb)
         tg_send(nb, chat=target)
