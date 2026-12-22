@@ -204,3 +204,7 @@ di laporannya. Sesi terjadwal DILARANG membuat agen/subagen. Agen hanya di sesi 
 ## L. Organisasi & audit (pemilik 3 Des 2026)
 Ikuti `riset/ORGANISASI.md`. Klaim lolos T1-T9 hanya dihitung bila teraudit independen; uji milestone harus live-konsisten + stres −0,03R.
 CAPEX (agen) hanya lewat pengajuan direktur Jumat sore yang disetujui pemilik.
+
+## Hari libur pasar (22 Des 2026, permintaan pemilik)
+- `libur.py` = satu-satunya kalender libur XAU & FX. FX tutup 25 Des & 1 Jan; XAU tutup 25 Des, 1 Jan, Jumat Agung (+ pengganti). Hari itu bot mengirim MARKET LIBUR sekali, tanpa sinyal.
+- Dicocokkan dengan tick akun Exness 2021-2026 dan Dukascopy 2015-2026: 0 selisih. Jangan menambah tanggal tanpa bukti pasar benar-benar tutup (Jumat Agung FX BUKA, tetapi spread ±12 pip).
