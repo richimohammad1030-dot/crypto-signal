@@ -1,0 +1,24 @@
+name: Periksa Kode
+
+# Penjaga mutu (23 Des 2026): tiap perubahan KODE diuji (bot bisa dimuat, catatan utuh, penjadwal, simpan tahan bentrok).
+# Simpanan state otomatis dari bot tidak memicu pemeriksaan ini.
+on:
+  push:
+    branches: [main]
+    paths: ["**.py", "**.sh", ".github/workflows/**", "gold_v2.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - run: python -m unittest discover -s tes -v

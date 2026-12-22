@@ -1,11 +1,10 @@
 # Riset bot
 
-Riset crypto (swing), XAU, intraday, dan FX MAJOR dipisah karena strateginya berbeda total. Masing-masing punya routine, prosedur,
-daftar ide, jurnal riset, laporan, dan branch sendiri.
+Riset crypto (swing), XAU, intraday, dan FX MAJOR dipisah karena strateginya berbeda total. Masing-masing punya prosedur,
+daftar ide, jurnal riset, laporan, dan branch sendiri. Jadwal semua agen: `README.md` di akar repo.
 
 | | Crypto | XAU | Intraday | FX MAJOR |
 |---|---|---|---|---|
-| Routine | "Riset Bot Crypto", Jumat 00:59 WIB | "Riset Bot XAU", Jumat 00:18 WIB | "Riset Bot Intraday", Jumat 01:37 WIB | "Riset Bot FX", Minggu 03:17 WIB |
 | Prosedur | `riset/crypto/PROSEDUR.md` | `riset/xau/PROSEDUR.md` | `riset/intraday/PROSEDUR.md` | `riset/fx/PROSEDUR.md` |
 | Daftar ide | `riset/crypto/ide.md` | `riset/xau/ide.md` | `riset/intraday/ide.md` | `riset/fx/ide.md` |
 | Jurnal riset | `riset/crypto/log.md` | `riset/xau/log.md` | `riset/intraday/log.md` | `riset/fx/log.md` |
@@ -15,8 +14,7 @@ daftar ide, jurnal riset, laporan, dan branch sendiri.
 Bersama: skrip unduh & backtest (`riset/*.py`) dan laporan angka bulanan otomatis dari GitHub Actions
 (`riset/laporan/angka-YYYY-MM.*`, tanggal 1).
 
-Intraday belum live: strategi terkunci di `riset/intraday/STRATEGI.md`, mesin backtest `riset/backtest_intraday.py`
-(data 15 menit dari `riset/unduh_intraday.py`).
+Mesin intraday: `riset/backtest_intraday.py` (data 15 menit dari `riset/unduh_intraday.py`), strategi `riset/intraday/STRATEGI.md`.
 
 FX MAJOR (live uji maju sejak 20 Nov 2026): strategi `riset/fx/STRATEGI.md`, mesin `forex_major/fx_live.py`, bot `fx_bot.py`,
 rutinitas harian `riset/fx/harian_fx.py` (bagian dari `riset/harian.py`).

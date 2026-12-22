@@ -32,7 +32,7 @@ Celah berulang di penyebab SL (≥ 3 kali kategori sama) → jadikan ide.
 - Dukascopy H1 2015-skrg: `forex_major/data/<PAIR>_h1_<tahun>.json.gz` (7 pair). Tahun berjalan: unduh ulang lewat
   workflow `fx-data.yml` bila perlu (atau `python forex_major/unduh_data.py 2026 <PAIR>` di Actions; Dukascopy diblokir dari sesi).
 - Dukascopy M5 2020-2026 (4 pair): `forex_major/data_m5/` — validasi presisi kandidat final.
-- Setra H1 (sejak 2025): `python forex_major/unduh_setra.py 1h` (FX_PAIRS untuk pair tambahan) — cek data terkunci.
+- Setra tidak dipakai lagi (21 Des 2026). Data = Dukascopy di forex_major/data, diperpanjang otomatis tiap bulan oleh riset/harian.py.
 - Spread: `riset_putaran6.py` memasang spread asli Exness (+0,2 pip). Jangan memakai spread lebih kecil.
 
 ## 3. Sesi

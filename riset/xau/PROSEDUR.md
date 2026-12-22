@@ -52,7 +52,7 @@ Jangan memakai kesimpulan riset crypto untuk XAU tanpa diuji ulang dengan data X
 ```bash
 pip install -q --break-system-packages numpy pandas scipy
 python3 riset/unduh_xau.py /tmp/data                       # Dukascopy BID 2015+ (Setra dihapus 21 Des 2026)
-python3 riset/unduh_xau_panjang.py /tmp/data 2015         # Dukascopy 2015-skrg (bibit di riset/data/, hanya bulan baru diunduh)
+# (menulis xau.json dan xau_panjang.json; bibit di riset/data/ + hari yang kurang saja)
 # Dukascopy 429/terputus (13 Nov 2026): rakit /tmp/data/xau_panjang.json dari cache bulanan /tmp/data/dukascopy/*.json (buang o=h=l=c)
 # lalu xau_sambung.json = Dukascopy < Feb 2025 + Setra >= Feb 2025, dan xau_2004.json via gabung_xau_lama.py
 python3 riset/replay_xau.py . /tmp/data/xau.json /tmp/data/xau_panjang.json   # wajib IDENTIK; jika BEDA laporkan sebagai temuan utama

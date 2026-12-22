@@ -30,20 +30,6 @@ TAG = "🌐 <b>[FX MAJOR]</b>"
 HIST_DAYS = 420          # riwayat H1 yang diunduh (>= 210 hari bursa: EMA200 D1 untuk label conviction)
 
 
-def fetch_setra(pair, days=HIST_DAYS):
-    """(LAMA, tidak dipakai sejak 29 Nov 2026) Candle H1 Setra: feed FX Setra tertinggal 12-20 jam & bolong (±12 candle/hari)."""
-    sym = f"{pair[:3]}%2F{pair[3:]}"; rows = {}; now = time.time()
-    start = int((now - days * 86400) * 1000)
-    for _ in range(20):
-        d = http_json(f"https://setra.id/api/md/candles?symbol={sym}&tf=1h&limit=1000&start={start}").get("data", [])
-        if not d: break
-        for c in d: rows[c["t"] // 1000] = [c["t"] // 1000, c["o"], c["h"], c["l"], c["c"]]
-        nxt = d[-1]["t"] + 3600 * 1000
-        if nxt <= start or len(d) < 2: break
-        start = nxt
-    return [rows[k] for k in sorted(rows) if k + 3600 <= now]
-
-
 # ---- Sumber data sejak 29 Nov 2026: DUKASCOPY BID (sama dengan data backtest forex_major/data) ----
 # 21 Des 2026 (pemilik): harga disamakan dengan Exness (Bid akun pemilik, simbol ...c). Kalibrasi Claude in Chrome: ekspor H1 WebTerminal
 # Exness vs Dukascopy BID (fx_cache, 297-298 candle tumpang tindih per pair, 1-21 Des): median Exness - Dukascopy dalam pip
@@ -243,23 +229,6 @@ def msg_signal(judul, orders, d, catatan):
     return "\n".join(L)
 
 
-def cek_data():
-    """python fx_bot.py --cek-data : unduh data Dukascopy, bandingkan dengan Setra, TANPA kirim pesan/ubah state."""
-    import numpy as np
-    for p in F.PAIRS:
-        c = {}; t0 = time.time(); r = fetch(p, cache=c); dt_ = time.time() - t0
-        akhir = r[-1][0] if r else 0
-        S = {x[0]: x for x in fetch_setra(p, 30)}; D = {x[0]: x for x in r}
-        hasil = []
-        for L in (0, 12, 15, 18):
-            ts = [t for t in S if t - L * 3600 in D]
-            if len(ts) > 30:
-                a = [np.log(S[t][4] / S[t][1]) for t in ts]; b = [np.log(D[t - L * 3600][4] / D[t - L * 3600][1]) for t in ts]
-                hasil.append(f"lag{L} {np.corrcoef(a, b)[0, 1]:.2f}")
-        print(f"{p}: {len(r)} candle, terakhir {wib(akhir + 3600, '%a %d %b %H:%M')} WIB, cache {len(c.get(p, []))}, {dt_:.0f} dtk"
-              f" · Setra 30 hari {len(S)} candle · korelasi Setra vs Dukascopy: {' '.join(hasil)}")
-
-
 def run():
     try: sys.stdout.reconfigure(encoding="utf-8")
     except Exception: pass
@@ -405,7 +374,5 @@ def run():
     print(*out, sep="\n\n")
 
 
-if __name__ == "__main__" and "--cek-data" in sys.argv:
-    cek_data(); sys.exit(0)
 if __name__ == "__main__":
     run()

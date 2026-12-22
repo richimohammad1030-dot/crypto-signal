@@ -1,4 +1,6 @@
-# Panduan Bot Sinyal Crypto Futures (gratis, tanpa VPS, tanpa TradingView Premium)
+# Panduan pemakaian bot sinyal (Telegram, channel, dan pemicu)
+
+Gambaran sistem dan daftar agen ada di `README.md`.
 
 Bot ini berjalan otomatis di **GitHub Actions** setiap 4 jam, membaca data harga publik, lalu mengirim
 instruksi ke **Telegram** Anda. Bot **tidak** punya akses ke akun exchange; Anda yang memasang order.
@@ -156,8 +158,8 @@ Strategi: `riset/xau/STRATEGI.md` (sejak 2 Nov 2026). Jam sinyal 07:00 & tutup 2
 - Channel: buat channel baru yang **namanya mengandung "XAU", "Gold", atau "Emas"**, jadikan bot admin (Post & Pin Messages).
   Bot otomatis mengenalinya sebagai channel XAU (±2 jam), lalu kirim `/kirim_panduan_xau` untuk pin panduan anggota
   (**kirim ulang** setelah 2 Nov 2026 agar panduan multi-strategi yang ter-pin).
-- Data: Setra (utama). Jika di hari bursa candle terakhir Setra lebih tua dari 2 jam → peringatan ke chat pribadi dan bot memakai
-  **cadangan Dukascopy** (BID; M1 harian untuk hari sebelumnya, tick per jam untuk hari berjalan; hanya dipakai berurutan tanpa lubang).
+- Data: Dukascopy BID disamakan dengan harga Exness (Setra tidak dipakai lagi sejak 21 Des 2026). Jam yang belum terbit diisi sumber
+  cadangan (`cadangan.py`) dan diberi tanda di pesan.
 - Sinyal 07:00 yang baru bisa diproses **≥ 10:00 WIB** → pesan **SINYAL 07:00 TERLAMBAT**, hari itu tanpa trade dan tidak dicatat.
   Sinyal yang terkirim terlambat < 10:00 diberi catatan berapa jam terlambat.
 - Perintah pribadi: `/status_xau`, `/rekap_xau`, `/rekap_xau bulan`, `/rekap_xau minggu lalu`.

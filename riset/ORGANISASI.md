@@ -1,5 +1,8 @@
 # Struktur organisasi riset bot (ditetapkan 3 Des 2026)
 
+> Daftar lengkap 20 agen, jadwal, dan alur kerja yang berlaku sejak audit 23 Des 2026 ada di `README.md` akar repo. Empat manajer AI dijeda
+> sejak 15 Des dan digantikan Peneliti AI (Duet) sampai 31 Des. Berkas ini memuat peran, wewenang, dan aturan biaya.
+
 | Peran | Siapa | Tugas | Biaya |
 |---|---|---|---|
 | **Komisaris / pemilik** | Richi | menetapkan target & keputusan, mengevaluasi, menyetujui CAPEX (Jumat sore) | – |

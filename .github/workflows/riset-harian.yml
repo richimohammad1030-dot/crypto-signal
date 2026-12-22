@@ -48,7 +48,8 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          for f in LAYAK PERINGATAN PENGAWAS AUDITOR; do
+          # Kabar "layak otomasi" hanya dari auditor (11 butir); kelayakan.py (4 syarat) hanya bahan dashboard dan auditor.
+          for f in PERINGATAN PENGAWAS AUDITOR; do
             if [ -f riset/harian/$f.txt ]; then
               python -c "import sys, signal_bot as s; s.tg_send(open(sys.argv[1]).read()[:3900])" riset/harian/$f.txt || echo "::warning::$f gagal dikirim"
             fi

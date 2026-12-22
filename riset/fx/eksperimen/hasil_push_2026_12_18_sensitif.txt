@@ -1,6 +1,0 @@
-ukuran F012 x1.0                               n1401 WR 46% PF 1.31 %/thn +11.7 DD 14.0% runtun 11 mgg 3.40 minus [] lolos 6/7 thn {2019: np.float64(1.2), 2020: np.float64(10.0), 2021: np.float64(5.7), 2022: np.float64(30.2), 2023: np.float64(0.4), 2024: np.float64(11.1), 2025: np.float64(8.5), 2026: np.float64(25.2)} | trade berubah 61
-   P_rasio 2019+ 0.811
-ukuran F012 x0.75                              n1401 WR 46% PF 1.31 %/thn +11.6 DD 14.0% runtun 11 mgg 3.40 minus [] lolos 6/7 thn {2019: np.float64(1.2), 2020: np.float64(9.9), 2021: np.float64(5.7), 2022: np.float64(30.2), 2023: np.float64(0.3), 2024: np.float64(11.0), 2025: np.float64(8.5), 2026: np.float64(25.2)} | trade berubah 61
-   P_rasio 2019+ 0.802
-ukuran F012 x0.5                               n1401 WR 46% PF 1.31 %/thn +11.6 DD 14.1% runtun 11 mgg 3.40 minus [] lolos 6/7 thn {2019: np.float64(1.2), 2020: np.float64(9.8), 2021: np.float64(5.7), 2022: np.float64(30.2), 2023: np.float64(0.2), 2024: np.float64(10.8), 2025: np.float64(8.4), 2026: np.float64(25.2)} | trade berubah 61
-   P_rasio 2019+ 0.793

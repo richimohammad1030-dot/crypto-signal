@@ -1,0 +1,75 @@
+# Trading Bot
+
+Empat bot sinyal (XAU, FX major, crypto swing, crypto intraday) beserta riset, pengawasan, dan pelaporannya. Semua berjalan sendiri di
+GitHub Actions. Bot **hanya mengirim sinyal ke Telegram dan situs**; tidak ada yang membuka posisi di akun mana pun.
+
+## Bagan organisasi: 20 agen aktif
+
+| No | Agen | Tugas | Jadwal (WIB) | Berkas |
+|---|---|---|---|---|
+| | **Tim sinyal** | | | |
+| 1 | Bot XAU | sinyal emas 07:00, pantau posisi, tutup 23:00 | tiap 2 jam, Sen–Jum | `gold_bot.py` · `gold.yml` |
+| 2 | Bot FX | rekap, terisi, TP/SL, tutup 23:00 | tiap jam, Sen–Jum | `fx_bot.py` · `fx.yml` |
+| 3 | Pemantau FX | kirim order FX hanya saat harga sudah dekat | tiap 15 menit, Sel–Jum 07–21 | `fx_pantau.py` · `fx-pantau.yml` |
+| 4 | Bot Crypto Swing | sinyal 4 jam-an, pantau posisi, perintah Telegram | tiap 2 jam | `signal_bot.py` · `signal.yml` |
+| 5 | Bot Crypto Intraday | sinyal 15 menit, pantau posisi | tiap 15 menit | `intraday_bot.py` · `intraday.yml` |
+| 6 | Perintah Telegram | proses perintah segera (manual) | saat diminta | `commands.py` · `commands.yml` |
+| | **Tim riset** | | | |
+| 7 | Rutinitas harian | unduh data, uji live = mesin riset, penyebab SL, uji bayangan | 23:40 | `riset/harian.py` · `riset-harian.yml` |
+| 8 | Saringan massal | menguji ratusan varian ide | 01:20 dan 12:20 | `riset/massal/` · `saringan-malam.yml` |
+| 9 | Peneliti AI (Duet) | riset mendalam, uji maju kandidat | 01:47, 05:47, 09:47, 17:47 s.d. 31 Des | tugas terjadwal Claude |
+| 10 | Kurir laporan riset | kirim ringkasan ke pemilik, salin hasil ke main | tiap ada laporan | `kirim-laporan-riset.yml` |
+| 11 | Direktur | menilai perlu tidaknya biaya riset tambahan | Jumat 13:43 | tugas terjadwal Claude |
+| | **Tim audit dan pengawasan** | | | |
+| 12 | Pengawas harian | data bolong, kinerja, bot berhenti, mesin menganggur | setelah agen 7 | `riset/pengawas.py` |
+| 13 | Auditor kelayakan otomasi | 11 butir per bot: layak otomatis atau belum | setelah agen 12 | `riset/auditor/auditor.py` (bahan: `riset/kelayakan.py`) |
+| 14 | Penjadwal dan penjaga | menyalakan agen malam tepat waktu, menyalakan ulang bot yang gagal | tiap 15 menit | `alat/penjadwal.py` |
+| 15 | Pemeriksa kode | menguji tiap perubahan kode di kedua repo | tiap ada perubahan | `tes/` · `periksa.yml` |
+| | **Tim laporan** | | | |
+| 16 | Dashboard | data halaman Riset dan Ruang Owner | tiap 30 menit | `riset/dashboard/bangun.py` · `dashboard.yml` |
+| 17 | Laporan bulanan | uji ulang dan patokan kesehatan | tanggal 1, 08:00 | `laporan-bulanan.yml` |
+| | **Tim jurnal** (repo `journal-trading` dan Supabase) | | | |
+| 18 | Jurnal MT5 | menyalin trade Exness ke jurnal | tiap 15 menit | `sync-agent/` · `sync.yml` |
+| 19 | Jurnal Binance | menyalin trade Binance Futures ke jurnal | tiap 15 menit | fungsi `binance-sync` |
+| 20 | Pembersih sinyal | merapikan sinyal lama di situs | 03:17 | pg_cron `bot-signals-cleanup` |
+
+Dijeda sejak 15 Des (digantikan agen 9): empat manajer riset AI per bot (XAU, FX, crypto, intraday).
+
+## Alur kerja harian
+
+```
+cron-job.org ──> 4 bot sinyal + jurnal MT5
+                   │ tiap 15 menit bot intraday selesai
+                   └─> Penjadwal & penjaga ──> 23:40 Rutinitas harian ─> Pengawas ─> Auditor ─> pesan pribadi pemilik
+                                           ├─> 01:20 dan 12:20 Saringan massal ─> daftar penantang
+                                           ├─> tanggal 1 Laporan bulanan
+                                           └─> bot yang gagal atau berhenti dinyalakan ulang (maks 2x per 3 jam)
+Peneliti AI ─> branch claude/riset-* ─> Kurir laporan ─> main ─> Dashboard ─> situs dan Ruang Owner
+Perubahan ke bot live ─> hanya setelah pemilik setuju ─> uji kesetaraan ─> pasang ─> Changelog
+```
+
+## Susunan folder
+
+| Tempat | Isi |
+|---|---|
+| akar | kode bot live dan catatan jalannya (`*_state.json`, `*_cache.json`); jangan diubah tangan |
+| `alat/` | `simpan.sh` (simpan catatan tahan bentrok, dipakai semua agen) dan `penjadwal.py` |
+| `tes/` | uji otomatis: `python -m unittest discover -s tes` |
+| `forex_major/` | mesin FX (dipakai live dan riset) dan data H1/M5 |
+| `riset/` | riset per bot; mulai dari `riset/README.md` |
+| `riset/harian/` | hasil rutinitas terbaru; arsip 14 hari |
+| `riset/laporan/` | laporan per bot, direktur, auditor, dan audit tahunan |
+| `jurnal/` | hasil sinyal bot per bulan |
+| `web/`, `owner/`, `docs/` | situs MyTradePro, Ruang Owner, data dashboard |
+
+## Aturan yang tidak boleh dilanggar
+
+1. Target dan gerbang T1–T9 hanya boleh diubah pemilik (`riset/MILESTONE_2026.md`, `riset/ATURAN_BERSAMA.md`).
+2. Bot live hanya berubah dengan persetujuan pemilik, dan setiap perubahan dicatat di Changelog (`riset/changelog.py`).
+3. Situs dan channel publik tidak memuat nama strategi, indikator, atau isi riset.
+4. Rahasia (token Telegram, kunci situs) hanya di GitHub Secrets.
+
+## Memulihkan berkas lama
+
+Berkas yang dibersihkan pada audit akhir tahun 2026 masih ada di riwayat: `git checkout ccb60e5b -- <berkas>`.
+Panduan pemakaian Telegram: `PANDUAN.md`. Laporan audit: `riset/laporan/audit-tahunan/2026.md`.
