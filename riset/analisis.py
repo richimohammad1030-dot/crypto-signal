@@ -129,6 +129,19 @@ for bot, d in (("crypto", cr), ("xau", xa)):
                f"Urutan HIGH > MEDIUM > LOW: {'ya' if ok else 'TIDAK'} · HIGH > LOW di {NOW.year - 1}-{NOW.year}: {'ya' if ok_recent else 'TIDAK'}", "",
                "Uji ML walk-forward:", ml_txt, "", ml_table, ""]
         tg += [f"Label conviction: {'masih valid' if ok and ok_recent else 'PERLU DICEK'}", f"ML: {ml_txt.split('. ')[-1]}"]
+# Hasil live keempat bot (23 Des 2026): dulu FX dan intraday tidak ada di laporan bulanan
+try:
+    import kelayakan as KL
+    KL.REPO = REPO; baris = []
+    for b, nm in (("xau", "XAU"), ("fx", "FX"), ("crypto", "Crypto swing"), ("intraday", "Crypto intraday")):
+        h = KL.trade_live(b); bl = [r for t, r in h if dt.datetime.fromtimestamp(t, WIB).strftime("%Y-%m") == PERIODE]; sm = [r for _, r in h]
+        f = lambda R: f"{len(R)} trade, {sum(R):+.2f}R" + (f", win {100 * sum(x > 0 for x in R) / len(R):.0f}%" if R else "")
+        baris.append((nm, f(bl), f(sm)))
+    md += ["## Hasil live keempat bot", "| Bot | Bulan ini | Sejak live |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in baris]
+    md += ["", "Versi XAU, FX, dan intraday sempat berganti; total sejak live mencampur versi lama dan baru."]
+    tg += ["", "<b>LIVE KEEMPAT BOT</b> (bulan ini)", "────────────────────"] + [f"{a}: {b}" for a, b, _ in baris]
+except Exception as e:
+    md += [f"Hasil live gabungan gagal dibuat: {e}"]
 open(os.path.join(REPO, "riset", "laporan", f"angka-{PERIODE}.md"), "w").write("\n".join(md) + "\n")
 tg += ["", "Laporan lengkap: riset/laporan/angka-" + PERIODE + ".md"]
 open(os.path.join(REPO, "riset", "laporan", f"angka-{PERIODE}.txt"), "w").write("\n".join(tg))

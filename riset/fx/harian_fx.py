@@ -62,6 +62,13 @@ for d in done:
 L = {(h[0], h[7], h[1], h[2]): h[6] for h in hist if h[3] // 86400 in done}
 Rr = {(t["pair"], t["bot"], t["side"], t["t"]): float(t["R"]) for t in rep}
 beda = sorted(set(L) ^ set(Rr)) + [k for k in set(L) & set(Rr) if abs(L[k] - Rr[k]) > 0.05]
+# 23 Des 2026: trade sama persis (pair, arah, jam masuk, jam keluar) dan ditutup 23:00 WIB, hanya harga tutup beda <= 1 pip. Sebab: saat
+# bot menutup posisi 23:05, candle 22:00-23:00 Dukascopy belum terbit sehingga dipakai sumber cadangan (Yahoo); malamnya Dukascopy lengkap.
+_h = {(h[0], h[7], h[1], h[2]): h for h in hist}; _r = {(t["pair"], t["bot"], t["side"], t["t"]): t for t in rep}
+for k in [k for k in beda if k in _h and k in _r]:
+    h, t = _h[k], _r[k]; pip = abs(L[k] - Rr[k]) * float(t["risk_pips"])
+    if h[3] % 86400 in (15 * 3600, 16 * 3600) and str(t["why"]).lower() not in ("sl", "tp", "be") and pip <= 1.0:
+        DIKETAHUI[k] = f"{time.strftime('%d %b', time.gmtime(h[2]))}: harga tutup 23:00 beda {pip:.1f} pip (candle terakhir dari sumber cadangan)"
 tahu = [k for k in beda if k in DIKETAHUI]; beda = [k for k in beda if k not in DIKETAHUI]
 print(f"live {len(L)} trade · replay {len(Rr)} trade -> {'IDENTIK' if not beda else 'BEDA'}" + (f" (di luar {len(tahu)} selisih yang sudah dijelaskan)" if tahu else ""))
 for k in tahu: print("  DIKETAHUI", k[0], DIKETAHUI[k])
