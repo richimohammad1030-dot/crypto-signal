@@ -1,11 +1,11 @@
 # T1-T8 KEEMPAT BOT · 22 Des 2026 (pemilik: T9 = soal waktu; pastikan T1-T8)
-Pra-daftar & hasil tiap putaran: `PRADAFTAR_4_T1T8.md`. Putaran hari ini: XAU 6 (X1-X5b + uji batas risiko), FX 7 (F1-F7).
+Pra-daftar & hasil tiap putaran: `PRADAFTAR_4_T1T8.md`. Putaran hari ini: XAU 6 (X1-X5b + uji batas risiko), FX 11 (F1-F7, G1-G4).
 
 | Bot | Versi | T1-T8 biaya normal | Stres | Status |
 |---|---|---|---|---|
-| Intraday | v3 + monitor + revenge + SZ1.5 (LIVE 21 Des) | LOLOS (bukti 18 Des, tidak dihitung ulang hari ini) | LOLOS, tipis di 2025 | live |
+| Intraday | v3 + monitor + revenge + SZ1.5 (LIVE 21 Des) | LOLOS, DIHITUNG ULANG 22 Des (227 koin PIT, skrip 18 Des): +34,2R/thn, WR 63%, PF 1,31, runtun 9, DD tutup 12,3R, MTM maks 17,4R, 0 tahun minus | LOLOS, tipis (2025 +2,6R; MTM maks 19,7R) | live |
 | Crypto swing | K4 @0,54% | LOLOS: +22,8%/thn, DD 8,4, runtun 10 (PIT 2022-26, dihitung ulang) | LOLOS (runtun 10) | bayangan |
-| XAU | XAU-T8, risiko maks 1,0% | LOLOS di DUA sumber data | T5 9,0% (Dukascopy); HistData gagal T1, T5 | bayangan, butuh izin risiko |
+| XAU | XAU-T8, risiko maks 1,0% | LOLOS di DUA sumber data | T5 9,0% (Dukascopy); HistData gagal T1, T5 | bayangan; risiko 1,0% DISETUJUI pemilik 22 Des (khusus XAU-T8) |
 | FX | - | TIDAK lolos | TIDAK | - |
 
 ## XAU-T8 (emas saja: mesin live + ID + kunci saat runtun + revenge/susulan + tren emas multi-hari; rata-rata 5 konfigurasi pilihan WF)
@@ -27,3 +27,10 @@ normal 7/7 (+11,9%), stres T5 gagal (9,1%). Karena rapuh di sumber data kedua, #
   positif (2023 -10,9), 2,4 trade/mgg. Lebih baik dari live (+9,1% & DD 33,6 @0,75%), tetapi gagal T1, T6 (tipis), T8. Dipilih setelah melihat hasil.
 - Gagal hari ini: IBS indeks, balik pasangan FX, gagal-tembus mingguan, batas searah USD, kunci-ytd, sleeve tren/noise/dip.
 Butuh: satu sumber edge baru yang untung di tahun breakout palsu (2023) dengan WR >= 50%.
+
+## FX babak 2 (G1-G4, setelah perintah "kerjakan sampai lolos"): tetap TIDAK lolos
+- G1: SUSULAN kadaluarsa 21:00 WIB (dipilih dari 2010-18) -> OOS PF 1,18 -> 1,22, trade yang dibuang +0,01R. Berguna, tetapi 2023 tetap -28R.
+- G2: 5 gaya 1/N: 4/7 di IS. G3: FX + noise US100 (+ dip indeks): 6/7 di IS, gagal hanya T7 (runtun 15). G4: batas searah USD x jeda, 18 kombinasi: 0 lolos.
+- Terdekat: FX + noise US100 = +16-18%/thn, DD 11-12, 0 tahun minus DI 2011-18 (biaya normal; stres 4-5/7). OOS gabungan ini belum dibuka, jadi bukan klaim untuk 2019-26.
+- Berhenti di sini sesuai pra-daftar: menambah kisi pada data yang sama hanya menghasilkan "lolos" karena kebetulan.
+- Tabrakan target: dengan WR 48% dan >= 3 trade/mgg, peluang runtun <= 10 hanya +-50%. FX butuh mesin baru dengan WR >= 55%.

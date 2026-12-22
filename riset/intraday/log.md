@@ -492,3 +492,5 @@ ukuran = R×0,5 untuk order A/B/revenge cr > q×MED, revenge I-51 dari posisi ya
 - Uji maju B4 direset ke 21 Des 11:00 WIB; infrastruktur.json intraday revenge_susulan_live = true (A2).
 - sebab_sl.py & bayangan.py: kesetaraan juara mengabaikan trade revenge (m = "R").
 
+
+- 22 Des: T1-T8 dihitung ulang dari data mentah (227 koin PIT, SZ1.5): +34,2R/thn, runtun 9, MTM maks 17,4R, 0 tahun minus normal & stres. Log: riset/push_2026_12_22/hasil_intraday_ulang.log.

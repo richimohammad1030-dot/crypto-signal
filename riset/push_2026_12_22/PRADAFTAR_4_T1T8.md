@@ -84,3 +84,6 @@ HASIL G3 IS: tak ada yang lolos penuh. FX+NO 6/7 & FX+NO+DI 6/7 (gagal hanya T7,
  cap posisi FX terbuka bersamaan searah USD {1,2,3}; jeda: setelah k rugi beruntun (gabungan, trade yang SUDAH tutup) tidak buka trade baru sampai Senin berikutnya, k {tidak,4,6}.
 Pilih di IS 2011-18: lolos T1-T8 normal; bila > 1, stres terbanyak lalu %/thn stres. OOS 2019-26 dibuka SEKALI untuk satu pilihan. Bila tak ada: FX dinyatakan belum lolos, tanpa kisi tambahan pada data ini.
 Uji-ganda: ini putaran FX ke-11 lebih; lolos di OOS yang sudah pernah terlihat per komponen = kandidat bayangan saja.
+HASIL G4: 0 dari 18 lolos di IS. FX+NO cap 1 tanpa jeda: 6/7 normal (+18,3%/thn, DD 12,3; gagal T7 runtun 15), 5/7 stres. OOS 2019-26 untuk gabungan ini TIDAK dibuka.
+Sesuai pra-daftar: FX dinyatakan BELUM LOLOS T1-T8, tidak ada kisi tambahan pada data ini.
+T7 vs T8: >= 3 trade/mgg dan ~1.900 trade; perkiraan acak peluang runtun <= 10 = 0,30 (WR 45%), 0,50 (48%), 0,73 (52%), 0,85 (55%). Rancangan FX berikutnya harus WR >= 55%.

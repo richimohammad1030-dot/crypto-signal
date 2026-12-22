@@ -185,3 +185,5 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). F1-F7 (21 v
 
 ## 22 Des 2026 · T1-T8 (perintah pemilik)
 F1-F7 gagal; edge SUSULAN terkonfirmasi di 2010-14 & minyak; penghalang 2023. Rincian: riset/push_2026_12_22/LAPORAN_T1T8.md.
+
+G1-G4 (22 Des siang): gagal; terdekat FX + noise US100 6/7 di IS (T7 runtun 15). SUSULAN kadaluarsa 21:00 WIB membaik di OOS (PF 1,22), belum diusulkan live.
