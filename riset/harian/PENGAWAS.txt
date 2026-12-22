@@ -1,14 +1,16 @@
-🛰 <b>PENGAWAS HARIAN</b> · Mon 21 Dec 04:12 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Tue 22 Dec 07:20 WIB
 
-🟠 <b>XAU</b> · live: minggu lalu +1.59R · minggu ini +0.00R · saringan malam: 489 varian · sesi riset terakhir 2026-12-21
-🔴 BARU KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
+🟠 <b>XAU</b> · data Dukascopy XAU 21 hari: 14 hari bursa &lt; 20 candle · live: minggu lalu +1.59R · minggu ini -0.55R · saringan malam: 484 varian · sesi riset terakhir 2026-12-22
+🔴 BARU DATA: Dukascopy XAU bolong 14 hari bursa: 11 Dec, 14 Dec, 15 Dec, 16 Dec, 17 Dec, 18 Dec
+• KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
 
-🟠 <b>FX</b> · live: minggu lalu +0.00R · minggu ini +0.00R · saringan malam: 585 varian · sesi riset terakhir 2026-12-18
-🔴 BARU PENANTANG SIAP (5, P ≥ 0,90): F027 ACAK lintas F012x1 w0.5 + F026 jeda8 #2026121811-22 → sesi berikutnya WAJIB walk-forward + bayangan
+🟠 <b>FX</b> · live: minggu lalu +0.00R · minggu ini +0.00R · saringan malam: 588 varian · sesi riset terakhir 2026-12-18
+• PENANTANG SIAP (2, P ≥ 0,90): F027 ACAK lintas F012x1 w0.67 + F026 jeda- #2026121921-15 → sesi berikutnya WAJIB walk-forward + bayangan
 
 ✅ <b>Crypto swing</b> · live: minggu lalu +1.84R · minggu ini +0.00R · saringan malam: 170 varian · sesi riset terakhir 2026-12-18
 
-🟠 <b>Crypto intraday</b> · live: minggu lalu +0.00R · minggu ini +0.00R · saringan malam: 570 varian · sesi riset terakhir 2026-12-18
+🟠 <b>Crypto intraday</b> · live: minggu lalu +0.00R · minggu ini +0.00R · saringan malam: 572 varian · sesi riset terakhir 2026-12-18
 • BLOCKER menunggu jawaban Anda: Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures) (id B9) — jawab di chat project Trading Bot
+• PENANTANG SIAP (2, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0.5 A lawan1 searah1.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
 
 🚀 Layak automation: belum ada

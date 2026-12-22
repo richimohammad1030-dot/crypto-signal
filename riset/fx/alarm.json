@@ -1,11 +1,11 @@
 {
- "tanggal": "2026-12-20",
+ "tanggal": "2026-12-22",
  "alarm": [
-  "PENANTANG SIAP (5, P ≥ 0,90): F027 ACAK lintas F012x1 w0.5 + F026 jeda8 #2026121811-22 → sesi berikutnya WAJIB walk-forward + bayangan"
+  "PENANTANG SIAP (2, P ≥ 0,90): F027 ACAK lintas F012x1 w0.67 + F026 jeda- #2026121921-15 → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
   "live: minggu lalu +0.00R · minggu ini +0.00R",
-  "saringan malam: 585 varian",
+  "saringan malam: 588 varian",
   "sesi riset terakhir 2026-12-18"
  ]
 }

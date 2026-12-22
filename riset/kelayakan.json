@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-21 04:12 WIB",
+ "diperbarui": "2026-12-22 07:20 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -17,12 +17,12 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 3.0,
-   "trade": 22,
-   "R": -6.7,
-   "pf": 0.49,
+   "minggu": 0.0,
+   "trade": 0,
+   "R": 0,
+   "pf": null,
    "tujuan": "MT5 EA (Exness)",
-   "mulai": "30 Nov 2026"
+   "mulai": "22 Dec 2026"
   },
   "fx": {
    "nama": "FX major",
@@ -41,7 +41,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 3.0,
+   "minggu": 3.2,
    "trade": 8,
    "R": -2.52,
    "pf": 0.55,
@@ -62,7 +62,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 8.3,
+   "minggu": 8.5,
    "trade": 58,
    "R": 16.88,
    "pf": 2.31,
@@ -75,17 +75,17 @@
    "syarat": {
     "milestone T1-T9": true,
     "uji maju >= 6 mgg & >= 30 trade": false,
-    "uji maju sehat (R >= 0, PF >= 1)": true,
+    "uji maju sehat (R >= 0, PF >= 1)": false,
     "replay IDENTIK": false
    },
    "gagal_T": [],
    "T10": false,
-   "minggu": 7.4,
-   "trade": 28,
-   "R": 3.99,
-   "pf": 1.48,
+   "minggu": 0.1,
+   "trade": 0,
+   "R": 0,
+   "pf": null,
    "tujuan": "eksekutor Binance",
-   "mulai": "30 Oct 2026"
+   "mulai": "21 Dec 2026"
   }
  }
 }
