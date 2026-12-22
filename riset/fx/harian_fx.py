@@ -11,7 +11,7 @@ REPO = os.path.abspath(sys.argv[1]); N = int(sys.argv[2]) if len(sys.argv) > 2 e
 sys.path.insert(0, REPO); sys.path.insert(0, os.path.join(REPO, "forex_major"))
 import numpy as np
 import fx_live as F, backtest as B, riset_putaran6 as P6
-from fx_bot import fetch
+from fx_bot import fetch, ke_exness
 
 # ekspektasi backtest Dukascopy 2015-2026 (riset putaran 7, spread Exness): R rata-rata/trade & win rate per bot
 EKSPEKTASI = {"N3": (0.07, 0.22), "SUS": (0.12, 0.48), "B3": (0.14, 0.66)}
@@ -41,7 +41,11 @@ F.P7.sus_gen = _sus_off
 
 st = json.load(open(os.path.join(REPO, "fx_state.json"))) if os.path.exists(os.path.join(REPO, "fx_state.json")) else {}
 hist = st.get("hist", []); start = st.get("live_start", int(time.time()))
-data = [B.Pair(p, fetch(p, 400)) for p in F.PAIRS]
+# 22 Des 2026 (fx-harian-cache, disetujui pemilik): mulai dari cache bot (candle yang dilihat bot live). Tanpa cache, seluruh bulan berjalan diunduh
+# ulang dan berhenti di kegagalan pertama -> trade "BEDA" palsu. Cache hanya dibaca di sini, tidak ditulis.
+_cache = json.load(open(os.path.join(REPO, "fx_cache.json"))) if os.path.exists(os.path.join(REPO, "fx_cache.json")) else {}
+data = [B.Pair(p, ke_exness(p, fetch(p, 400, cache=_cache))) for p in F.PAIRS]
+DIKETAHUI = {("NZDUSD", "N3", -1, 1795737600): "27 Nov: mesin lama membiarkan posisi tanpa SL setelah SL pindah ke entry (R -3,3; seharusnya -1,1); diperbaiki 22 Des"}
 last = max(int(P.t[-1]) for P in data)
 d0, d1 = int(start) // 86400, last // 86400
 done = [d for d in range(d0, d1 + 1) if last >= d * 86400 + 15 * 3600 and (d + 3) % 7 < 5]
@@ -55,7 +59,9 @@ for d in done:
 L = {(h[0], h[7], h[1], h[2]): h[6] for h in hist if h[3] // 86400 in done}
 Rr = {(t["pair"], t["bot"], t["side"], t["t"]): float(t["R"]) for t in rep}
 beda = sorted(set(L) ^ set(Rr)) + [k for k in set(L) & set(Rr) if abs(L[k] - Rr[k]) > 0.05]
-print(f"live {len(L)} trade · replay {len(Rr)} trade -> {'IDENTIK' if not beda else 'BEDA'}")
+tahu = [k for k in beda if k in DIKETAHUI]; beda = [k for k in beda if k not in DIKETAHUI]
+print(f"live {len(L)} trade · replay {len(Rr)} trade -> {'IDENTIK' if not beda else 'BEDA'}" + (f" (di luar {len(tahu)} selisih yang sudah dijelaskan)" if tahu else ""))
+for k in tahu: print("  DIKETAHUI", k[0], DIKETAHUI[k])
 for k in beda[:20]: print("  BEDA", k, "live", L.get(k), "replay", Rr.get(k))
 
 # ---------- 2) penyebab SL + kesehatan ----------
