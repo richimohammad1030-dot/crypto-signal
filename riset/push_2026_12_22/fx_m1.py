@@ -8,8 +8,8 @@ def sh(t, a, b, q="r"):
 def mesin(L=UT, dasar=True): return (Z.mesin(3, 1.0) if dasar else []) + [y for q in L for y in k(*q)]
 def th(t, s): return {y: round(sum(x["r"] for x in t if x["s"] == s and inti.tahun(x["t1"]) == y), 1) for y in range(2019, 2027)}
 if __name__ == "__main__":
-    t = mesin(); rk = G.risiko(t); o = G.lapor(t, rk, 2011, 2019); S = sh(t, 2011, 2019); ok = o[0]["n_lolos"] == 7 and S > 1.75; print(f"Sharpe IS {S:.2f} ->", "OOS BOLEH dibuka" if ok else "OOS TIDAK dibuka")
+    t = mesin(); rk = G.risiko(t); o = G.lapor([x for x in t if not (x['t0'] < G.TS(2019) <= x['t1'])], rk, 2011, 2019); S = sh(t, 2011, 2019); ok = o[0]["n_lolos"] == 7 and S > 1.75; print(f"Sharpe IS {S:.2f} ->", "OOS BOLEH dibuka" if ok else "OOS TIDAK dibuka")
     if ok and "BUKA" in sys.argv:
-        for a in (2019, 2015): G.lapor(t, rk, a, 2027)
+        for a in (2019, 2015): G.lapor([dict(x, t0=max(x['t0'], G.TS(2019))) if x['t0'] < G.TS(2019) <= x['t1'] else x for x in t], rk, a, 2027)
         print("Sharpe OOS", round(sh(t, 2019, 2027), 2))
         for s in ("SUS", "DIP", "NO", "K1", "K2", "K5", "K6"): z = [dict(x, pair=x["p"]) for x in t if x["s"] == s]; q = A.ringkas(z, .05, 2019, 2027); print("OOS", s, f"n/thn {q['n']:.0f} WR {q['wr']:.2f} PF {q['pf']:.2f} avgR {q['avg']:+.3f} Sharpe {q['sh']:.2f}", th(t, s))

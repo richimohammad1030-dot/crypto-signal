@@ -169,3 +169,18 @@ HASIL K (IS): LOLOS K1 gotobi-naik (Sharpe 2,03, WR .64; dataran 1,62/1,95), K2 
 Gabungan M1 = H12 (m=3, TP 1,0) + K1 + K2 + K5 + K6, semua varian UTAMA, risiko sama per trade. Risiko = min(0,75%; DD stres IS 15%).
 HASIL M1 (IS): 2011-18 semua tahun positif (+10,5 s.d. +53,5%), +33,7%/thn, DD 9,7, runtun 9, Sharpe 2,55. "Gagal T1" = artefak: 1 trade K6 dibuka 2018 ditutup 2019 (-0,8%) dihitung sebagai tahun 2019.
 KOREKSI PENILAIAN (sebelum OOS dibuka): jendela IS = trade yang dibuka DAN ditutup sebelum 1 Jan 2019; trade itu masuk ke jendela uji. Gerbang LOLOS -> OOS dibuka SEKALI.
+HASIL M1 OOS 2019-26 (dibuka sekali): 5/7, GAGAL T1 (2023 -18,8; 2025 -0,6) & T6 (24,7). +15,1%/thn, runtun 10, Sharpe 1,17 (H12: 0,85). Stres 3/7 (+1,7%/thn, DD 36). Per gaya OOS: gotobi K1 Sharpe 0,97 (7/8 tahun +), K2 0,85, DIP 0,84, SUS 0,52, K6 0,50, NOISE 0,48, K5 -0,28.
+## M2 (sebelum hasil): WALK-FORWARD OTOMATIS atas SELURUH kolam, supaya pilihan bukan dari saya. Diakui: 2019-26 sudah terlihat untuk sebagian gaya, jadi M2 = kandidat bayangan, bukan bukti T9.
+ Kolam = varian UTAMA semua gaya hari ini, TERMASUK yang gagal: SUS, DIP, NOISE (rem m=3), BS silang, ML malam, SX silang(biaya<=0,10), OIL, K1-K8, plus sleeve arus dana baru N1-N7:
+ N1 PRA-FOMC: BUY US500 & USTEC 14:00 NY H-1 -> 13:55 NY hari FOMC, SL 1 ATR. [Lucca & Moench 2015]
+ N2 AWAL BULAN: BUY US500 & USTEC 15:55 NY hari kerja terakhir -> 15:55 NY hari kerja ke-3, SL 2 ATR. [McConnell & Xu 2008]
+ N3 GOTOBI SILANG: BUY EURJPY GBPJPY AUDJPY 18:00 UTC -> 00:55 UTC, SL 0,5 ATR.
+ N4 FIX TOKYO HARIAN (bukan gotobi): BUY USDJPY 23:00 UTC -> 00:55 UTC, SL 0,5 ATR. [Krohn dkk 2024]
+ N5 RISIKO MENULAR: return US500 sesi NY |z60| > 1 -> AUDJPY & NZDJPY searah, 00:00 -> 06:00 UTC, SL 0,5 ATR.
+ N6 BALIK PASCA-FIX AKHIR BULAN: hari kerja terakhir, lawan gerak 08:00-16:00 London, 16:00 London -> 20:30 UTC, 7 pair, SL 0,5 ATR. [Melvin & Prins]
+ N7 PRA-LIBUR AS: BUY US500 & USTEC 15:55 NY H-2 -> 15:55 NY hari sebelum libur bursa, SL 1 ATR. [Ariel 1990]
+ Bobot tiap 1 Januari dari data s.d. 31 Des sebelumnya (mulai 2011, meluas): pakai hasil STRES; gaya ikut bila Sharpe stres > 0,3 dan >= 20 trade;
+  bobot = rata/varian per trade (Kelly diagonal), dikali skala sama lalu DIPOTONG 0,75%/trade; skala = terbesar dengan DD stres masa lalu <= 10% (setengah T6 karena DD uji biasanya 2x DD pilih).
+ Monitor T2: gaya dengan PF 365 hari < 1 (min 20 trade) -> 0,5x, dari trade yang sudah tutup.
+ Dataran 12: DD {8;10;12} x jendela {meluas; 6 tahun} x ambang Sharpe {0; 0,3}. Dinilai 2019-26 dan 2015-26 (bobot 2015 dari 2011-14).
+ LOLOS hanya bila utama 7/7 normal di 2019-26 DAN 2015-26, dan >= 7/12 dataran 7/7 di 2015-26.
