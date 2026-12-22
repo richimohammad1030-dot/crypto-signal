@@ -79,3 +79,8 @@ HASIL G2 (IS 2011-18): GAGAL 4/7 normal (T1,T5,T7), 3/7 stres. OOS TIDAK dibuka.
 ## G3 (sebelum hasil): hanya komponen dengan Sharpe IS >= 0,5 (FX 1,13; NO 0,93; DI 0,64). Kandidat (3): FX+NO, FX+DI, FX+NO+DI; bobot vol sama; DD IS stres -> 15%; FX maks 0,75%/trade.
 Pilih: lolos T1-T8 normal di IS; bila > 1, jumlah lolos stres terbanyak lalu Sharpe. Bila tak ada yang lolos IS: OOS TIDAK dibuka.
 Catatan jujur: OOS FX (2023 -28R), NO dan DI sudah pernah terlihat terpisah di putaran lalu, jadi OOS di sini BUKAN data perawan; lolos = kandidat bayangan, bukan T9.
+HASIL G3 IS: tak ada yang lolos penuh. FX+NO 6/7 & FX+NO+DI 6/7 (gagal hanya T7, runtun 15); stres 4/7. OOS TIDAK dibuka.
+## G4 (sebelum hasil): pangkas gerombolan rugi. Basis FX+NO dan FX+NO+DI. Kisi 2 x 3 x 3 = 18:
+ cap posisi FX terbuka bersamaan searah USD {1,2,3}; jeda: setelah k rugi beruntun (gabungan, trade yang SUDAH tutup) tidak buka trade baru sampai Senin berikutnya, k {tidak,4,6}.
+Pilih di IS 2011-18: lolos T1-T8 normal; bila > 1, stres terbanyak lalu %/thn stres. OOS 2019-26 dibuka SEKALI untuk satu pilihan. Bila tak ada: FX dinyatakan belum lolos, tanpa kisi tambahan pada data ini.
+Uji-ganda: ini putaran FX ke-11 lebih; lolos di OOS yang sudah pernah terlihat per komponen = kandidat bayangan saja.
