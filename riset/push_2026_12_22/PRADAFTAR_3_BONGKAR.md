@@ -44,3 +44,11 @@ Hasil P5.1/5.2 (IS saja): PORT level trade IS 0,59; ensembel 0,46 -> ensembel TI
 P5.5 (ditulis sebelum hasil): WF berjangkar seperti P3. Per jendela, dari 32 himpunan sleeve {TX,TI,TC,DI,NO} x bobot vol {0,5;1} x kunci-runtun
 {tidak; k=5} dipilih HANYA di masa latih: skor = (jumlah target lolos normal + stres, -tahun minus normal+stres, rasio stres). Risiko = 14% / DD stres latih
 (maks 1%/R). XAU sama, dasar = mesin live v2 (bukan #133c), latih mulai 2011, uji per tahun 2015-2026. FX: jendela P3 (latih mulai 2015).
+
+---
+Hasil P5: level trade menurunkan PORT (IS 0,59). FX + PORT (w = 1/akar5): P 2019+ 0,81 harian / 0,92 trade tutup, 2023+ 0,97/0,99; tetapi 2019 & 2023 minus,
++6,8%/thn, runtun 15. XAU + PORT: 1 thn minus (2019 -0,6), +8,6%/thn, runtun 16, P 0,46-0,82. WF pilih sendiri: tidak lolos. T7 & T4 bentrok dengan diversifikasi.
+# PUTARAN 6 · CRYPTO (sebelum hasil)
+Hipotesis: parameter K4 (jendela tembus 480 jam dst.) dipilih di 2020-23 -> R/thn 2020-23 terangkat bias seleksi, OOS tidak -> T9 tampak menurun.
+ENS3: tiga buku K 240/480/960 jam (risiko 1/3 masing-masing, slot 10 per buku, aturan K4 lain sama), TANPA memilih. T9 dihitung aturan 4 Des apa adanya.
+T7 dihitung dari semua trade buku; info: digabung per koin. Kepekaan (info): trailing 48/96, SL 6/10.
