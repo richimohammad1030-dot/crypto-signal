@@ -87,3 +87,19 @@ Uji-ganda: ini putaran FX ke-11 lebih; lolos di OOS yang sudah pernah terlihat p
 HASIL G4: 0 dari 18 lolos di IS. FX+NO cap 1 tanpa jeda: 6/7 normal (+18,3%/thn, DD 12,3; gagal T7 runtun 15), 5/7 stres. OOS 2019-26 untuk gabungan ini TIDAK dibuka.
 Sesuai pra-daftar: FX dinyatakan BELUM LOLOS T1-T8, tidak ada kisi tambahan pada data ini.
 T7 vs T8: >= 3 trade/mgg dan ~1.900 trade; perkiraan acak peluang runtun <= 10 = 0,30 (WR 45%), 0,50 (48%), 0,73 (52%), 0,85 (55%). Rancangan FX berikutnya harus WR >= 55%.
+
+# FX BABAK 3: MESIN BARU WR >= 55% (izin pemilik 22 Des 15:24 WIB: indeks boleh dipakai di bot FX) - ditulis SEBELUM hasil
+Fakta akun (dicek di PA Exness + pusat bantuan resmi 22 Des): Standard Cent MT5, bebas swap semua instrumen (Indonesia). Yang tersedia: 26 pair FX,
+XAU, XAG, USOIL, UKOIL, US500, USTEC, US30, BTC, ETH. TIDAK ada DAX/FTSE/CAC/Nikkei/HSI/ASX -> sleeve PORT/DI 8 indeks tidak bisa dipasang; hanya US500 & USTEC.
+Komponen (IS 2011-2018; varian UTAMA di depan, lainnya hanya cek dataran; yang dipakai = UTAMA):
+ H1 BALIK SILANG: AUDNZD, AUDCAD, EURGBP, EURCHF (ekonomi bertetangga; AUDNZD & AUDCAD data baru). z = (tutup - MA20)/sd20 harian; |z| > 2 (1,5/2,5) lawan arah,
+    masuk 00:00 UTC hari berikutnya, TP = MA20 saat masuk, SL = 3 ATR14, maks 10 hari dagang.
+ H2 DIP US500 & USTEC: tutup > MA200 & RSI2 < 10 (5/15) -> BUY 00:00 UTC, keluar tutup > MA5 atau 10 hari, SL 3 ATR.
+ H3 MALAM US500 & USTEC: hari kas turun (kas = 09:30-16:00 NY; varian: semua hari / hari turun & di atas MA200) -> BUY 15:55 NY, keluar 09:35 NY berikutnya, SL 1 ATR14.
+ H4 SUSULAN (s.d. 21:00 WIB) + LANJUT FX dengan TP penuh di +1,0R (0,75 / 1,5); SL & batas waktu tetap.
+ H5 NOISE USTEC kunci (+0,3%/+0,1%) seperti G2 (sudah dipilih di IS).
+ Biaya: indeks 1,5 bp, silang 2,5 pip; stres +0,03R (indeks) / +0,05R (FX).
+Saringan komponen: Sharpe harian IS >= 0,5, positif di 2011-14 DAN 2015-18, WR >= 50%.
+Gabungan = SEMUA yang lolos saringan, bobot vol sama, tanpa pilih subset. Risiko: DD stres IS -> 15%, maks 0,75%/trade.
+Bila gabungan lolos T1-T8 normal di IS -> 2019-26 dibuka SEKALI. Bila tidak -> tidak dibuka.
+Catatan: OOS SUS, DI (8 indeks), noise sudah pernah terlihat terpisah; H1 (2 pair) & H3 & gabungan belum.
