@@ -22,3 +22,10 @@ Hasil X4: lebih buruk (2018 minus di kedua sumber) -> tahan lewat 23:00 DITOLAK 
 Bahan X3 (tanpa tahan). Kisi aturan pemilihan: jendela N {8;10} x rata-rata K {1;3;5;10} x target DD {14;16;18} x sumber skor {gabungan; Dukascopy saja}
 x sumber risiko {gabungan; Dukascopy} x komponen {semua; tanpa TX; tanpa DI; emas saja}. Dilaporkan: % aturan yang lolos 7/7 per sumber & biaya.
 Versi yang diajukan = aturan TENGAH (N8, K5, DD16) dengan komponen berpersentase lolos tertinggi di Dukascopy normal+stres. Klaim = persentase itu.
+Hasil X5 (384 aturan): Dukascopy (data bot live) normal lolos 7/7 di 57-81% aturan; stres 20-21%; HistData 0% (selalu karena 2018; HistData sebelum 2019 = penyedia lain
+yang lebih berderau, sejak 2019 identik). Aturan tengah "skor dua sumber, risiko sumber live", emas saja (mesin + tren emas): Dukascopy normal & stres 7/7.
+## FX putaran F1 (sebelum hasil)
+Data M5 HistData 2010-2026 (mesin FX kini punya 5 tahun latih tambahan 2010-14 yang belum pernah dilihat). Basis: juara UTAMA/SUSULAN/LANJUT di M5 x
+lapis keluar {-; kunci 0,75/0,4 + parsial 50% 1,5R; kunci 0,5/0,2; kunci 0,3/0,15} x rng5 SUS > q80 tahun-tahun sebelumnya {tidak; lewati} x bobot UTAMA {0;0,5;1}.
+Sleeve: TREN bertingkat (TX+TI+TC, 1 trade = arah ke arah, ukuran 1/3-1) {0;0,5;1}, DI maks 2 indeks {0;0,25;0,5}, NO1 noise US100 1x sehari {0;0,5}.
+x kunci-ytd {L 2,3,4,6 x wlo 0,25;0,5} x jeda {0;8}. Risiko maks 0,75%. Uji 2019-2026, latih [Y-8,Y), kestabilan aturan seperti X5.
