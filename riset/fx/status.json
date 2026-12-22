@@ -85,9 +85,9 @@
       "id": "fx-be-bug",
       "bot": "fx",
       "judul": "Mesin BE FX bisa menghasilkan R < −1 (riset_putaran4._exit_be)",
-      "detail": "7 trade UTAMA backtest −1,4..−3,25R (−7R) + live NZDUSD 27 Nov −3,32R. Perlu perbaikan file mesin (izin pemilik). · Pemilik SETUJU (Ruang Owner id 5 & 10, 5-7 Des). Sesi riset terjadwal dilarang mengubah forex_major/riset_putaran4.py → perlu dipasang dari chat project/sesi pemilik.",
+      "detail": "Dipasang 22 Des 2026 (pemilik: oke). 45 dari 2.107 trade berubah hasil, 0 entry berubah; R terburuk UTAMA -3,25 → -1,15. · 7 trade UTAMA backtest −1,4..−3,25R (−7R) + live NZDUSD 27 Nov −3,32R. Perlu perbaikan file mesin (izin pemilik). · Pemilik SETUJU (Ruang Owner id 5 & 10, 5-7 Des). Sesi riset terjadwal dilarang mengubah forex_major/riset_putaran4.py → perlu dipasang dari chat project/sesi pemilik.",
       "sejak": "2026-12-06",
-      "status": "disetujui"
+      "status": "selesai"
     },
     {
       "id": "fx-harian-cache",
@@ -109,9 +109,9 @@
       "id": "B-FX-RISIKO",
       "bot": "fx",
       "judul": "Turunkan risiko atau jeda sinyal FX",
-      "detail": "Data M5 nyata 7 pair: DD mesin live 33,6% @0,75% (backtest H1 24,3%), PF 1,16, stres 1,04. Risiko 0,4% → DD ±19%. Pilihan: 0,4% / jeda / tetap. Lihat riset/push_2026_12_22/LAPORAN.md.",
+      "detail": "Pemilik 22 Des: TIDAK diturunkan, risiko tetap 0,75%. · Data M5 nyata 7 pair: DD mesin live 33,6% @0,75% (backtest H1 24,3%), PF 1,16, stres 1,04. Risiko 0,4% → DD ±19%. Pilihan: 0,4% / jeda / tetap. Lihat riset/push_2026_12_22/LAPORAN.md.",
       "sejak": "2026-12-22",
-      "status": "menunggu"
+      "status": "selesai"
     }
   ],
   "sesi_terakhir": "2026-12-22",
