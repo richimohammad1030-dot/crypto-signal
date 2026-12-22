@@ -103,3 +103,10 @@ Saringan komponen: Sharpe harian IS >= 0,5, positif di 2011-14 DAN 2015-18, WR >
 Gabungan = SEMUA yang lolos saringan, bobot vol sama, tanpa pilih subset. Risiko: DD stres IS -> 15%, maks 0,75%/trade.
 Bila gabungan lolos T1-T8 normal di IS -> 2019-26 dibuka SEKALI. Bila tidak -> tidak dibuka.
 Catatan: OOS SUS, DI (8 indeks), noise sudah pernah terlihat terpisah; H1 (2 pair) & H3 & gabungan belum.
+HASIL H1-H5 (IS): lolos saringan = SUS TP 1,0R (WR .59, Sharpe 1,29; tetangga 0,75/1,5 juga baik) dan DIP (WR .78, Sharpe 1,08; tetangga baik). Gagal: BALIK SILANG, MALAM, NOISE (WR .47).
+Gabungan bobot vol sama: 5/7 normal, gagal T5 (+3,7%) & T8 (2,4/mgg); runtun 6, DD 2,1. OOS TIDAK dibuka.
+## H6 (sebelum hasil): tambah frekuensi dengan ATURAN YANG SAMA di instrumen yang belum pernah diuji untuk SUSULAN: 7 silang di akun Cent
+ (EURJPY GBPJPY AUDJPY EURGBP EURCHF AUDNZD AUDCAD; biaya 2,5 pip) = komponen SX; dan minyak (WTI, Brent; $0,04) = OIL. TP 1,0R, s.d. 21:00 WIB, SUS + LANJUT. Tidak ada varian.
+ Saringan komponen sama (Sharpe >= 0,5, positif dua paruh, WR >= 50%) atas komponen utuh (bukan per pair).
+ Ukuran: RISIKO SAMA PER TRADE untuk semua komponen (bobot vol dibatalkan karena DIP ber-SL lebar membuatnya terkunci di batas 0,75%). Risiko = terkecil dari 0,75% dan yang membuat DD stres IS = 15%.
+ Batas posisi searah USD: 3 (aturan bot live). Gabungan = SUS + DIP + komponen H6 yang lolos. Lolos T1-T8 normal IS -> 2019-26 dibuka SEKALI.
