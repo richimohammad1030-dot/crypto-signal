@@ -122,3 +122,9 @@ HASIL H7 (IS): major saja lolos (Sharpe 1,27); tambahan silang+minyak +0,107R te
  Pengganti syarat yang dilepas (lebih berat): T1-T8 normal di IS harus lolos di utama DAN minimal 6 dari 9 titik kisi biaya/R {0,08;0,10;0,12} x TP {0,75;1,0;1,25}.
  Bila ya: 2019-26 dibuka SEKALI untuk utama; kisi 9 titik di OOS dilaporkan sebagai info ketahanan, bukan untuk memilih.
  Penilaian OOS: T1-T8 pada 2019-26 DAN pada 2015-26. Tidak ada H9 pada data ini bila gagal di OOS.
+HASIL H8 (IS): UTAMA 7/7 normal (+16,0%/thn, DD 8,7, runtun 6, WR .62, 3,3/mgg, 0 minus), stres 5/7; kisi 5/9 < 6/9 -> gerbang GAGAL, OOS TIDAK dibuka. Yang gagal: 3 titik biaya 0,08 (T8 2,7/mgg) + 1 titik T1.
+## H9 (sebelum data diunduh): SEMESTA PENUH = semua pair FX yang ada di akun Cent (bukan pilihan): 7 major + 18 silang (USDHKD tidak: dipatok) + minyak.
+ Pair baru (data belum pernah ada di proyek) & biaya bolak-balik pip: AUDCHF 2,5 CADJPY 2,5 NZDJPY 2,5 CHFJPY 3 EURAUD 3 EURCAD 3 GBPCHF 3 GBPAUD 4 GBPCAD 4 EURNZD 4 GBPNZD 6.
+ Karena silang bertambah, cap digeneralkan: maks 3 posisi terbuka yang searah pada MATA UANG yang sama (USD, EUR, JPY, ...); minyak tidak dihitung.
+ Lainnya persis H8 (TP 1,0R, biaya/R <= 0,10, s.d. 21:00 WIB, DIP15, risiko sama per trade <= 0,75%, DD stres IS <= 15%).
+ Gerbang sama: utama 7/7 normal IS DAN >= 6/9 kisi -> OOS 2019-26 dibuka SEKALI. Gagal di OOS -> FX berhenti di data ini.
