@@ -15,7 +15,7 @@ def jalan(p, t0, d, r0, tp, tutup, e=None):
     if ka <= kb and ka < 10 ** 9: q = min(sl, O[ka]) if d > 0 else max(sl, O[ka]); u = t[i + ka] + 300
     elif kb < 10 ** 9: q = tp; u = t[i + kb] + 300
     else: q, u = (o[j], t[j]) if j < len(t) else (c[-1], t[-1])
-    return dict(t0=int(t[i]), t1=int(u), r=float(d * (q - e) / r0 - K.biaya(p, e) * e / r0), pair=p)
+    return dict(t0=int(t[i]), t1=int(u), r=float(d * (q - e) / r0 - K.biaya(p, e) * e / r0), pair=p, cr=float(K.biaya(p, e) * e / r0))
 def jam0(ix): return [int(x.timestamp()) for x in ix]
 def silang(p, zc):
     d = K.d1(p); c = d.c; m = c.rolling(20).mean(); z = ((c - m) / c.rolling(20).std()).values; m = m.values; A = PT.atr(p, 14).shift(-1).values; T = jam0(d.index); out = []; bebas = 0

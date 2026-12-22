@@ -210,3 +210,9 @@ BAHAN: HistData 2000-2009 untuk 7 mayor + EURJPY GBPJPY AUDJPY EURGBP EURCHF (be
  Dataran 12 & syarat lolos sama dengan M3.
 CACAT DATA DITEMUKAN (sebelum M4): HistData 20 Feb - Jul 2023 kehilangan jam selang-seling mulai +-10 UTC (30-55% candle) di SEMUA instrumen. Semua hasil 2023 hari ini (F1-M3) tidak sah.
 Perbaikan dikunci sebelum hasil: Feb-Jul 2023 diganti penuh dengan M5 bid dari tick resmi Exness (UTC); indeks/komoditas disamakan skala dengan rasio median candle yang sama. Dipakai apa pun arah pengaruhnya. Semua hasil 2019-26 dihitung ulang.
+V1 VALIDASI 2001-2010 (data belum pernah disentuh, aturan tidak diubah): SUS TP1 Sharpe 1,64 WR .61; K1 gotobi 1,05; K2 1,48 -> EDGE NYATA. K5/K6 tak ada data. Penambang S/SI tidak punya edge (0,43 / -0,07).
+HASIL M4 (data 2023 diperbaiki, biaya indeks nyata, latih sejak 2003): 2015-26 6/7 & 2019-26 6/7, gagal HANYA T1 (2023 -2,4; 2025 -2,2). +14,9%/thn DD 16,1 runtun 10 Sharpe 1,39. Stres +4,6%/thn. Dataran 0/12.
+## M5 (sebelum hasil): ENSEMBEL DATARAN, metode sama dengan XAU-T8 (rata-rata konfigurasi, bukan satu setelan). Berlaku SERAGAM untuk semua gaya yang punya varian dataran TERTULIS di pra-daftar:
+ SUS TP {0,75;1,0;1,5} · NOISE kunci {(0,6;0,2),(1;0,3),(1;0,5)} · DIP RSI {5;10;15} · BS z {1,5;2;2,5} · ML {turun;semua;trend} · K1..K8 tiga/dua variannya. Gaya tanpa varian (SX, OIL, N, Q) tetap. Penambang S/SI dibuang (tanpa edge di 2001-18).
+ Trade varian pada pair sama yang waktunya tumpang tindih = SATU posisi bertahap: r = jumlah r / banyak varian. Risiko per posisi tetap <= 0,75%.
+ Mesin WF, DD 15%, ambang 0,3, meluas, latih 2003 = sama dengan M4. Syarat lolos sama (utama 7/7 di dua jendela, >= 7/12 dataran).

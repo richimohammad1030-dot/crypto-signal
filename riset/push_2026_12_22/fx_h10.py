@@ -8,7 +8,7 @@ def noise(kn, sl=-1.0):
         for j in range(len(x["o"])):
             if (j > 0 and x["o"][j] <= L) or x["a"][j] <= L: r = min(L, x["o"][j]) if j > 0 else L; t1 = int(x["tt"][j]) + 300; break
             if L == sl and x["f"][j] >= kn[0]: L = kn[1]
-        out.append(dict(t0=x["t0"], t1=t1, r=float((x["x"] if r is None else r) - x["bi"]), pair=x["pair"]))
+        out.append(dict(t0=x["t0"], t1=t1, r=float((x["x"] if r is None else r) - x["bi"]), pair=x["pair"], cr=float(x["bi"])))
     return out
 NO = {k: noise(k) for k in ((.6, .2), (1.0, .3), (1.0, .5))}
 def mesin(tp, kn, cap=3):

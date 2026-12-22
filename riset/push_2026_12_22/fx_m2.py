@@ -43,10 +43,10 @@ def stat(L, a, b, q="rs"):
     y = [x for x in L if x["t0"] >= a and x["t1"] < b]
     if len(y) < 20: return None
     r = np.array([x[q] for x in y]); s = pd.Series(r, [x["t1"] // 86400 for x in y]).groupby(level=0).sum(); D = (b - max(a, y[0]["t0"])) / 86400; m = s.sum() / D; return m / np.sqrt((s ** 2).sum() / D - m * m) * 365.25 ** .5, r.mean(), r.var()
-def wf(P, TDD=10, jend=None, amb=.3, mon=True, mx=.75, cetak=False, mulai=2015):
+def wf(P, TDD=10, jend=None, amb=.3, mon=True, mx=.75, cetak=False, mulai=2015, dasar=2011):
     out = []; TB = {}
     for Y in range(mulai, 2027):
-        b, a = G.TS(Y), G.TS(max(2011, Y - jend) if jend else 2011); W = {}
+        b, a = G.TS(Y), G.TS(max(dasar, Y - jend) if jend else dasar); W = {}
         for s, L in P.items():
             q = stat(L, a, b)
             if q and q[0] > amb and q[1] > 0: W[s] = q[1] / q[2]
