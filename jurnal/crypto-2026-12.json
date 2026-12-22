@@ -437,5 +437,30 @@
   "rank": 35,
   "btc": 0,
   "skor": -2
+ },
+ {
+  "waktu_tutup_wib": "2026-12-22 12:00",
+  "sym": "ENAUSDT",
+  "d": 1,
+  "t0": 1797541200,
+  "t1": 1797915600,
+  "entry": 0.1195,
+  "exit": 0.1193,
+  "R": 0.242,
+  "alasan": "kena SL",
+  "label": "LOW",
+  "mfe": 1.076,
+  "mae": -0.381,
+  "tp_sebagian": 0.25,
+  "R_tp_sebagian": 1.0,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 15.167,
+  "ext": 7.519,
+  "trend": 1.0,
+  "dist": 0.53,
+  "mom20": 13.532,
+  "rank": 22,
+  "btc": -1,
+  "skor": -4
  }
 ]
