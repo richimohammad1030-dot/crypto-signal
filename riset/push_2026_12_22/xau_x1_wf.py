@@ -44,5 +44,5 @@ def jalan(SW, TXG=(0, .5, 1, 1.5), DG=(0,), TDD=15, JD=(0, 6, 8), KN=KUNCI, N=8,
             n = inti.nilai(t, .5, None, None, 3); print(f"{s} {'stres' if st else 'normal':<6} {n['n_lolos']}/7 {[k for k, v in n['lolos'].items() if not v]} PF {n['pf']:.2f} WR {n['wr']:.2f} {n['persen']:+.1f}%/thn DD {n['dd']:.1f} runtun {n['beruntun']} mgg {n['mgg']:.1f} minus {n['minus']} | {dict((k, float(v)) for k, v in n['thn'].items())}")
     return pil, out
 if __name__ == "__main__":
-    SWP = int(sys.argv[1]) if len(sys.argv) > 1 else 0; print("== X3 swap di stres:", SWP)
-    pickle.dump(jalan(SWP, (0, .5, 1), (0, .25, .5), 16, (0, 8)), open(T.EXT + f"/x3_{SWP}.pkl", "wb"))
+    SWP = int(sys.argv[1]) if len(sys.argv) > 1 else 0; print("== X4 swap di stres:", SWP)
+    pickle.dump(jalan(SWP, (0, .5, 1), (0, .25, .5), 16, (0, 8)), open(T.EXT + f"/x4_{SWP}.pkl", "wb"))

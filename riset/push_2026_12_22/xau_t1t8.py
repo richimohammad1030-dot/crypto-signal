@@ -23,15 +23,26 @@ def tx(D):
         if not k and s[i] and s[i] != mati and at[i] > 0: k, e, r0, i0 = int(s[i]), o[i], 3 * at[i], i; sp = e - k * r0
         if k and (l[i] <= sp if k > 0 else h[i] >= sp): tutup(i, sp if (o[i] - sp) * k > 0 else o[i], 43200); mati = k; k = 0
     return out
-KUN = [None, (3, .3, .15), (5, .3, .15), (3, .5, .2), (5, .5, .2)]
+KUN = [None, (3, .3, .15), (5, .3, .15), (5, .5, .2)]
+def tahan(D, x, hari=5, tr=1.0):
+    """trade yang di 23:00 masih terbuka dilanjutkan maks `hari` hari, SL trailing tr x r0 dari harga terbaik (dinaikkan di candle berikutnya)."""
+    t, o, h, l, c = D; i = int(np.searchsorted(t, x["t1"])); d, e, r0 = x["d"], x["e"], x["r0"]; best = c[i]; sl = max(e - r0, best - tr * r0) if d > 0 else min(e + r0, best + tr * r0); end = t[i] + hari * 86400; ex, t1 = c[-1], t[-1]
+    for q in range(i + 1, len(t)):
+        if (o[q] - sl) * d <= 0: ex, t1 = o[q], t[q]; break
+        if (l[q] <= sl if d > 0 else h[q] >= sl): ex, t1 = sl, t[q]; break
+        if t[q] >= end: ex, t1 = c[q], t[q]; break
+        best = max(best, h[q]) if d > 0 else min(best, l[q]); sl = max(sl, best - tr * r0) if d > 0 else min(sl, best + tr * r0)
+    return dict(x, ex=ex, t1=t1, why="TAHAN", R=(ex - e) * d / r0)
 def bahan():
-    p = EXT + "/x3_bahan.pkl"
+    p = EXT + "/x4_bahan.pkl"
     if os.path.exists(p): return pickle.load(open(p, "rb"))
     W = mod("w", "edge_baru_wf_2026-12-03d.py"); R = {}
     for nm, D, A, F in sumber():
-        E, MD = W.LP.Eng(D, A, F), W.E2.Modul2(D, A); idt = MD.jalan([v for v in W.E2.SEMUA if W.E2.nama(v) == "ID"][0]); b = {}
-        for rez, mo, kn in itertools.product(((1, 1), (1, 0)), (.5, 1.0), KUN): b[f"rez{rez[0]}{rez[1]} ID{mo} kun{'-'.join(map(str, kn)) if kn else 0}"] = [dict(t0=int(x["t0"]), t1=int(x["t1"]), r=float(x["r"]), w=float(x["w"]), strat=x.get("strat")) for x in W.gabung(E, [(idt, mo)], rez, kn)]
-        R[nm] = (b, tx(D)); print(nm, {k: len(v) for k, v in b.items()}, "TX", len(R[nm][1]), flush=True)
+        E, MD = W.LP.Eng(D, A, F), W.E2.Modul2(D, A); asli = E.L.nyata; lama = [tahan(D, x) if x["strat"] in ("MR", "SUS") and x["why"] == "TUTUP" else x for x in asli]; idt = MD.jalan([v for v in W.E2.SEMUA if W.E2.nama(v) == "ID"][0]); b = {}
+        for hd, rez, mo, kn in itertools.product((0, 1), ((1, 1), (1, 0)), (.5, 1.0), KUN):
+            E.L.nyata = lama if hd else asli; E.L._jl = {}
+            b[f"th{hd} rez{rez[0]}{rez[1]} ID{mo} kun{'-'.join(map(str, kn)) if kn else 0}"] = [dict(t0=int(x["t0"]), t1=int(x["t1"]), r=float(x["r"]), w=float(x["w"]), strat=x.get("strat")) for x in W.gabung(E, [(idt, mo)], rez, kn)]
+        R[nm] = (b, tx(D)); print(nm, len(b), {k: round(sum(x["r"] for x in b[k] if x["t0"] > 1420070400) / 11.87, 1) for k in ("th0 rez10 ID1.0 kun0", "th1 rez10 ID1.0 kun0")}, "R/thn 2015+", flush=True)
     pickle.dump(R, open(p, "wb")); return R
 if __name__ == "__main__":
     R = bahan()

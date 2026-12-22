@@ -17,3 +17,8 @@ Hasil X3: Dukascopy normal 7/7 (runtun 9, +11,4%/thn), stres 6/7 (T5 8,2); HistD
 Diagnosa tahan lewat 23:00: MR +0,15R/trade (t 3,8) & SUS +0,26R (t 3,4) di 2005-14; K6 & KOMBO tidak. Dipilih MR+SUS HANYA dari 2005-14
 (5 hari, trailing 1 x r0). Sesudahnya: MR 15-18 -0,04, 19-26 +0,07; SUS 15-18 +0,06/-0,10, 19-26 +0,02.
 ## XAU putaran X4 (sebelum hasil): X3 + pilihan TAHAN {tidak, ya untuk MR & SUS}. Butuh akun bebas swap; kepekaan swap dilaporkan.
+Hasil X4: lebih buruk (2018 minus di kedua sumber) -> tahan lewat 23:00 DITOLAK untuk XAU.
+## XAU putaran X5 (sebelum hasil): UJI KESTABILAN ATURAN, bukan memilih satu keberuntungan
+Bahan X3 (tanpa tahan). Kisi aturan pemilihan: jendela N {8;10} x rata-rata K {1;3;5;10} x target DD {14;16;18} x sumber skor {gabungan; Dukascopy saja}
+x sumber risiko {gabungan; Dukascopy} x komponen {semua; tanpa TX; tanpa DI; emas saja}. Dilaporkan: % aturan yang lolos 7/7 per sumber & biaya.
+Versi yang diajukan = aturan TENGAH (N8, K5, DD16) dengan komponen berpersentase lolos tertinggi di Dukascopy normal+stres. Klaim = persentase itu.
