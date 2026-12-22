@@ -139,3 +139,7 @@ HASIL H10 (IS): 9/9 titik 6/7 normal, semua gagal HANYA T7 (runtun 11-12); utama
  = H10 + bila sudah ada >= k rugi beruntun pada trade yang SUDAH TUTUP saat order diisi, trade SUS & NOISE berikutnya memakai TP penuh di +q R (SL sama), sampai ada trade yang untung.
  Utama k = 5, q = 0,5. Kisi 9: k {4,5,6} x q {0,4; 0,5; 0,6}. Gerbang sama: utama 7/7 normal IS DAN >= 6/9 -> OOS 2019-26 dibuka SEKALI, dinilai pada 2019-26 dan 2015-26.
  Jumlah putaran FX hari ini sampai di sini: 19 (F1-F7, G1-G4, H1-H11 dihitung per rancangan). Hasil OOS apa pun dilaporkan.
+HASIL H11 (IS): 0/9, T7 tetap 11. Mekanisme tidak menolong. OOS tertutup.
+Diagnosa IS: runtun terpanjang (Okt 2015) = 10 noise + 1 SUS; runtun 10 lain juga mayoritas noise (rugi kecil beruntun saat US100 datar). Urutan acak: P(runtun <= 10) = 0,81.
+## H12 (amandemen, IS saja): REM NOISE pada H10: setelah m rugi noise beruntun, noise berhenti ditradingkan; sinyalnya tetap dicatat virtual dan aktif lagi setelah satu sinyal virtual untung.
+ Utama m = 3, TP 1,0R. Kisi 9: m {2,3,4} x TP {0,75; 1,0; 1,25}; kunci noise (0,6;0,2). Gerbang sama (utama 7/7 normal IS & >= 6/9) -> OOS dibuka SEKALI, dinilai 2019-26 dan 2015-26.
