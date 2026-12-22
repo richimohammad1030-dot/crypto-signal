@@ -52,3 +52,11 @@ V1 mesin juara FX di M5 HistData 7 pair 2015-2026 -> hitung ulang P3 (T1-T9).
 V2 #133c XAU: kandungan bias candle H1 vs M5 HistData.
 V3 T9 dengan definisi harfiah MILESTONE_2026 ("hasil OOS tidak jauh di bawah backtest") dihitung berdampingan sebagai INFO;
    gerbang yang dipakai tetap P_rasio >= 0,90. Perubahan definisi = hak pemilik.
+
+---
+# PUTARAN 2 (ditulis setelah saringan putaran 1; kontaminasi tingkat-2, HANYA pada data IS — OOS belum dibuka untuk apa pun)
+Catatan putaran 1: 14 hipotesis XAU/FX dan 4 crypto, varian utama SEMUA gagal saringan. C1 varian 14 hari lolos tetapi varian utama (28) gagal
+-> menurut aturan C1 GAGAL. Zona waktu HistData ternyata bukan EST tetap (s.d. 2018 DST AS, 2019+ DST Eropa) -> dikoreksi sebelum uji.
+C1E MOMENTUM LINTAS ENSEMBEL: rata-rata 4 buku (7/14/21/28 hari), bobot sama, TANPA memilih; aturan lain = C1.
+C5 MAX/LOTRE [lit Bali, Cakici & Whitelaw 2011]: short 5 koin dengan return harian maksimum 28 hari tertinggi, long 5 terendah, tahan 7 hari.
+Saringan sama (Sharpe IS >= 0,8, positif 2021-23). Yang lolos dibuka OOS SEKALI, lalu digabung ke K4 bobot 0,5 dan dinilai T1-T9.

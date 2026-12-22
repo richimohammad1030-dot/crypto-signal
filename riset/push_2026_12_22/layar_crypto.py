@@ -45,8 +45,10 @@ for a in (365, 180, 540):
     y = U & (umur >= 30) & (umur <= a); y = y & (y.cumsum(axis=1) <= 10); W = tiap(-y.astype(float), 7); W["BTC"] = 0.0; r = buku(W, 7)
     # BTC long senilai sama (nosional) -> dikonversi ke R koin itu
     b = (O["BTC"].shift(-7) / O["BTC"] - 1 - BIAYA); hd = (W.abs() * (O / (3 * ATR.shift(1)))).mul(b, axis=0); r = r + hd.where(W != 0); Hs[f"C4 koin muda {a}"] = r
+Hs["C1E ensembel 7-28"] = sum(buku(tiap(pilih((C / C.shift(n)).shift(1), 5, u1), 7), 7).fillna(0) for n in (7, 14, 21, 28)) / 4
+Hs["C5 MAX 28"] = buku(tiap(-pilih((C / C.shift(1)).rolling(28).max().shift(1), 5, u1), 7), 7)
 def stat(r, a, b):
-    d = r.sum(axis=1)[(r.index >= a) & (r.index < b)]; w = d.resample("W").sum(); x = r[(r.index >= a) & (r.index < b)].stack()
+    d = r.sum(axis=1)[(r.index >= a) & (r.index < b)]; w = d.resample("W").sum(); x = r[(r.index >= a) & (r.index < b)].stack(); x = x[x != 0].dropna()
     return dict(sh=w.mean() / w.std() * 52 ** .5, Rthn=d.sum() / (len(d) / 365.25), n=len(x), avg=x.mean(), wr=(x > 0).mean(), thn={int(y): round(float(v), 1) for y, v in d.groupby(d.index.year).sum().items()})
 pd.to_pickle(Hs, f"{DATA}/hip_crypto.pkl"); buka = sys.argv[3:] if sys.argv[2:3] == ["BUKA"] else []
 for k, r in Hs.items():
