@@ -56,3 +56,5 @@ yang lolos IS & OOS), UTAMA {0;0,5;1}, rng5 {0,1}, batas searah {2;3;99}, kunci-
 Hasil F6: gagal (T1, T5). Info penting: aturan TETAP tanpa pilihan (SUSULAN + LANJUT + MINYAK, batas 3 searah USD, tanpa lapis) 2011-2026 di M5:
 +12,5%/thn @0,75%, PF 1,29, runtun 9, 14 dari 16 tahun positif; gagal 2023 (-13,6), DD 25, 2,5 trade/mgg.
 ## FX putaran F7 (eksplorasi terbuka, BUKAN pra-daftar bebas bias): aturan tetap di atas + penyeimbang {DI, NO1, TR} pada bobot tetap; dinilai 16 tahun 2011-2026.
+KOREKSI PENTING (ditemukan sendiri sebelum klaim): kunci-ytd memakai R0 sebagai risiko dasar (R0/0,5), jadi risiko nyata per trade = R0 x m, sampai 1,6%, bukan 0,8% seperti
+tertulis di #133c (18 Des) dan X1-X5. Batas pemilik = 0,8%. X5 diulang dengan batas benar: m <= 0,8 / R0 (X5b). F1-F6 FX juga sampai 1,5% (batas 0,75%) dan TETAP gagal.
