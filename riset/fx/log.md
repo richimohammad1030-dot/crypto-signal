@@ -178,3 +178,6 @@
 - Kalibrasi Claude in Chrome: ekspor H1 Bid WebTerminal Exness (EURUSDc dst., 300 candle) vs Dukascopy BID fx_cache (297-298 candle tumpang tindih).
 - Median Exness - Dukascopy (pip): EURUSD -0,2 · GBPUSD -0,1 · USDJPY -0,3 · AUDUSD 0 · USDCAD -0,2 · USDCHF -0,3 · NZDUSD -0,3 (p10/p90 dalam ±0,6 pip).
 - fx_bot.ke_exness: geseran konstan per pair sebelum mesin; cache & riset tetap Dukascopy mentah (indikator/R tidak berubah).
+
+## 22 Des 2026 · push riset pemilik (FX)
+Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). F1-F7 (21 varian) gagal IS 2010-18; P3 4/9 di M5; usulan risiko/jeda ke pemilik (B-FX-RISIKO).

@@ -162,3 +162,5 @@ Catatan: X022 + X024 paling layak (data sudah ada, mekanisme struktural, berkore
 Jalur yang sudah ditutup untuk T9 (semua gagal): kalender #86/#136/#139/#140, pembalikan #137, fix AM #146, rem DD #135b, ensemble #133B/#138,
 tahan-biaya #142, SL lebar #143, meta-model #144/#145, modul PDR #134, monitor di dalam WF #132.
 
+
+**22 Des 2026 (push pemilik):** ide A (perak) & D (FOMC) kini diuji: G1 noise-area, G2 perak lead, G3 real-yield, G4 VIX, G5 COT, G6 residu USD, G7 FOMC — semua `gagal` saringan IS (19 varian). CPI belum (jadwal BLS terblokir). Aturan: riset/push_2026_12_22/PRADAFTAR.md

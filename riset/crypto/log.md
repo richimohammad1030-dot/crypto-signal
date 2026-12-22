@@ -468,3 +468,6 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
   4-5 Des, efektif 2-3 pengamatan). Target 40 trade tidak tercapai 29 Des (±Jan-Feb).
 - P2.2 filter umur listing F365: GAGAL. Usulan pemilik: risiko K4 0,54% (tidak dipasang).
 - 18 Des malam: pemilik SETUJU risiko K4 0,54% (R-WF17). Blocker B-CRYPTO-R054: disetujui, menunggu pemasangan (sesi project).
+
+## 22 Des 2026 · push riset pemilik (CRYPTO)
+Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E (14 varian) gagal IS 2020-23; OOS tidak dibuka.

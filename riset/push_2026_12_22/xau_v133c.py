@@ -14,7 +14,8 @@ E, MD = W.LP.Eng(M.D, M.A, M.F), W.E2.Modul2(M.D, M.A); idt = MD.jalan([v for v 
 for rez, mo in itertools.product(((1, 1), (1, 0)), (None, 0.5, 1.0)):
     basis[f"rez{rez} ID{mo}"] = [dict(t0=x["t0"], t1=x["t1"], r=x["r"], w=x["w"], strat=x.get("strat")) for x in W.gabung(E, [(idt, mo)] if mo else [], rez, None)]
 kn = {(b, g): terapkan(tr, *g) for b, tr in basis.items() for g in KUNCI}; ks = {(b, g): terapkan(tr, *g, s=STRES) for b, tr in basis.items() for g in KUNCI}
-wn, ws, mY, IS = [], [], {}, {}
+wn, ws, mY, IS, PIL = [], [], {}, {}, {}
+TETAP = pickle.load(open(os.environ["TETAP"], "rb")) if os.environ.get("TETAP") else None      # pilihan per tahun dari sumber data lain
 for Y in range(2015, 2027):
     best = None
     for kk, tr in ks.items():
@@ -22,10 +23,11 @@ for Y in range(2015, 2027):
         if sn is None: continue
         k = (-sn["n_lolos"], len(sn["minus"]), -sn["rasio"])
         if best is None or k < best[0]: best = (k, kk)
-    kk = best[1]; mY[Y] = min(MMAX, T / max(inti.nilai(mon(ks[kk]), 0.5, f"{Y-N}-01-01", f"{Y}-01-01", 3, Y - N)["dd"], 1e-6))
+    kk = TETAP[Y] if TETAP else best[1]; PIL[Y] = kk; mY[Y] = min(MMAX, T / max(inti.nilai(mon(ks[kk]), 0.5, f"{Y-N}-01-01", f"{Y}-01-01", 3, Y - N)["dd"], 1e-6))
     IS[Y] = inti.nilai(mon(kn[kk]), 0.5, f"{Y-N}-01-01", f"{Y}-01-01", 3, Y - N)["persen"] * mY[Y]
     wn += [x for x in kn[kk] if yr(x["t0"]) == Y]; ws += [x for x in ks[kk] if yr(x["t0"]) == Y]
 a, b_ = skala(mon(wn), mY), skala(mon(ws), mY)
+print("pilihan per tahun", PIL); pickle.dump(PIL, open(os.environ.get("EXT", "/home/claude/ext") + "/pil133c.pkl", "wb"))
 pickle.dump(dict(a=a, s=b_, j1=j1, j2=j2), open(os.environ.get("EXT", "/home/claude/ext") + "/x133c.pkl", "wb"))
 a15 = int(inti.ts("2015-01-01")); pj = lambda tr, s=0: [(int(x["t1"]), float(x["r"]) - s) for x in tr if x["t0"] >= a15]
 nl = lambda tr: inti.nilai(tr, 0.5, "2015-01-01", None, 3, 2015)

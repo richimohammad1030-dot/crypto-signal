@@ -64,3 +64,5 @@ Riset literatur (agen CAPEX, tanpa backtest). Tujuan: sumber edge intraday yang 
 | 6 | F025 LEAD-LAG YIELD | Selisih yield 2 thn US-DE/JP memimpin EURUSD/USDJPY intraday | Literatur arus order & berita makro (Evans & Lyons) — (tanpa sumber spesifik terverifikasi di sesi ini) | Pasar obligasi bereaksi lebih dulu terhadap ekspektasi suku bunga | Perlu data yield intraday (TIDAK ada) | — | perlu-data, prioritas rendah |
 
 Catatan: ide 1-2 paling layak (data H1/M5 cukup, mekanisme struktural, korelasi rendah dengan N3 breakout). Hindari grid besar: pra-registrasi ≤ 12 varian per keluarga.
+
+**22 Des 2026 (push pemilik):** F1 yield, F2 noise-area, F3 reversal lintas, F4 momentum lintas, F5 COT, F6 VIX, F7 balik Asia — semua `gagal` saringan IS (21 varian). Aturan: riset/push_2026_12_22/PRADAFTAR.md

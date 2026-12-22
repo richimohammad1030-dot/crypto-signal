@@ -1,0 +1,21 @@
+diff --git a/forex_major/riset_putaran4.py b/forex_major/riset_putaran4.py
+index 7e8b4d1f..6f11b932 100644
+--- a/forex_major/riset_putaran4.py
++++ b/forex_major/riset_putaran4.py
+@@ -47,9 +47,13 @@ def _exit_be(P, side, i, k, sl, tp, e, end, px_fill, be=0.0):
+     # cari titik pemicu BE dulu (berhenti di SL/TP bila lebih dulu)
+     x, why, tx = _orig_exit(P, side, i, k, sl, trig, e, end, px_fill)
+     if why != "tp": return x, why, tx
+-    # dari candle pemicu: lanjut dengan SL = entry (konservatif: mulai candle berikutnya)
+-    j = next((q for q in range(i, e) if (P.h[q] >= trig if side > 0 else P.l[q] <= trig)), None)
+-    if j is None or j + 1 >= e or P.t[j + 1] >= end: q = min(j or i, e - 1); return P.c[q], "close", int(P.t[q])
++    # dari candle pemicu: lanjut dengan SL = entry mulai candle berikutnya. 22 Des 2026 (fx-be-bug): bila harga sudah kembali
++    # melewati entry sebelum candle berikutnya dibuka -> keluar di open (paling buruk SL asli), bukan berjalan tanpa SL.
++    j = int(np.searchsorted(P.t, tx))
++    if j + 1 >= e or P.t[j + 1] >= end: q = min(j, e - 1); return P.c[q], "close", int(P.t[q])
++    if (P.o[j + 1] - sl) * side <= 0: return sl, "sl", int(P.t[j])
++    if (P.o[j + 1] - px_fill) * side <= 0: return P.o[j + 1], "sl", int(P.t[j + 1])
++    if (P.o[j + 1] - tp) * side >= 0: return P.o[j + 1], "tp", int(P.t[j + 1])
+     return _orig_exit(P, side, j + 1, 0, px_fill, tp, e, end, P.o[j + 1])
+ 
+ def simulate_be(P, orders, d):

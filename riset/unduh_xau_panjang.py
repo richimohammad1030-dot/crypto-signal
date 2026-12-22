@@ -28,8 +28,16 @@ def month(y, m):
     base = dt.datetime(y, m, 1, tzinfo=dt.timezone.utc).timestamp()
     rows = []
     if current:                          # bulan berjalan belum punya file bulanan: pakai file harian
+        # 22 Des 2026: hari yang sudah lengkap diambil dari gold_cache.json (H1 Dukascopy yang sudah diunduh bot live, identik dengan
+        # file harian) -> hanya sisa hari yang diunduh. Sebelumnya +-22 file/malam sering dibatasi Dukascopy (waktu habis 30 mnt).
+        gc = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gold_cache.json")
+        gc = json.load(open(gc)) if os.path.exists(gc) else {}
         d = dt.date(y, m, 1)
         while d <= now.date():
+            hk = int(dt.datetime(y, m, d.day, tzinfo=dt.timezone.utc).timestamp()) // 86400; isi = gc.get(str(hk)) or []
+            penuh = len(isi) >= (22 if d.weekday() < 5 else 1) or d.weekday() == 5
+            if d < now.date() and penuh:
+                rows += [list(x[:5]) for x in isi]; d += dt.timedelta(days=1); continue
             b = get(f"https://datafeed.dukascopy.com/datafeed/XAUUSD/{y}/{m - 1:02d}/{d.day:02d}/BID_candles_min_1.bi5")
             if b:
                 raw = lzma.decompress(b); day0 = dt.datetime(y, m, d.day, tzinfo=dt.timezone.utc).timestamp(); hrs = {}

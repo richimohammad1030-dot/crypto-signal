@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 25,
-  "fokus": "18 Des (sesi push pemilik): K4 @0,54% dengan aturan risiko ex-ante R-WF17 → WF 2022-26 T1-T8 ✅ normal & stres (DD MTM stres 15,5%). T9 ❌ (PIT 39,0 < 42,7; uji maju K4 11 trade, ≥ 40 trade tidak tercapai 29 Des). F365 gagal. Usulan risiko 0,54% menunggu pemilik.",
+  "fokus": "22 Des (push pemilik): K4 direproduksi, T1-T8 ✅; T9 PIT 39,2 < 42,7. Uji maju 15 trade +3,23R (juara 7, +1,97R), target 40 trade ±pertengahan Jan. 6 sumber edge baru (momentum/reversal/funding/koin muda/MAX) gagal saringan IS.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -107,7 +107,7 @@
       "status": "disetujui pemilik, menunggu pemasangan"
     }
   ],
-  "sesi_terakhir": "2026-12-18",
+  "sesi_terakhir": "2026-12-22",
   "_catatan": "Status crypto untuk dashboard. Diperbarui sesi riset crypto (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
   "mitigasi_sl": [
     {

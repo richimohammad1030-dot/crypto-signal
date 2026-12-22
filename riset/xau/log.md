@@ -1117,3 +1117,6 @@ tutup 23:00; maks 1 posisi/hari. 450 hari susulan. Seleksi 2015-2021 (skor tetan
 - Ide belum diuji A-G ditulis di ide.md (bagian STATUS AKHIR). PINDAH ke FX mulai 23 Des 2026 (dicatat di RAPOR). XAU dilanjut hanya bila
   FX, crypto swing, dan intraday lolos T1-T9 sebelum 31 Des.
 
+
+## 22 Des 2026 · push riset pemilik (XAU)
+Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). G1-G7 (19 varian) gagal IS 2010-18; #133c rapuh di sumber data kedua; uji maju bayangan mulai 22 Des.

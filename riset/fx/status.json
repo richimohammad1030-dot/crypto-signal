@@ -2,9 +2,9 @@
   "nama": "FX major",
   "risiko": 0.75,
   "t2": false,
-  "t9": null,
-  "keyakinan": 45,
-  "fokus": "18 Des (sesi push pemilik): terbaik P3 = LINTAS + filter SUSULAN rng5 (dipilih WF) + kunci aktif saat runtun: H1 WF 7/9 (0 minus, runtun 10, P 2019+ 0,886); validasi M5 menurunkan ke 5/9-7/9 (2023 −0,5% s.d. +1,9%, P 0,73-0,85). Belum lolos T1-T9. Kandidat bayangan; butuh sumber edge baru. Riset FX direktur mulai 23 Des.",
+  "t9": false,
+  "keyakinan": 5,
+  "fokus": "22 Des (push pemilik): P3 diulang penuh di data kedua (HistData M1 7 pair 2015-2026) → 4/9 (2019 & 2023 minus, +8,3%/thn, DD 22%). Mesin live di M5 PF 1,16, DD 33,6%, stres PF 1,04 → edge tipis. 7 sumber edge baru gagal. FX tidak realistis lolos 31 Des; keputusan risiko/jeda menunggu pemilik.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -104,9 +104,17 @@
       "detail": "MENU harian_fx.py hanya menerima UK/SK; kandidat #27/F026/F027 tidak bisa dibayangi → syarat milestone 'berjalan di bayangan' terhambat. Usulan: perluas harian_fx.py (di luar MENU, butuh izin pemilik). · Pemilik SETUJU (Ruang Owner id 11, 10 Des). Perubahan ada di harian_fx.py di luar MENU → di luar izin sesi riset terjadwal; perlu dipasang dari chat project/sesi pemilik.",
       "sejak": "2026-12-09",
       "status": "disetujui"
+    },
+    {
+      "id": "B-FX-RISIKO",
+      "bot": "fx",
+      "judul": "Turunkan risiko atau jeda sinyal FX",
+      "detail": "Data M5 nyata 7 pair: DD mesin live 33,6% @0,75% (backtest H1 24,3%), PF 1,16, stres 1,04. Risiko 0,4% → DD ±19%. Pilihan: 0,4% / jeda / tetap. Lihat riset/push_2026_12_22/LAPORAN.md.",
+      "sejak": "2026-12-22",
+      "status": "menunggu"
     }
   ],
-  "sesi_terakhir": "2026-12-18",
+  "sesi_terakhir": "2026-12-22",
   "_catatan": "Status fx untuk dashboard. Diperbarui sesi riset fx (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
   "mitigasi_sl": [
     {

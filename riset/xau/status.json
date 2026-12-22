@@ -3,8 +3,8 @@
   "risiko": 0.5,
   "t2": true,
   "t9": false,
-  "keyakinan": 50,
-  "fokus": "STATUS AKHIR 22 Des 2026: XAU tidak lolos T1-T9. Versi terbaik #133c lolos T1-T8 di WF normal & stres −0,03R (+13,4%/thn, DD 11,5%, runtun 10), T9 ❌ P 0,70; rapuh bila biaya > 0,03R/trade. Ide belum diuji A-G di ide.md. Riset pindah ke FX mulai 23 Des; XAU dilanjut hanya bila bot lain lolos sebelum 31 Des.",
+  "keyakinan": 10,
+  "fokus": "22 Des (push pemilik): mesin live v2 terverifikasi di M5 & sumber data kedua (PF 1,19-1,23). #133c T1-T8 hanya di Dukascopy; di HistData T5 & T7 gagal → rapuh. T9 P 0,63 vs mesin live. 7 sumber edge baru gagal. #133c di bayangan (uji maju sejak 22 Des).",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -154,9 +154,9 @@
       "id": "B-XAU-SETRA17",
       "bot": "xau",
       "judul": "Riwayat Setra bergeser 17 jam sejak 19 Okt 2026 — rutinitas riset pakai Dukascopy",
-      "detail": "7 Des: riwayat API Setra (unduh_xau.py, juga endpoint limit=) di hari kerja = harga Dukascopy 17 jam lebih awal (median selisih $0,1-0,3 pada geser −17 j vs $15-100 pada geser 0; cek riset/xau/eksperimen/cek_setra_geser.py). Harga berita 3 Des 18:57 UTC spot 3.756 = Dukascopy 3.755,8, Setra 3.663. Akibat: 3 SL 'DATA' palsu, bayangan LIVE v2 +15,2R (Dukascopy: +11,7R), alarm korelasi −0,02. Bot live tidak terdampak (entry & r0 1-4 Des = Dukascopy ±0,3). USULAN (file di luar wewenang sesi XAU): riset/harian.py & riset/pengawas.py memakai Dukascopy untuk xau.json (Setra hanya pembanding + alarm geser); opsional: bot memeriksa geser riwayat Setra sebelum memakai SETRA_HARI. Butuh 'setuju' pemilik. 7 Des: pemilik SETUJU (implementasi riset/harian.py & pengawas.py oleh sesi project — di luar wewenang sesi XAU). 10 Des: geser tidak terlihat lagi (Setra 1 Okt-30 Nov = Dukascopy 52/52 hari; entry REV Des = open Setra) -> perubahan tetap disarankan sebagai alarm geser. — 14 Des (#120): GESER KEMBALI dan lebih parah: riwayat Setra kini +42 jam (Selasa-Jumat) / +25 jam (Senin) (entry REV live 1/3/7/9 Des = open Setra 42/25 jam kemudian). harian.py memakai Setra 21 hari -> 4 SL 'DATA' 7 hari, alarm korelasi −0,03 dan bayangan sejak 22 Nov palsu. Mendesak: harian.py/pengawas pakai Dukascopy (unduhan harian sudah ada s.d. 11 Des) atau buang Setra yang tergeser. 15 Des: alat siap pakai riset/xau/eksperimen/setra_aman.py (saring(setra, dk, gold_cache.json)) — pemasangan 3 baris di riset/harian.py setelah `setra = [...]` (lihat docstring) oleh sesi project.",
+      "detail": "Selesai: Setra dihapus 21 Des (Dukascopy); unduhan malam diperbaiki 22 Des. · 7 Des: riwayat API Setra (unduh_xau.py, juga endpoint limit=) di hari kerja = harga Dukascopy 17 jam lebih awal (median selisih $0,1-0,3 pada geser −17 j vs $15-100 pada geser 0; cek riset/xau/eksperimen/cek_setra_geser.py). Harga berita 3 Des 18:57 UTC spot 3.756 = Dukascopy 3.755,8, Setra 3.663. Akibat: 3 SL 'DATA' palsu, bayangan LIVE v2 +15,2R (Dukascopy: +11,7R), alarm korelasi −0,02. Bot live tidak terdampak (entry & r0 1-4 Des = Dukascopy ±0,3). USULAN (file di luar wewenang sesi XAU): riset/harian.py & riset/pengawas.py memakai Dukascopy untuk xau.json (Setra hanya pembanding + alarm geser); opsional: bot memeriksa geser riwayat Setra sebelum memakai SETRA_HARI. Butuh 'setuju' pemilik. 7 Des: pemilik SETUJU (implementasi riset/harian.py & pengawas.py oleh sesi project — di luar wewenang sesi XAU). 10 Des: geser tidak terlihat lagi (Setra 1 Okt-30 Nov = Dukascopy 52/52 hari; entry REV Des = open Setra) -> perubahan tetap disarankan sebagai alarm geser. — 14 Des (#120): GESER KEMBALI dan lebih parah: riwayat Setra kini +42 jam (Selasa-Jumat) / +25 jam (Senin) (entry REV live 1/3/7/9 Des = open Setra 42/25 jam kemudian). harian.py memakai Setra 21 hari -> 4 SL 'DATA' 7 hari, alarm korelasi −0,03 dan bayangan sejak 22 Nov palsu. Mendesak: harian.py/pengawas pakai Dukascopy (unduhan harian sudah ada s.d. 11 Des) atau buang Setra yang tergeser. 15 Des: alat siap pakai riset/xau/eksperimen/setra_aman.py (saring(setra, dk, gold_cache.json)) — pemasangan 3 baris di riset/harian.py setelah `setra = [...]` (lihat docstring) oleh sesi project.",
       "sejak": "2026-12-07",
-      "status": "disetujui"
+      "status": "selesai"
     },
     {
       "id": "B-XAU-ARAH",
@@ -178,7 +178,7 @@
       "id": "B-XAU-UJIMAJU133",
       "bot": "xau",
       "judul": "Uji maju #133c tidak dipersingkat",
-      "detail": "18 Des: pemilik MENOLAK mempersingkat uji maju #133c (ATURAN B.4: >= 6 mgg dan >= 20 trade di bayangan). Akibatnya T9 lewat uji maju tidak selesai sebelum 31 Des; T9 2026 hanya bisa lewat P_rasio >= 0,90 (mis. sumber edge tak berkorelasi). Langkah: pasang #133c di bayangan XAU untuk uji maju penuh (perlu deret WF + risiko ex-ante di data Setra; dikerjakan sesi riset/project), ide riset berikut mulai #135.",
+      "detail": "22 Des: #133c sudah di bayangan harian, uji maju mulai 22 Des (≥ 6 mgg & ≥ 20 trade → paling cepat 2 Feb 2027). Catatan: rapuh terhadap sumber data. · 18 Des: pemilik MENOLAK mempersingkat uji maju #133c (ATURAN B.4: >= 6 mgg dan >= 20 trade di bayangan). Akibatnya T9 lewat uji maju tidak selesai sebelum 31 Des; T9 2026 hanya bisa lewat P_rasio >= 0,90 (mis. sumber edge tak berkorelasi). Langkah: pasang #133c di bayangan XAU untuk uji maju penuh (perlu deret WF + risiko ex-ante di data Setra; dikerjakan sesi riset/project), ide riset berikut mulai #135.",
       "sejak": "2026-12-18",
       "status": "jalan"
     }

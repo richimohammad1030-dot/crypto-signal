@@ -1,6 +1,6 @@
 {
  "_catatan": "Rencana GLOBAL (target, minggu, blocker lintas bot, jadwal). Status per bot ada di riset/<bot>/status.json (diperbarui sesi bot itu). Dibaca riset/dashboard/bangun.py.",
- "diperbarui": "2026-12-21T09:50:00+07:00",
+ "diperbarui": "2026-12-22T10:30:00+07:00",
  "mulai": "2026-11-24",
  "tenggat": "2026-12-31",
  "target": [
@@ -353,17 +353,20 @@
     {
      "bot": "xau",
      "teks": "Tutup T9 (P_rasio ≥ 0,90)",
-     "status": "belum"
+     "status": "jalan",
+     "catatan": "P 0,63; uji maju mulai 22 Des, paling cepat 2 Feb 2027"
     },
     {
      "bot": "fx",
      "teks": "Tutup T2 & T9 (P ≥ 0,90), jaga T1 & T8",
-     "status": "belum"
+     "status": "gagal",
+     "catatan": "4/9 di data 5 menit; tidak realistis sebelum 31 Des"
     },
     {
      "bot": "crypto",
      "teks": "Tutup T9 lewat uji maju (≥ 40 trade K4)",
-     "status": "jalan"
+     "status": "jalan",
+     "catatan": "15/40 trade, +3,23R"
     },
     {
      "bot": "intraday",
@@ -413,6 +416,13 @@
      "teks": "Paket usulan: bukti per bot + permintaan keputusan mempersingkat uji maju",
      "kapan": "30–31 Des",
      "status": "belum"
+    },
+    {
+     "bot": "semua",
+     "teks": "Push pemilik: 20 sumber edge baru + validasi data kedua",
+     "kapan": "22 Des",
+     "status": "gagal",
+     "hasil": "Tidak ada edge baru lolos; klaim FX P3 & XAU #133c dikoreksi turun"
     }
    ],
    "hasil": ""
@@ -462,6 +472,17 @@
  },
  "_catatan_strategi": "minggu[] = strategi mingguan yang tampil di Ruang Owner. Tiap minggu: sasaran (1 kalimat), target[] {bot, teks, status: tercapai|jalan|gagal|belum, catatan}, cara[] {bot, teks, kapan, status: selesai|jalan|gagal|belum, hasil}, hasil (evaluasi akhir minggu). Sesi riset WAJIB memperbarui status & hasil setiap kali ada kemajuan.",
  "harian": [
+  {
+   "tanggal": "2026-12-22",
+   "dikerjakan": [
+    "20 sumber edge baru diuji (XAU, FX, crypto): semua gagal",
+    "FX & XAU divalidasi dengan data kedua per menit 2010–2026",
+    "XAU #133c masuk uji maju; unduhan data malam diperbaiki"
+   ],
+   "tercapai": [
+    "Mesin XAU live terbukti cocok dengan data 5 menit"
+   ]
+  },
   {
    "tanggal": "2026-12-21",
    "dikerjakan": [

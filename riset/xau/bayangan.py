@@ -36,9 +36,22 @@ MENU = {
         and x["ip"] >= 480 and 1.0 <= A[x["ip"]] / A[x["ip"] - 480:x["ip"]].mean() < 1.3)])(V2.trades(D, A, F, tabel=_tab)),
     "PENANTANG": mm.baseline(D, A, F, sig=sig30, mr=mm.trades_mr(D, A, sig30, sl=2.5, tp=2), k6=mm.trades_k6(D, A, F, sl=1.25, tp=None)),
 }
+def _k133():
+    """Butuh riwayat sejak 2004 (tabel ambang rezim); D bayangan mulai 2015 -> sambung bibit 2004-2014."""
+    import gzip
+    L = np.array(json.load(gzip.open(os.path.join(REPO, "riset", "data", "xau_dukascopy_h1_2004_2014.json.gz"), "rt")), float); L = L[L[:, 0] < D[0][0]]
+    P = [np.concatenate([L[:, k], np.asarray(D[k], float)]) for k in range(5)]
+    AP = np.array(m.atr(list(P[2]), list(P[3]), list(P[4]), 14)); return __import__("kandidat_133c").trades(P, AP, m.fitur(P, AP), m.wib(mulai).year, INF)
+INF = {}                                              # 22 Des 2026: uji maju #133c (T1-T8 lolos WF; T9 menunggu data baru)
+try: MENU["KANDIDAT #133c WF tahan-stres + monitor + risiko ex-ante (uji maju sejak 22 Des)"] = _k133()
+except Exception as e: print("KANDIDAT #133c GAGAL dihitung:", repr(e)[:200])
 print(f"Sejak {m.wib(mulai):%d %b %Y} (biaya 0,40 USD/trade):")
 for nm, tr in MENU.items():
     tr = [x for x in tr if x["t0"] >= mulai]; r = m.net(tr)
     print(f"  {nm:<18} trade {len(tr):>3} · win {np.mean(r > 0)*100 if len(r) else 0:4.0f}% · total {r.sum() if len(r) else 0:+6.2f}R")
+maju = m.ts("2026-12-22")
+for nm in [k for k in MENU if k.startswith(("LIVE", "KANDIDAT #133c"))]:
+    tr = [x for x in MENU[nm] if x["t0"] >= maju]; r = m.net(tr); print(f"  UJI MAJU sejak 22 Des · {nm[:14]:<14} trade {len(tr):>3} · total {r.sum() if len(r) else 0:+6.2f}R")
+if INF: print("  #133c pilihan & risiko per tahun:", {k: v for k, v in INF.items() if k >= m.wib(mulai).year})
 hist = [h for h in json.load(open(os.path.join(REPO, "gold_state.json"))).get("hist", []) if h[2] >= mulai]
 print(f"  {'LIVE (catatan bot)':<18} trade {len(hist):>3} · total kotor {sum(h[6] for h in hist):+6.2f}R")
