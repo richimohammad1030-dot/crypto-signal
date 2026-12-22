@@ -127,7 +127,11 @@ def fx():
     if not ok: peringatan.append("FX: rutinitas harian gagal")
     elif "BEDA" in r: peringatan.append("FX: replay TIDAK IDENTIK — cek riset/harian/fx.md")
     if "PERINGATAN" in r: peringatan.append("FX: drawdown live melebihi backtest")
-    return [r]
+    # 22 Des 2026 (disetujui pemilik): bayangan kandidat M4 dari arsip tick Exness; tidak menyentuh bot live
+    r2, ok2 = jalan("Bayangan kandidat M4 (uji maju sejak 23 Des)", ["riset/fx/bayangan_m4.py", ".", f"{DATA}/m4"], 2400)
+    if not ok2: peringatan.append("FX: bayangan M4 gagal")
+    elif "MASALAH DATA" in r2: peringatan.append("FX: bayangan M4 ada masalah data — cek riset/harian/fx.md")
+    return [r, r2]
 
 
 C = coins() if {"crypto", "intraday"} & set(BOTS) else ""

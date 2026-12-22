@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 55,
-  "fokus": "22 Des KOREKSI: XAU-T8 lolos T1-T8 di Dukascopy (+12,7%/thn, DD 11,3, runtun 9) tetapi di sumber kedua yang datanya sudah diperbaiki GAGAL T7 (runtun 12). Klaim dua sumber dicabut. Uji maju bayangan sejak 22 Des tetap jalan; konfigurasi 2026 perlu dipilih ulang dgn data bersih.",
+  "fokus": "22 Des KOREKSI: XAU-T8 lolos T1-T8 di Dukascopy (+12,7%/thn, DD 11,3, runtun 9) tetapi di sumber kedua yang datanya sudah diperbaiki GAGAL T7 (runtun 12). Klaim dua sumber dicabut. Setelan 2026 & 2027 sudah dipilih ulang dgn data bersih (4 dari 5 tetap); uji maju dihitung sejak 23 Des.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,

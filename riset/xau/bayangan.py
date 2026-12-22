@@ -45,7 +45,7 @@ def _k133(mod="kandidat_133c", *lain):
 INF = {}                                              # 22 Des 2026: uji maju #133c (T1-T8 lolos WF; T9 menunggu data baru)
 try: MENU["KANDIDAT #133c WF tahan-stres + monitor + risiko ex-ante (uji maju sejak 22 Des)"] = _k133()
 except Exception as e: print("KANDIDAT #133c GAGAL dihitung:", repr(e)[:200])
-try: MENU["KANDIDAT XAU-T8 (lolos T1-T8 di 2 sumber data; uji maju sejak 22 Des)"] = _k133("kandidat_xau_t8", None)
+try: MENU["KANDIDAT XAU-T8 (T1-T8 lolos di Dukascopy, sumber ke-2 gagal T7; uji maju sejak 23 Des)"] = _k133("kandidat_xau_t8", None)
 except Exception as e: print("KANDIDAT XAU-T8 GAGAL dihitung:", repr(e)[:200])
 print(f"Sejak {m.wib(mulai):%d %b %Y} (biaya 0,40 USD/trade):")
 for nm, tr in MENU.items():
@@ -53,7 +53,8 @@ for nm, tr in MENU.items():
     print(f"  {nm:<18} trade {len(tr):>3} · win {np.mean(r > 0)*100 if len(r) else 0:4.0f}% · total {r.sum() if len(r) else 0:+6.2f}R")
 maju = m.ts("2026-12-22")
 for nm in [k for k in MENU if k.startswith(("LIVE", "KANDIDAT #133c", "KANDIDAT XAU-T8"))]:
-    tr = [x for x in MENU[nm] if x["t0"] >= maju]; r = m.net(tr); print(f"  UJI MAJU sejak 22 Des · {nm[:16]:<16} trade {len(tr):>3} · total {r.sum() if len(r) else 0:+6.2f}R")
+    # XAU-T8: setelan dipilih ulang 22 Des sore dgn data 2023 yang sudah diperbaiki -> uji maju dihitung sejak 23 Des
+    mj = m.ts("2026-12-23") if "T8" in nm else maju; tr = [x for x in MENU[nm] if x["t0"] >= mj]; r = m.net(tr); print(f"  UJI MAJU sejak {m.wib(mj):%d} Des · {nm[:16]:<16} trade {len(tr):>3} · total {r.sum() if len(r) else 0:+6.2f}R")
 if INF: print("  #133c pilihan & risiko per tahun:", {k: v for k, v in INF.items() if k >= m.wib(mulai).year})
 hist = [h for h in json.load(open(os.path.join(REPO, "gold_state.json"))).get("hist", []) if h[2] >= mulai]
 print(f"  {'LIVE (catatan bot)':<18} trade {len(hist):>3} · total kotor {sum(h[6] for h in hist):+6.2f}R")

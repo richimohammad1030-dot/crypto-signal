@@ -4,7 +4,7 @@
   "t2": false,
   "t9": false,
   "keyakinan": 5,
-  "fokus": "22 Des: M4 6/7 di HistData DAN harga+spread asli Exness (+14,1%/thn, DD 16,1, runtun 10); gagal hanya T1 (2023 -3,0; 2025 -2,9). Edge susulan & gotobi terbukti di 2001-2010. Pencarian di data sejarah SELESAI; langkah berikut = bayangan.",
+  "fokus": "M4 di BAYANGAN sejak 23 Des 2026 (harga & spread asli akun Exness Cent). Syarat lulus: >= 60 trade & 8 minggu, total > 0, PF > 1,1, DD <= 10%, lebih baik dari live. Backtest 6/7 (T1 gagal). 14 Nov-21 Des (data baru, tidak dihitung): 21 trade -3,2%.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -101,9 +101,9 @@
       "id": "fx-bayangan-ansambel",
       "bot": "fx",
       "judul": "Alat bayangan FX belum bisa memuat ansambel/lapisan keluar",
-      "detail": "MENU harian_fx.py hanya menerima UK/SK; kandidat #27/F026/F027 tidak bisa dibayangi → syarat milestone 'berjalan di bayangan' terhambat. Usulan: perluas harian_fx.py (di luar MENU, butuh izin pemilik). · Pemilik SETUJU (Ruang Owner id 11, 10 Des). Perubahan ada di harian_fx.py di luar MENU → di luar izin sesi riset terjadwal; perlu dipasang dari chat project/sesi pemilik.",
+      "detail": "MENU harian_fx.py hanya menerima UK/SK; kandidat #27/F026/F027 tidak bisa dibayangi → syarat milestone 'berjalan di bayangan' terhambat. Usulan: perluas harian_fx.py (di luar MENU, butuh izin pemilik). · Pemilik SETUJU (Ruang Owner id 11, 10 Des). Perubahan ada di harian_fx.py di luar MENU → di luar izin sesi riset terjadwal; perlu dipasang dari chat project/sesi pemilik. · SELESAI 22 Des: kandidat gabungan punya skrip bayangan sendiri (riset/fx/bayangan_m4.py), harian_fx.py tidak diubah.",
       "sejak": "2026-12-09",
-      "status": "disetujui"
+      "status": "selesai"
     },
     {
       "id": "B-FX-RISIKO",

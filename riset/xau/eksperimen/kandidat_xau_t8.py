@@ -1,5 +1,6 @@
-"""KANDIDAT XAU-T8 untuk bayangan harian (uji maju sejak 22 Des 2026). Emas saja: mesin live v2 + modul ID + kunci saat runtun + revenge/susulan
-+ tren emas multi-hari (TX). Rata-rata 5 konfigurasi yang dipilih dari 2018-2025 (kandidat_xau_t8.json, dibekukan; dipilih ulang tiap 1 Jan).
+"""KANDIDAT XAU-T8 untuk bayangan harian (uji maju sejak 23 Des 2026). Emas saja: mesin live v2 + modul ID + kunci saat runtun + revenge/susulan
++ tren emas multi-hari (TX). Rata-rata 5 konfigurasi (kandidat_xau_t8.json: 2026 & 2027, DIPILIH ULANG & dibekukan 22 Des 2026 sore dgn data 2023 yang
+sudah diperbaiki; aturan pilih tidak berubah: riset/push_2026_12_22/xau_t8_pilih.py; 2028 dst dipilih tiap 1 Jan).
 Risiko nyata maks 1,0%/trade (DISETUJUI pemilik 22 Des 2026 khusus versi ini; bot live tidak berubah). Bukti: riset/push_2026_12_22/LAPORAN_T1T8.md."""
 import os, sys, json, importlib.util as iu, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); RISET = os.path.abspath(os.path.join(HERE, "..", "..")); sys.path[:0] = [RISET, os.path.join(RISET, "massal"), HERE, os.path.join(RISET, "xau", "massal")]
