@@ -69,3 +69,9 @@ Hasil G1: dari 14 ciri hanya SATU lolos: JAM ISI (t -3,9; -3,4 di 2010-14, -2,1 
 Aturan ditetapkan dari IS: order SUSULAN kadaluarsa pada jam pertama yang rata-rata R-nya <= 0 di KEDUA paruh IS. Lalu 2019-26 dibuka sekali; aturan sama dipakai di MINYAK.
 Per jam: 14 UTC -0,19/+0,02 · 15 UTC +0,04/-0,17: tidak ada satu jam yang <= 0 di kedua paruh, tetapi blok 14-15 UTC <= 0 di keduanya (-0,10/-0,06) dan 13 UTC positif di keduanya
 -> kadaluarsa 21:00 WIB (14:00 UTC). FX saja (minyak: pola berbeda, tidak diubah). OOS dibuka sekarang.
+OOS G1: yang dibuang 280 trade +0,01R/trade -> PF 1,18 -> 1,22 (dipakai), tetapi 2023 tetap -28R. 2023 = nasib buruk satu gaya, bukan ciri yang bisa disaring.
+## G2 (sebelum hasil): bot FX = gabungan 1/N dari 5 gaya tak berkorelasi, TANPA pilih konfigurasi. Kalkulasi: 5 x Sharpe 0,6 -> +-1,3.
+Komponen: (1) SUSULAN 21:00 + LANJUT FX 7 pair, (2) SUSULAN minyak, (3) DI dip indeks maks 2, (4) NO1 noise US100 1x sehari, (5) TR tren multi-aset (tanda jumlah).
+Agar T4/T7 mungkin, (4) dan (5) diberi pengunci laba yang DIPILIH DI IS 2011-2018: target WR >= 45% dengan penurunan R/thn terkecil.
+ NO1: kunci {tidak; +0,3/+0,1; +0,5/+0,15; +0,5/+0,25} x ambil separuh {tidak; +0,5; +1,0} (satuan: % harga / 0,5%). TR: ambil separuh di {0,5;1;1,5} R + sisa SL ke entry {ya;tidak}.
+Bobot: vol harian tiap komponen sama di IS. Risiko: DD IS (stres) -> 12%, maks 0,75%/trade FX. Baru setelah IS lolos T1-T8, 2019-26 dibuka SEKALI.
