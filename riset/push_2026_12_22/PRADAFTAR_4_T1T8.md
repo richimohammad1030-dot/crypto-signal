@@ -167,3 +167,5 @@ Saringan: Sharpe harian IS >= 0,5, positif 2011-14 & 2015-18, WR >= 50% (T4 butu
 Yang lolos digabung ke H12 (risiko sama per trade). Gerbang: utama 7/7 normal di IS dan IS Sharpe naik dari 1,75; baru 2019-26 dibuka SEKALI.
 HASIL K (IS): LOLOS K1 gotobi-naik (Sharpe 2,03, WR .64; dataran 1,62/1,95), K2 gotobi-balik (0,82; .60/.89), K5 akhir bulan (0,57; varian 0,94), K6 selisih saham (0,62; WR .50). GAGAL: K3 pasca-fix, K4 pra-fix ECB (0,47 < 0,5), K7 kejutan data, K8 30 menit terakhir.
 Gabungan M1 = H12 (m=3, TP 1,0) + K1 + K2 + K5 + K6, semua varian UTAMA, risiko sama per trade. Risiko = min(0,75%; DD stres IS 15%).
+HASIL M1 (IS): 2011-18 semua tahun positif (+10,5 s.d. +53,5%), +33,7%/thn, DD 9,7, runtun 9, Sharpe 2,55. "Gagal T1" = artefak: 1 trade K6 dibuka 2018 ditutup 2019 (-0,8%) dihitung sebagai tahun 2019.
+KOREKSI PENILAIAN (sebelum OOS dibuka): jendela IS = trade yang dibuka DAN ditutup sebelum 1 Jan 2019; trade itu masuk ke jendela uji. Gerbang LOLOS -> OOS dibuka SEKALI.
