@@ -134,3 +134,8 @@ HASIL H9 (IS): 11 pair silang baru +0,018R/trade, Sharpe 0,15 -> edge SUSULAN TI
  risiko nyata bisa > batas) dan kunci (+0,6R -> +0,2R). Risiko sama per trade <= 0,75%, DD stres IS <= 15%.
  Kisi 9: TP {0,75; 1,0; 1,25} x kunci noise {(0,6;0,2), (1,0;0,3), (1,0;0,5)}. Gerbang: utama 7/7 normal IS DAN >= 6/9 -> OOS 2019-26 dibuka SEKALI.
  Kontaminasi diakui: OOS SUS (TP asli), DIP 8 indeks, dan noise tanpa SL sudah pernah terlihat terpisah. Hasil apa pun = kandidat bayangan, bukan T9.
+HASIL H10 (IS): 9/9 titik 6/7 normal, semua gagal HANYA T7 (runtun 11-12); utama +20,0%/thn DD 10,4, 0 minus, stres 6/7 (0 minus). Gerbang gagal -> OOS tertutup.
+## H11 (AMANDEMEN: H10 tadinya "terakhir"; dilanjutkan karena hanya T7 yang gagal dan proyek sudah punya mekanismenya - "kunci saat runtun" di mesin XAU). Iterasi masih di IS saja.
+ = H10 + bila sudah ada >= k rugi beruntun pada trade yang SUDAH TUTUP saat order diisi, trade SUS & NOISE berikutnya memakai TP penuh di +q R (SL sama), sampai ada trade yang untung.
+ Utama k = 5, q = 0,5. Kisi 9: k {4,5,6} x q {0,4; 0,5; 0,6}. Gerbang sama: utama 7/7 normal IS DAN >= 6/9 -> OOS 2019-26 dibuka SEKALI, dinilai pada 2019-26 dan 2015-26.
+ Jumlah putaran FX hari ini sampai di sini: 19 (F1-F7, G1-G4, H1-H11 dihitung per rancangan). Hasil OOS apa pun dilaporkan.
