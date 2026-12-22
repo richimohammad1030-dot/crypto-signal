@@ -39,3 +39,8 @@ P5.3 Risiko total ex-ante per tahun uji Y: 14% / DD stres (harian, semua data s.
 P5.4 T7: aturan yang sudah dipakai proyek (kunci saat runtun): setelah k=5 rugi beruntun, posisi multi-hari berjalan yang untung >= +0,5R ditutup separuh
      di 07:00 berikutnya (biaya penuh). k tetap.
 Penilaian T1-T9 lengkap 2019-2026 normal+stres, P_rasio vs mesin live M5.
+
+Hasil P5.1/5.2 (IS saja): PORT level trade IS 0,59; ensembel 0,46 -> ensembel TIDAK dipakai (aturan P5.2). Trade 685/thn, WR 30-37% kecuali DIP 70%.
+P5.5 (ditulis sebelum hasil): WF berjangkar seperti P3. Per jendela, dari 32 himpunan sleeve {TX,TI,TC,DI,NO} x bobot vol {0,5;1} x kunci-runtun
+{tidak; k=5} dipilih HANYA di masa latih: skor = (jumlah target lolos normal + stres, -tahun minus normal+stres, rasio stres). Risiko = 14% / DD stres latih
+(maks 1%/R). XAU sama, dasar = mesin live v2 (bukan #133c), latih mulai 2011, uji per tahun 2015-2026. FX: jendela P3 (latih mulai 2015).
