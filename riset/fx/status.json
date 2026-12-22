@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 1,
-  "fokus": "22 Des: aturan KIRIM bot live diganti (permintaan pemilik): order hanya dikirim saat harga dekat level (<= 0,15 ATR, cek 15 menit; dilonggarkan 23 Des atas pilihan pemilik), terjemput 75-80% (dulu 5%). Uji maju versi ini sejak 23 Des. M4 di BAYANGAN sejak 23 Des 2026 (harga & spread asli akun Exness Cent). Syarat lulus: >= 60 trade & 8 minggu, total > 0, PF > 1,1, DD <= 10%, lebih baik dari live. Backtest 6/7 (T1 gagal). 14 Nov-21 Des (data baru, tidak dihitung): 21 trade -3,2%.",
+  "fokus": "22 Des: aturan KIRIM bot live diganti (permintaan pemilik): order hanya dikirim saat harga dekat level (<= 0,15 ATR, cek 15 menit; dilonggarkan 23 Des atas pilihan pemilik), terjemput 75-80% (dulu 5%). Uji maju versi ini sejak 23 Des. M4 di BAYANGAN sejak 23 Des 2026 (harga & spread asli akun Exness Cent). Syarat lulus: >= 60 trade & 8 minggu, total > 0, PF > 1,1, DD <= 10%, lebih baik dari live. Backtest 6/7 (T1 gagal). 14 Nov-21 Des (data baru, tidak dihitung): 21 trade -3,2%. 23 Des (direktur): #44 kunci laba tahunan di atas P3 H1 gagal (P 0,38); basis P3 H1 tidak sah. Data M5/HistData tidak ada di sesi Duet.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -114,7 +114,7 @@
       "status": "selesai"
     }
   ],
-  "sesi_terakhir": "2026-12-22",
+  "sesi_terakhir": "2026-12-23",
   "_catatan": "Status fx untuk dashboard. Diperbarui sesi riset fx (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
   "mitigasi_sl": [
     {

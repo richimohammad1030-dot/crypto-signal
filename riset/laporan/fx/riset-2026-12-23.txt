@@ -1,0 +1,13 @@
+🔬 RISET FX · Rabu 23 Des (sesi direktur, pindah dari XAU)
+
+🔁 PINDAH: batas XAU 22 Des 23:59 lewat → riset direktur pindah ke FX.
+
+🎯 #44 KUNCI LABA TAHUNAN di atas P3 (cara XAU #128-#133)
+• Grid 24 (risiko x ambang laba x bobot setelah kunci ≥ 0,25), dipilih per jendela WF di riwayat stres.
+• P3 ulang (H1): 2019 −1,7%, +12,2%/thn, P 2019+ 0,877.
+• Dengan kunci: +8,0%/thn, 2019 tetap −2,3%, P 0,38 → GAGAL. Tahun minus FX turun sejak awal, kunci laba tidak menolong.
+• Catatan: sesi 22 Des sudah menyatakan P3 H1 tidak sah (di data M5 nyata 4/9).
+
+🎯 Milestone (versi terbaik = M4 di bayangan sejak 23 Des): T1 ❌ (2023, 2025) · T2 ✅ · T3 ✅ · T4 ✅ · T5 ✅ (stres ❌) · T6 ✅ · T7 ✅ · T8 ✅ · T9 ❌ (uji maju)
+
+⚠️ Sesi riset Duet tidak punya data M5/HistData/tick Exness → riset FX lanjutan perlu sesi project. Tidak ada perubahan bot live.

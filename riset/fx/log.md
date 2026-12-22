@@ -195,3 +195,6 @@ G1-G4 (22 Des siang): gagal; terdekat FX + noise US100 6/7 di IS (T7 runtun 15).
 22 Des 17:00: M4-M9. Terbaik M4 6/7 di dua sumber (T1). Cacat HistData 2023 ditemukan & diperbaiki. Rincian LAPORAN_T1T8.md.
 
 22 Des 17:40: M4 dipasang di bayangan harian (uji maju 23 Des). Cacat data DAX diperbaiki. Syarat lulus di LAPORAN_T1T8.md.
+
+23 Des 01:50 (sesi direktur, tugas Duet; pindah dari XAU yang batasnya 22 Des 23:59): #44 kunci laba tahunan (grid 24, wlo ≥ 0,25, dipilih WF di riwayat stres) di atas P3 H1 → GAGAL: +8,0%/thn, 2019 tetap −2,3%, P 2019+ 0,38 (P3 ulang: 2019 −1,7%, P 0,877 — beda kecil dari 18 Des karena data/cache baru). Setelah itu terbaca hasil sesi 22 Des (P3 runtuh di M5 nyata, M4 terbaik 6/7 di bayangan, pencarian di data yang sama dihentikan). Data M5/HistData/tick Exness tidak ada di sesi Duet → riset FX berikutnya dari sesi ini terbatas pada H1 Dukascopy yang sudah terbukti menyesatkan.
+

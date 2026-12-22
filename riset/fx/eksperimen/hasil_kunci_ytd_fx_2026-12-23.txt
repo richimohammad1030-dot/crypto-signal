@@ -1,0 +1,12 @@
+jendela 0 latih ..2018 uji 2019-2020 pilih k1.33 L6 wlo0.5 | 3 dtk
+jendela 1 latih ..2020 uji 2021-2022 pilih k1.0 L6 wlo0.25 | 4 dtk
+jendela 2 latih ..2022 uji 2023-2024 pilih k1.0 L6 wlo0.5 | 6 dtk
+jendela 3 latih ..2024 uji 2025-2026 pilih k1.0 L4 wlo0.5 | 8 dtk
+P3 (acuan, tanpa kunci)                        n1258 WR 47% PF 1.36 %/thn +12.2 DD 13.5% runtun 10 mgg 3.05 minus [2019] lolos 6/7 thn {2019: np.float64(-1.7), 2020: np.float64(10.0), 2021: np.float64(8.5), 2022: np.float64(28.1), 2023: np.float64(3.0), 2024: np.float64(13.3), 2025: np.float64(7.8), 2026: np.float64(27.0)}
+   stres: minus [2019, 2023] PF 1.17 %/thn +6.2 DD 16.6 runtun 12 lolos 4/7 thn {2019: np.float64(-7.1), 2020: np.float64(5.1), 2021: np.float64(2.6), 2022: np.float64(22.6), 2023: np.float64(-3.9), 2024: np.float64(6.7), 2025: np.float64(2.0), 2026: np.float64(20.9)}
+   P_rasio {'2019+': 0.877, '2023+': 0.968, '2019+ stres': 0.708}
+#44 P3 + kunci laba tahunan                    n1258 WR 47% PF 1.29 %/thn +8.0 DD 12.5% runtun 10 mgg 3.05 minus [2019] lolos 5/7 thn {2019: np.float64(-2.3), 2020: np.float64(10.2), 2021: np.float64(7.3), 2022: np.float64(11.7), 2023: np.float64(3.5), 2024: np.float64(10.0), 2025: np.float64(6.2), 2026: np.float64(16.3)}
+   stres: minus [2019, 2023] PF 1.12 %/thn +3.8 DD 16.3 runtun 12 lolos 4/7 thn {2019: np.float64(-9.5), 2020: np.float64(6.6), 2021: np.float64(2.6), 2022: np.float64(10.2), 2023: np.float64(-3.9), 2024: np.float64(7.5), 2025: np.float64(4.0), 2026: np.float64(12.5)}
+   P_rasio {'2019+': 0.381, '2023+': 0.77, '2019+ stres': 0.075}
+selesai 11 dtk
+SELESAI
