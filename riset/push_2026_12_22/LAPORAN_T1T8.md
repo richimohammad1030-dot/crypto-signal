@@ -34,3 +34,19 @@ Butuh: satu sumber edge baru yang untung di tahun breakout palsu (2023) dengan W
 - Terdekat: FX + noise US100 = +16-18%/thn, DD 11-12, 0 tahun minus DI 2011-18 (biaya normal; stres 4-5/7). OOS gabungan ini belum dibuka, jadi bukan klaim untuk 2019-26.
 - Berhenti di sini sesuai pra-daftar: menambah kisi pada data yang sama hanya menghasilkan "lolos" karena kebetulan.
 - Tabrakan target: dengan WR 48% dan >= 3 trade/mgg, peluang runtun <= 10 hanya +-50%. FX butuh mesin baru dengan WR >= 55%.
+
+## FX babak 3 (H1-H12, mesin baru, sore 22 Des): lolos di data pilih, GAGAL di data uji
+| H12 @0,75% (SUS 7 mayor TP 1R + dip US500/USTEC + noise USTEC ber-SL & rem) | 2011-18 (pilih) | 2019-26 (uji, dibuka sekali) |
+|---|---|---|
+| T1-T8 normal | 7/7 | 4/7 (T1, T5, T6 gagal) |
+| %/thn · DD · runtun · WR | +17,7 · 9,3 · 10 · 55% | +9,0 · 22,4 · 10 · 56% |
+| tahun minus | 0 | 2020 (-2,1), 2023 (-18,8), 2025 (-10,4) |
+| Sharpe | 1,75 | 0,85 |
+- Pembanding: mesin live yang ada tanpa lapisan revenge, 2019-26, M5, 0,75%: +9,7%/thn, DD 33,3, Sharpe 0,72. H12 menurunkan DD sepertiga pada laba setara, tetapi belum lolos.
+- Temuan: SUSULAN tidak berlaku di 11 silang baru (+0,018R); balik silang & posisi malam indeks gagal; DIP US500/USTEC stabil (PF 1,64 di uji).
+- Kenapa T1 berat: peluang 12 tahun berturut tanpa tahun minus = 0,13 pada Sharpe 1,0; 0,44 pada 1,5; 0,76 pada 2,0. FX sekarang +-0,85. Perlu Sharpe +-2, dua kali lipat lebih.
+- Total rancangan FX hari ini 23 (F1-F7, G1-G4, H1-H12). FX berhenti di data ini.
+
+## Akun Exness (dicek 22 Des di PA + pusat bantuan resmi)
+Standard Cent MT5. Bebas swap untuk semua instrumen (Indonesia) -> skenario biaya swap XAU-T8 tidak berlaku selama status ini tetap. Indeks tersedia hanya USTECc, US500c, US30c; tidak ada DAX/FTSE/Nikkei/HSI/ASX
+-> PORT 8 indeks tidak bisa dipasang di akun ini. Lot minimum 0,01 lot cent: sebelum XAU-T8 live, cek apakah risiko lot minimum emas masih <= 1,0% saldo.

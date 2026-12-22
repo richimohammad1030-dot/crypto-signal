@@ -143,3 +143,7 @@ HASIL H11 (IS): 0/9, T7 tetap 11. Mekanisme tidak menolong. OOS tertutup.
 Diagnosa IS: runtun terpanjang (Okt 2015) = 10 noise + 1 SUS; runtun 10 lain juga mayoritas noise (rugi kecil beruntun saat US100 datar). Urutan acak: P(runtun <= 10) = 0,81.
 ## H12 (amandemen, IS saja): REM NOISE pada H10: setelah m rugi noise beruntun, noise berhenti ditradingkan; sinyalnya tetap dicatat virtual dan aktif lagi setelah satu sinyal virtual untung.
  Utama m = 3, TP 1,0R. Kisi 9: m {2,3,4} x TP {0,75; 1,0; 1,25}; kunci noise (0,6;0,2). Gerbang sama (utama 7/7 normal IS & >= 6/9) -> OOS dibuka SEKALI, dinilai 2019-26 dan 2015-26.
+HASIL H12: gerbang IS LOLOS (utama 7/7, +17,7%/thn, DD 9,3, runtun 10; kisi 6/9) -> OOS DIBUKA SEKALI 22 Des 2026.
+OOS 2019-26 utama: 4/7 GAGAL T1 T5 T6: PF 1,18 WR .56 +9,0%/thn DD 22,4 runtun 10; minus 2020 (-2,1) 2023 (-18,8) 2025 (-10,4). Stres 3/7 (+3,0%). 2015-26: 5/7, gagal T1 T6 (+10,3%, DD 22,4). Seluruh 9 titik kisi gagal di OOS (T1 di semua).
+Tiap gaya tetap untung di OOS: SUS PF 1,15 (2023 -27,9R), DIP PF 1,64, NOISE PF 1,14. Sharpe 1,75 (IS) -> 0,85 (OOS).
+KEPUTUSAN sesuai aturan: FX BERHENTI di data ini. Menyetel lagi untuk 2023/2025 = memakai jawaban ujian.
