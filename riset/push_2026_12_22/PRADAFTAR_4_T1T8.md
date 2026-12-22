@@ -44,3 +44,9 @@ dan kunci-ytd L 2-6% memotong tahun baik sehingga T5 tidak mungkin.
 ## FX putaran F4 (sebelum hasil)
 (a) batas posisi FX searah USD per hari {2;3;tanpa} (isi pertama yang dipakai, sisanya dibatalkan; bisa dijalankan bot); (b) kunci-ytd L {4;8;12;tanpa} x {0,25;0,5};
 (c) MINYAK SUS {0,5;1}; DI {0;0,25}; tanpa LOGAM; sisanya F3.
+Hasil F4: tidak ada yang lolos; terbaik tanpa kunci-ytd: +10,0%/thn, 0 minus kecuali 2023 (-14,7%), DD 22, runtun 12. 2023 = tahun breakout palsu untuk semua pair.
+## FX putaran F5 (sebelum hasil): cari modul WR TINGGI yang untung saat breakout gagal. Saringan IS 2011-2018, PF > 1,15, positif 2011-14 & 2015-18, WR > 50%.
+I1 IBS indeks [lit Pagonidis 2013]: beli 07:00 WIB bila (tutup-rendah)/(tinggi-rendah) hari lalu < 0,2 & tutup > SMA200; keluar 07:00 saat IBS > 0,7 atau 5 hari; SL 3 ATR.
+I2 = I1 tanpa SMA200. V1/V2 = pasangan FX: IBS < 0,1 beli / > 0,9 jual (semua 7 pair; 5 cross), keluar IBS kembali lewat 0,5 atau 3 hari, SL 2 ATR.
+V3 = GAGAL-TEMBUS minggu lalu (7 pair): bila candle H1 menembus level minggu lalu lalu DITUTUP kembali di dalam pada hari yang sama (00-12 UTC) -> masuk berlawanan
+di open berikutnya, SL di ekstrem hari itu (min 0,15 ATR), TP 1R, tutup 23:00 WIB. V4 = V3 di emas, perak, minyak.

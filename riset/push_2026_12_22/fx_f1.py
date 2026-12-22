@@ -1,7 +1,7 @@
 import sys, os, itertools, pickle, collections, numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]; R_ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); sys.path[:0] = [R_, f"{R_}/massal"]
 import inti, cepat as Q, pandas as pd
-EXT = "/home/claude/ext"; R, TR, NO = pickle.load(open(EXT + "/f1_bahan.pkl", "rb")); AK = 1794441600; TS = lambda y: float(inti.ts(f"{y}-01-01"))
+EXT = "/home/claude/ext"; R, TR, NO = pickle.load(open(EXT + "/f4_bahan.pkl", "rb")); AK = 1794441600; TS = lambda y: float(inti.ts(f"{y}-01-01"))
 _O = pd.read_pickle(EXT + "/port_trade.pkl"); _s = {(x["pair"], x["t0"]): x["r"] for x in _O[(False, 1)][0]["DI"][0]}; DI = []
 for x in sorted(_O[(False, 0)][0]["DI"][0], key=lambda x: x["t0"]):
     if sum(1 for y in DI if y["t1"] > x["t0"]) < 2 and x["t0"] < AK: DI.append(dict(t0=x["t0"], t1=x["t1"], r=x["r"] / x["r0"], sw=(x["r"] - _s[(x["pair"], x["t0"])]) / x["r0"], strat="DI", pair=x["pair"], w=1.0))
