@@ -181,3 +181,4 @@
 
 ## 22 Des 2026 · push riset pemilik (FX)
 Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). F1-F7 (21 varian) gagal IS 2010-18; P3 4/9 di M5; usulan risiko/jeda ke pemilik (B-FX-RISIKO).
+- Bagian 2 (bongkar total): FX + PORT (portofolio multi-aset) dan WF-nya: belum lolos. Pemilik 22 Des: risiko live tetap 0,75%; fx-be-bug DIPASANG. Lihat riset/push_2026_12_22/LAPORAN.md bagian 2.

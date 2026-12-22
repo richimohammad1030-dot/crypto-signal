@@ -471,3 +471,4 @@ Skrip `eksperimen/skill_snr_keluar_2026-12-03.py` (hipotesis/grid/aturan pilih d
 
 ## 22 Des 2026 · push riset pemilik (CRYPTO)
 Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E (14 varian) gagal IS 2020-23; OOS tidak dibuka.
+- Bagian 2 (bongkar total): P6: ensembel jendela gagal; T48 pasca-hoc lewat semua angka (tidak dihitung); WF 7 varian: T9 PIT 41,6 ≥ 41,4 ✅, daftar bot 38,8 ❌. Lihat riset/push_2026_12_22/LAPORAN.md bagian 2.

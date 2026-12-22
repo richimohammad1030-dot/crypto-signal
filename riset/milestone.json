@@ -423,6 +423,13 @@
      "kapan": "22 Des",
      "status": "gagal",
      "hasil": "Tidak ada edge baru lolos; klaim FX P3 & XAU #133c dikoreksi turun"
+    },
+    {
+     "bot": "semua",
+     "teks": "Bongkar total: tanpa wajib tutup 23:00, tambah indeks, minyak, perak",
+     "kapan": "22 Des",
+     "status": "jalan",
+     "hasil": "Belum ada yang lolos T1–T9; dilanjutkan sesi riset harian"
     }
    ],
    "hasil": ""
@@ -475,12 +482,13 @@
   {
    "tanggal": "2026-12-22",
    "dikerjakan": [
-    "20 sumber edge baru diuji (XAU, FX, crypto): semua gagal",
-    "FX & XAU divalidasi dengan data kedua per menit 2010–2026",
-    "XAU #133c masuk uji maju; unduhan data malam diperbaiki"
+    "20 sumber edge baru + 9 gaya multi-hari/multi-aset diuji",
+    "FX, XAU, crypto dirakit ulang dan diuji walk-forward",
+    "Bug SL ke entry FX dipasang di bot live"
    ],
    "tercapai": [
-    "Mesin XAU live terbukti cocok dengan data 5 menit"
+    "Portofolio multi-aset: untung 16 dari 17 tahun (perlu akun bebas swap)",
+    "Crypto tinggal selisih tipis di T9"
    ]
   },
   {

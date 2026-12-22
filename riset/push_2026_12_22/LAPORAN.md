@@ -50,3 +50,27 @@ Ukuran ini diusulkan SETELAH melihat hasil -> bukan bukti baru.
 - Unduhan XAU malam memakai candle yang sudah disimpan bot (gold_cache) -> sejak Setra dihapus unduhan waktu habis 30 menit dan bayangan dilewati.
 - #133c masuk bayangan harian (`kandidat_133c.py`, identik 554/554 trade 2025-26) + baris "UJI MAJU sejak 22 Des".
 - `fx_be_bug.patch`: perbaikan BE (R terburuk -2,21 -> -1,15; PF H1 1,264 -> 1,254). Sudah diuji, BELUM dipasang.
+
+# BAGIAN 2 · BONGKAR TOTAL (22 Des siang, pemilik: strategi/instrumen/aturan tutup dibebaskan; target tetap)
+Pra-daftar per putaran: `PRADAFTAR_3_BONGKAR.md` (di-push sebelum tiap hasil). Data: `data/` (D1 24 instrumen, trade sleeve, P3 di M5).
+
+## A. Sleeve baru multi-hari & multi-aset (9 sleeve): 1 lolos sendiri (noise-area indeks AS, IS +0,61 / OOS +0,56)
+## B. PORT = 5 sleeve kecil digabung (tren emas, tren 8 indeks, tren minyak+perak, dip indeks, noise indeks)
+Harian: Sharpe IS 0,72 -> OOS 0,75; 16 dari 17 tahun positif (hanya 2019 -1,6% @vol 10%); korelasi dengan FX 0,02. DENGAN swap 0,39 / 0,48 ->
+nilainya bergantung akun BEBAS SWAP untuk emas & indeks. Temuan terbaik sesi ini; ambang internal (0,8 / 0,6) tidak tercapai.
+## C. FX + PORT
+| Versi | T1 | T3 | T4 | T5 | T6 | T7 | T8 | T9 P 2019+/2023+ |
+|---|---|---|---|---|---|---|---|---|
+| ukuran harian (teoretis) | X 2019 -1,6 | - | - | V 16,2 | X 25,8 | - | V | V 0,969 / 0,994 |
+| level trade (bisa jadi sinyal) | X 2019 -4,0; 2023 -4,9 | V 1,23 | V 42% | X 6,8 | V 11,5 | X 15 | V 15,8 | X 0,81 / 0,97 (harian) |
+| WF memilih sendiri | X 2019, 2023 | V 1,25 | V 53% | X 5,1 | V 14,4 | V 7 | V 3,8 | X 0,75 / 0,87 |
+## D. XAU + PORT (level trade): minus 2019 -0,6 · PF 1,19 · WR 41% · +8,6%/thn · DD 10,1% · runtun 16 · P 0,46 -> tidak lolos. WF: 3 tahun minus.
+## E. Crypto: 7 varian jendela/trailing/SL
+Ensembel jendela gagal (rasio 0,63, runtun 28). Trailing 48 jam melewati semua angka T1-T9 normal & stres, TETAPI dilihat setelah OOS dan
+margin 0,3-0,5 R/thn; saat dipilih jujur lewat WF -> T9 PIT 41,6 >= 41,4 V, daftar bot 38,8 < 41,4 X, stres PIT 2025 minus X. Belum lolos.
+Peluang uji maju K4 mencapai 40 trade pada 31 Des: +-10% (laju historis).
+## F. Alasan utama tidak tercapai 31 Des
+1. T9 meminta bukti dari data baru; uji maju butuh waktu (XAU paling cepat 2 Feb 2027, crypto 40 trade +-pertengahan Jan). Riset tidak bisa mempercepat waktu.
+2. T7 vs T9 saling tarik: T9 butuh rasio untung/DD jauh lebih tinggi -> diversifikasi (banyak trade, WR 35-40%) -> runtun 15-16 (T7 X). WR tinggi/kunci profit
+   -> T7 V tetapi untung turun -> T5/T9 X.
+3. Edge FX (Sharpe +-0,7 di M5) dan emas intraday (+-1,1) tipis; 2019 & 2023 tahun tanpa edge untuk hampir semua gaya yang diuji.
