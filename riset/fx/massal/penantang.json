@@ -3734,5 +3734,87 @@
   "oos": 0.7902039879419325,
   "minus": [],
   "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122219-34": {
+  "sejak": "2026-12-23",
+  "is_": 1.1826312573898996,
+  "oos": 0.705044507670697,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1 SUS+N3 er20 bawah q0.2 w0.5 SUS er5 atas q0.7 w0.5 monPF pair 730h<0.9": {
+  "sejak": "2026-12-23",
+  "is_": 1.1254458958439566,
+  "oos": 0.6403471446188211,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122219-37": {
+  "sejak": "2026-12-23",
+  "is_": 1.1147531443580172,
+  "oos": 0.595435476575081,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 N3 er20 atas q0.85 w0 SUS vol atas q0.9 w0.5 monPF pair 730h<1.0": {
+  "sejak": "2026-12-23",
+  "is_": 1.039289769246404,
+  "oos": 0.4968649745216917,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.75/1.5 N3 er5 atas q0.85 w0 N3 er20 bawah q0.1 w0 monPF pair 730h<1.0": {
+  "sejak": "2026-12-23",
+  "is_": 1.0307494479873416,
+  "oos": 0.41377917364416383,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122219-31": {
+  "sejak": "2026-12-23",
+  "is_": 0.9479384692688023,
+  "oos": 0.7140973421873071,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122219-35": {
+  "sejak": "2026-12-23",
+  "is_": 0.9463434380744893,
+  "oos": 0.6991362632600058,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p1.5 f0.5 rng5:w0.5 biaya:w0.5 mon:modul": {
+  "sejak": "2026-12-23",
+  "is_": 0.9383777107869551,
+  "oos": 0.8132660772499661,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.75/1 N3 vol bawah q0.15 w0 monPF pair 730h<1.0 jeda6": {
+  "sejak": "2026-12-23",
+  "is_": 0.8491574228122901,
+  "oos": 0.4896448612772189,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p1.0 f0.5 rng5:lewat biaya:- mon:modul": {
+  "sejak": "2026-12-23",
+  "is_": 0.8373259222210158,
+  "oos": 0.8899054148437157,
+  "minus": [],
+  "status": "penantang"
  }
 }

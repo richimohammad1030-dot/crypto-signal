@@ -985,5 +985,54 @@
   "oos": 2.018157867775365,
   "minus": [],
   "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp1 h24": {
+  "sejak": "2026-12-23",
+  "is_": 5.242937253086421,
+  "oos": 2.032302341263032,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n2 u60 b0.5 k0.2 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-23",
+  "is_": 5.218354726161361,
+  "oos": 2.182163829779036,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L swing n2 u30 b0.5 k0.2 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-23",
+  "is_": 5.195823684790634,
+  "oos": 2.2920226720530343,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n3 u120 b0.5 k0.1 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-23",
+  "is_": 4.95752052970182,
+  "oos": 2.342352861743318,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A swing n3 u60 bNone k0.1 pNone buf0.1 +I51": {
+  "sejak": "2026-12-23",
+  "is_": 4.923910405968135,
+  "oos": 2.2388155669083725,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0.5 B lawan0.25 searah1.25 +I51": {
+  "sejak": "2026-12-23",
+  "is_": 4.873778084958889,
+  "oos": 2.3401942518408223,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B swing n3 u30 b1.0 k0.1 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-23",
+  "is_": 4.865982170084798,
+  "oos": 2.2009251738290203,
+  "minus": [],
+  "status": "penantang"
  }
 }
