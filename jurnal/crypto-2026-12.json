@@ -412,5 +412,30 @@
   "btc": 1,
   "skor": -1,
   "fund": 6.427138888888891e-07
+ },
+ {
+  "waktu_tutup_wib": "2026-12-22 08:00",
+  "sym": "MORPHOUSDT",
+  "d": 1,
+  "t0": 1797757200,
+  "t1": 1797901200,
+  "entry": 1.8,
+  "exit": 1.5809260297620578,
+  "R": -1.0,
+  "alasan": "kena SL",
+  "label": "LOW",
+  "mfe": 0.032,
+  "mae": -1.045,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 12.171,
+  "ext": 10.443,
+  "trend": 3.033,
+  "dist": 2.118,
+  "mom20": 12.098,
+  "rank": 35,
+  "btc": 0,
+  "skor": -2
  }
 ]
