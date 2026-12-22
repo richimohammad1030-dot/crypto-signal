@@ -165,3 +165,5 @@ UTAMA dulu, dalam kurung = dataran. SL dicek M5, SL dulu; biaya seperti H1 (stre
  K8 30 MENIT TERAKHIR: US500 & USTEC, tanda(return dari tutup kemarin s.d. 15:30 NY) (varian: s.d. 10:00), 15:30 -> 15:55 NY. SL 0,5 ATR.
 Saringan: Sharpe harian IS >= 0,5, positif 2011-14 & 2015-18, WR >= 50% (T4 butuh 40%, tetapi T7 butuh 50%).
 Yang lolos digabung ke H12 (risiko sama per trade). Gerbang: utama 7/7 normal di IS dan IS Sharpe naik dari 1,75; baru 2019-26 dibuka SEKALI.
+HASIL K (IS): LOLOS K1 gotobi-naik (Sharpe 2,03, WR .64; dataran 1,62/1,95), K2 gotobi-balik (0,82; .60/.89), K5 akhir bulan (0,57; varian 0,94), K6 selisih saham (0,62; WR .50). GAGAL: K3 pasca-fix, K4 pra-fix ECB (0,47 < 0,5), K7 kejutan data, K8 30 menit terakhir.
+Gabungan M1 = H12 (m=3, TP 1,0) + K1 + K2 + K5 + K6, semua varian UTAMA, risiko sama per trade. Risiko = min(0,75%; DD stres IS 15%).
