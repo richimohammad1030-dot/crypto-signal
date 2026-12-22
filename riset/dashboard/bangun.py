@@ -90,6 +90,7 @@ for b in BOTS:
         l["T8"] = bool(l.get("T8")) and bool(st.get("revenge_susulan"))   # T8 mencakup revenge dan/atau susulan (pemilik 30 Nov)
         return {k: bool(l.get(k)) for k in [f"T{i}" for i in range(1, 11)]}
     lj, lt = lolos((ring or {}).get("juara")), lolos(terbaik)
+    lj["T2"] = bool(st.get("t2_live", st.get("t2")))      # 22 Des 2026: T2 versi uji tidak otomatis berarti T2 bot live
     # versi milestone yang diukur sesi riset (replay penuh + WF, bukti di log bot) mengalahkan penantang malam bila lebih lengkap (3 Des 2026)
     vm = st.get("versi_milestone") or {}
     if vm.get("lolos"):

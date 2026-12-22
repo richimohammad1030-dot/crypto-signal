@@ -384,5 +384,6 @@
       "T9": false
     },
     "status": "T1 GAGAL (2023, 2025). T2 = bobot dipilih walk-forward + monitor PF 365 hari. T9 menunggu uji maju (>= 60 trade & 8 minggu)."
-  }
+  },
+  "t2_live": false
 }

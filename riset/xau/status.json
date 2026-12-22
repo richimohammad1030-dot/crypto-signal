@@ -565,5 +565,6 @@
       "T9": false
     },
     "status": "T7 ditandai GAGAL karena sumber data kedua (runtun 12 > 10). T9 menunggu uji maju."
-  }
+  },
+  "t2_live": false
 }
