@@ -75,3 +75,7 @@ Komponen: (1) SUSULAN 21:00 + LANJUT FX 7 pair, (2) SUSULAN minyak, (3) DI dip i
 Agar T4/T7 mungkin, (4) dan (5) diberi pengunci laba yang DIPILIH DI IS 2011-2018: target WR >= 45% dengan penurunan R/thn terkecil.
  NO1: kunci {tidak; +0,3/+0,1; +0,5/+0,15; +0,5/+0,25} x ambil separuh {tidak; +0,5; +1,0} (satuan: % harga / 0,5%). TR: ambil separuh di {0,5;1;1,5} R + sisa SL ke entry {ya;tidak}.
 Bobot: vol harian tiap komponen sama di IS. Risiko: DD IS (stres) -> 12%, maks 0,75%/trade FX. Baru setelah IS lolos T1-T8, 2019-26 dibuka SEKALI.
+HASIL G2 (IS 2011-18): GAGAL 4/7 normal (T1,T5,T7), 3/7 stres. OOS TIDAK dibuka. Sebab: OIL & TR Sharpe IS < 0,3; 9,6 trade/mgg membuat runtun > 10 hampir pasti.
+## G3 (sebelum hasil): hanya komponen dengan Sharpe IS >= 0,5 (FX 1,13; NO 0,93; DI 0,64). Kandidat (3): FX+NO, FX+DI, FX+NO+DI; bobot vol sama; DD IS stres -> 15%; FX maks 0,75%/trade.
+Pilih: lolos T1-T8 normal di IS; bila > 1, jumlah lolos stres terbanyak lalu Sharpe. Bila tak ada yang lolos IS: OOS TIDAK dibuka.
+Catatan jujur: OOS FX (2023 -28R), NO dan DI sudah pernah terlihat terpisah di putaran lalu, jadi OOS di sini BUKAN data perawan; lolos = kandidat bayangan, bukan T9.
