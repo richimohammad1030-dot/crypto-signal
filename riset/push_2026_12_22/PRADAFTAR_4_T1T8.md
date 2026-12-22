@@ -230,3 +230,10 @@ HASIL M7: 5/7 (T1 2023 -2,5; T7 15); dataran T1 lolos 5/12. Diagnosa: runtun ber
  (b) maksimal 1 posisi beli-indeks terbuka dari semua gaya itu; sinyal berikutnya dilewati (NOISE intraday terpisah);
  (c) maksimal 3 posisi FX searah USD dari SEMUA gaya FX (sebelumnya hanya SUS).
  Utama & dataran = M7. Diuji di HistData DAN tick Exness (7 mayor 2019-26, spread asli saat masuk & keluar + 0,2 pip). LOLOS = 7/7 utama di kedua sumber.
+HASIL M8: 5/7 HistData, 5/7 Exness (2023 -7,6/-6,8) -> T1 yang lolos di M6 sebagian besar berasal dari menumpuk posisi beli indeks di tahun saham bagus, BUKAN edge. Data Exness (tick asli, 7 mayor) cocok dgn HistData (beda median 0,2-0,6 bp);
+ SUS 2023: -21,1R HistData vs -22,2R Exness -> rugi 2023 NYATA. M4 di Exness: 6/7 (2023 -2,4; 2025 -2,4), sama dgn HistData.
+## M9 (sebelum hasil): metode PERSIS XAU-T8 (disetujui & dipakai pemilik): jeda + kunci-laba-tahun-berjalan + monitor, setelan dipilih walk-forward, rata-rata 5 konfigurasi teratas.
+ Basis (8): keluaran WF M4 {DD 12, 15} x {ambang 0; 0,3} x {tanpa / dengan batas tumpukan M8}; x jeda {0; 8} x KUNCI (daftar XAU apa adanya).
+ Pilih tiap 1 Jan dari 8 tahun terakhir (normal + stres), 5 teratas, DD target 16, risiko nyata <= 0,75%/trade. Setelan dipilih dari HistData lalu DITERAPKAN SAMA di Exness.
+ Dataran = 24 aturan XAU: lihat balik {8;10} x teratas {1;3;5;10} x DD {14;16;18}. LOLOS = utama 7/7 normal di kedua sumber (2015-26 dan 2019-26) DAN >= 60% aturan lolos di kedua sumber.
+ Bila gagal: SELESAI. Tidak ada M10 pada data sejarah ini; varian berikutnya yang "lolos" = kebetulan karena jumlah percobaan.
