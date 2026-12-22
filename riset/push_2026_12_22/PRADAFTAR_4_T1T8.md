@@ -39,3 +39,8 @@ OOS 2019-2026 kedua kelompok dibuka sekali sekarang, dilaporkan per instrumen. P
 OOS F2 (dibuka sekali): MINYAK SUS 2019-26 PF 1,50 (stres 1,36), +4,7R/thn, 2019 +16,6R -> TERKONFIRMASI. LOGAM PF 1,00 -> tidak; emas saja PF 1,19 (lemah).
 ## FX putaran F3 (sebelum hasil): basis FX F1 + MINYAK SUS {0;0,5;1} + LOGAM SUS {0;0,5} + DI {0;0,25}; tanpa TR & NO (merusak T7). Lapis keluar sama untuk semua SUS.
 Dilaporkan juga: dengan emas SUS saja sebagai ganti logam TIDAK diuji (pasca-hoc).
+Hasil F3: minyak membuat 2019 positif, tetapi 2023 -14%, DD 29%, runtun 11. Penyebab: SUSULAN 6-7 pair searah USD di hari sama (Agu 2023) = satu taruhan besar;
+dan kunci-ytd L 2-6% memotong tahun baik sehingga T5 tidak mungkin.
+## FX putaran F4 (sebelum hasil)
+(a) batas posisi FX searah USD per hari {2;3;tanpa} (isi pertama yang dipakai, sisanya dibatalkan; bisa dijalankan bot); (b) kunci-ytd L {4;8;12;tanpa} x {0,25;0,5};
+(c) MINYAK SUS {0,5;1}; DI {0;0,25}; tanpa LOGAM; sisanya F3.
