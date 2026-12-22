@@ -36,3 +36,6 @@ Saringan per kelompok (indeks / logam / minyak) di IS 2011-2018: PF bersih > 1,1
 yang lolos masuk komponen. Spread: SPX 0,6 NSX 2 DAX 3 UK 2 FR 2 JP 10 HK 10 AU 3 WTI/Brent 0,04 XAG 0,03 XAU 0,40.
 Hasil F2 (IS): lolos = SUSULAN di LOGAM (PF 1,34; +37,8R / +24,5R; emas sendiri +75R dari 199 trade) dan di MINYAK (PF 1,15). Indeks & modul lain gagal.
 OOS 2019-2026 kedua kelompok dibuka sekali sekarang, dilaporkan per instrumen. Pakai: LOGAM & MINYAK SUS masuk komponen FX (F3); emas SUS masuk komponen XAU (X6).
+OOS F2 (dibuka sekali): MINYAK SUS 2019-26 PF 1,50 (stres 1,36), +4,7R/thn, 2019 +16,6R -> TERKONFIRMASI. LOGAM PF 1,00 -> tidak; emas saja PF 1,19 (lemah).
+## FX putaran F3 (sebelum hasil): basis FX F1 + MINYAK SUS {0;0,5;1} + LOGAM SUS {0;0,5} + DI {0;0,25}; tanpa TR & NO (merusak T7). Lapis keluar sama untuk semua SUS.
+Dilaporkan juga: dengan emas SUS saja sebagai ganti logam TIDAK diuji (pasca-hoc).
