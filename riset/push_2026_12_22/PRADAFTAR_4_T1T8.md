@@ -50,3 +50,6 @@ I1 IBS indeks [lit Pagonidis 2013]: beli 07:00 WIB bila (tutup-rendah)/(tinggi-r
 I2 = I1 tanpa SMA200. V1/V2 = pasangan FX: IBS < 0,1 beli / > 0,9 jual (semua 7 pair; 5 cross), keluar IBS kembali lewat 0,5 atau 3 hari, SL 2 ATR.
 V3 = GAGAL-TEMBUS minggu lalu (7 pair): bila candle H1 menembus level minggu lalu lalu DITUTUP kembali di dalam pada hari yang sama (00-12 UTC) -> masuk berlawanan
 di open berikutnya, SL di ekstrem hari itu (min 0,15 ATR), TP 1R, tutup 23:00 WIB. V4 = V3 di emas, perak, minyak.
+Hasil F5: SEMUA gagal (IBS indeks PF 1,07-1,09 walau WR 64%; pasangan FX & gagal-tembus rugi).
+## FX putaran F6 (sebelum hasil): alasan dari 18 Des "T7 butuh WR >= 50%" -> lapis keluar WAJIB aktif {k30, k50, k75}; MINYAK SUS wajib bobot 1 (satu-satunya modul baru
+yang lolos IS & OOS), UTAMA {0;0,5;1}, rng5 {0,1}, batas searah {2;3;99}, kunci-ytd {tanpa; 6;10} x 0,5; jeda {0;8}. Tanpa sleeve lain.
