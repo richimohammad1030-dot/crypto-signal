@@ -116,3 +116,9 @@ HASIL H6 (IS): SX Sharpe 0,25 (2015-18 -5R), OIL 0,03 -> GAGAL, tidak dipakai ut
  DIP RSI2 < 15 (dataran 5/10/15 semua kuat di IS; 15 dipilih di IS karena T8 butuh frekuensi).
  UTAMA (N3) dengan TP 1,0R + saringan biaya yang sama: ikut bila lolos saringan komponen yang sama.
  Ukuran: risiko sama per trade, cap 3 searah USD (silang tidak dihitung). Lolos T1-T8 normal IS -> OOS dibuka SEKALI.
+HASIL H7 (IS): major saja lolos (Sharpe 1,27); tambahan silang+minyak +0,107R tetapi paruh kedua +0,033 < 0,05 -> syarat tambahan GAGAL menurut aturan. UTAMA TP1 gagal (WR .35). Major + DIP saja = 2,4/mgg -> T8 gagal. OOS tertutup.
+## H8 (AMANDEMEN setelah melihat IS H7, dicatat jujur: syarat +0,05 per paruh dilepas; ini iterasi di IS, bukan di OOS)
+ Mesin = SUS14 (major+silang+minyak, biaya/R <= 0,10, TP 1,0R, s.d. 21:00 WIB) + DIP15 (US500, USTEC). Risiko sama per trade, cap 3 searah USD.
+ Pengganti syarat yang dilepas (lebih berat): T1-T8 normal di IS harus lolos di utama DAN minimal 6 dari 9 titik kisi biaya/R {0,08;0,10;0,12} x TP {0,75;1,0;1,25}.
+ Bila ya: 2019-26 dibuka SEKALI untuk utama; kisi 9 titik di OOS dilaporkan sebagai info ketahanan, bukan untuk memilih.
+ Penilaian OOS: T1-T8 pada 2019-26 DAN pada 2015-26. Tidak ada H9 pada data ini bila gagal di OOS.
