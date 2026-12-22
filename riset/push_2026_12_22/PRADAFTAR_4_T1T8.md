@@ -147,3 +147,21 @@ HASIL H12: gerbang IS LOLOS (utama 7/7, +17,7%/thn, DD 9,3, runtun 10; kisi 6/9)
 OOS 2019-26 utama: 4/7 GAGAL T1 T5 T6: PF 1,18 WR .56 +9,0%/thn DD 22,4 runtun 10; minus 2020 (-2,1) 2023 (-18,8) 2025 (-10,4). Stres 3/7 (+3,0%). 2015-26: 5/7, gagal T1 T6 (+10,3%, DD 22,4). Seluruh 9 titik kisi gagal di OOS (T1 di semua).
 Tiap gaya tetap untung di OOS: SUS PF 1,15 (2023 -27,9R), DIP PF 1,64, NOISE PF 1,14. Sharpe 1,75 (IS) -> 0,85 (OOS).
 KEPUTUSAN sesuai aturan: FX BERHENTI di data ini. Menyetel lagi untuk 2023/2025 = memakai jawaban ujian.
+
+# FX BABAK 4: EDGE BARU DARI LITERATUR (perintah pemilik 22 Des 15:50) - ditulis SEBELUM hasil
+Prinsip: pola karena ARUS DANA NYATA, bukan pola grafik. Belum satu pun pernah diuji di proyek. IS 2011-18, uji 2019-26 (untuk sleeve ini belum pernah dilihat).
+Sumber: Krohn-Mueller-Whelan (J. Finance 2024, fixing); Bessho dkk (arXiv 2301.13204) & Ito-Yamada (NBER w22820) gotobi; Melvin-Prins (2015) lindung nilai akhir bulan;
+ Turkington-Yazdani (FAJ 2020) selisih saham; Baltussen dkk (JFE 2021) & Gao dkk (2018) momentum 30 menit terakhir; Breedon-Ranaldo (2013).
+ Informasi negatif yang sudah diketahui: gap akhir pekan FX gagal setelah biaya (2 studi terbuka) -> tidak diuji. Gotobi dilaporkan melemah 2024-26 (thread ForexFactory).
+UTAMA dulu, dalam kurung = dataran. SL dicek M5, SL dulu; biaya seperti H1 (stres +0,05R).
+ K1 GOTOBI-NAIK: tanggal 5,10,..,30 (libur/akhir pekan Jepang -> hari bank sebelumnya): BUY USDJPY 18:00 UTC (15:55; 20:00) hari sebelumnya, keluar 00:55 UTC. SL 0,5 ATR14.
+ K2 GOTOBI-BALIK: SELL USDJPY 00:55 UTC, keluar 03:00 UTC (01:20; 06:00). SL 0,5 ATR.
+ K3 PASCA-FIX LONDON: BUY mata uang asing vs USD (EUR GBP AUD NZD CAD CHF; yen dikecualikan sesuai literatur) 16:00 London, keluar 20:30 UTC (19:00; 20:55). SL 0,5 ATR.
+ K4 PRA-FIX ECB: BUY USD vs EUR GBP CHF 08:00 London (07:00; 09:00), keluar 14:15 CET. SL 0,5 ATR.
+ K5 AKHIR BULAN: hari kerja terakhir, 08:00 London -> 16:00 London; lawan mata uang yang sahamnya (GRX, UKX, JPX, AUX; s.d. H-1, sebulan berjalan) mengungguli SPX.
+    (varian: arah USD = -tanda(SPX sebulan) di 7 pair). SL 0,75 ATR.
+ K6 SELISIH SAHAM: mingguan, EUR GBP JPY AUD vs USD searah tanda(return indeks lokal - SPX, 12 bulan) (6; 3). SL 3 ATR.
+ K7 KEJUTAN DATA AS: gerak 8:30-8:45 NY > 3x (2x; 4x) median |gerak| jam sama 60 hari -> ikut arah dari 8:45, keluar 12:00 NY. 7 pair. SL 0,75 ATR.
+ K8 30 MENIT TERAKHIR: US500 & USTEC, tanda(return dari tutup kemarin s.d. 15:30 NY) (varian: s.d. 10:00), 15:30 -> 15:55 NY. SL 0,5 ATR.
+Saringan: Sharpe harian IS >= 0,5, positif 2011-14 & 2015-18, WR >= 50% (T4 butuh 40%, tetapi T7 butuh 50%).
+Yang lolos digabung ke H12 (risiko sama per trade). Gerbang: utama 7/7 normal di IS dan IS Sharpe naik dari 1,75; baru 2019-26 dibuka SEKALI.
