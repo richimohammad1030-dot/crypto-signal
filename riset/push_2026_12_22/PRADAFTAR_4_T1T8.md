@@ -110,3 +110,9 @@ Gabungan bobot vol sama: 5/7 normal, gagal T5 (+3,7%) & T8 (2,4/mgg); runtun 6, 
  Saringan komponen sama (Sharpe >= 0,5, positif dua paruh, WR >= 50%) atas komponen utuh (bukan per pair).
  Ukuran: RISIKO SAMA PER TRADE untuk semua komponen (bobot vol dibatalkan karena DIP ber-SL lebar membuatnya terkunci di batas 0,75%). Risiko = terkecil dari 0,75% dan yang membuat DD stres IS = 15%.
  Batas posisi searah USD: 3 (aturan bot live). Gabungan = SUS + DIP + komponen H6 yang lolos. Lolos T1-T8 normal IS -> 2019-26 dibuka SEKALI.
+HASIL H6 (IS): SX Sharpe 0,25 (2015-18 -5R), OIL 0,03 -> GAGAL, tidak dipakai utuh. Rasio biaya/R silang 0,123. OOS tetap tertutup. (Per pair: tiga silang JPY positif, tetapi memilih pair pemenang DILARANG.)
+## H7 (sebelum hasil): saringan biaya, prinsip sama dengan SZ intraday. Trade SUS/LANJUT hanya diambil bila biaya/R <= 0,10 (utama; dataran 0,08/0,12), diterapkan sama ke 7 major + 7 silang + minyak
+ sebagai SATU mesin "SUS14". Masuk bila: Sharpe >= 0,5, dua paruh positif, WR >= 50%, dan trade TAMBAHAN (silang+minyak tersaring) sendiri rata-rata > +0,05R di KEDUA paruh; kalau tidak, hanya 7 major.
+ DIP RSI2 < 15 (dataran 5/10/15 semua kuat di IS; 15 dipilih di IS karena T8 butuh frekuensi).
+ UTAMA (N3) dengan TP 1,0R + saringan biaya yang sama: ikut bila lolos saringan komponen yang sama.
+ Ukuran: risiko sama per trade, cap 3 searah USD (silang tidak dihitung). Lolos T1-T8 normal IS -> OOS dibuka SEKALI.
