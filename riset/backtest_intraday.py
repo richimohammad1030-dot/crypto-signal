@@ -16,7 +16,7 @@ Modul (parameter di PARAM, bisa ditimpa skrip eksperimen):
 Pemakaian: python backtest_intraday.py <repo_dir> <data_dir> <out_csv> [CAP] [PEND]
 Data: <data>/klines (H1) + funding + funding_hl dari unduh_crypto.py, <data>/k15m dari unduh_intraday.py.
 """
-import bisect, collections, csv, json, os, sys, time
+import bisect, collections, csv, gzip, json, os, sys, time
 import numpy as np
 
 PARAM = dict(
@@ -57,8 +57,19 @@ def jload(p):
 
 
 # ------------------------------------------------------------------ data
+def hl_riwayat():
+    """B9 (22 Des 2026): rata-rata funding Hyperliquid 72 jam pada jam keputusan B-short, Mei 2023 - Des 2026."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "funding_hl_72j.json.gz")
+    try:
+        with gzip.open(p, "rt") as f: return {c: {int(t): v for t, v in d.items()} for c, d in json.load(f).items()}
+    except Exception as e:
+        print("PERINGATAN: riwayat funding HL tidak terbaca:", e); return {}
+
 def load(data_dir, coins):
     now_ms = time.time() * 1000
+    riw = hl_riwayat()
+    try: ket = json.load(open(f"{data_dir}/funding_hl/_status.json"))      # ditulis unduh_crypto.py
+    except Exception: ket = {}
     H1, M15 = {}, {}
     for c in coins:
         h = [x for x in jload(f"{data_dir}/klines/{c}.json") if x[5] < now_ms]
@@ -67,6 +78,7 @@ def load(data_dir, coins):
         H1[c], M15[c] = prep(h), prep(m)
         fb = jload(f"{data_dir}/funding/{c}.json"); fh = jload(f"{data_dir}/funding_hl/{c}.json")
         H1[c]["fb"] = ([x[0] for x in fb], [x[1] for x in fb]); H1[c]["fh"] = ([x[0] for x in fh], [x[1] for x in fh])
+        H1[c]["f72"] = riw.get(c, {}); H1[c]["hl_ketat"] = ket[c] + 72 * 3600 if ket.get(c) is not None else float("inf")
         lb = fb[-1][0] if fb else 0
         ser = sorted(fb + [[t, r * 8] for t, r in fh if t > lb and t % 28800 == 0])   # HL per jam -> setara 8 jam
         M15[c]["ft"] = [x[0] for x in ser]; M15[c]["fr"] = [x[1] for x in ser]
@@ -76,7 +88,12 @@ def load(data_dir, coins):
     return H1, M15
 
 def funding_avg72(G, t):
-    for (ts, rs), need in ((G["fb"], 6), (G["fh"], 24)):
+    """Syarat arah short. B9 (disetujui pemilik, 22 Des 2026): Hyperliquid dulu = sumber bot live; arsip Binance hanya pengganti
+    untuk masa/koin tanpa data HL. Sejak hl_ketat (periode yang unduhannya lengkap) persis live: tanpa data HL -> None -> tidak short."""
+    t = int(t); v = G.get("f72", {}).get(t)
+    if v is not None: return v
+    for (ts, rs), need in ((G["fh"], 24), (G["fb"], 6)):
+        if need == 6 and t >= G.get("hl_ketat", float("inf")): return None
         a, b = bisect.bisect_right(ts, t - 72 * 3600), bisect.bisect_right(ts, t)
         if b - a >= need: return sum(rs[a:b]) / (b - a)
     return None

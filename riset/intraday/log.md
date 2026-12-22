@@ -494,3 +494,5 @@ ukuran = R×0,5 untuk order A/B/revenge cr > q×MED, revenge I-51 dari posisi ya
 
 
 - 22 Des: T1-T8 dihitung ulang dari data mentah (227 koin PIT, SZ1.5): +34,2R/thn, runtun 9, MTM maks 17,4R, 0 tahun minus normal & stres. Log: riset/push_2026_12_22/hasil_intraday_ulang.log.
+
+- 22 Des malam: B9 selesai. Riset memakai funding Hyperliquid dulu (backtest_intraday.funding_avg72, unduh_crypto.py, riset/data/funding_hl_72j.json.gz). D1/D2 lolos T1-T8; live = replay beda 0. Angka juara di saringan malam bergeser sedikit mulai malam ini. Rincian: eksperimen/b9_funding_hl_pradaftar.md.

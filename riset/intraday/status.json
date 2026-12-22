@@ -4,7 +4,7 @@
   "t2": true,
   "t9": true,
   "keyakinan": 85,
-  "fokus": "22 Des: versi LIVE lolos T1-T9 (dihitung ulang dari data mentah, stres juga lolos tipis). Uji maju versi live dihitung sejak 21 Des.",
+  "fokus": "22 Des: versi LIVE lolos T1-T9, juga dengan funding Hyperliquid seperti bot live (B9 selesai). Uji maju versi live dihitung sejak 21 Des.",
   "skill": {
     "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
     "tahap": 2,
@@ -130,9 +130,9 @@
       "id": "B9",
       "bot": "intraday",
       "judul": "Samakan SUMBER funding syarat B-short live (Hyperliquid) dengan replay/backtest (Binance futures)",
-      "detail": "5 Des: hanya-replay SKY 17 Nov & MORPHO 24 Nov = funding Binance positif (replay short) tetapi HL negatif (live lewati). Aturan live ≠ yang diuji. fapi.binance.com 451 dari cloud. Opsi: (a) bot ambil funding Binance dari data-api/arsip bila terjangkau; (b) riset memakai HL saat tersedia (ubah backtest = juara, perlu pemilik). Dampak 5 minggu kecil (+0,27R). Bot live tidak diubah.",
+      "detail": "Selesai 22 Des (opsi b, disetujui pemilik): riset memakai funding Hyperliquid = sumber bot live. Diuji ulang: +34,1R/thn (aturan ketat persis live +33,9R), 0 tahun minus termasuk stres, tetap lolos T1-T8. Live = replay beda 0; SKY & MORPHO hilang. Bot live tidak diubah. · 5 Des: hanya-replay SKY 17 Nov & MORPHO 24 Nov = funding Binance positif (replay short) tetapi HL negatif (live lewati). Aturan live ≠ yang diuji. fapi.binance.com 451 dari cloud. Opsi: (a) bot ambil funding Binance dari data-api/arsip bila terjangkau; (b) riset memakai HL saat tersedia (ubah backtest = juara, perlu pemilik). Dampak 5 minggu kecil (+0,27R). Bot live tidak diubah.",
       "sejak": "2026-12-05",
-      "status": "menunggu"
+      "status": "selesai"
     },
     {
       "id": "B-INTRA-K16",
@@ -354,7 +354,7 @@
     "nama": "v3 + monitor + revenge + SZ1.5 (LIVE sejak 21 Des)",
     "diukur": "2026-12-22",
     "bukti": "eksperimen/hasil_2026-12-03.log (PIT 2020-26 + WF 2022-26)",
-    "angka": "22 Des dihitung ulang dari data mentah (227 koin PIT): +34,2R/thn, WR 63%, PF 1,31, runtun 9, DD tutup 12,3R, MTM maks 17,4R, 0 tahun minus; stres 0 tahun minus, MTM maks 19,7R. Sebelumnya: semua periode PF 1,28 · WR 63,1% · DD 15,2R (=15,2% @1%) · runtun 9 · 0 tahun minus · ±40%/thn · WF rasio 8,67 vs 8,05",
+    "angka": "22 Des dengan funding Hyperliquid (B9): +34,1R/thn (ketat persis live +33,9R), 0 tahun minus termasuk stres, runtun 9, MTM maks 17,4R. · 22 Des dihitung ulang dari data mentah (227 koin PIT): +34,2R/thn, WR 63%, PF 1,31, runtun 9, DD tutup 12,3R, MTM maks 17,4R, 0 tahun minus; stres 0 tahun minus, MTM maks 19,7R. Sebelumnya: semua periode PF 1,28 · WR 63,1% · DD 15,2R (=15,2% @1%) · runtun 9 · 0 tahun minus · ±40%/thn · WF rasio 8,67 vs 8,05",
     "lolos": {
       "T1": true,
       "T3": true,

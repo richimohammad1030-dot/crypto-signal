@@ -89,23 +89,41 @@ def _old(path):
 
 HL_NAME = {"SHIB": "kSHIB", "PEPE": "kPEPE"}
 
-def hl_funding(coin, start_s):
-    """Funding per jam dari Hyperliquid sejak start_s: [[t_s, rate], ...]."""
-    out, start = [], start_s * 1000
-    for _ in range(40):
-        body = json.dumps({"type": "fundingHistory", "coin": HL_NAME.get(coin, coin), "startTime": start}).encode()
+HL_SEJAK = 1792886400                                     # 25 Okt 2026: menutup masa bot live intraday v3 (cek kesetaraan)
+STATUS_HL = {}                                            # koin -> awal periode funding HL yang lengkap (null = unduhan gagal)
+
+def hl_nama():
+    """Daftar koin Hyperliquid (termasuk yang sudah dihapus). None bila tidak terjangkau -> semua koin dicoba, 500 = gagal."""
+    for k in range(5):
         try:
-            req = urllib.request.Request("https://api.hyperliquid.xyz/info", data=body, headers={"Content-Type": "application/json"})
-            d = json.load(urllib.request.urlopen(req, timeout=60))
+            req = urllib.request.Request("https://api.hyperliquid.xyz/info", data=b'{"type":"meta"}', headers={"Content-Type": "application/json"})
+            return {x["name"] for x in json.load(urllib.request.urlopen(req, timeout=60))["universe"]}
         except Exception:
-            break
+            time.sleep(5 * (k + 1))
+    return None
+HL_ADA = hl_nama()
+
+def hl_funding(coin, start_s):
+    """Funding per jam dari Hyperliquid sejak start_s: ([[t_s, rate], ...], lengkap?). Koin tak dikenal HL = ([], True)."""
+    if HL_ADA is not None and HL_NAME.get(coin, coin) not in HL_ADA: return [], True
+    out, start = [], start_s * 1000
+    for _ in range(80):
+        body = json.dumps({"type": "fundingHistory", "coin": HL_NAME.get(coin, coin), "startTime": start}).encode()
+        for k in range(7):
+            try:
+                req = urllib.request.Request("https://api.hyperliquid.xyz/info", data=body, headers={"Content-Type": "application/json"})
+                d = json.load(urllib.request.urlopen(req, timeout=60)); break
+            except Exception:                              # 429 = batas permintaan
+                time.sleep(6 * (k + 1))
+        else:
+            return out, False
         if not d:
             break
         out += [[x["time"] // 1000, float(x["fundingRate"])] for x in d]
         if len(d) < 500:
             break
         start = d[-1]["time"] + 1
-    return out
+    return out, True
 
 def do_coin(coin):
     kp, fp = f"{DATA}/klines/{coin}.json", f"{DATA}/funding/{coin}.json"
@@ -122,11 +140,15 @@ def do_coin(coin):
     fu = sorted({r[0]: r for r in fu}.values())
     json.dump(kl, open(kp, "w"))
     json.dump(fu, open(fp, "w"))
-    # Funding Hyperliquid (sumber bot live) untuk periode setelah arsip Binance terakhir
-    hl = hl_funding(coin, (fu[-1][0] if fu else int(time.time()) - 60 * 86400) - 3 * 86400)
+    # Funding Hyperliquid (sumber bot live; B9 22 Des 2026: dipakai lebih dulu daripada arsip Binance)
+    awal = min((fu[-1][0] if fu else int(time.time()) - 60 * 86400) - 3 * 86400, HL_SEJAK)
+    hl, ok = hl_funding(coin, awal)
+    STATUS_HL[coin] = awal if ok else None
+    if not ok: print(f"GAGAL funding HL {coin}")
     json.dump(hl, open(f"{DATA}/funding_hl/{coin}.json", "w"))
     first = time.strftime("%Y-%m", time.gmtime(kl[0][0])) if kl else "-"
     print(f"{coin:<7} candle {len(kl):>6} (mulai {first}) · funding {len(fu):>5}", flush=True)
 
 with ThreadPoolExecutor(3) as ex:
     list(ex.map(do_coin, COINS))
+json.dump(STATUS_HL, open(f"{DATA}/funding_hl/_status.json", "w"))
