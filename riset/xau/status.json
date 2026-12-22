@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 55,
-  "fokus": "22 Des: XAU-T8 (emas saja) lolos T1-T8 di DUA sumber data pada risiko nyata 1,0%/trade (Dukascopy +12,2%/thn DD 10,4; HistData +10,4% DD 9,0; runtun 9; 0 tahun minus). Risiko 1,0% DISETUJUI pemilik 22 Des → XAU LOLOS T1-T8 (biaya normal). Stres T5 9,0%. Uji maju bayangan sejak 22 Des. #133c dipensiunkan (risiko nyata ternyata sampai 1,6%).",
+  "fokus": "22 Des KOREKSI: XAU-T8 lolos T1-T8 di Dukascopy (+12,7%/thn, DD 11,3, runtun 9) tetapi di sumber kedua yang datanya sudah diperbaiki GAGAL T7 (runtun 12). Klaim dua sumber dicabut. Uji maju bayangan sejak 22 Des tetap jalan; konfigurasi 2026 perlu dipilih ulang dgn data bersih.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,

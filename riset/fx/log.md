@@ -191,3 +191,5 @@ G1-G4 (22 Des siang): gagal; terdekat FX + noise US100 6/7 di IS (T7 runtun 15).
 22 Des sore: H1-H12 mesin baru WR >= 55% (SUS TP 1R + dip US500/USTEC + noise ber-SL & rem). IS 7/7, OOS 4/7 -> gagal. Rincian LAPORAN_T1T8.md. Silang tidak punya edge SUSULAN.
 
 22 Des 16:00: K1-K8 + M1-M3. Terbaik M3 6/7 (T1 gagal). Rincian & tabel di LAPORAN_T1T8.md; data trade data/fx_kolam_m3.json.gz.
+
+22 Des 17:00: M4-M9. Terbaik M4 6/7 di dua sumber (T1). Cacat HistData 2023 ditemukan & diperbaiki. Rincian LAPORAN_T1T8.md.

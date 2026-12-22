@@ -64,3 +64,18 @@ Standard Cent MT5. Bebas swap untuk semua instrumen (Indonesia) -> skenario biay
 - Gagal: pasca-fix London, pra-fix ECB, kejutan data AS, 30 menit terakhir indeks, fix Tokyo harian, risiko menular ke yen; akhir bulan lolos IS tetapi gagal di uji.
 - Kelemahan: tidak tahan stres biaya (+0,03-0,05R): M3 stres +2,3%/thn. Spread nyata USDJPY jam 01:00 & 07:55 WIB harus diukur dulu.
 - 2023 & 2025 dilihat berkali-kali hari ini; versi apa pun yang "lolos" sesudah ini di data yang sama tidak bisa dipercaya. Bukti berikutnya harus dari data baru (bayangan).
+
+## FX babak 5 & 6 (M4-M9) + KOREKSI DATA (22 Des sore)
+**Cacat data:** HistData 20 Feb - Jul 2023 kehilangan 30-55% candle sejak +-10 UTC di semua instrumen. Diganti tick resmi Exness (beda harga median 0,1-0,6 bp). Skrip: tick_m5.py, sambung_2023.py. Semua hasil 2023 sebelum ini tidak sah.
+**Koreksi XAU-T8:** Dukascopy tetap 7/7 (+12,7%/thn, DD 11,3, runtun 9). HistData yang sudah diperbaiki 6/7: T7 gagal (runtun 12). Klaim "lolos di dua sumber" dicabut; konfigurasi 2026 dipilih dengan data cacat -> perlu dipilih ulang.
+**Validasi edge FX di 2001-2010 (belum pernah disentuh):** SUSULAN TP1 Sharpe 1,64 (WR 61%), gotobi 1,05, balik gotobi 1,48.
+**Spread asli akun Cent:** EURUSD 0,9 GBPUSD 1,1 USDJPY 1,05 AUDUSD 1,15 NZDUSD/USDCAD 1,7 USDCHF 1,3 pip; US500 0,54 bp, USTEC 0,40 bp (2019-24 jauh lebih mahal: 3-5 bp).
+| Versi | HistData 2015-26 | Harga+spread Exness 2015-26 | Gagal |
+|---|---|---|---|
+| **M4 (terbaik)** | +14,9%/thn, DD 16,1, runtun 10, 2023 -2,4, 2025 -2,2 | +14,1%/thn, DD 16,1, runtun 10, 2023 -3,0, 2025 -2,9 | T1 |
+| M6 | T1 LOLOS (0 tahun minus), runtun 21 | - | T7 |
+| M8 (tumpukan indeks dilarang) | 2023 -7,6, runtun 12 | 2023 -6,9 | T1, T7 |
+| M9 (metode kunci XAU-T8) | 0/24 aturan | 0/24 aturan | T1, T5 |
+- T1 di M6 lolos karena beberapa gaya menumpuk posisi beli indeks di 2023 (tahun saham bagus), bukan karena edge; begitu tumpukan dibatasi, 2023 kembali -7%.
+- Stres biaya M4: +4,6%/thn (HistData), +3,7%/thn (Exness), T1 T3 T5 T6 T7 gagal.
+- Pencarian dihentikan: +-35 rancangan. Satu versi lagi yang "lolos" di data ini tidak bisa dibedakan dari kebetulan.

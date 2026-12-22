@@ -1124,3 +1124,5 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). G1-G7 (19 v
 
 ## 22 Des 2026 · T1-T8 (perintah pemilik)
 XAU-T8 lolos T1-T8 dua sumber data @1,0%; #133c dipensiunkan (risiko nyata sampai 1,6%). Rincian: riset/push_2026_12_22/LAPORAN_T1T8.md.
+
+- 22 Des 17:00 KOREKSI: HistData Feb-Jul 2023 cacat; setelah diperbaiki XAU-T8 6/7 di HistData (T7 runtun 12), 7/7 di Dukascopy.

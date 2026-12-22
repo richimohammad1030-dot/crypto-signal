@@ -238,3 +238,5 @@ HASIL M8: 5/7 HistData, 5/7 Exness (2023 -7,6/-6,8) -> T1 yang lolos di M6 sebag
  Dataran = 24 aturan XAU: lihat balik {8;10} x teratas {1;3;5;10} x DD {14;16;18}. LOLOS = utama 7/7 normal di kedua sumber (2015-26 dan 2019-26) DAN >= 60% aturan lolos di kedua sumber.
  Bila gagal: SELESAI. Tidak ada M10 pada data sejarah ini; varian berikutnya yang "lolos" = kebetulan karena jumlah percobaan.
 KOREKSI: uji "Exness" untuk M4/M8 di atas keliru: variabel EXT tertimpa, sehingga harga masih HistData dan hanya spread yang Exness. Diulang dengan harga Exness (hasil di bawah); M9 baru dijalankan sesudahnya.
+HASIL M9: 0/24 aturan lolos (T1 & T5 gagal di semua; 2023 -5,5 s.d. -8,9) -> FX SELESAI di data sejarah ini. Terbaik tetap M4: 6/7 di HistData dan di harga+spread asli Exness, gagal hanya T1.
+DAMPAK KE XAU: sumber kedua XAU-T8 (HistData) juga cacat Feb-Jul 2023. Setelah diperbaiki dgn tick Exness XAUUSDc: Dukascopy 7/7 (+12,7%/thn, DD 11,3, runtun 9), HistData 6/7 (T7 runtun 12; +11,5%, DD 11,1). Klaim "lolos di dua sumber" DICABUT.

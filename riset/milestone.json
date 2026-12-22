@@ -354,13 +354,13 @@
      "bot": "xau",
      "teks": "Tutup T9 (P_rasio ≥ 0,90)",
      "status": "jalan",
-     "catatan": "T1–T8 LOLOS (risiko 1,0% disetujui 22 Des); T9 uji maju"
+     "catatan": "T1–T8 lolos di Dukascopy; sumber kedua gagal T7 (runtun 12) setelah data 2023 diperbaiki; T9 uji maju"
     },
     {
      "bot": "fx",
      "teks": "Tutup T2 & T9 (P ≥ 0,90), jaga T1 & T8",
      "status": "gagal",
-     "catatan": "T1–T8 belum lolos: M3 6/7 di uji 2019-26, tinggal T1 (2023 -9,0%, 2025 -2,0%)"
+     "catatan": "T1–T8 belum lolos: M4 6/7 di dua sumber data, tinggal T1 (2023 -3,0%, 2025 -2,9%)"
     },
     {
      "bot": "crypto",
