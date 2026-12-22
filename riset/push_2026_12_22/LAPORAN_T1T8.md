@@ -83,7 +83,7 @@ Standard Cent MT5. Bebas swap untuk semua instrumen (Indonesia) -> skenario biay
 ## Pemasangan bayangan (disetujui pemilik 22 Des 17:06)
 **Cacat data ke-2:** GRXEUR ("DAX") HistData 15 Jun 2020 - 3 Des 2023 berisi Euro Stoxx 50; diganti DE30 Exness. Hanya memengaruhi K5/K6. M4 final 2015-26: HistData +15,1%/thn, Exness +14,3%/thn, DD 16,1, runtun 10, tetap 6/7 (T1: 2023 -2,5/-2,5; 2025 -2,4/-3,1).
 **FX M4** -> `riset/fx/bayangan_m4.py` + `riset/fx/eksperimen/kandidat_fx_m4.py/.json`, dipanggil `riset/harian.py` tiap malam (hasil: riset/harian/fx.md, fx_m4.json). Harga & spread = tick akun Cent Exness.
- Paritas dengan mesin riset Jan-Nov 2026: 253 trade, semua sama kecuali 1 (arsip Exness GBPUSD kosong 30-31 Mar 2026). Bobot 2026 & 2027 dibekukan.
+ Paritas dengan mesin riset Jan-Nov 2026: 263 trade, semua sama kecuali 1 (arsip Exness GBPUSD kosong 30-31 Mar 2026). Bobot 2026 & 2027 dibekukan.
  Periode yang tidak pernah dipakai merancang (14 Nov - 21 Des 2026): 21 trade, WR 38%, **-3,22%**, DD 3,5% (live sejak 20 Nov: 12 trade, -1,90%). Terlalu sedikit untuk vonis; tidak dihitung sebagai uji maju.
  SYARAT LULUS UJI MAJU (ditetapkan 22 Des, sebelum data): sejak 23 Des, minimal 60 trade tutup DAN 8 minggu; total > 0, PF > 1,1, DD <= 10%, dan %-hasil lebih baik dari bot live di periode sama. Tidak ada penyetelan di tengah jalan.
 **XAU-T8:** setelan 2026 & 2027 dipilih ulang dengan data bersih (aturan pilih sama; setelan lama berhasil direproduksi persis dgn data lama). 4 dari 5 setelan 2026 tetap. Uji maju dihitung ulang sejak 23 Des.
