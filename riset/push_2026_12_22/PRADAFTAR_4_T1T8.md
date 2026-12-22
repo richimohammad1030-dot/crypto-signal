@@ -34,3 +34,5 @@ SUSULAN +67R, UTAMA +30R -> edge SUSULAN nyata, UTAMA mati sejak 2015.
 ## FX putaran F2 (sebelum hasil): mesin yang SAMA, parameter SAMA (tanpa setelan), di instrumen lain yang belum pernah diuji: 8 indeks, XAU, XAG, WTI, Brent.
 Saringan per kelompok (indeks / logam / minyak) di IS 2011-2018: PF bersih > 1,10 dan positif 2011-14 & 2015-18 per modul (UTAMA, SUSULAN, LANJUT) -> seluruh kelompok-modul
 yang lolos masuk komponen. Spread: SPX 0,6 NSX 2 DAX 3 UK 2 FR 2 JP 10 HK 10 AU 3 WTI/Brent 0,04 XAG 0,03 XAU 0,40.
+Hasil F2 (IS): lolos = SUSULAN di LOGAM (PF 1,34; +37,8R / +24,5R; emas sendiri +75R dari 199 trade) dan di MINYAK (PF 1,15). Indeks & modul lain gagal.
+OOS 2019-2026 kedua kelompok dibuka sekali sekarang, dilaporkan per instrumen. Pakai: LOGAM & MINYAK SUS masuk komponen FX (F3); emas SUS masuk komponen XAU (X6).
