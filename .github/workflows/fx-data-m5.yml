@@ -19,8 +19,8 @@ jobs:
         pair: [EURUSD, GBPUSD, USDJPY, AUDUSD]
         tahun: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Unduh

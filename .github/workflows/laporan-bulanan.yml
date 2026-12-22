@@ -4,8 +4,7 @@ name: Laporan Angka Bulanan
 # perbarui baseline.json (patokan cek kesehatan), cek label conviction, uji ML walk-forward,
 # lalu kirim ringkasan ke chat pribadi pemilik.
 on:
-  schedule:
-    - cron: "0 1 1 * *"        # tanggal 1, 08:00 WIB
+  # Penyala: alat/penjadwal.py tanggal 1 pukul 08:00 WIB (jadwal bawaan GitHub dicabut 23 Des 2026).
   workflow_dispatch: {}
 
 permissions:
@@ -20,14 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main          # selalu main TERBARU: run yang mengantre tidak boleh memakai catatan lama
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Pasang library analisis
         run: pip install -q numpy pandas scikit-learn scipy
       - name: Ambil cache data harga
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: data
           key: data-${{ github.run_id }}
@@ -57,10 +58,4 @@ jobs:
           s.tg_send(open(f).read())
           "
       - name: Simpan laporan dan patokan
-        run: |
-          git config user.name "signal-bot"
-          git config user.email "signal-bot@users.noreply.github.com"
-          git add baseline.json riset/laporan
-          git diff --cached --quiet || git commit -m "laporan angka bulanan $(date -u +%Y-%m)"
-          git pull --rebase -q || true
-          git push
+        run: bash alat/simpan.sh "laporan angka bulanan $(date -u +%Y-%m)" baseline.json riset/laporan

@@ -126,9 +126,10 @@ def cek_massal():
 # ---------------- E. sesi riset ----------------
 def cek_sesi():
     for b in BOTS:
-        fs = sorted(glob.glob(os.path.join(REPO, "riset", "laporan", b, "riset-*.md")) + glob.glob(os.path.join(REPO, "riset", "laporan", b, "riset-*.txt")))
-        if not fs: alarm[b].append("SESI: belum ada laporan riset"); continue
-        tg = max(re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(f)).group(1) for f in fs)
+        # 23 Des 2026: sesi riset Duet menulis YYYY-MM-DD.txt (tanpa awalan "riset-") -> semua laporan bertanggal dihitung
+        tgs = [m.group(1) for f in glob.glob(os.path.join(REPO, "riset", "laporan", b, "*")) if (m := re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(f)))]
+        if not tgs: alarm[b].append("SESI: belum ada laporan riset"); continue
+        tg = max(tgs)
         umur = (dt.date.today() - dt.date.fromisoformat(tg)).days
         info[b].append(f"sesi riset terakhir {tg}")
         if umur > 5: alarm[b].append(f"SESI RISET TERLAMBAT: laporan terakhir {umur} hari lalu (jadwal 2x/minggu) → cek scheduled task")

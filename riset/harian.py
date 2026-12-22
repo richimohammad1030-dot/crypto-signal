@@ -44,15 +44,10 @@ def xau():
     bag = []
     # 21 Des 2026: Setra dihapus (tidak gratis lagi). Data XAU riset = Dukascopy BID saja (bot = Dukascopy + selisih Exness konstan,
     # indikator & R tidak berubah oleh geseran konstan -> replay tetap sebanding).
-    r, okd = jalan("Unduh Dukascopy", ["riset/unduh_xau_panjang.py", DATA, "2015"], 1800); bag.append(r)
-    if not okd:
-        peringatan.append("XAU: unduh Dukascopy gagal (dipakai bibit riset/data + cache)")
-        rows = []
-        for p in sorted(glob.glob(f"{DATA}/dukascopy/*.json")): rows += json.load(open(p))
-        rows = sorted({x[0]: x for x in rows if not (x[1] == x[2] == x[3] == x[4])}.values())
-        if rows: json.dump(rows, open(f"{DATA}/xau_panjang.json", "w"))
-    else:
-        perbarui_bibit()
+    # 23 Des 2026: bibit repo + cache bot + hari yang kurang saja (dulu mengunduh ulang 2015-kini tiap malam -> habis waktu 30 menit).
+    r, okd = jalan("Unduh Dukascopy", ["riset/unduh_xau.py", DATA], 1200); bag.append(r)
+    if not okd: peringatan.append("XAU: unduh Dukascopy gagal/tidak lengkap")
+    if os.path.exists(f"{DATA}/xau_panjang.json"): perbarui_bibit()
     try:
         dk = json.load(open(f"{DATA}/xau_panjang.json")); awal = 1733011200       # 1 Des 2024
         xs = [x for x in dk if x[0] >= awal and not (x[1] == x[2] == x[3] == x[4])]

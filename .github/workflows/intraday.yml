@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write         # menyimpan intraday_state.json dan jurnal
+  actions: write          # alat/penjadwal.py menyalakan rutinitas & bot yang mati
 
 concurrency:
   group: intraday-state
@@ -20,8 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main          # selalu main TERBARU: run yang mengantre tidak boleh memakai catatan lama
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Pasang numpy
@@ -36,9 +39,10 @@ jobs:
           MODAL_USDT: ${{ vars.MODAL_USDT }}
         run: python intraday_bot.py
       - name: Simpan state
-        run: |
-          git config user.name "signal-bot"
-          git config user.email "signal-bot@users.noreply.github.com"
-          git add intraday_state.json jurnal
-          git diff --cached --quiet || git commit -m "intraday state $(date -u +%Y-%m-%dT%H:%M)"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+        run: bash alat/simpan.sh "intraday state $(date -u +%Y-%m-%dT%H:%M)" intraday_state.json jurnal
+      - name: Penjadwal dan penjaga mesin (rutinitas malam tepat waktu, bot gagal dinyalakan lagi)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python alat/penjadwal.py

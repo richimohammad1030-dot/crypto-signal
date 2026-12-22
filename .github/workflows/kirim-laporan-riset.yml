@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Kirim ringkasan ke chat pribadi
@@ -49,9 +49,14 @@ jobs:
           git pull -q --rebase origin main
           BOT=$(echo "$BR" | sed -E 's#^claude/riset-(crypto|xau|intraday|fx)-.*#\1#')
           case "$BOT" in crypto|xau|intraday|fx) ;; *) echo "Branch tidak dikenal: $BR"; exit 1;; esac
-          git checkout "origin/$BR" -- "riset/$BOT" 2>/dev/null || true
-          git checkout "origin/$BR" -- "riset/laporan/$BOT" 2>/dev/null || true
-          git add "riset/$BOT" "riset/laporan/$BOT" 2>/dev/null || true
+          # Hanya PERUBAHAN branch yang disalin (23 Des 2026). Dulu seluruh folder ditimpa versi branch, sehingga perbaikan yang
+          # masuk main setelah branch dibuat ikut hilang.
+          MB=$(git merge-base origin/main "origin/$BR")
+          git diff --binary "$MB" "origin/$BR" -- "riset/$BOT" "riset/laporan/$BOT" > /tmp/ubah.patch
+          if [ -s /tmp/ubah.patch ] && ! git apply --3way --index /tmp/ubah.patch; then
+            echo "Bentrok: berkas yang bentrok memakai versi laporan"
+            git diff --name-only --diff-filter=U | while read -r f; do git checkout --theirs -- "$f"; git add -- "$f"; done
+          fi
           git diff --cached --quiet || git commit -m "laporan riset dari $BR"
-          git push origin main
+          for i in 1 2 3 4 5; do git push -q origin main && break; git pull -q --rebase origin main || git rebase --abort; sleep 4; done
           git push origin --delete "$BR" || true

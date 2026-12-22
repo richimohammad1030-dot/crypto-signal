@@ -20,8 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main          # selalu main TERBARU: run yang mengantre tidak boleh memakai catatan lama
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Jalankan bot XAU
@@ -33,10 +35,4 @@ jobs:
           XAU_RISK_PCT: ${{ vars.XAU_RISK_PCT }}
         run: python gold_bot.py
       - name: Simpan state
-        run: |
-          git config user.name "signal-bot"
-          git config user.email "signal-bot@users.noreply.github.com"
-          git add gold_state.json jurnal gold_cache.json 2>/dev/null || git add gold_state.json jurnal
-          git diff --cached --quiet || git commit -m "xau state $(date -u +%Y-%m-%dT%H:%M)"
-          git pull --rebase -q || true
-          git push
+        run: bash alat/simpan.sh "xau state $(date -u +%Y-%m-%dT%H:%M)" gold_state.json jurnal gold_cache.json
