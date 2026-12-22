@@ -53,3 +53,6 @@ di open berikutnya, SL di ekstrem hari itu (min 0,15 ATR), TP 1R, tutup 23:00 WI
 Hasil F5: SEMUA gagal (IBS indeks PF 1,07-1,09 walau WR 64%; pasangan FX & gagal-tembus rugi).
 ## FX putaran F6 (sebelum hasil): alasan dari 18 Des "T7 butuh WR >= 50%" -> lapis keluar WAJIB aktif {k30, k50, k75}; MINYAK SUS wajib bobot 1 (satu-satunya modul baru
 yang lolos IS & OOS), UTAMA {0;0,5;1}, rng5 {0,1}, batas searah {2;3;99}, kunci-ytd {tanpa; 6;10} x 0,5; jeda {0;8}. Tanpa sleeve lain.
+Hasil F6: gagal (T1, T5). Info penting: aturan TETAP tanpa pilihan (SUSULAN + LANJUT + MINYAK, batas 3 searah USD, tanpa lapis) 2011-2026 di M5:
++12,5%/thn @0,75%, PF 1,29, runtun 9, 14 dari 16 tahun positif; gagal 2023 (-13,6), DD 25, 2,5 trade/mgg.
+## FX putaran F7 (eksplorasi terbuka, BUKAN pra-daftar bebas bias): aturan tetap di atas + penyeimbang {DI, NO1, TR} pada bobot tetap; dinilai 16 tahun 2011-2026.
