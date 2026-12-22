@@ -1,6 +1,6 @@
 """M4: mesin M3 + biaya indeks nyata + pelatihan FX sejak 2003 + penambang musiman (S, SI). EXT=/home/claude/extx."""
 import os, sys, pickle, itertools, numpy as np, pandas as pd
-os.environ["EXT"] = "/home/claude/extx"; H0 = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H0, os.path.join(H0, "..", "fx", "eksperimen"), os.path.join(H0, "..", "massal")]
+os.environ.setdefault("EXT", "/home/claude/extx"); H0 = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H0, os.path.join(H0, "..", "fx", "eksperimen"), os.path.join(H0, "..", "massal")]
 import bongkar as K, fx_h1 as A, fx_k1 as KK, fx_h4 as H4, fx_h10 as X, fx_m2 as M, fx_m3 as M3, fx_h2 as G, fx_f1 as F, inti, t7_keluar_fx as T, backtest as B, fx_live as FL
 AK = 1794441600; IDX = ("SPXUSD", "NSXUSD"); KK.H = pd.bdate_range("2001-02-01", "2026-11-12"); M.HB = KK.H
 def _gt():

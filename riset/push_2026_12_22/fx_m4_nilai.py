@@ -1,5 +1,5 @@
 import os, sys, itertools, pickle, numpy as np, pandas as pd
-os.environ["EXT"] = "/home/claude/extx"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fx_m2 as M, fx_h2 as G, fx_f1 as F, inti, bongkar as K
+os.environ.setdefault("EXT", "/home/claude/extx"); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fx_m2 as M, fx_h2 as G, fx_f1 as F, inti, bongkar as K
 def sh(t, a, b=2027, q="r"): y = [x for x in t if G.TS(a) <= x["t0"] < G.TS(b)]; s = pd.Series([x[q] for x in y], [x["t1"] // 86400 for x in y]).groupby(level=0).sum(); D = (b - a) * 365.25 - (48 if b == 2027 else 0); return s.sum() / D / np.sqrt((s ** 2).sum() / D) * 365.25 ** .5
 def lapor(P, D=15, dasar=2003, **k):
     t, TB = M.wf(P, D, dasar=dasar, **k)

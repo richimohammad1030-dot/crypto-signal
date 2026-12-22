@@ -237,3 +237,4 @@ HASIL M8: 5/7 HistData, 5/7 Exness (2023 -7,6/-6,8) -> T1 yang lolos di M6 sebag
  Pilih tiap 1 Jan dari 8 tahun terakhir (normal + stres), 5 teratas, DD target 16, risiko nyata <= 0,75%/trade. Setelan dipilih dari HistData lalu DITERAPKAN SAMA di Exness.
  Dataran = 24 aturan XAU: lihat balik {8;10} x teratas {1;3;5;10} x DD {14;16;18}. LOLOS = utama 7/7 normal di kedua sumber (2015-26 dan 2019-26) DAN >= 60% aturan lolos di kedua sumber.
  Bila gagal: SELESAI. Tidak ada M10 pada data sejarah ini; varian berikutnya yang "lolos" = kebetulan karena jumlah percobaan.
+KOREKSI: uji "Exness" untuk M4/M8 di atas keliru: variabel EXT tertimpa, sehingga harga masih HistData dan hanya spread yang Exness. Diulang dengan harga Exness (hasil di bawah); M9 baru dijalankan sesudahnya.
