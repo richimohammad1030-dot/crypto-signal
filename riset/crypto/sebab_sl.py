@@ -65,7 +65,7 @@ for x in live:
     if m is None or abs(m.R_KOTOR - x["R"]) > 0.05: beda.append((x, m))
 rv = rep[(rep.t_exit >= versi)]
 print(f"KESEHATAN sejak {wib(versi)}: live {len(live)} trade {sum(x['R'] for x in live):+.2f}R kotor · replay {len(rv)} trade "
-      f"{rv.R_KOTOR.sum():+.2f}R kotor ({rv.R_REAL.sum():+.2f}R bersih) · live tanpa pasangan/beda R: {len(beda)}")
+      f"{rv.R_KOTOR.sum():+.2f}R kotor ({rv.R_REAL.sum():+.2f}R bersih) · live tanpa pasangan/beda R: {len(beda)} (replay sejak 2019 = jalur slot berbeda, info saja; bukti kesetaraan = KESETARAAN LANGKAH)")
 for x, m in beda:
     ket = "tidak ada di replay" + (" (HYPE: data replay kurang)" if x["coin"] == "HYPE" else "") if m is None else f"R replay {m.R_KOTOR:+.2f}"
     print(f"  - {x['coin']} {'BUY' if x['d'] == 1 else 'SELL'} tutup {wib(x['t1'])} R live {x['R']:+.2f} → {ket}")

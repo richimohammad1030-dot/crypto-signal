@@ -495,14 +495,16 @@
         "2 cacat data ditemukan & diperbaiki (candle 2023 hilang, DAX tertukar)",
         "Diuji ulang di harga & spread asli akun Exness",
         "Intraday & Swing diuji ulang dengan funding Hyperliquid seperti bot live",
-        "Audit hari libur bot XAU & FX"
+        "Audit hari libur bot XAU & FX",
+        "Live vs backtest dibedah per langkah: Swing 813, XAU 465, FX 12 trade"
       ],
       "tercapai": [
         "FX M4: 6/7, tinggal T1 (2023 & 2025 minus); masuk bayangan",
         "XAU-T8: setelan dipilih ulang; KOREKSI hanya lolos di 1 dari 2 sumber data",
         "Intraday versi live dihitung ulang: tetap lolos T1–T9",
         "Swing K4: T1–T8 tetap lolos normal; KOREKSI klaim stres dicabut (2025 minus)",
-        "XAU & FX: MARKET LIBUR terpasang (25 Des, 1 Jan, Jumat Agung emas)"
+        "XAU & FX: MARKET LIBUR terpasang (25 Des, 1 Jan, Jumat Agung emas)",
+        "Semua selisih live vs backtest di 4 bot sudah dijelaskan; 6 indikator Q4 dikunci"
       ]
     },
     {

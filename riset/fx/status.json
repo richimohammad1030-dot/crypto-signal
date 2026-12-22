@@ -93,9 +93,9 @@
       "id": "fx-harian-cache",
       "bot": "fx",
       "judul": "Replay harian BEDA palsu: harian_fx.py fetch() tanpa fx_cache.json",
-      "detail": "Dengan file repo + fx_cache.json replay 7/8 IDENTIK (USDCHF SUS 1 Des +2,569R identik); sisa NZDUSD 27 Nov selisih 0,07R (era Setra). harian_fx.py di luar bagian MENU tidak boleh diubah sesi riset. · Pemilik SETUJU (Ruang Owner id 6, 5 Des). harian_fx.py di luar MENU terlarang untuk sesi riset → perlu dipasang dari chat project. Sementara: eksperimen/replay_cache_fx_2026-12-09.py (offline, 7/8 IDENTIK 9 Des).",
+      "detail": "Selesai 22 Des: alat cek memakai cache bot. Live vs replay 12/12 trade sama (NZDUSD 27 Nov R beda = bug SL-ke-entry yang sudah diperbaiki). · Dengan file repo + fx_cache.json replay 7/8 IDENTIK (USDCHF SUS 1 Des +2,569R identik); sisa NZDUSD 27 Nov selisih 0,07R (era Setra). harian_fx.py di luar bagian MENU tidak boleh diubah sesi riset. · Pemilik SETUJU (Ruang Owner id 6, 5 Des). harian_fx.py di luar MENU terlarang untuk sesi riset → perlu dipasang dari chat project. Sementara: eksperimen/replay_cache_fx_2026-12-09.py (offline, 7/8 IDENTIK 9 Des).",
       "sejak": "2026-12-06",
-      "status": "disetujui"
+      "status": "selesai"
     },
     {
       "id": "fx-bayangan-ansambel",

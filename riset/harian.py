@@ -103,6 +103,11 @@ def crypto(C):
     if not ok: peringatan.append("Crypto: unduh gagal")
     r, ok = jalan("Penyebab SL 7 hari + kesehatan", ["riset/crypto/sebab_sl.py", ".", DATA, "7"]); bag.append(r)
     if not ok: peringatan.append("Crypto: sebab_sl gagal")
+    # 22 Des 2026 (indikator Q4 no. 4): kesetaraan sejati bot live vs mesin, langkah demi langkah dari state.json di git
+    import subprocess as _sp; _sp.run(["git", "fetch", "-q", "--shallow-since=5 days ago", "origin", "main"], check=False)
+    r, ok = jalan("Kesetaraan langkah live = mesin", ["riset/crypto/kesetaraan_langkah.py", ".", DATA, "3"], 1500); bag.append(r)
+    if not ok: peringatan.append("Crypto: kesetaraan langkah gagal")
+    elif "  BEDA " in r: peringatan.append("Crypto: langkah live beda dengan mesin — cek riset/harian/crypto.md")
     r, ok = jalan("Bayangan", ["riset/crypto/bayangan.py", ".", DATA]); bag.append(r)
     if not ok: peringatan.append("Crypto: bayangan gagal")
     return bag

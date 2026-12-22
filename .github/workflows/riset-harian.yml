@@ -52,6 +52,6 @@ jobs:
         run: |
           git config user.name "signal-bot"
           git config user.email "signal-bot@users.noreply.github.com"
-          git add -A riset/harian riset/kelayakan.json riset/pengawas.json riset/*/alarm.json riset/auditor/vonis.json riset/laporan/auditor riset/data/xau_dukascopy_h1.json.gz
+          git add -A riset/harian riset/kelayakan.json riset/pengawas.json riset/*/alarm.json riset/auditor/vonis.json riset/laporan/auditor riset/data/xau_dukascopy_h1.json.gz riset/crypto/kesetaraan_langkah.json
           git diff --cached --quiet || git commit -m "rutinitas harian riset $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

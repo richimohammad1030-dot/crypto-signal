@@ -36,7 +36,8 @@ def replay_ok(bot):
     if not os.path.exists(p): return None
     t = open(p, encoding="utf-8").read()
     if bot == "crypto":
-        m = re.search(r"live tanpa pasangan/beda R: (\d+)", t); return m is not None and int(m.group(1)) == 0
+        # 22 Des 2026: kesetaraan langkah (state live -> mesin); "live tanpa pasangan" di replay 2019+ = jalur slot berbeda, bukan bug
+        m = re.search(r"KESETARAAN LANGKAH:.*?beda (\d+)", t); return None if m is None else int(m.group(1)) == 0
     if bot == "intraday":
         # selisih yang sudah diketahui & diperbaiki (tidak dihitung): I-45 jendela funding 72 jam, diperbaiki 29 Nov 2026
         DIKETAHUI = ("ATOM B-short isi Thu 26 Nov",)

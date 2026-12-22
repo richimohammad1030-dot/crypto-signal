@@ -105,6 +105,14 @@
       "detail": "18 Des: pemilik SETUJU risiko K4 0,54% (usulan sesi push 18 Des, push-2026-12-18.md; dihitung ulang tiap 1 Jan atau bila DD MTM stres baru > DD latih). Pemasangan di bot/bayangan di luar folder riset → menunggu sesi project. Sesi riset tidak mengubah bot live.",
       "sejak": "2026-12-18",
       "status": "disetujui pemilik, menunggu pemasangan"
+    },
+    {
+      "id": "B-CRYPTO-FUNDGAGAL",
+      "bot": "crypto",
+      "judul": "Data funding gagal diambil dianggap \"tidak positif\" (order SELL dibatalkan)",
+      "detail": "12 Des 15:00 PUMP: 1 dari 813 langkah live. Usulan: bila pengambilan gagal, order SELL lama dipertahankan sampai cek berikutnya dan tidak ada order SELL baru. Order baru tetap butuh funding > 0. Bot live belum diubah.",
+      "sejak": "2026-12-22",
+      "status": "menunggu"
     }
   ],
   "sesi_terakhir": "2026-12-22",
