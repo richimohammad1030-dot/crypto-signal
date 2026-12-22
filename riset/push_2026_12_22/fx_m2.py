@@ -43,12 +43,15 @@ def stat(L, a, b, q="rs"):
     y = [x for x in L if x["t0"] >= a and x["t1"] < b]
     if len(y) < 20: return None
     r = np.array([x[q] for x in y]); s = pd.Series(r, [x["t1"] // 86400 for x in y]).groupby(level=0).sum(); D = (b - max(a, y[0]["t0"])) / 86400; m = s.sum() / D; return m / np.sqrt((s ** 2).sum() / D - m * m) * 365.25 ** .5, r.mean(), r.var()
-def wf(P, TDD=10, jend=None, amb=.3, mon=True, mx=.75, cetak=False, mulai=2015, dasar=2011, kunci="rs"):
+def wf(P, TDD=10, jend=None, amb=.3, mon=True, mx=.75, cetak=False, mulai=2015, dasar=2011, kunci="rs", nmaks=None):
     out = []; TB = {}
     for Y in range(mulai, 2027):
         b, a = G.TS(Y), G.TS(max(dasar, Y - jend) if jend else dasar); W = {}
         for s, L in P.items():
             q = stat(L, a, b, kunci)
+            if q and nmaks:
+                y = [x for x in L if x['t0'] >= a and x['t1'] < b]
+                if len(y) / ((b - y[0]['t0']) / 86400 / 365.25) > nmaks: q = None
             if q and q[0] > amb and q[1] > 0: W[s] = q[1] / q[2]
         if not W: continue
         H = sorted([(x["t1"], x["s"], x["rs"]) for s in W for x in P[s] if x["t0"] >= a and x["t1"] < b]); r = np.array([h[2] for h in H]); wv = np.array([W[h[1]] for h in H]); best = None

@@ -224,3 +224,9 @@ HASIL M5: 2015-26 5/7, 2019-26 4/7 (lebih buruk dari M4) -> ensembel DITOLAK. Ac
 HASIL M6: 0 TAHUN MINUS 2015-2026 (T1 LOLOS pertama kali; 2023 +0,6; 2025 +3,9), +11,7%/thn, DD 9,1, Sharpe 1,49; gagal HANYA T7 (runtun 21; 23,5 trade/mgg). T1 lolos di 7/12 dataran. Stres -0,2%/thn (rapuh terhadap biaya).
 ## M7 (sebelum hasil): M6 + aturan struktur untuk T7: gaya hanya ikut bila rata-rata masa lalunya <= 150 trade/tahun. Dasar: runtun acak tumbuh dgn jumlah trade; total sasaran <= +-10/mgg. Angka 150 ditetapkan sekarang; dataran 100/150/200 dilaporkan.
  Dataran 12 sama (DD x jendela x ambang) + 2 varian batas. Syarat lolos sama; lalu WAJIB lolos di data tick Exness 2019-26 juga.
+HASIL M7: 5/7 (T1 2023 -2,5; T7 15); dataran T1 lolos 5/12. Diagnosa: runtun berisi TIKET KEMBAR (US500 & USTEC, gaya sama, jam sama) dan beberapa gaya beli-indeks menumpuk -> risiko nyata satu taruhan bisa 3-4 x 0,75%.
+## M8 (sebelum hasil): M7 + BATAS TUMPUKAN (manajemen risiko, setara cap searah USD di bot live):
+ (a) gaya indeks beli multi-hari (DIP Q1 Q2 Q4 Q5 N1 N2 N7 ML) hanya di SATU instrumen: USTEC (spread termurah 0,40 bp, fakta terukur);
+ (b) maksimal 1 posisi beli-indeks terbuka dari semua gaya itu; sinyal berikutnya dilewati (NOISE intraday terpisah);
+ (c) maksimal 3 posisi FX searah USD dari SEMUA gaya FX (sebelumnya hanya SUS).
+ Utama & dataran = M7. Diuji di HistData DAN tick Exness (7 mayor 2019-26, spread asli saat masuk & keluar + 0,2 pip). LOLOS = 7/7 utama di kedua sumber.
