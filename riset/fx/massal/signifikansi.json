@@ -1282,5 +1282,35 @@
   "P_semua": 0.742,
   "P_oos": 0.801,
   "siap": false
+ },
+ "F012 ACAK snr0.25/1 N3 mom20 atas q0.8 w0 SUS er5 atas q0.7 w0.5 monPF pair 180h<0.9 jeda6": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.647,
+  "P_oos": 0.637,
+  "siap": false
+ },
+ "F012 ACAK snr0.25/1.25 B3 mom20 atas q0.7 w0 N3 mom20 atas q0.8 w0 monPF pair 180h<1.0 jeda6": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.776,
+  "P_oos": 0.741,
+  "siap": false
+ },
+ "F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026122201-30": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.89,
+  "P_oos": 0.634,
+  "siap": false
+ },
+ "F012 ACAK snr0.75/1.5 N3 er20 atas q0.85 w0 B3 mom20 atas q0.7 w0.5 monPF pair 365h<1.0": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.93,
+  "P_oos": 0.842,
+  "siap": true
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122201-13": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.866,
+  "P_oos": 0.878,
+  "siap": false
  }
 }

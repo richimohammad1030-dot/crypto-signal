@@ -3765,5 +3765,64 @@
    2018
   ],
   "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N6 b0.75 k0.05 mon(540, 0.8, 0.0) kombo1.5": {
+  "sejak": "2026-12-22",
+  "is_": 0.6200152045558086,
+  "oos": 1.7139340928872049,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl1.75 mr_q0.7 k6_q0.6 w_rez0.75 mon_hari540 mon_amb1.1 mon_w0.25 mon_n15 oco_hari540 oco_amb1.2 oco_n12": {
+  "sejak": "2026-12-22",
+  "is_": 0.5553983309251483,
+  "oos": 1.4689083221967194,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl1.75 mr_q0.7 k6_q0.8 w_rez0.5 mon_hari270 mon_amb1 mon_w0 mon_n30 oco_hari540 oco_amb1.1 oco_n20": {
+  "sejak": "2026-12-22",
+  "is_": 0.6669137877231883,
+  "oos": 1.9086864443383804,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew0.75 rezim(0, 1) kunci(4, 0.75, 0.2)": {
+  "sejak": "2026-12-22",
+  "is_": 0.5153130385169332,
+  "oos": 2.0541719535610485,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 GAPw0.5+PDR-ikut-1.0-Nonew1.0 rezim(0, 1) kunci(3, 0.75, 0.1)": {
+  "sejak": "2026-12-22",
+  "is_": 0.509938052443056,
+  "oos": 1.9850284426273843,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.6 k6_q0.8 w_rez0.75 mon_hari365 mon_amb0.9 mon_w0 mon_n30 oco_hari365 oco_amb9e+09 oco_n20": {
+  "sejak": "2026-12-22",
+  "is_": 0.4780840250576333,
+  "oos": 1.7258759430595392,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.6 k6_q0.8 w_rez0.75 mon_hari365 mon_amb0.9 mon_w0 mon_n15 oco_hari365 oco_amb1.2 oco_n20": {
+  "sejak": "2026-12-22",
+  "is_": 0.473463105721878,
+  "oos": 1.5815856951427276,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }

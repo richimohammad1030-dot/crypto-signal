@@ -539,5 +539,16 @@
    "pf": 1.9016162292954024,
    "rasio": 3.25224498487532
   }
+ },
+ {
+  "tanggal": "2026-12-22",
+  "n_varian": 251,
+  "n_penantang": 6,
+  "terbaik": {
+   "nama": "CM014 ACAK snr-keluar D PW b0.2 k0.1 p99 d0.0 buf0.1 jeda3",
+   "minus": 0,
+   "pf": 1.674556440287438,
+   "rasio": 2.534872033367152
+  }
  }
 ]

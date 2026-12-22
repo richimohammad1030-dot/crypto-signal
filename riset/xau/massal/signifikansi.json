@@ -1222,5 +1222,35 @@
   "P_semua": 0.751,
   "P_oos": 0.872,
   "siap": false
+ },
+ "X011 ACAK kombo_sl1.75 mr_q0.7 k6_q0.8 w_rez0.5 mon_hari270 mon_amb1 mon_w0 mon_n30 oco_hari540 oco_amb1.1 oco_n20": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.475,
+  "P_oos": 0.518,
+  "siap": false
+ },
+ "X019 ACAK kunci-runtun N6 b0.75 k0.05 mon(540, 0.8, 0.0) kombo1.5": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.729,
+  "P_oos": 0.155,
+  "siap": false
+ },
+ "X011 ACAK kombo_sl1.75 mr_q0.7 k6_q0.6 w_rez0.75 mon_hari540 mon_amb1.1 mon_w0.25 mon_n15 oco_hari540 oco_amb1.2 oco_n12": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.334,
+  "P_oos": 0.323,
+  "siap": false
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew0.75 rezim(0, 1) kunci(4, 0.75, 0.2)": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.616,
+  "P_oos": 0.911,
+  "siap": false
+ },
+ "X021 ACAK modul2 GAPw0.5+PDR-ikut-1.0-Nonew1.0 rezim(0, 1) kunci(3, 0.75, 0.1)": {
+  "tanggal": "2026-12-22",
+  "P_semua": 0.343,
+  "P_oos": 0.849,
+  "siap": false
  }
 }
