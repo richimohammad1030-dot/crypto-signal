@@ -9,3 +9,7 @@ x kunci-ytd (36) x jeda bayangan setelah {-, 6, 8} rugi beruntun. Tiap tahun Y d
 Hasil X1: Dukascopy 5/7 normal & stres (gagal T5 8,8%, T7 12; 0 tahun minus), HistData 4/7 (T1 2018 -2,0; T5 6,8%; T7 11). Dekat, belum lolos.
 ## XAU putaran X2 (sebelum hasil)
 Tambah komponen DI = beli koreksi 8 indeks (trade PORT, SL 3 ATR) berbobot risiko {0; 0,25; 0,5; 1} R; TX {0; 0,5; 1}; target DD latih 18% (batas 0,8% tetap). Lainnya = X1.
+Hasil X2: Dukascopy normal 6/7 (T7 12), stres 3/7; HistData 3/7. DI menumpuk 8 indeks sekaligus -> 2018 -14..-27%.
+## XAU putaran X3 (sebelum hasil)
+(a) kunci saat runtun DI DALAM mesin (#109b): {-, setelah 3 atau 5 rugi, +0,3R -> +0,15R atau +0,5R -> +0,2R}; (b) DI maks 2 indeks bersamaan, bobot {0;0,25;0,5};
+(c) TX {0;0,5;1}; ID {0,5;1}; (d) pilihan = rata-rata 5 konfigurasi skor teratas (bobot 1/5, trade sama digabung) agar tidak bergantung satu konfigurasi; target DD latih 16%.
