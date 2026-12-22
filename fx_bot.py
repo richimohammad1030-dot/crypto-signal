@@ -2,7 +2,7 @@
 Bot sinyal FX MAJOR (EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD) -> Telegram, label [FX MAJOR].
 3 bot saling menutup celah (pemilik, 20 Nov 2026; riset forex_major/ putaran 1-7; strategi: riset/fx/STRATEGI.md):
   UTAMA/SUSULAN (Selasa-Jumat): breakout level minggu lalu. SEJAK 23 Des 2026 order hanya dikirim fx_pantau.py saat harga sudah dekat level
-          (<= 0,1 ATR, dicek tiap 15 menit 07:00-21:00 WIB), berlaku s/d 23:00; bot ini melacak terisi/SL/TP-nya.
+          (<= 0,15 ATR, dicek tiap 15 menit 07:00-21:00 WIB), berlaku s/d 23:00; bot ini melacak terisi/SL/TP-nya.
   LANJUT  setelah UTAMA/SUSULAN kena TP: market searah.
   Semua ditutup 23:00 WIB. Risiko 0,75%/posisi.
 Mesin = forex_major/fx_live.py (fungsi backtest yang sama -> live identik dengan riset). Tiap run: unduh H1 Dukascopy 7 pair (+ selisih Exness EXNESS_OFF_FX),

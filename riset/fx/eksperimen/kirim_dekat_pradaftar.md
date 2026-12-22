@@ -31,3 +31,9 @@ Syarat sama. Bila tidak ada yang >= 80% dan lolos R/PF, dipilih yang lolos R/PF 
 - MARKET setelah tembus (terisi 100%) GAGAL di 2023-26 (PF 0,91-1,00).
 - Paritas fx_live.putuskan = riset: 547 hari, 0 beda. Gladi 1-22 Des dengan harga Yahoo: 2 sinyal sama dengan Exness, 1 beda 0,2 pip.
 - Temuan: sinyal "07:00" selama ini baru tiba +-08:15 (bot butuh candle pertama hari itu).
+
+## PERUBAHAN 23 Des 2026 01:39 WIB (keputusan pemilik: "pasang yang hasil ujinya paling besar")
+x diubah 0,1 -> **0,15 ATR** sebelum sinyal pertama aturan baru. Total 2019-26 terbesar dari semua jarak yang diuji (+103R; x 0,2 +93R; x 0,1 +47R). Syarat terisi >= 80% di pra-daftar
+dilepas pemilik dengan sadar (75% / 80%). Dengan LANJUT @0,75%: +10,5%/thn, PF 1,32, DD 15,8%, runtun 16; per tahun R: 2019 -15,7; 2020 +38,1; 2021 +18,4; 2022 +16,7; 2023 -4,8; 2024 +0,5; 2025 +16,0; 2026 +41,9.
+T1 (2019, 2023 minus) dan T7 tetap gagal. Angka ini dipilih setelah hasil terlihat, jadi harapan nyata lebih rendah; bukti = uji maju sejak 23 Des.
+Perbaikan teknis: pengecekan 07:00 memakai harga terakhir sebelum 07:00 (candle hari itu belum ada).

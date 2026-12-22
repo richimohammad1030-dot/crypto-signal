@@ -55,11 +55,11 @@ def day(data, d):
 
 
 # ---------------- ATURAN KIRIM (pemilik, 22 Des 2026; riset/fx/eksperimen/kirim_dekat_pradaftar.md) ----------------
-# Order dikirim HANYA bila harga sudah <= X_KIRIM x ATR harian dari level (EURUSD +-5 pip), dicek tiap 15 menit 07:00-21:00 WIB Selasa-Jumat.
+# Order dikirim HANYA bila harga sudah <= X_KIRIM x ATR harian dari level (0,15 = pilihan pemilik 23 Des 01:39: hasil uji terbesar), dicek tiap 15 menit 07:00-21:00 WIB Selasa-Jumat.
 # Sekali kirim berlaku s.d. 23:00, tidak dihapus/dipasang ulang 14:00-15:00. SL/TP mengikuti jam kirim: sebelum 14:00 = UTAMA, sesudahnya = SUSULAN.
 # Level yang sudah tersentuh hari itu tidak dikirim. Batas: 1 per pair, 2 searah USD, 4 sinyal per hari (dihitung saat kirim -> tidak ada order yang perlu dibatalkan).
 MULAI_KIRIM = 20810                     # hari UTC pertama aturan ini: 23 Des 2026
-X_KIRIM, LEWAT, LANGKAH, AWAL, AKHIR = 0.1, 0.1, 900, 0, 14 * 3600
+X_KIRIM, LEWAT, LANGKAH, AWAL, AKHIR = 0.15, 0.1, 900, 0, 14 * 3600
 
 
 def level_hari(P, d):

@@ -1,5 +1,5 @@
 """PEMANTAU SINYAL FX MAJOR (pemilik, 22 Des 2026): tiap 15 menit (07:00-21:00 WIB, Selasa-Jumat) cek apakah harga sudah dekat level
-(<= 0,1 ATR harian). Hanya order yang dekat dikirim ke Telegram; sekali kirim berlaku s.d. 23:00. Aturan = forex_major/fx_live.putuskan (sama dengan riset
+(<= 0,15 ATR harian). Hanya order yang dekat dikirim ke Telegram; sekali kirim berlaku s.d. 23:00. Aturan = forex_major/fx_live.putuskan (sama dengan riset
 riset/fx/eksperimen/kirim_dekat.py). Terisi/SL/TP tetap dilacak fx_bot.py dari candle H1 Dukascopy memakai catatan fx_sinyal.json.
 Harga berjalan: Yahoo Finance 5 menit, dikalibrasi ke Dukascopy + selisih Exness (galat p90 <= 1,5 pip; USDCAD 2,5). Workflow: .github/workflows/fx-pantau.yml
 (satu run memantau +-1 jam lalu digantikan run berikutnya). Pemakaian: python fx_pantau.py [--sekali] [--uji: tanpa kirim/simpan]"""
@@ -64,11 +64,11 @@ def harga_kini(P5, off, H1, d, now):
     out = {}
     for p, rows in P5.items():
         if off.get(p) is None: continue
-        r = [x for x in rows if x[0] >= d * 86400 and x[0] <= now]
-        if not r or now - r[-1][0] > 600: continue
+        semua = [x for x in rows if x[0] <= now]; r = [x for x in semua if x[0] >= d * 86400]      # tepat 07:00 candle hari ini belum ada -> rentang kosong
+        if not semua or now - semua[-1][0] > 660: continue
         h = H1[p]; m = h.t >= d * 86400
-        hi = max([x[2] - off[p] for x in r] + (h.h[m].tolist() if m.any() else [])); lo = min([x[3] - off[p] for x in r] + (h.l[m].tolist() if m.any() else []))
-        out[p] = (r[-1][4] - off[p], hi, lo)
+        hi = max([x[2] - off[p] for x in r] + (h.h[m].tolist() if m.any() else []), default=-1e9); lo = min([x[3] - off[p] for x in r] + (h.l[m].tolist() if m.any() else []), default=1e9)
+        out[p] = (semua[-1][4] - off[p], hi, lo)
     return out
 
 

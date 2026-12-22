@@ -14,7 +14,7 @@ import fx_live as F, backtest as B, riset_putaran6 as P6
 from fx_bot import fetch, ke_exness
 
 # ekspektasi backtest Dukascopy 2015-2026 (riset putaran 7, spread Exness): R rata-rata/trade & win rate per bot
-EKSPEKTASI = {"N3": (0.035, 0.22), "SUS": (0.11, 0.50), "B3": (0.07, 0.61)}      # aturan kirim dekat, M5 Exness 2019-26 (22 Des 2026)
+EKSPEKTASI = {"N3": (0.063, 0.22), "SUS": (0.18, 0.52), "B3": (0.10, 0.63)}      # aturan kirim dekat, M5 Exness 2019-26 (22 Des 2026)
 MENU = {   # bayangan: nama -> (UK, SK, pakai_susulan, pakai_lanjut, balas)
     "Aturan kirim lama (semua order 07:00/15:00)": (F.UK, F.SK, True, True, None),
     "Tanpa pecah (UTAMA s/d 23:00, tanpa susulan)": (dict(F.UK, exp=16), F.SK, False, True, None),
