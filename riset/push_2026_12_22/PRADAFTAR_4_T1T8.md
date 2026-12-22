@@ -65,3 +65,5 @@ tertulis di #133c (18 Des) dan X1-X5. Batas pemilik = 0,8%. X5 diulang dengan ba
 arah vs tren D1 20/60/120; momentum keranjang USD 5 & 20 hari searah; ATR14/ATR100; rng5; jarak level/ATR; gerak hari ini sampai 15:00/ATR; biaya/R; hari; jumlah pair
 yang juga dekat level searah USD; umur level (hari sejak high/low minggu lalu); tutup D1 kemarin di sisi mana SMA50.
 Ciri dipakai hanya bila selisih R/trade tertil atas-bawah searah di 2010-14 DAN 2015-18 dan |t| gabungan >= 2,0. Lalu 2019-26 dibuka sekali.
+Hasil G1: dari 14 ciri hanya SATU lolos: JAM ISI (t -3,9; -3,4 di 2010-14, -2,1 di 2015-18): order yang terisi >= 14:00 UTC (21:00 WIB) rugi -0,08R, yang terisi 15-18 WIB +0,23R.
+Aturan ditetapkan dari IS: order SUSULAN kadaluarsa pada jam pertama yang rata-rata R-nya <= 0 di KEDUA paruh IS. Lalu 2019-26 dibuka sekali; aturan sama dipakai di MINYAK.
