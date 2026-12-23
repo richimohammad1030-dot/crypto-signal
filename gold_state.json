@@ -1,5 +1,5 @@
 {
- "last_ts": 1798016400,
+ "last_ts": 1798023600,
  "pend": null,
  "pos": {
   "d": -1,
@@ -583,7 +583,9 @@
   "1797341400|Core PPI m/m",
   "1797341400|PPI m/m",
   "1797427800|Core Retail Sales m/m",
-  "1797427800|Retail Sales m/m"
+  "1797427800|Retail Sales m/m",
+  "1798032600|Core PCE Price Index m/m",
+  "1798032600|Final GDP q/q"
  ],
  "recap_month": "2026-11-01T00:00:00+07:00",
  "c07": {
@@ -1212,11 +1214,8 @@
     "d": -1
    }
   },
-  "t": 1798020439
+  "t": 1798028015
  },
- "cad2_log": {
-  "Hyperliquid": 10
- },
- "cad_aktif": true,
- "cad2_warn": 1798020439
+ "cad2_log": {},
+ "cad_aktif": false
 }
