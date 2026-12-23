@@ -46,11 +46,24 @@ def lubang(D):
     for p in K.FX7:
         d, n = np.unique(D[p][0] // 86400, return_counts=True); n = dict(zip(d.tolist(), n.tolist())); o += [f"{p} {time.strftime('%d %b', time.gmtime(x * 86400))}" for x in range(max(MAJU // 86400, ak - 30), ak) if (x + 3) % 7 < 5 and time.strftime("%m-%d", time.gmtime(x * 86400)) not in ("12-25", "01-01") and n.get(x, 0) < 200]
     return o
+TRIO0 = 1798070400                                                                       # 24 Des 2026 00:00 UTC: awal uji maju TRIO
+def trio(SM, ak):
+    """TRIO (24 Des 2026): hanya tiga gaya yang aturannya untung di 2001-10, 2011-18, DAN 2019-26 (SUSULAN TP 1R, gotobi beli, gotobi balik), 0,75%/trade rata,
+    monitor baku: PF 365 hari gaya < 1 (min 20 trade tutup) -> 0,5x. Aturan & syarat lulus: riset/fx/mesin_baru_2026_12_24/PRADAFTAR.md. Tidak ada bobot terpilih."""
+    X = sorted([x for x in SM if x["s"] in ("SUS", "K1", "K2")], key=lambda x: x["t0"]); O = []
+    for x in X:
+        if x["t0"] < TRIO0: continue
+        h = [y["r"] for y in X if y["s"] == x["s"] and not y["buka"] and x["t0"] - 365 * 86400 <= y["t1"] <= x["t0"]]; w = .5 if len(h) >= 20 and sum(v for v in h if v > 0) < -sum(v for v in h if v < 0) else 1.0
+        O.append(dict(x, w=.75 * w, persen=x["r"] * .75 * w))
+    S = sorted([x for x in O if not x["buka"]], key=lambda x: x["t1"]); r = np.array([x["persen"] for x in S]); dd = float((np.maximum.accumulate(np.r_[0, np.cumsum(r)])[1:] - np.cumsum(r)).max()) if len(r) else 0
+    u, g = r[r > 0].sum() if len(r) else 0, -r[r < 0].sum() if len(r) else 0
+    print(f"TRIO (sejak 24 Des): {len(r)} trade · {r.sum() if len(r) else 0:+.2f}% · WR {np.mean(r > 0) if len(r) else 0:.0%} · PF {u / g if g else 0:.2f} · DD {dd:.2f}% · terbuka {sum(x['buka'] for x in O)} · syarat 30 trade & 8 minggu")
+    json.dump(dict(diperbarui=int(time.time()), data_sampai=ak, trade=[{k: (round(v, 5) if isinstance(v, float) else v) for k, v in x.items() if k != "u"} for x in O]), open(os.path.join(REPO, "riset", "harian", "fx_trio.json"), "w"), indent=0)
 if __name__ == "__main__":
     D = data(); ak = min(int(v[0][-1]) for v in D.values()); mula = {p: time.strftime("%d %b %H:%M", time.gmtime(int(v[0][-1]) + 25200)) for p, v in D.items()}
     if time.time() - ak > 5 * 86400: masalah.append("data terakhir lebih tua dari 5 hari: " + str(min(mula.values())))
     lb = lubang(D); masalah += ["data bolong: " + ", ".join(lb[:8])] if lb else []
-    T = K.tertimbang(K.Mesin(D).semua(), MAJU); S = sorted([x for x in T if not x["buka"]], key=lambda x: x["t1"]); print(f"Uji maju sejak 23 Des 2026 · data s.d. {time.strftime('%d %b %Y %H:%M', time.gmtime(ak + 25200))} WIB · harga & spread akun Exness Cent")
+    SM = K.Mesin(D).semua(); T = K.tertimbang(SM, MAJU); S = sorted([x for x in T if not x["buka"]], key=lambda x: x["t1"]); print(f"Uji maju sejak 23 Des 2026 · data s.d. {time.strftime('%d %b %Y %H:%M', time.gmtime(ak + 25200))} WIB · harga & spread akun Exness Cent")
     r = np.array([x["persen"] for x in S]); eq = np.cumsum(r) if len(r) else np.zeros(1); dd = float((np.maximum.accumulate(np.r_[0, eq])[1:] - eq).max()) if len(r) else 0; run = best = 0
     for v in r: run = run + 1 if v < 0 else 0; best = max(best, run)
     print(f"M4 : {len(r)} trade · {r.sum() if len(r) else 0:+.2f}% · WR {np.mean(r > 0) if len(r) else 0:.0%} · DD {dd:.2f}% · runtun rugi {best} · terbuka {sum(x['buka'] for x in T)}")
@@ -60,4 +73,6 @@ if __name__ == "__main__":
         if y: print(f"  {s:<4} {len(y):>3} trade · {sum(y):+.2f}%")
     for x in (S[-8:] + [x for x in T if x["buka"]]): print(f"  - {time.strftime('%d %b %H:%M', time.gmtime(x['t0'] + 25200))} WIB {x['s']:<4} {'BUY' if x['d'] > 0 else 'SELL'} {SIM[x['p']]} @ {x['e']:.5g} SL {x['sl']:.5g} · {'TERBUKA' if x['buka'] else 'tutup'} {x['r']:+.2f}R x {x['w']:.2f}% = {x['persen']:+.2f}%")
     json.dump(dict(diperbarui=int(time.time()), data_sampai=ak, trade=[{k: (round(v, 5) if isinstance(v, float) else v) for k, v in x.items() if k != "u"} for x in T]), open(os.path.join(REPO, "riset", "harian", "fx_m4.json"), "w"), indent=0)
+    _m = K.Mesin(D); K2 = [x for g in K.CF["gotobi"] for x in _m.tr("USDJPY", K.U(pd.Timestamp(g), "UTC", 0, 55), -1, .5, K.U(pd.Timestamp(g), "UTC", 3), "K2")]     # gotobi balik (fx_k1.K2)
+    trio(SM + K2, ak)
     for m in masalah: print("MASALAH DATA:", m)

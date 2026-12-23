@@ -63,7 +63,7 @@ Target:
 - Intraday: Lulus uji maju: ≥ 30 trade dan ≥ 6 minggu (Sudah 9/9. Perkiraan pertengahan Februari)
 - Swing: K4 lulus (≥ 40 trade), terpasang di live, 9/9 (20/40 trade per 23 Des. T9 ditutup lewat uji maju)
 - XAU: XAU-T8 lulus dan T7 lolos di dua sumber data (T7 di sumber kedua masih gagal: runtun 12, batas 10)
-- FX: Mesin baru lolos T1–T8 paling lambat 31 Januari, uji maju selesai 31 Maret (Peluang rendah. M4 tidak bisa lolos T1 karena 2023 dan 2025 sudah minus)
+- FX: Mesin baru lolos T1–T8 paling lambat 31 Januari, uji maju selesai 31 Maret (Peluang rendah. Kandidat terkuat TRIO untung di 20 dari 21 tahun, tetapi 2023 minus 12,5% sehingga T1 masih gagal)
 - Semua: Eksekusi otomatis lulus uji demo 4 minggu
 - Semua: Kualitas model ≥ 2,5
 
@@ -136,13 +136,13 @@ Bila gagal: Bila 5% belum tercapai, target 2028 ditentukan dari hasil live, buka
 
 Target:
 - Swing: K4 mencapai 40 trade dan diputuskan (Perkiraan pertengahan Januari)
-- FX: ≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju (Batas keras 31 Januari)
+- FX: ≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju (24 Des: 9 mesin baru diuji, 0 lolos. TRIO (3 edge lama paling teruji) masuk uji maju)
 - XAU: Penyebab runtun 12 di sumber kedua ditemukan, versi cadangan masuk bayangan
 - Intraday: ≥ 12 trade uji maju, selisih live vs mesin 0
 - Semua: Keempat bot punya versi cadangan yang sedang diuji
 
 Cara:
-- FX: 3 mesin baru: aturan ditulis dulu, data uji dibuka satu kali (minggu ke-1 sampai 3)
+- FX: Cari pelengkap TRIO yang untung di 2023, dari sumber data baru; aturan ditulis dulu, data uji dibuka satu kali (minggu ke-1 sampai 3)
 - Swing: Hitung ulang risiko K4 (aturan tiap 1 Januari), lalu siapkan paket pasang (minggu ke-1 dan 2)
 - Semua: Uji stres biaya dan audit independen untuk versi yang lulus (minggu ke-3)
 - Semua: Laporan bulan: target tercapai atau gagal, dan sebabnya (31 Jan)

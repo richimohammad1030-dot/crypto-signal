@@ -254,7 +254,7 @@
      "bot": "fx",
      "teks": "Mesin baru lolos T1–T8 paling lambat 31 Januari, uji maju selesai 31 Maret",
      "status": "belum",
-     "catatan": "Peluang rendah. M4 tidak bisa lolos T1 karena 2023 dan 2025 sudah minus",
+     "catatan": "Peluang rendah. Kandidat terkuat TRIO untung di 20 dari 21 tahun, tetapi 2023 minus 12,5% sehingga T1 masih gagal",
      "tipe": "hasil"
     },
     {
@@ -558,7 +558,7 @@
      "bot": "fx",
      "teks": "≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju",
      "status": "belum",
-     "catatan": "Batas keras 31 Januari",
+     "catatan": "24 Des: 9 mesin baru diuji, 0 lolos. TRIO (3 edge lama paling teruji) masuk uji maju",
      "tipe": "hasil"
     },
     {
@@ -587,7 +587,7 @@
     {
      "id": "01-C1",
      "bot": "fx",
-     "teks": "3 mesin baru: aturan ditulis dulu, data uji dibuka satu kali",
+     "teks": "Cari pelengkap TRIO yang untung di 2023, dari sumber data baru; aturan ditulis dulu, data uji dibuka satu kali",
      "kapan": "minggu ke-1 sampai 3",
      "status": "belum"
     },
@@ -1289,6 +1289,11 @@
    "tanggal": "2026-12-24",
    "judul": "Riset 2x seminggu per bot dan risiko Swing 0,8%",
    "isi": "Riset mulai 1 Januari 2027. Risiko Swing sudah terpasang."
+  },
+  {
+   "tanggal": "2026-12-24",
+   "judul": "Pencarian mesin FX dimulai lebih awal",
+   "isi": "9 mesin baru di 28 pasangan, data 2005–2026: tidak ada yang lolos. Yang terdekat, mesin belajar, bagus di data pilih lalu rugi di data uji. Kandidat terkuat adalah TRIO, dan uji majunya dimulai hari ini."
   }
  ]
 }

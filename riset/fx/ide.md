@@ -50,6 +50,8 @@ Status: `antri` · `disaring` · `diuji` · `kandidat` · `perlu-data` · `uji-m
 | 42 | WF jujur prosedur F027 (lintas) — 7 penantang siap P ≥ 0,90 di alarm 12 Des | gagal | 13 Des: 280 varian (7 benih). Penantang siap peringkat 26-110 di jendela ≤2018 (#…919-38 naik ke 5/8 hanya setelah data 2021-24 terlihat) = bias seleksi. ARGMAX 2023 −3,6%, runtun 13, P 0,68/0,46; ANSAMBEL5 2019 −0,7%, runtun 11, 3,40/mgg, P 0,69/0,83. Skrip wf_f027_fx_2026-12-13.py |
 | 43 | Saklar mingguan SUSULAN (aturan H): SUS 0,5×/0× setelah 2 minggu SUS rugi beruntun | gagal | 13 Des: IS ≤2022 menghapus minus 2018, OOS 2023+ memburuk (PF 1,18→1,13/1,08, 0×: minus 2023 & 2024). Skrip audit_susulan_fx_2026-12-13.py |
 | 44 | Kunci laba tahunan (mekanisme XAU #128-#133) di atas P3, grid 24 (k x L x wlo ≥ 0,25) dipilih per jendela WF di riwayat stres | gagal | 23 Des (kunci_ytd_fx_2026-12-23.py, H1 Dukascopy): P3 ulang 2019 −1,7%, +12,2%/thn, P 2019+ 0,877; dengan kunci +8,0%/thn, 2019 tetap minus (−2,3%), P 0,38. Kunci hanya menolong tahun 'naik lalu turun'; 2019 FX turun dari awal. CATATAN: basis P3 H1 sudah dinyatakan tidak sah oleh sesi 22 Des (data M5 nyata 4/9) |
+| 45 | MESIN BARU 24 Des (R1-R9; 28 pasangan 2005-26): jam sepi, angka bulat, momentum & nilai mata uang, gap akhir pekan, tren mingguan, kejutan harian, mesin belajar LightGBM + makro | gagal | 0 komponen sah. R8 mesin belajar lolos pilih (Sharpe 1,01) tetapi gagal uji (-0,40). Rincian riset/fx/mesin_baru_2026_12_24/PRADAFTAR.md. JANGAN diulang di data ini |
+| 46 | TRIO = SUSULAN TP1 + gotobi beli + gotobi balik, bobot rata, monitor baku | uji-maju | 20 dari 21 tahun untung (2006-26); 2015-26 +10,9%/thn DD 16,9 Sharpe 1,47; gagal T1 (2023) & T7 (11). Bayangan sejak 24 Des |
 
 ## Bank ide CAPEX 4 Des 2026
 

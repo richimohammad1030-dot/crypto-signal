@@ -40,3 +40,20 @@ hanya keluarga yang BELUM pernah diuji di proyek (dicek ke ide.md, log.md, PRADA
  R9 = R8 + fitur makro harian berjeda 2 hari (FRED: VIX, yield AS 2 & 10 thn, WTI; perubahan 1 & 5 hari + tingkat z 250 hari). Tidak ada penyetelan.
  Gerbang sama persis. Bila R8 DAN R9 lolos, yang dibuka hanya R8 (lebih sederhana). Setelah babak ini tidak ada babak 3 untuk mesin belajar di data ini.
 # HASIL babak 2 di PILIH: R8 LOLOS gerbang (Sharpe +1,01; stres +0,56; paruh +0,71/+1,08; tetangga +1,04/+1,11). R9 makro +0,93 (tidak menambah). UJI dibuka SEKALI untuk R8 x1,5.
+# HASIL UJI (2017-Nov 2026, dibuka sekali): R8 GAGAL. Sharpe -0,40 (stres -0,83), 5/10 tahun positif, korelasi prediksi turun 0,058 -> 0,025. Tidak ada babak 3 mesin belajar di data ini.
+ Kesimpulan babak 1-2: 7 keluarga baru + 2 lanjutan (9 aturan utama babak 1, 17 tetangga, R8, R9), 0 KOMPONEN SAH.
+ Cek alat: gotobi dihitung ulang dari nol = Sharpe 2,05 / 0,82 (2011-18) dan 0,70 / 0,86 (2019-26), sama dengan push 22 Des; sinyal buatan 55% terbaca positif di kedua masa. Alat uji tidak rusak.
+
+# KANDIDAT TRIO (bukan edge baru; susunan paling teruji dari yang ada)
+ Isi: SUSULAN TP 1R (+LANJUT, s.d. 21:00 WIB, biaya/R <= 0,10, maks 3 searah USD), gotobi beli, gotobi balik. Aturan persis push 22 Des, 0,75%/trade rata, monitor baku PF 365 hari. Tidak ada bobot atau setelan yang dipilih di sini.
+ Alasan masuk: hanya tiga gaya ini yang untung di TIGA masa (2001-10 yang tak pernah dipakai merancang, 2011-18, 2019-26).
+ | Masa | %/thn | DD | runtun | Sharpe | tahun minus |
+ |---|---|---|---|---|---|
+ | 2006-10 | +22,3 | 5,6 | 10 | 2,49 | 0 |
+ | 2011-14 | +20,9 | 6,2 | 6 | 2,42 | 0 |
+ | 2015-26 | +10,9 | 16,9 | 11 | 1,47 | 2023 (-12,5) |
+ | 14 Nov-22 Des 2026 (data baru, 19 trade) | +1,8% total | - | - | - | mesin lama periode sama -1,2R |
+ GAGAL T1 (2023) dan T7 (11 > 10). Stres +0,05R: +3,3%/thn, DD 26, Sharpe 0,45 -> rapuh terhadap biaya. Pembanding mesin live: +9,7%/thn, DD 33,3, Sharpe 0,72.
+ Kesetaraan dengan mesin bayangan (tick Exness, Feb-Nov 2026): jumlah trade sama kecuali 7 dari 162; hasil bayangan lebih rendah (satu gap akhir pekan -3,1R; biaya sama ±1 pip). Yang dipakai menilai = bayangan.
+ SYARAT LULUS UJI MAJU (dikunci 24 Des, sebelum ada trade): sejak 24 Des 2026 >= 30 trade tutup DAN >= 8 minggu; total > 0, PF > 1,1, DD <= 10%, runtun <= 10, lebih baik dari bot FX live di periode sama. Tidak ada penyetelan di tengah jalan.
+ Lulus uji maju TIDAK menghapus kegagalan T1: tahun 2023 tetap minus di sejarah.
