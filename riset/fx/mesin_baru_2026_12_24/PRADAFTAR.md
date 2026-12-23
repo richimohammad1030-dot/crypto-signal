@@ -39,3 +39,4 @@ hanya keluarga yang BELUM pernah diuji di proyek (dicek ke ide.md, log.md, PRADA
  R8 MESIN BELAJAR TAHAN LEBIH LAMA: model, fitur, setelan R7 tetap; keputusan 00->13 dan 07->13 UTC (sesi 13-20 dibuang; pilihan ini dibuat di PILIH). Rata 5 benih acak. Ambang 1,5x biaya (1,0; 2,0), maks 4.
  R9 = R8 + fitur makro harian berjeda 2 hari (FRED: VIX, yield AS 2 & 10 thn, WTI; perubahan 1 & 5 hari + tingkat z 250 hari). Tidak ada penyetelan.
  Gerbang sama persis. Bila R8 DAN R9 lolos, yang dibuka hanya R8 (lebih sederhana). Setelah babak ini tidak ada babak 3 untuk mesin belajar di data ini.
+# HASIL babak 2 di PILIH: R8 LOLOS gerbang (Sharpe +1,01; stres +0,56; paruh +0,71/+1,08; tetangga +1,04/+1,11). R9 makro +0,93 (tidak menambah). UJI dibuka SEKALI untuk R8 x1,5.
