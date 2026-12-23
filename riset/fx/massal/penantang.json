@@ -3816,5 +3816,89 @@
   "oos": 0.8899054148437157,
   "minus": [],
   "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122305-10": {
+  "sejak": "2026-12-23",
+  "is_": 1.4135417465052134,
+  "oos": 0.5840748682410604,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026122305-27": {
+  "sejak": "2026-12-23",
+  "is_": 1.193420399310305,
+  "oos": 1.0719651973732585,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr1/1 SUS+N3 rng5 bawah q0.15 w0 monPF pair 365h<0.9": {
+  "sejak": "2026-12-23",
+  "is_": 1.1555869210342888,
+  "oos": 0.45040720482029895,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.75/1.5 N3 er20 atas q0.8 w0 monPF pair 365h<1.0": {
+  "sejak": "2026-12-23",
+  "is_": 1.152592235891584,
+  "oos": 0.5095509918290195,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x5 w0.33 + F026 jeda- #2026122305-39": {
+  "sejak": "2026-12-23",
+  "is_": 1.1412574643855664,
+  "oos": 0.7399055208735159,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x5 w0.67 + F026 jeda- #2026122305-15": {
+  "sejak": "2026-12-23",
+  "is_": 1.0814989333308693,
+  "oos": 0.6729070753440369,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x5 w0.5 + F026 jeda- #2026122305-13": {
+  "sejak": "2026-12-23",
+  "is_": 0.9886901202623867,
+  "oos": 0.7228999406516152,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122305-32": {
+  "sejak": "2026-12-23",
+  "is_": 0.9602124448549184,
+  "oos": 0.8165038140722345,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026122305-31": {
+  "sejak": "2026-12-23",
+  "is_": 0.9552453601916308,
+  "oos": 0.6404976092138518,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122305-2": {
+  "sejak": "2026-12-23",
+  "is_": 0.9020594749055818,
+  "oos": 0.7876071093079899,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
  }
 }
