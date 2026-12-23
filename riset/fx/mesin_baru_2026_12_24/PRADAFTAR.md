@@ -29,3 +29,13 @@ hanya keluarga yang BELUM pernah diuji di proyek (dicek ke ide.md, log.md, PRADA
  Mesin FX baru = semua KOMPONEN SAH + gaya lama yang sudah terbukti di 2001-2010 (SUSULAN TP1 dan gotobi), risiko sama per trade, dinilai T1-T8 di 2015-26. Tidak ada pemilihan subset setelah melihat hasil.
  Bila tidak ada komponen yang sah: dilaporkan GAGAL apa adanya; tidak ada penyetelan ulang di data yang sama.
  Hitungan percobaan: 9 aturan utama + 17 tetangga. Dengan 9 percobaan acak, peluang ada satu yang kebetulan Sharpe >= 0,6 di 11 tahun PILIH +-20%; karena itu UJI wajib.
+
+---
+# HASIL babak 1 di PILIH (2006-2016): SEMUA 9 aturan utama GAGAL gerbang (Sharpe >= 0,6). UJI tidak dibuka untuk satu pun.
+ R1 -0,57 · R2a -2,25 · R2b -2,08 · R3a -0,29 · R3b -0,23 · R4 -4,34 · R5 +0,10 · R6 -0,31 · R7 mesin belajar +0,46 (stres +0,02; korelasi prediksi-hasil 0,031, positif 7 dari 7 tahun).
+ Amandemen jujur: pasangan yang ada di akun Cent = 25 (NZDCAD, NZDCHF, CADCHF tidak ada); tiga itu hanya dipakai menghitung kekuatan mata uang.
+# BABAK 2 (ditulis setelah bedah R7 di PILIH saja; UJI 2017-26 tetap tersegel)
+ Temuan bedah PILIH: sinyal R7 ada di sesi 00-07 (korelasi 0,043) dan 07-13 UTC (0,046), positif di setiap tahun 2010-16; sesi 13-20 nyaris nol (0,009). Biaya masuk memakan hampir semua sinyal 00-07.
+ R8 MESIN BELAJAR TAHAN LEBIH LAMA: model, fitur, setelan R7 tetap; keputusan 00->13 dan 07->13 UTC (sesi 13-20 dibuang; pilihan ini dibuat di PILIH). Rata 5 benih acak. Ambang 1,5x biaya (1,0; 2,0), maks 4.
+ R9 = R8 + fitur makro harian berjeda 2 hari (FRED: VIX, yield AS 2 & 10 thn, WTI; perubahan 1 & 5 hari + tingkat z 250 hari). Tidak ada penyetelan.
+ Gerbang sama persis. Bila R8 DAN R9 lolos, yang dibuka hanya R8 (lebih sederhana). Setelah babak ini tidak ada babak 3 untuk mesin belajar di data ini.
