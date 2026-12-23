@@ -811,7 +811,7 @@
    }
   }
  },
- "last_ts": 1798016400,
+ "last_ts": 1798020000,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -1533,7 +1533,9 @@
   "1797341400|Core PPI m/m",
   "1797341400|PPI m/m",
   "1797427800|Core Retail Sales m/m",
-  "1797427800|Retail Sales m/m"
+  "1797427800|Retail Sales m/m",
+  "1798032600|Core PCE Price Index m/m",
+  "1798032600|Final GDP q/q"
  ],
  "recap_month": "2026-11-01T00:00:00+07:00",
  "web": {
@@ -1599,13 +1601,13 @@
     "d": 1
    }
   },
-  "t": 1798020189
+  "t": 1798026439
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.436,
   "n": 70,
-  "t": 1798020189
+  "t": 1798026439
  },
  "fund_gagal": []
 }
