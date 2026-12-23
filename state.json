@@ -1,11 +1,7 @@
 {
  "coins": {
   "BTC": {
-   "pend": [
-    -1,
-    40832.87,
-    44031.11824777945
-   ],
+   "pend": null,
    "pos": null,
    "conv": "HIGH",
    "feat": {
@@ -21,17 +17,21 @@
    }
   },
   "ETH": {
-   "pend": null,
+   "pend": [
+    1,
+    1670.97,
+    1503.2937036402568
+   ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 7.323,
-    "ext": 0.609,
-    "trend": 1.318,
-    "dist": 14.509,
-    "mom20": -12.431,
+    "slpct": 10.035,
+    "ext": 2.857,
+    "trend": 0.502,
+    "dist": 5.925,
+    "mom20": -6.094,
     "rank": 1,
-    "btc": -1,
+    "btc": 0,
     "skor": 2
    }
   },
@@ -52,11 +52,7 @@
    }
   },
   "XRP": {
-   "pend": [
-    -1,
-    0.6461,
-    0.6964721775897037
-   ],
+   "pend": null,
    "pos": null,
    "conv": "HIGH",
    "feat": {
@@ -73,37 +69,40 @@
   },
   "SOL": {
    "pend": [
-    -1,
-    52.0,
-    56.90500191707774
+    1,
+    71.53,
+    64.3459641880035
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 9.433,
-    "ext": 0.205,
-    "trend": 0.032,
-    "dist": 9.737,
-    "mom20": 20.316,
+    "slpct": 10.043,
+    "ext": 2.458,
+    "trend": 0.095,
+    "dist": 12.383,
+    "mom20": -14.373,
     "rank": 4,
-    "btc": 1,
-    "skor": 3,
-    "fund": 8.098218055555555e-06
+    "btc": 0,
+    "skor": 2
    }
   },
   "TRX": {
-   "pend": null,
+   "pend": [
+    1,
+    0.292,
+    0.2833315885834529
+   ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 2.391,
-    "ext": 0.745,
-    "trend": 1.628,
-    "dist": 16.576,
-    "mom20": -3.414,
+    "slpct": 2.969,
+    "ext": 3.634,
+    "trend": 0.58,
+    "dist": 8.029,
+    "mom20": -2.78,
     "rank": 5,
-    "btc": -1,
-    "skor": 2
+    "btc": 0,
+    "skor": 3
    }
   },
   "ZEC": {
@@ -267,11 +266,7 @@
    }
   },
   "SUI": {
-   "pend": [
-    -1,
-    0.498,
-    0.543820882810974
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -290,36 +285,39 @@
    "pend": [
     -1,
     0.03958,
-    0.042706545417520586
+    0.04407453726753971
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 7.899,
-    "ext": 4.898,
-    "trend": 1.219,
-    "dist": 12.819,
-    "mom20": 11.58,
+    "slpct": 11.356,
+    "ext": 0.028,
+    "trend": 0.78,
+    "dist": 12.299,
+    "mom20": 6.964,
     "rank": 19,
-    "btc": 1,
+    "btc": 0,
     "skor": 0,
-    "fund": 1.0271783333333334e-05
+    "fund": 1.0250791666666669e-05
    }
   },
   "TAO": {
-   "pend": null,
+   "pend": [
+    1,
+    184.5,
+    164.91520422567285
+   ],
    "pos": null,
-   "conv": "LOW",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 12.266,
-    "ext": 5.745,
-    "trend": 2.851,
-    "dist": 6.055,
-    "mom20": 23.698,
+    "slpct": 10.615,
+    "ext": 1.589,
+    "trend": 1.291,
+    "dist": 6.862,
+    "mom20": -7.654,
     "rank": 20,
-    "btc": 1,
-    "skor": -1,
-    "fund": 9.589444444444481e-08
+    "btc": 0,
+    "skor": 0
    }
   },
   "SHIB": {
@@ -400,38 +398,42 @@
    }
   },
   "HYPE": {
-   "pend": null,
+   "pend": [
+    1,
+    69.85,
+    61.71468109325785
+   ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "HIGH",
    "feat": {
-    "slpct": 9.158,
-    "ext": 0.954,
-    "trend": 1.25,
-    "dist": 3.92,
-    "mom20": -1.936,
+    "slpct": 11.647,
+    "ext": 3.664,
+    "trend": 0.847,
+    "dist": 1.288,
+    "mom20": 6.677,
     "rank": 6,
-    "btc": -1,
-    "skor": 1
+    "btc": 0,
+    "skor": 2
    }
   },
   "GRAM": {
    "pend": [
     -1,
     0.626,
-    0.6890813435088937
+    0.702130837462451
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.077,
-    "ext": 3.611,
-    "trend": 1.161,
-    "dist": 11.667,
-    "mom20": 23.044,
+    "slpct": 12.161,
+    "ext": 0.249,
+    "trend": 0.899,
+    "dist": 12.4,
+    "mom20": 19.914,
     "rank": 18,
-    "btc": 1,
-    "skor": 1,
-    "fund": 8.560750000000001e-06
+    "btc": 0,
+    "skor": 0,
+    "fund": 8.756386111111112e-06
    }
   },
   "PUMP": {
@@ -680,20 +682,20 @@
    "pend": [
     -1,
     0.945,
-    1.0410370452746307
+    1.0756741474929385
    ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 10.163,
-    "ext": 3.608,
-    "trend": 0.916,
-    "dist": 4.082,
-    "mom20": 22.525,
+    "slpct": 13.828,
+    "ext": 0.206,
+    "trend": 0.619,
+    "dist": 5.449,
+    "mom20": 18.325,
     "rank": 41,
-    "btc": 1,
-    "skor": 1,
-    "fund": 9.439062500000002e-06
+    "btc": 0,
+    "skor": -1,
+    "fund": 9.307948611111111e-06
    }
   },
   "ATOM": {
@@ -812,7 +814,7 @@
    }
   }
  },
- "last_ts": 1797973200,
+ "last_ts": 1797980400,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -822,12 +824,33 @@
  "day_log": {
   "date": "2026-12-23",
   "new": [
-   "SOLUSDT"
+   "SOLUSDT",
+   "ETHUSDT",
+   "TRXUSDT",
+   "HYPEUSDT",
+   "TAOUSDT"
   ],
-  "upd": {},
+  "upd": {
+   "SOLUSDT": [
+    52.0,
+    56.90500191707774
+   ]
+  },
   "cancel": [
    [
     "BNBUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "BTCUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "XRPUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "SUIUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1455,7 +1478,7 @@
    -1.0
   ]
  ],
- "digest_key": "2026-12-23-0",
+ "digest_key": "2026-12-23-1",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1513,24 +1536,6 @@
     "sym": "RENDERUSDT",
     "d": -1
    },
-   "BTC": {
-    "id": "swing-8ddf599aad78",
-    "t": 1797912189,
-    "sym": "BTCUSDT",
-    "d": -1
-   },
-   "XRP": {
-    "id": "swing-a5d0c4f107c7",
-    "t": 1797912189,
-    "sym": "XRPUSDT",
-    "d": -1
-   },
-   "SUI": {
-    "id": "swing-f378dab83a50",
-    "t": 1797926579,
-    "sym": "SUIUSDT",
-    "d": -1
-   },
    "HBAR": {
     "id": "swing-b78ac37d285f",
     "t": 1797926579,
@@ -1548,15 +1553,39 @@
     "t": 1797969855,
     "sym": "SOLUSDT",
     "d": -1
+   },
+   "ETH": {
+    "id": "swing-85d17b930aa3",
+    "t": 1797984187,
+    "sym": "ETHUSDT",
+    "d": 1
+   },
+   "TRX": {
+    "id": "swing-f5010f19661a",
+    "t": 1797984187,
+    "sym": "TRXUSDT",
+    "d": 1
+   },
+   "TAO": {
+    "id": "swing-ef16b245ecb8",
+    "t": 1797984187,
+    "sym": "TAOUSDT",
+    "d": 1
+   },
+   "HYPE": {
+    "id": "swing-f893f34523d6",
+    "t": 1797984187,
+    "sym": "HYPEUSDT",
+    "d": 1
    }
   },
-  "t": 1797976991
+  "t": 1797984187
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.442,
   "n": 69,
-  "t": 1797976991
+  "t": 1797984185
  },
  "fund_gagal": []
 }
