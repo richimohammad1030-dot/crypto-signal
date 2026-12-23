@@ -25,6 +25,11 @@
     <div class="sel" id="standar" style="--n:5"></div>
     <div class="kecil redup" style="padding:12px 20px;border-top:1px solid var(--garis)">Ditambah standar pendukung lain, seperti ketahanan terhadap perubahan kondisi pasar dan pengujian pada data baru.</div>
   </section>
+  <section class="papan" id="rencana" style="margin-top:20px;display:none">
+    <div class="papan-kepala"><h2 id="ren-judul"></h2><span class="alis">Dapat berubah mengikuti hasil pengujian</span></div>
+    <div class="ren-atas"><p id="ren-tujuan"></p><ul id="ren-sasaran"></ul></div>
+    <div class="ren" id="ren-isi"></div>
+  </section>
   <section class="papan" style="margin-top:20px">
     <div class="papan-kepala"><h2>Linimasa</h2></div>
     <div class="linimasa" id="linimasa"></div>
@@ -55,6 +60,16 @@ function gambarPublik(P) {
   ].map(function (x) {
     return '<div><div class="besar"><b>' + x[0] + '</b></div><div class="mono kecil" style="font-weight:600;margin-top:4px">' + x[1] + '</div><div class="kecil redup" style="margin-top:2px">' + x[2] + '</div></div>';
   }).join("");
+  var R = P.rencana; if (R) {
+    var kini = new Date(Date.now() + 7 * 3600e3), bl = kini.getUTCFullYear() === 2027 ? kini.getUTCMonth() : -1, no = 0;
+    $("ren-judul").textContent = R.judul; $("ren-tujuan").textContent = R.tujuan;
+    $("ren-sasaran").innerHTML = R.sasaran.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    $("ren-isi").innerHTML = R.semester.map(function (S) {
+      return '<div><div class="ren-s"><span class="alis">' + esc(S.nama) + '</span><b>' + esc(S.judul) + '</b></div>' + S.kuartal.map(function (K) {
+        return '<div class="ren-k"><h3>' + esc(K.nama) + ' · ' + esc(K.judul) + '</h3><dl>' + K.bulan.map(function (B) {
+          var i = no++; return '<div' + (i === bl ? ' class="kini" aria-current="true"' : "") + '><dt>' + esc(B[0]) + '</dt><dd>' + esc(B[1]) + '</dd></div>'; }).join("") + '</dl></div>'; }).join("") + '</div>'; }).join("");
+    $("rencana").style.display = "block";
+  }
   $("linimasa").innerHTML = (P.linimasa || []).map(function (x) {
     return '<div class="log"><time>' + esc(x[0]) + '</time><div><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p></div></div>';
   }).join("");

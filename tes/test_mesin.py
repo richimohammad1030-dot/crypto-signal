@@ -44,6 +44,17 @@ class Berkas(unittest.TestCase):
                 with self.subTest(f"{f}: {m}"): self.assertTrue(os.path.exists(m))
 
 
+class Rencana(unittest.TestCase):
+    """Rencana 2027: id unik, induk ada, bulan/kuartal/semester menutup setahun penuh tanpa celah."""
+    def test_rencana_utuh(self):
+        P = json.load(open("riset/rencana_2027.json", encoding="utf-8"))["periode"]; ids = [x["id"] for p in P for x in p["target"] + p["cara"]]
+        self.assertEqual(len(ids), len(set(ids))); ada = {p["id"] for p in P}
+        for p in P: self.assertTrue(p["induk"] is None or p["induk"] in ada)
+        for j, n in (("semester", 2), ("kuartal", 4), ("bulan", 12)):
+            q = [p for p in P if p["jenis"] == j]; self.assertEqual(len(q), n); self.assertEqual((q[0]["mulai"], q[-1]["selesai"]), ("2027-01-01", "2027-12-31"))
+            for a, b in zip(q, q[1:]): self.assertEqual(dt.date.fromisoformat(a["selesai"]) + dt.timedelta(days=1), dt.date.fromisoformat(b["mulai"]))
+
+
 class Penjadwal(unittest.TestCase):
     def setUp(self):
         import penjadwal as p

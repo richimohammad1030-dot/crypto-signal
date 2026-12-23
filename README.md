@@ -17,7 +17,7 @@ GitHub Actions. Bot **hanya mengirim sinyal ke Telegram dan situs**; tidak ada y
 | | **Tim riset** | | | |
 | 7 | Rutinitas harian | unduh data, uji live = mesin riset, penyebab SL, uji bayangan | 23:40 | `riset/harian.py` · `riset-harian.yml` |
 | 8 | Saringan massal | menguji ratusan varian ide | 01:20 dan 12:20 | `riset/massal/` · `saringan-malam.yml` |
-| 9 | Peneliti AI (Duet) | riset mendalam, uji maju kandidat | 01:47, 05:47, 09:47, 17:47 s.d. 31 Des | tugas terjadwal Claude |
+| 9 | Peneliti AI | s.d. 31 Des 2026: Duet 4x sehari. Mulai 1 Jan 2027: satu sesi per bot, 2x seminggu | XAU Sen & Kam 02:18 · Swing Sel & Jum 02:59 · FX Rab & Min 03:17 · Intraday Rab & Sab 04:37 | tugas terjadwal Claude; target dari `riset/rencana.py` |
 | 10 | Kurir laporan riset | kirim ringkasan ke pemilik, salin hasil ke main | tiap ada laporan | `kirim-laporan-riset.yml` |
 | 11 | Direktur | menilai perlu tidaknya biaya riset tambahan | Jumat 13:43 | tugas terjadwal Claude |
 | | **Tim audit dan pengawasan** | | | |
@@ -33,7 +33,8 @@ GitHub Actions. Bot **hanya mengirim sinyal ke Telegram dan situs**; tidak ada y
 | 19 | Jurnal Binance | menyalin trade Binance Futures ke jurnal | tiap 15 menit | fungsi `binance-sync` |
 | 20 | Pembersih sinyal | merapikan sinyal lama di situs | 03:17 | pg_cron `bot-signals-cleanup` |
 
-Dijeda sejak 15 Des (digantikan agen 9): empat manajer riset AI per bot (XAU, FX, crypto, intraday).
+Rencana 2027 (tahun, semester, kuartal, bulan): `riset/rencana_2027.json`, terbaca di `riset/MILESTONE_2027.md` dan tab Rencana Ruang Owner.
+Jadwal sesi per bot berhenti sendiri 30 Nov 2027; jadwal Desember diputuskan di evaluasi November.
 
 ## Alur kerja harian
 

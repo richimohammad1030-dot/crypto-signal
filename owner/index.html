@@ -217,12 +217,40 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
 .hasilF{margin-top:4px;padding:10px 12px;border-left:3px solid var(--tinta2);background:var(--lantai2);font-size:13px;color:var(--tinta2);border-radius:0 var(--r-kecil) var(--r-kecil) 0}
 @media(max-width:1100px){.atas3{grid-template-columns:repeat(2,minmax(0,1fr))}.ringkas{grid-column:1/-1}.g84,.dua{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.dt2{grid-template-columns:1fr}.m3h b{font-size:17px}.sb .fk,.sb td:nth-child(3),.sb th:nth-child(3),.sb .dt{display:none}.sb th:nth-child(4){display:none}.pk .leg{display:none}.sb .sel9{gap:2px}.ringkas .kalimat{font-size:17px}}
+
+/* Rencana 2027: peta tahun → semester → kuartal → bulan */
+.peta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.peta button{position:relative;display:flex;flex-direction:column;justify-content:flex-start;border:1px solid var(--garis);background:var(--lantai2);border-radius:var(--r-kecil);padding:8px 10px 11px;text-align:left;cursor:pointer;min-width:0;overflow:hidden;color:var(--tinta2)}
+.peta button:hover{border-color:var(--tinta2)}
+.peta .k{display:block;font:700 12px var(--f-angka);color:var(--tinta)}
+.peta .j{display:block;max-width:100%;font:500 12.5px/1.35 var(--f-teks);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.peta .bulan{padding:8px 4px 11px;align-items:center}
+.tg b{display:block}
+.peta .kini{border-color:var(--waspada)}
+.peta .aktif{background:var(--tinta);border-color:var(--tinta);color:var(--lantai)}
+.peta .aktif .k{color:var(--lantai)}
+.peta button>i{position:absolute;left:0;bottom:0;height:3px;background:var(--baik)}
+.peta .tahun{grid-column:span 12}.peta .semester{grid-column:span 6}.peta .kuartal{grid-column:span 3}
+.gerb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gerb>div{padding:12px 14px;border:1px solid var(--garis);border-radius:var(--r-kecil);font-size:13.5px;line-height:1.5;color:var(--tinta2)}
+.gerb b{display:block;font:700 13px var(--f-teks);color:var(--tinta);margin-bottom:4px}
+.kerja{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;font-size:13.5px;line-height:1.5;color:var(--tinta2)}
+.kerja b{display:block;color:var(--tinta);font:700 13px var(--f-teks);margin-bottom:2px}
+.pros{display:grid}
+.pros>div{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--garis);font-size:13.5px;line-height:1.5;color:var(--tinta2)}
+.pros>div:first-child{border-top:0;padding-top:0}
+.pros time{font:500 11.5px/1.8 var(--f-angka);color:var(--redup)}
+.pros b{display:block;color:var(--tinta);font:600 13.5px/1.5 var(--f-teks)}
+.navtab button{white-space:nowrap}
+@media(max-width:900px){.kerja{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.peta{gap:3px}.peta .kuartal .j,.peta .semester .j{white-space:normal;font-size:12px}.peta .bulan .k{font-size:10.5px}.peta .bulan{padding:9px 0 12px}.peta .kuartal,.peta .semester{padding:7px 7px 11px}.peta .kuartal .j{font-size:11.5px;hyphens:auto}.peta .kuartal .k{font-size:10px;white-space:nowrap}
+  .atas .kiri-atas{gap:8px}.atas .kiri-atas>b{font-size:17px!important;white-space:nowrap}.navtab{gap:0}.navtab button{padding:6px 7px;font-size:12.5px}.gerb{grid-template-columns:1fr}.kerja{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="atas"><div class="isi">
   <div class="kiri-atas"><b style="font:600 20px var(--f-tampil)">Ruang Owner</b>
-    <nav class="navtab" id="navtab" style="display:none"><button data-t="dash" class="aktif">Dashboard</button><button data-t="biaya">Biaya</button></nav></div>
+    <nav class="navtab" id="navtab" style="display:none"><button data-t="dash" class="aktif">Dashboard</button><button data-t="rencana">Rencana</button><button data-t="biaya">Biaya</button></nav></div>
   <div class="kanan-atas"><span class="segar" id="segar"></span>
     <button class="btn" id="keluar" style="display:none" onclick="keluar()">Keluar</button>
     <button class="tema" aria-label="Ganti tema" onclick="tema()">◐</button></div>
@@ -247,7 +275,7 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
       <section class="p ringkas"><div class="rk"><span class="alis" id="hariJudul">Hari ini</span><span class="sub" id="kLolosSub"></span></div>
         <div class="m3h" id="hariAngka"></div>
         <div class="dt2"><div><span class="lbl">Dikerjakan</span><ul id="hariKerja"></ul></div><div><span class="lbl ok">Tercapai</span><ul id="hariCapai"></ul></div></div></section>
-      <section class="p angka1"><span class="alis">Sisa waktu ke 31 Des</span><b id="kSisa">–</b><span class="sub" id="kSisaSub"></span><div class="bar"><i id="kSisaBar"></i></div></section>
+      <section class="p angka1"><span class="alis" id="kSisaJudul">Sisa waktu ke 31 Des</span><b id="kSisa">–</b><span class="sub" id="kSisaSub"></span><div class="bar"><i id="kSisaBar"></i></div></section>
       <section class="p angka1" id="kKepBox"><span class="alis">Belum Anda jawab</span><b id="kKep">–</b><span class="sub" id="kKepSub"></span></section>
     </div>
     <!-- 2. status per bot -->
@@ -255,12 +283,19 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
       <div class="gul"><table class="sb" id="statusBot"></table></div></section>
     <!-- 3. strategi + samping -->
     <div class="g84">
-      <section class="p"><div class="pk"><h2>2 · Strategi minggu ini</h2><div class="pilfase" id="pilFase"></div></div><div id="strategi"></div></section>
+      <section class="p"><div class="pk"><h2 id="strJudul">2 · Strategi minggu ini</h2><div class="pilfase" id="pilFase"></div></div><div id="strategi"></div></section>
       <div class="kolom">
         <section class="p"><div class="pk"><h2>3 · Butuh keputusan Anda</h2><button class="lnk" onclick="bukaRiwayat()">riwayat</button></div><div class="kl" id="keputusan"><div class="kosong2">Memuat…</div></div></section>
         <section class="p"><div class="pk"><h2>Aktivitas terbaru</h2><span><button class="lnk" onclick="bukaJadwal()">jadwal</button> · <a class="lnk" href="dashboard.html" target="_blank" rel="noopener">lengkap ↗</a></span></div><div class="ls" id="aktivitas"></div></section>
       </div>
     </div>
+  </div>
+
+  <div class="dash" id="tab-rencana" style="display:none">
+    <section class="p"><div class="pk"><h2>Peta 2027</h2><span id="renStatus"></span></div><div class="peta" id="peta"></div></section>
+    <section class="p" id="renIsi"><div class="kosong2">Memuat…</div></section>
+    <section class="p"><div class="pk"><h2>Cara rencana ini dijalankan</h2></div><div class="kerja" id="renKerja"></div></section>
+    <section class="p"><div class="pk"><h2>Catatan proses</h2></div><div class="pros" id="renProses"></div></section>
   </div>
 
   <div class="dash" id="tab-biaya" style="display:none">
@@ -281,6 +316,7 @@ var SUPA = "https://nhbyarsjourxjxtigmrb.supabase.co", KUNCI = "sb_publishable_a
 var RAW = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/docs/data.json";
 var MIL = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/riset/milestone.json";
 var KEU = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/riset/keuangan.json";
+var REN_URL = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/riset/rencana_2027.json";
 var OWNER = "permainan2link@gmail.com";
 var sb = supabase.createClient(SUPA, KUNCI);
 var URUT = ["intraday", "crypto", "xau", "fx"];
@@ -288,7 +324,7 @@ var NAMA = {xau: "XAU", fx: "FX major", crypto: "Crypto Swing", intraday: "Crypt
 var SINGKAT = {xau: "XAU", fx: "FX", crypto: "Swing", intraday: "Intra"};
 var LABEL = {setuju: "Setujui", tolak: "Tolak", catatan: "Catatan"};
 var T9 = ["T1","T2","T3","T4","T5","T6","T7","T8","T9"];
-var MILS = null, D = null, JAWAB = [], TARGET = {}, KP = [];
+var REN = null, RPILIH = null, MILS = null, D = null, JAWAB = [], TARGET = {}, KP = [];
 function $(i) { return document.getElementById(i); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
 function tema() { var t = document.documentElement.dataset.theme === "gelap" ? "terang" : "gelap"; document.documentElement.dataset.theme = t; try { localStorage.setItem("tema", t); } catch (e) {} }
@@ -298,7 +334,7 @@ function relatif(ms) { var m = Math.round((Date.now() - ms) / 60000); return m <
 function ribu(x) { return Math.round(x).toLocaleString("id-ID"); }
 function hariIni() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); }
 document.querySelectorAll("#navtab button").forEach(function (b) { b.onclick = function () {
-  ["dash", "biaya"].forEach(function (x) { $("tab-" + x).style.display = x === b.dataset.t ? "grid" : "none"; });
+  ["dash", "rencana", "biaya"].forEach(function (x) { $("tab-" + x).style.display = x === b.dataset.t ? "grid" : "none"; });
   document.querySelectorAll("#navtab button").forEach(function (y) { y.classList.toggle("aktif", y === b); }); }; });
 
 /* --- login --- */
@@ -324,13 +360,16 @@ function mulai(s) {
 function muat() {
   Promise.all([fetch(RAW + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }),
                sb.from("owner_keputusan").select("*").order("created_at", {ascending: false}).limit(200),
-               fetch(MIL + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).catch(function () { return null; })])
+               fetch(MIL + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).catch(function () { return null; }),
+               fetch(REN_URL + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).catch(function () { return null; })])
     .then(function (x) {
       D = x[0]; JAWAB = x[1].data || []; $("galat").style.display = "none";
       MILS = x[2]; if (x[2] && x[2].minggu) D.milestone.minggu = x[2].minggu;  // strategi mingguan langsung dari sumber (tanpa menunggu data.json dibangun ulang)
+      if (MILS && MILS.blocker) D.milestone.blocker = MILS.blocker;
+      REN = x[3]; gabungRencana();
       TARGET = {}; (D.milestone.target || []).forEach(function (t) { TARGET[t.id] = t; });
       $("segar").innerHTML = "<i></i>Data riset " + waktu(D.dibangun);
-      kpi(); statusBot(); strategi(); keputusan(); aktivitas(); keuangan(D.bot);
+      kpi(); statusBot(); strategi(); rencana(); keputusan(); aktivitas(); keuangan(D.bot);
     }).catch(function () { $("galat").style.display = "block"; });
 }
 function hitung(b) { var j = b.lolos_juara || {}, t = b.lolos_terbaik || {}, live = 0, uji = 0;
@@ -350,8 +389,11 @@ function kpi() {
     if (!q.length) lolos.push(NAMA[k]); else sisa.push('<b>' + NAMA[k] + '</b> ' + q.join(", ")); });
   var w = D.waktu;
   ringkasHari(uji, n, live);
+  var q = masaRencana() ? periodeKini("kuartal") : null;                       // mulai 2027: hitung mundur ke akhir kuartal berjalan
+  if (q) { var hr = 864e5, tot = Math.round((Date.parse(q.selesai) - Date.parse(q.mulai)) / hr) + 1, lw = Math.round((Date.parse(hariIni()) - Date.parse(q.mulai)) / hr) + 1;
+    w = {sisa: tot - lw, hari_lewat: lw, hari_total: tot, persen: lw / tot * 100}; $("kSisaJudul").textContent = "Sisa waktu ke " + tgl(q.selesai); }
   $("kSisa").innerHTML = w.sisa + " <small>hari</small>";
-  $("kSisaSub").textContent = "terpakai " + w.hari_lewat + " dari " + w.hari_total + " hari";
+  $("kSisaSub").textContent = "terpakai " + w.hari_lewat + " dari " + w.hari_total + " hari" + (q ? " " + namaP(q) : "");
   $("kSisaBar").style.width = w.persen + "%";
   var semua = menunggu(), belum = semua.filter(function (x) { return !sudahDijawab(x); }), proses = semua.length - belum.length;
   $("kKep").textContent = belum.length;
@@ -388,21 +430,65 @@ function statusBot() {
 }
 var FASE = null;
 function faseKini() { var F = D.milestone.minggu || [], hi = hariIni(), ki = F.length - 1; F.forEach(function (f, i) { if (hi >= f.mulai && hi <= f.selesai) ki = i; }); return ki; }
+function rincian(f, label, kapan, kataTarget) {
+  var T = f.target || [], C = f.cara || [];
+  var cs = C.filter(beres).length, ts = T.filter(beres).length;
+  function nb(b) { return NAMA[b] || b; }
+  function stt(x) { return '<span class="st2 ' + esc(x.status) + '">' + esc(x.status) + '</span>'; }
+  return '<div class="sasaran"><span class="tglF">' + label + ' · ' + tgl(f.mulai) + '–' + tgl(f.selesai) + kapan + '</span>' +
+    '<span class="judulF">' + esc(f.judul) + '</span><p>' + esc(f.sasaran || "") + '</p></div>' +
+    '<div class="dua"><div><div class="subj"><span>' + kataTarget + '</span><span class="prog">' + ts + '/' + T.length + ' tercapai</span></div><div class="tg">' +
+      (T.length ? T.map(function (x) { var u = ukur(x); return '<div class="bot-' + esc(x.bot) + '"><div class="h2"><span class="bt2">' + esc(nb(x.bot)) + (u ? ' · kini ' + u : "") + '</span>' + stt(x) + '</div><b>' + esc(x.teks) + '</b>' + (x.hasil ? '<small>→ ' + esc(x.hasil) + '</small>' : "") + (x.catatan ? '<small>' + esc(x.catatan) + '</small>' : "") + '</div>'; }).join("") : '<div class="kosong2">Belum ada target tercatat.</div>') +
+    '</div></div><div><div class="subj"><span>Cara mencapainya</span><span class="prog"><span class="bar"><i style="width:' + (C.length ? cs / C.length * 100 : 0) + '%"></i></span>' + cs + '/' + C.length + ' langkah selesai</span></div>' +
+      (C.length ? '<ol class="langkah2">' + C.map(function (c) { return '<li class="' + esc(c.status) + ' bot-' + esc(c.bot) + '"><div><div class="kp2"><b>' + esc(c.teks) + '</b>' + stt(c) + '</div>' +
+        '<div class="meta2"><span class="bt2">' + esc(nb(c.bot)) + '</span> · ' + esc(c.kapan || "") + '</div>' + (c.hasil ? '<div class="hsl">→ ' + esc(c.hasil) + '</div>' : "") + '</div></li>'; }).join("") + '</ol>' : '<div class="kosong2">Belum ada langkah tercatat.</div>') +
+    '</div></div>' + (f.gerbang ? '<div class="gerb"><div><b>Keputusan Anda</b>' + esc(f.gerbang) + '</div>' + (f.cadangan ? '<div><b>Bila gagal</b>' + esc(f.cadangan) + '</div>' : "") + '</div>' : "") +
+    (f.hasil ? '<div class="subj" style="margin-top:14px"><span>Hasil</span></div><div class="hasilF">' + esc(f.hasil) + '</div>' : "");
+}
+function beres(x) { return x.status === "tercapai" || x.status === "selesai"; }
 function strategi() {
+  if (masaRencana()) {                                                             // mulai 2027: strategi bulan berjalan dari rencana
+    var B = REN.periode.filter(function (p) { return p.jenis === "bulan"; }), kb = B.indexOf(periodeKini("bulan")); if (FASE == null || !B[FASE]) FASE = kb;
+    $("strJudul").textContent = "2 · Strategi bulan ini";
+    $("pilFase").innerHTML = B.map(function (p, i) { return Math.abs(i - kb) > 1 ? "" : '<button class="' + (i === FASE ? "aktif " : "") + (i === kb ? "kini" : "") + '" onclick="FASE=' + i + ';strategi()">' + namaP(p) + (i === kb ? " · kini" : "") + '</button>'; }).join("");
+    $("strategi").innerHTML = rincian(B[FASE], namaP(B[FASE]) + " 2027", FASE === kb ? " · bulan ini" : "", "Target bulan ini"); return;
+  }
   var F = D.milestone.minggu || [], ki = faseKini(); if (FASE == null) FASE = ki;
   $("pilFase").innerHTML = F.map(function (f, i) { return '<button class="' + (i === FASE ? "aktif " : "") + (i === ki ? "kini" : "") + '" onclick="FASE=' + i + ';strategi()" title="' + esc(f.judul) + '">Mg ' + (i + 1) + (i === ki ? " · kini" : "") + '</button>'; }).join("");
-  var f = F[FASE] || {}, T = f.target || [], C = f.cara || [];
-  var cs = C.filter(function (c) { return c.status === "selesai"; }).length, ts = T.filter(function (x) { return x.status === "tercapai"; }).length;
-  function nb(b) { return NAMA[b] || b; }
-  $("strategi").innerHTML =
-    '<div class="sasaran"><span class="tglF">Minggu ' + (FASE + 1) + ' dari ' + F.length + ' · ' + tgl(f.mulai) + '–' + tgl(f.selesai) + (FASE === ki ? " · minggu ini" : FASE < ki ? " · selesai" : " · akan datang") + '</span>' +
-    '<span class="judulF">' + esc(f.judul) + '</span><p>' + esc(f.sasaran || "") + '</p></div>' +
-    '<div class="dua"><div><div class="subj"><span>Target minggu ini</span><span class="prog">' + ts + '/' + T.length + ' tercapai</span></div><div class="tg">' +
-      (T.length ? T.map(function (x) { return '<div class="bot-' + esc(x.bot) + '"><div class="h2"><span class="bt2">' + esc(nb(x.bot)) + '</span><span class="st2 ' + esc(x.status) + '">' + esc(x.status) + '</span></div><b>' + esc(x.teks) + '</b>' + (x.catatan ? '<small>' + esc(x.catatan) + '</small>' : "") + '</div>'; }).join("") : '<div class="kosong2">Belum ada target tercatat.</div>') +
-    '</div></div><div><div class="subj"><span>Cara mencapainya</span><span class="prog"><span class="bar"><i style="width:' + (C.length ? cs / C.length * 100 : 0) + '%"></i></span>' + cs + '/' + C.length + ' langkah selesai</span></div>' +
-      (C.length ? '<ol class="langkah2">' + C.map(function (c) { return '<li class="' + esc(c.status) + ' bot-' + esc(c.bot) + '"><div><div class="kp2"><b>' + esc(c.teks) + '</b><span class="st2 ' + esc(c.status) + '">' + esc(c.status) + '</span></div>' +
-        '<div class="meta2"><span class="bt2">' + esc(nb(c.bot)) + '</span> · ' + esc(c.kapan || "") + '</div>' + (c.hasil ? '<div class="hsl">→ ' + esc(c.hasil) + '</div>' : "") + '</div></li>'; }).join("") + '</ol>' : '<div class="kosong2">Belum ada langkah tercatat.</div>') +
-    '</div></div>' + (f.hasil ? '<div class="subj" style="margin-top:6px"><span>Hasil minggu ini</span></div><div class="hasilF">' + esc(f.hasil) + '</div>' : "");
+  $("strategi").innerHTML = rincian(F[FASE] || {}, "Minggu " + (FASE + 1) + " dari " + F.length, FASE === ki ? " · minggu ini" : FASE < ki ? " · selesai" : " · akan datang", "Target minggu ini");
+}
+
+/* --- rencana 2027 --- */
+var BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+function namaP(p) { return p.jenis === "bulan" ? BLN[+p.id - 1] : p.jenis === "kuartal" ? "Kuartal " + p.id.slice(1) : p.jenis === "semester" ? "Semester " + p.id.slice(1) : p.id; }
+function masaRencana() { return !!(REN && hariIni() >= REN.periode[0].mulai && hariIni() <= REN.periode[0].selesai); }
+function periodeKini(j) { var hi = hariIni(); return REN.periode.filter(function (p) { return p.jenis === j && hi >= p.mulai && hi <= p.selesai; })[0]; }
+function gabungRencana() {                                                         // kemajuan dari sesi riset: status.json bot -> rencana{id}
+  if (!REN) return; var C = {};
+  Object.keys(D.bot).forEach(function (k) { Object.assign(C, D.bot[k].status.rencana || {}); });
+  REN.periode.forEach(function (p) { p.target.concat(p.cara).forEach(function (x) { var c = C[x.id]; if (c) { x.status = c.status; x.hasil = c.hasil; } }); });
+}
+function ukur(x) {
+  if (x.ukur === "lolos_live") return daftarBot().filter(function (k) { return hitung(D.bot[k]).live === 9; }).length + "/4 bot";
+  if (x.ukur === "skill") return daftarBot().filter(function (k) { return ((D.bot[k].status.skill || {}).tahap || 0) >= 3; }).length + "/4 bot";
+  return "";
+}
+function rencana() {
+  if (!REN) { $("renIsi").innerHTML = '<div class="kosong2">Rencana belum dapat dimuat.</div>'; return; }
+  var P = REN.periode, jalan = masaRencana(), kini = {};
+  if (jalan) ["semester", "kuartal", "bulan"].forEach(function (j) { var k = periodeKini(j); if (k) kini[k.id] = 1; });
+  if (!RPILIH) RPILIH = jalan ? periodeKini("bulan").id : P[0].id;
+  var f = P.filter(function (p) { return p.id === RPILIH; })[0] || P[0];
+  $("peta").innerHTML = ["tahun", "semester", "kuartal", "bulan"].map(function (j) { return P.filter(function (p) { return p.jenis === j; }).map(function (p) {
+    var n = p.target.filter(beres).length / p.target.length * 100;
+    return '<button class="' + j + (p.id === f.id ? " aktif" : "") + (kini[p.id] ? " kini" : "") + '" aria-pressed="' + (p.id === f.id) + '" title="' + esc(p.judul) + '" onclick="RPILIH=\'' + p.id + '\';rencana()"><span class="k">' + namaP(p) + '</span>' +
+      (j === "bulan" ? "" : '<span class="j">' + esc(p.judul) + '</span>') + '<i style="width:' + n + '%"></i></button>'; }).join(""); }).join("");
+  var kunci = menunggu().filter(function (b) { return b.id === "R27" && !sudahDijawab(b); })[0];
+  $("renStatus").innerHTML = REN.status === "terkunci" ? '<span class="lencana lolos">Target terkunci</span>' : kunci ? '<button class="lnk" id="renKunci">draf · kunci target</button>' : '<span class="lencana kurang">Draf</span>';
+  if ($("renKunci")) $("renKunci").onclick = function () { bukaKeputusan(kunci); };
+  $("renIsi").innerHTML = rincian(f, f.jenis === "bulan" ? namaP(f) + " 2027" : namaP(f), kini[f.id] ? " · berjalan" : hariIni() > f.selesai ? " · selesai" : "", "Target");
+  $("renKerja").innerHTML = (REN.cara_kerja || []).map(function (x) { return '<div><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</div>'; }).join("");
+  $("renProses").innerHTML = (REN.proses || []).slice().reverse().map(function (x) { return '<div><time>' + tgl(x.tanggal) + '</time><span><b>' + esc(x.judul) + '</b>' + esc(x.isi) + '</span></div>'; }).join("");
 }
 function aktivitas() {
   $("aktivitas").innerHTML = (D.aktivitas || []).slice(0, 6).map(function (x) { return '<div><time>' + relatif(x.t * 1000) + '</time><span title="' + esc(x.pesan) + '">' + esc(x.pesan) + '</span></div>'; }).join("") || '<div class="redup">Belum ada aktivitas.</div>';

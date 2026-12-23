@@ -1,13 +1,13 @@
 # Struktur organisasi riset bot (ditetapkan 3 Des 2026)
 
 > Daftar lengkap 20 agen, jadwal, dan alur kerja yang berlaku sejak audit 23 Des 2026 ada di `README.md` akar repo. Empat manajer AI dijeda
-> sejak 15 Des dan digantikan Peneliti AI (Duet) sampai 31 Des. Berkas ini memuat peran, wewenang, dan aturan biaya.
+> 15-31 Des 2026 (digantikan Duet) dan aktif lagi 2x seminggu per bot mulai 1 Jan 2027. Berkas ini memuat peran, wewenang, dan aturan biaya.
 
 | Peran | Siapa | Tugas | Biaya |
 |---|---|---|---|
 | **Komisaris / pemilik** | Richi | menetapkan target & keputusan, mengevaluasi, menyetujui CAPEX (Jumat sore) | – |
 | **Direktur** | Claude, sesi Jumat sore (tugas terjadwal "Pengajuan CAPEX Direktur") + sesi yang dibuka pemilik | menyusun laporan mingguan & PENGAJUAN CAPEX, mengatur prioritas dan prompt 4 manajer, mengeksekusi CAPEX yang disetujui (agen) | OPEX kecil (1 sesi/minggu) + CAPEX bila disetujui |
-| **Manajer bot** | 4 tugas terjadwal: XAU (Sen & Kam), crypto (Sel & Jum), FX (Rab & Min), intraday (Sab) | riset harian per bot sesuai prioritas direktur | OPEX |
+| **Manajer bot** | 4 tugas terjadwal: XAU (Sen & Kam), crypto (Sel & Jum), FX (Rab & Min), intraday (Rab & Sab) | riset harian per bot sesuai prioritas direktur | OPEX |
 | **Karyawan malam** | GitHub Actions: saringan malam, rutinitas harian, dashboard | menguji ratusan varian per malam | Rp0 |
 | **Auditor independen** | agen terpisah (CAPEX) | WAJIB memeriksa setiap klaim "lolos T1-T9" sebelum dihitung milestone: kode, look-ahead, konsistensi dengan bot live, stres −0,03R | CAPEX |
 | **Auditor Kelayakan Automation** | KODE `riset/auditor/auditor.py` di workflow Rutinitas Harian, tiap malam (direkrut pemilik 4 Des 2026) | menilai independen KAPAN tiap bot layak automation trading (11 butir: edge teraudit, uji maju vs ekspektasi, replay, data, operasi, infrastruktur eksekusi, ukuran minimum broker, pengaman); LAYAK → kabar 🚀; BELUM → titik lemah/celah + tindakan + perkiraan tanggal ke Telegram pemilik (Kamis & saat berubah) | Rp0 |

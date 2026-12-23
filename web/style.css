@@ -251,3 +251,21 @@ h3{font:700 16px/1.35 var(--f-teks)}
 .dd.terisi .ikon-filter{border-color:var(--tinta);color:var(--tinta)}
 .dd.terisi .ikon-filter .titik-aktif{display:block}
 .dd-menu .cari{flex:none}
+
+/* rencana tahunan (halaman Riset) */
+.ren-atas{padding:18px 20px;display:grid;gap:18px;border-bottom:1px solid var(--garis)}
+.ren-atas p{margin:0;font:500 20px/1.4 var(--f-tampil);max-width:46ch;text-wrap:pretty}
+.ren-atas ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;align-content:center;color:var(--tinta2);font-size:14px}
+.ren-atas li{padding-left:16px;position:relative}
+.ren-atas li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--naik)}
+.ren{display:grid}
+.ren>div+div{border-top:1px solid var(--garis)}
+.ren-s{padding:12px 20px;background:var(--lantai2);display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--garis)}
+.ren-k{padding:16px 20px}
+.ren-k+.ren-k{border-top:1px solid var(--garis)}
+.ren-k dl{margin:10px 0 0;display:grid;gap:8px}
+.ren-k dl>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;font-size:14px;color:var(--tinta2)}
+.ren-k dt{font:600 12px/1.75 var(--f-angka);color:var(--redup)}
+.ren-k dd{margin:0}
+.ren-k .kini dt{color:var(--naik)}.ren-k .kini dd{color:var(--tinta);font-weight:600}
+@media(min-width:760px){.ren-atas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ren{grid-template-columns:repeat(2,minmax(0,1fr))}.ren>div+div{border-top:0;border-left:1px solid var(--garis)}}

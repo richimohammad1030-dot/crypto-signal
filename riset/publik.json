@@ -2,25 +2,198 @@
   "_catatan": "Sumber konten PUBLIK untuk web MyTradePro (halaman Riset & Beranda). Bahasa profesional, TANPA nama strategi/metode/ide riset. rilis per sistem: live | uji_maju | bayangan | jeda. Diubah oleh sesi riset saat status rilis berubah, dan dari chat project saat milestone/standar/linimasa berubah. Kunci bot web: xau, fx, swing, intraday.",
   "judul": "Pengembangan 2026",
   "tenggat": "2026-12-31",
-  "rilis": {"xau": "live", "fx": "uji_maju", "swing": "live", "intraday": "live"},
+  "rilis": {
+    "xau": "live",
+    "fx": "uji_maju",
+    "swing": "live",
+    "intraday": "live"
+  },
   "standar": [
-    ["T1", "Konsisten setiap tahun", "Tidak ada tahun kalender yang merugi setelah biaya."],
-    ["T2", "Adaptif terhadap kondisi pasar", "Tetap layak ketika karakter pasar berubah, dengan pengaman risiko otomatis."],
-    ["T3", "Profit factor di atas 1,1", "Total profit minimal 1,1 kali total kerugian."],
-    ["T4", "Win rate minimal 40%", "Proporsi trade yang berakhir profit."],
-    ["T5", "Pertumbuhan minimal 10% per tahun", "Dihitung pada tingkat risiko yang digunakan live."],
-    ["T6", "Drawdown maksimal 20%", "Penurunan ekuitas terdalam dari puncak."],
-    ["T7", "Maksimal 10 kekalahan beruntun", "Menjaga ketahanan modal dan psikologis."],
-    ["T8", "Frekuensi peluang memadai", "Jumlah peluang per minggu sesuai standar tiap sistem."],
-    ["T9", "Teruji pada data baru", "Kinerja di luar periode pengembangan sejalan dengan hasil historis."],
-    ["T10", "Analisa teknikal lanjutan", "Tahap awal pengembangan, sebagai persiapan peningkatan pada 2027."]
+    [
+      "T1",
+      "Konsisten setiap tahun",
+      "Tidak ada tahun kalender yang merugi setelah biaya."
+    ],
+    [
+      "T2",
+      "Adaptif terhadap kondisi pasar",
+      "Tetap layak ketika karakter pasar berubah, dengan pengaman risiko otomatis."
+    ],
+    [
+      "T3",
+      "Profit factor di atas 1,1",
+      "Total profit minimal 1,1 kali total kerugian."
+    ],
+    [
+      "T4",
+      "Win rate minimal 40%",
+      "Proporsi trade yang berakhir profit."
+    ],
+    [
+      "T5",
+      "Pertumbuhan minimal 10% per tahun",
+      "Dihitung pada tingkat risiko yang digunakan live."
+    ],
+    [
+      "T6",
+      "Drawdown maksimal 20%",
+      "Penurunan ekuitas terdalam dari puncak."
+    ],
+    [
+      "T7",
+      "Maksimal 10 kekalahan beruntun",
+      "Menjaga ketahanan modal dan psikologis."
+    ],
+    [
+      "T8",
+      "Frekuensi peluang memadai",
+      "Jumlah peluang per minggu sesuai standar tiap sistem."
+    ],
+    [
+      "T9",
+      "Teruji pada data baru",
+      "Kinerja di luar periode pengembangan sejalan dengan hasil historis."
+    ],
+    [
+      "T10",
+      "Analisa teknikal lanjutan",
+      "Tahap awal pengembangan, sebagai persiapan peningkatan pada 2027."
+    ]
   ],
   "linimasa": [
-    ["24 Nov 2026", "Program pengembangan dimulai", "Seluruh sistem diukur terhadap 10 standar kualitas."],
-    ["Desember 2026", "Pengujian & penyempurnaan berkelanjutan", "Versi kandidat diuji setiap hari; hanya yang lolos standar yang dirilis."],
-    ["22 Des 2026", "Validasi data harga diperketat", "Data historis diperiksa silang antar sumber dan disesuaikan dengan kondisi harga serta spread broker."],
-    ["23 Des 2026", "Versi kandidat emas dan forex diuji pada data baru", "Berjalan di luar sinyal live; hanya dirilis bila memenuhi standar."],
-    ["31 Des 2026", "Evaluasi akhir tahun", "Penilaian akhir pencapaian standar setiap sistem."],
-    ["2027", "Peningkatan tahap berikutnya", "Penerapan analisa teknikal lanjutan secara bertahap pada sistem live."]
-  ]
+    [
+      "24 Nov 2026",
+      "Program pengembangan dimulai",
+      "Seluruh sistem diukur terhadap 10 standar kualitas."
+    ],
+    [
+      "Desember 2026",
+      "Pengujian & penyempurnaan berkelanjutan",
+      "Versi kandidat diuji setiap hari; hanya yang lolos standar yang dirilis."
+    ],
+    [
+      "22 Des 2026",
+      "Validasi data harga diperketat",
+      "Data historis diperiksa silang antar sumber dan disesuaikan dengan kondisi harga serta spread broker."
+    ],
+    [
+      "23 Des 2026",
+      "Versi kandidat emas dan forex diuji pada data baru",
+      "Berjalan di luar sinyal live; hanya dirilis bila memenuhi standar."
+    ],
+    [
+      "24 Des 2026",
+      "Rencana pengembangan 2027 disusun",
+      "Fokus bergeser dari pengujian historis ke pembuktian hasil pada data baru."
+    ],
+    [
+      "31 Des 2026",
+      "Evaluasi akhir tahun",
+      "Penilaian akhir pencapaian standar setiap sistem."
+    ],
+    [
+      "2027",
+      "Pembuktian pada sistem live",
+      "Rincian per kuartal tersedia pada Rencana 2027."
+    ]
+  ],
+  "berikut": {
+    "judul": "Pengembangan 2027",
+    "tenggat": "2027-12-31"
+  },
+  "rencana": {
+    "judul": "Rencana 2027",
+    "tujuan": "Tahun 2026 membangun standar. Tahun 2027 membuktikannya: setiap sistem dinilai dari hasil sinyal yang benar-benar dipublikasikan.",
+    "sasaran": [
+      "Seluruh sistem live memenuhi standar kualitas",
+      "Rekam jejak live minimal enam bulan pada versi yang sama",
+      "Penurunan ekuitas gabungan seluruh sistem maksimal 20%"
+    ],
+    "semester": [
+      {
+        "nama": "Semester 1",
+        "judul": "Pembuktian",
+        "kuartal": [
+          {
+            "nama": "Kuartal 1",
+            "judul": "Pengujian pada data baru",
+            "bulan": [
+              [
+                "Jan",
+                "Pengujian versi kandidat berlanjut, sistem crypto swing dievaluasi lebih dulu"
+              ],
+              [
+                "Feb",
+                "Evaluasi versi kandidat sistem intraday dan emas"
+              ],
+              [
+                "Mar",
+                "Evaluasi kuartal dan pemilihan versi yang layak rilis"
+              ]
+            ]
+          },
+          {
+            "nama": "Kuartal 2",
+            "judul": "Rilis versi yang lolos",
+            "bulan": [
+              [
+                "Apr",
+                "Rilis bertahap versi yang memenuhi standar, evaluasi sistem forex"
+              ],
+              [
+                "Mei",
+                "Pemantauan kualitas eksekusi dan harga"
+              ],
+              [
+                "Jun",
+                "Versi setiap sistem dikunci untuk penilaian semester 2"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "nama": "Semester 2",
+        "judul": "Rekam jejak",
+        "kuartal": [
+          {
+            "nama": "Kuartal 3",
+            "judul": "Risiko sebagai satu portofolio",
+            "bulan": [
+              [
+                "Jul",
+                "Pengukuran risiko gabungan empat sistem"
+              ],
+              [
+                "Agu",
+                "Pengembangan jurnal dengan login"
+              ],
+              [
+                "Sep",
+                "Evaluasi tiga bulan versi terkunci"
+              ]
+            ]
+          },
+          {
+            "nama": "Kuartal 4",
+            "judul": "Audit dan evaluasi tahunan",
+            "bulan": [
+              [
+                "Okt",
+                "Tidak ada perubahan strategi pada sistem live"
+              ],
+              [
+                "Nov",
+                "Pemeriksaan ulang seluruh hasil"
+              ],
+              [
+                "Des",
+                "Laporan tahunan 2027"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -27,7 +27,7 @@
     <div><div class="alis">Hasil sejak live</div><div class="besar" style="margin-top:8px"><b id="a-tot">…</b></div><div class="kecil redup" id="a-n" style="margin-top:4px">Seluruh sistem</div></div>
     <div><div class="alis">Win rate gabungan</div><div class="besar" style="margin-top:8px"><b id="a-wr">…</b></div><div class="kecil redup" id="a-pf" style="margin-top:4px">Profit factor –</div></div>
     <div><div class="alis">Sinyal berjalan</div><div class="besar" style="margin-top:8px"><b id="a-akt">…</b></div><div class="kecil redup" id="segar" style="margin-top:4px">Diperbarui otomatis</div></div>
-    <div><div class="alis">Pengembangan 2026</div><div class="besar" style="margin-top:8px"><b id="persen">…</b></div><div class="rel" style="margin-top:10px"><i id="relm"></i></div></div>
+    <div><div class="alis" id="judul-atas">Pengembangan 2026</div><div class="besar" style="margin-top:8px"><b id="persen">…</b></div><div class="rel" style="margin-top:10px"><i id="relm"></i></div></div>
   </div>
 </section>
 <div class="galat" id="galat">Sebagian data belum dapat dimuat. Silakan muat ulang halaman.</div>
@@ -132,7 +132,7 @@ mentah("docs/data.json").then(function (d) {
   var P = d.publik || {}; RILIS = P.rilis || {}; gambar(); var ids = (P.standar || []).map(function (x) { return x[0]; }); if (!ids.length) ids = ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10"];
   var n = 0; URUT.forEach(function (b) { var k = b === "swing" ? "crypto" : b, L = (d.bot && d.bot[k] && d.bot[k].lolos_terbaik) || {}; ids.forEach(function (t) { if (L[t]) n++; }); });
   var p = Math.round(n / (ids.length * 4) * 100);
-  if (P.judul) $("judul-pg").textContent = P.judul;
+  if (P.judul) $("judul-pg").textContent = $("judul-atas").textContent = P.judul;
   if (P.tenggat) $("tenggat-pg").textContent = "Tenggat " + new Date(P.tenggat + "T00:00:00").toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric"});
   $("persen").textContent = p + "%"; $("ms").textContent = n + " dari " + (ids.length * 4) + " standar terpenuhi";
   setTimeout(function () { $("relm").style.width = p + "%"; }, 100);

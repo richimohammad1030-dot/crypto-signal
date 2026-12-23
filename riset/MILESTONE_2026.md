@@ -1,5 +1,7 @@
 # MILESTONE 31 Des 2026 — arah kerja riset semua bot (pemilik, 24 Nov 2026)
 
+> **Mulai 1 Jan 2027** pekerjaan mengikuti rencana 2027: `python riset/rencana.py <bot>` (isi lengkap `MILESTONE_2027.md`). Definisi T1-T9 di bawah tetap berlaku.
+
 Setiap sesi riset WAJIB membuka file ini, memilih pekerjaan yang paling memperkecil celah ke target, dan menutup sesi
 dengan menambah satu baris di `riset/<bot>/RAPOR.md` (file di folder bot ikut tersalin ke main; file ini tidak). Riset yang tidak menyentuh celah target = prioritas rendah.
 

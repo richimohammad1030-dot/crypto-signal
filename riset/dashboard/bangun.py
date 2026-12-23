@@ -157,7 +157,11 @@ for b in BOTS:
     data["bot"][b]["kurikulum_ringkas"] = dict(lulus=len([e for e in kur if e.get("t2")]), total=len(kur), rata_hari=rata,
                                                proyeksi=proy.isoformat(), dasar="rata-rata aktual" if rata else "target 14 hari/skill",
                                                live=len([e for e in kur if e.get("t3")]))
-data["publik"] = baca_json(os.path.join(REPO, "riset", "publik.json"), {})   # konten web publik MyTradePro (pemilik 1 Des)
+P = baca_json(os.path.join(REPO, "riset", "publik.json"), {})   # konten web publik MyTradePro (pemilik 1 Des)
+if P.get("berikut") and now.date() > dt.date.fromisoformat(P.get("tenggat", "2026-12-31")):      # ganti tahun otomatis (24 Des 2026): judul, tenggat, hitung mundur
+    P.update(P["berikut"]); t1 = dt.date.fromisoformat(P["tenggat"]); t0 = dt.date(t1.year, 1, 1); n = (t1 - t0).days + 1; l = (now.date() - t0).days + 1
+    data["waktu"] = dict(mulai=t0.isoformat(), tenggat=t1.isoformat(), hari_total=n, hari_lewat=min(l, n), sisa=max(n - l, 0), persen=round(100 * min(l, n) / n, 1))
+data["publik"] = P
 os.makedirs(OUT, exist_ok=True)
 json.dump(data, open(os.path.join(OUT, "data.json"), "w"), ensure_ascii=False, default=str)
 for f in glob.glob(os.path.join(REPO, "docs", "*")):
