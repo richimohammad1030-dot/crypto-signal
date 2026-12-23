@@ -242,6 +242,13 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
 .pros time{font:500 11.5px/1.8 var(--f-angka);color:var(--redup)}
 .pros b{display:block;color:var(--tinta);font:600 13.5px/1.5 var(--f-teks)}
 .navtab button{white-space:nowrap}
+.tipe{color:var(--redup);font-weight:500}
+.kual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kual div{background:var(--lantai2);border-radius:var(--r-kecil);padding:10px 12px;min-width:0}
+.kual b{display:block;font:700 22px/1.2 var(--f-angka)}
+.kual b small{font:600 11.5px var(--f-angka);color:var(--redup);margin-left:6px}
+.kual span{font-size:12.5px;line-height:1.4;color:var(--tinta2);display:block;margin-top:2px}
+@media(max-width:760px){.kual{grid-template-columns:1fr 1fr;gap:8px}}
 @media(max-width:900px){.kerja{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.peta{gap:3px}.peta .kuartal .j,.peta .semester .j{white-space:normal;font-size:12px}.peta .bulan .k{font-size:10.5px}.peta .bulan{padding:9px 0 12px}.peta .kuartal,.peta .semester{padding:7px 7px 11px}.peta .kuartal .j{font-size:11.5px;hyphens:auto}.peta .kuartal .k{font-size:10px;white-space:nowrap}
   .atas .kiri-atas{gap:8px}.atas .kiri-atas>b{font-size:17px!important;white-space:nowrap}.navtab{gap:0}.navtab button{padding:6px 7px;font-size:12.5px}.gerb{grid-template-columns:1fr}.kerja{grid-template-columns:1fr}}
@@ -294,6 +301,8 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
   <div class="dash" id="tab-rencana" style="display:none">
     <section class="p"><div class="pk"><h2>Peta 2027</h2><span id="renStatus"></span></div><div class="peta" id="peta"></div></section>
     <section class="p" id="renIsi"><div class="kosong2">Memuat…</div></section>
+    <section class="p"><div class="pk"><h2>Kualitas model, 4 bot sebagai satu modal</h2><span class="kecil redup" id="kualTgl"></span></div><div class="kual" id="kual"></div>
+      <p class="kecil redup" style="margin:10px 0 0">Simulasi dari data sejak 2022 pada risiko sekarang, dengan XAU versi uji. Hasil live biasanya lebih rendah. Angka kecil = perubahan sejak pengukuran pertama.</p></section>
     <section class="p"><div class="pk"><h2>Cara rencana ini dijalankan</h2></div><div class="kerja" id="renKerja"></div></section>
     <section class="p"><div class="pk"><h2>Catatan proses</h2></div><div class="pros" id="renProses"></div></section>
   </div>
@@ -324,7 +333,8 @@ var NAMA = {xau: "XAU", fx: "FX major", crypto: "Crypto Swing", intraday: "Crypt
 var SINGKAT = {xau: "XAU", fx: "FX", crypto: "Swing", intraday: "Intra"};
 var LABEL = {setuju: "Setujui", tolak: "Tolak", catatan: "Catatan"};
 var T9 = ["T1","T2","T3","T4","T5","T6","T7","T8","T9"];
-var REN = null, RPILIH = null, MILS = null, D = null, JAWAB = [], TARGET = {}, KP = [];
+var KUAL_URL = "https://raw.githubusercontent.com/richimohammad1030-dot/crypto-signal/main/riset/kualitas.json";
+var KUAL = null, REN = null, RPILIH = null, MILS = null, D = null, JAWAB = [], TARGET = {}, KP = [];
 function $(i) { return document.getElementById(i); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
 function tema() { var t = document.documentElement.dataset.theme === "gelap" ? "terang" : "gelap"; document.documentElement.dataset.theme = t; try { localStorage.setItem("tema", t); } catch (e) {} }
@@ -361,12 +371,13 @@ function muat() {
   Promise.all([fetch(RAW + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }),
                sb.from("owner_keputusan").select("*").order("created_at", {ascending: false}).limit(200),
                fetch(MIL + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).catch(function () { return null; }),
-               fetch(REN_URL + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).catch(function () { return null; })])
+               fetch(REN_URL + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).catch(function () { return null; }),
+               fetch(KUAL_URL + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.json(); }).catch(function () { return null; })])
     .then(function (x) {
       D = x[0]; JAWAB = x[1].data || []; $("galat").style.display = "none";
       MILS = x[2]; if (x[2] && x[2].minggu) D.milestone.minggu = x[2].minggu;  // strategi mingguan langsung dari sumber (tanpa menunggu data.json dibangun ulang)
       if (MILS && MILS.blocker) D.milestone.blocker = MILS.blocker;
-      REN = x[3]; gabungRencana();
+      REN = x[3]; KUAL = x[4]; gabungRencana();
       TARGET = {}; (D.milestone.target || []).forEach(function (t) { TARGET[t.id] = t; });
       $("segar").innerHTML = "<i></i>Data riset " + waktu(D.dibangun);
       kpi(); statusBot(); strategi(); rencana(); keputusan(); aktivitas(); keuangan(D.bot);
@@ -438,7 +449,7 @@ function rincian(f, label, kapan, kataTarget) {
   return '<div class="sasaran"><span class="tglF">' + label + ' · ' + tgl(f.mulai) + '–' + tgl(f.selesai) + kapan + '</span>' +
     '<span class="judulF">' + esc(f.judul) + '</span><p>' + esc(f.sasaran || "") + '</p></div>' +
     '<div class="dua"><div><div class="subj"><span>' + kataTarget + '</span><span class="prog">' + ts + '/' + T.length + ' tercapai</span></div><div class="tg">' +
-      (T.length ? T.map(function (x) { var u = ukur(x); return '<div class="bot-' + esc(x.bot) + '"><div class="h2"><span class="bt2">' + esc(nb(x.bot)) + (u ? ' · kini ' + u : "") + '</span>' + stt(x) + '</div><b>' + esc(x.teks) + '</b>' + (x.hasil ? '<small>→ ' + esc(x.hasil) + '</small>' : "") + (x.catatan ? '<small>' + esc(x.catatan) + '</small>' : "") + '</div>'; }).join("") : '<div class="kosong2">Belum ada target tercatat.</div>') +
+      (T.length ? T.map(function (x) { var u = ukur(x); return '<div class="bot-' + esc(x.bot) + '"><div class="h2"><span class="bt2">' + esc(nb(x.bot)) + (u ? ' · kini ' + u : "") + (x.tipe ? ' · <span class="tipe">' + (x.tipe === "hasil" ? "hasil pasar" : "kerja, wajib") + '</span>' : "") + '</span>' + stt(x) + '</div><b>' + esc(x.teks) + '</b>' + (x.hasil ? '<small>→ ' + esc(x.hasil) + '</small>' : "") + (x.catatan ? '<small>' + esc(x.catatan) + '</small>' : "") + '</div>'; }).join("") : '<div class="kosong2">Belum ada target tercatat.</div>') +
     '</div></div><div><div class="subj"><span>Cara mencapainya</span><span class="prog"><span class="bar"><i style="width:' + (C.length ? cs / C.length * 100 : 0) + '%"></i></span>' + cs + '/' + C.length + ' langkah selesai</span></div>' +
       (C.length ? '<ol class="langkah2">' + C.map(function (c) { return '<li class="' + esc(c.status) + ' bot-' + esc(c.bot) + '"><div><div class="kp2"><b>' + esc(c.teks) + '</b>' + stt(c) + '</div>' +
         '<div class="meta2"><span class="bt2">' + esc(nb(c.bot)) + '</span> · ' + esc(c.kapan || "") + '</div>' + (c.hasil ? '<div class="hsl">→ ' + esc(c.hasil) + '</div>' : "") + '</div></li>'; }).join("") + '</ol>' : '<div class="kosong2">Belum ada langkah tercatat.</div>') +
@@ -470,10 +481,21 @@ function gabungRencana() {                                                      
 }
 function ukur(x) {
   if (x.ukur === "lolos_live") return daftarBot().filter(function (k) { return hitung(D.bot[k]).live === 9; }).length + "/4 bot";
+  if (x.ukur === "kualitas") return KUAL ? koma(akhirK().uji.sharpe, 1) : "";
   if (x.ukur === "skill") return daftarBot().filter(function (k) { return ((D.bot[k].status.skill || {}).tahap || 0) >= 3; }).length + "/4 bot";
   return "";
 }
+function koma(x, n) { return Number(x).toLocaleString("id-ID", {minimumFractionDigits: n, maximumFractionDigits: n}); }
+function akhirK() { return KUAL.riwayat[KUAL.riwayat.length - 1]; }
+function kualitas() {
+  if (!KUAL || !KUAL.riwayat.length) { $("kual").innerHTML = '<div>Belum ada pengukuran.</div>'; return; }
+  var z = akhirK().uji, a = KUAL.riwayat[0].uji, beda = KUAL.riwayat.length > 1;
+  function kt(k, n, akh, teks) { var d = z[k] - a[k]; return '<div><b>' + koma(z[k], n) + akh + (beda ? '<small>' + (d >= 0 ? "+" : "−") + koma(Math.abs(d), n) + '</small>' : "") + '</b><span>' + teks + '</span></div>'; }
+  $("kual").innerHTML = kt("sharpe", 2, "", "indeks kualitas (Sharpe), makin tinggi makin stabil") + kt("per_bulan", 1, "%", "pertumbuhan rata-rata per bulan") + kt("dd", 0, "%", "drawdown terdalam") + kt("bulan_rugi", 0, "%", "bulan yang rugi; kuartal rugi " + z.kuartal_rugi + "%");
+  $("kualTgl").textContent = "diukur " + tgl(akhirK().tanggal);
+}
 function rencana() {
+  kualitas();
   if (!REN) { $("renIsi").innerHTML = '<div class="kosong2">Rencana belum dapat dimuat.</div>'; return; }
   var P = REN.periode, jalan = masaRencana(), kini = {};
   if (jalan) ["semester", "kuartal", "bulan"].forEach(function (j) { var k = periodeKini(j); if (k) kini[k.id] = 1; });

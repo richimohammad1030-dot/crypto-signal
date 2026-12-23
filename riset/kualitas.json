@@ -1,0 +1,82 @@
+{
+ "_catatan": "Dibuat otomatis oleh riset/kualitas_model.py. live = 4 mesin live digabung; uji = XAU diganti XAU-T8; cent = XAU-T8 + FX saja.",
+ "riwayat": [
+  {
+   "tanggal": "2026-12-24",
+   "live": {
+    "sharpe": 2.32,
+    "per_bulan": 6.82,
+    "dd": 28.6,
+    "per_bulan_dd30": 7.2,
+    "bulan_rugi": 38,
+    "kuartal_rugi": 25,
+    "bulan_terburuk": -19.7
+   },
+   "uji": {
+    "sharpe": 2.38,
+    "per_bulan": 7.19,
+    "dd": 27.9,
+    "per_bulan_dd30": 7.78,
+    "bulan_rugi": 37,
+    "kuartal_rugi": 10,
+    "bulan_terburuk": -16.1
+   },
+   "cent": {
+    "sharpe": 1.72,
+    "per_bulan": 2.49,
+    "dd": 21.5,
+    "per_bulan_dd30": 3.52,
+    "bulan_rugi": 30,
+    "kuartal_rugi": 30,
+    "bulan_terburuk": -9.9
+   },
+   "tanpa_fx": {
+    "sharpe": 2.25,
+    "per_bulan": 6.23,
+    "dd": 24.6,
+    "per_bulan_dd30": 7.74,
+    "bulan_rugi": 28,
+    "kuartal_rugi": 15,
+    "bulan_terburuk": -16.2
+   },
+   "bot": {
+    "xau": {
+     "sharpe": 1.78,
+     "per_bulan": 1.22,
+     "dd": 7.9,
+     "per_bulan_dd30": 4.87,
+     "bulan_rugi": 35,
+     "kuartal_rugi": 25,
+     "bulan_terburuk": -3.1
+    },
+    "fx": {
+     "sharpe": 0.85,
+     "per_bulan": 0.91,
+     "dd": 24.7,
+     "per_bulan_dd30": 1.11,
+     "bulan_rugi": 42,
+     "kuartal_rugi": 30,
+     "bulan_terburuk": -8.2
+    },
+    "crypto": {
+     "sharpe": 1.32,
+     "per_bulan": 2.91,
+     "dd": 22.4,
+     "per_bulan_dd30": 3.94,
+     "bulan_rugi": 42,
+     "kuartal_rugi": 25,
+     "bulan_terburuk": -13.6
+    },
+    "intraday": {
+     "sharpe": 1.22,
+     "per_bulan": 1.61,
+     "dd": 15.3,
+     "per_bulan_dd30": 3.02,
+     "bulan_rugi": 42,
+     "kuartal_rugi": 25,
+     "bulan_terburuk": -10.9
+    }
+   }
+  }
+ ]
+}

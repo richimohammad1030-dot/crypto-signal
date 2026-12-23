@@ -1,5 +1,5 @@
 {
- "_catatan": "Rencana 2027 (tahun, semester, kuartal, bulan). Dibaca Ruang Owner tab Rencana dan riset/rencana.py. Sesi riset bot TIDAK mengubah berkas ini: catat kemajuan lewat `python riset/rencana.py <bot> --isi <id> <status> \"hasil\"` (masuk status.json bot). Target bot 'semua', hasil evaluasi, dan proses[] diisi dari chat project / sesi direktur.",
+ "_catatan": "Rencana 2027 revisi 2 (tahun, semester, kuartal, bulan). Dibaca Ruang Owner tab Rencana dan riset/rencana.py. tipe target: kerja = dalam kendali, WAJIB tercapai; hasil = tergantung data/pasar, bila meleset cadangan dijalankan. Sesi riset bot TIDAK mengubah berkas ini: catat kemajuan lewat `python riset/rencana.py <bot> --isi <id> <status> \"hasil\"` (masuk status.json bot). Target bot 'semua', hasil evaluasi, dan proses[] diisi dari chat project / sesi direktur.",
  "judul": "Rencana 2027",
  "status": "draf",
  "diperbarui": "2026-12-24",
@@ -10,86 +10,91 @@
    "induk": null,
    "mulai": "2027-01-01",
    "selesai": "2027-12-31",
-   "judul": "Dari lolos uji menjadi terbukti live",
-   "sasaran": "Tahun 2026 membangun mesin dan standar. Tahun 2027 membuktikannya di hasil live, lalu mengotomatiskan bot yang terbukti.",
+   "judul": "Lolos di kuartal 1, otomatis di kuartal 2, lalu tumbuh",
+   "sasaran": "Empat bot dijalankan sebagai satu modal yang diputar terus. Setahun dibagi tiga tahap: lolos (Jan–Mar), otomatis (Apr–Jun), tumbuh (Jul–Des).",
    "target": [
     {
      "id": "2027-T1",
      "bot": "semua",
-     "teks": "Keempat bot LIVE lolos T1–T9",
+     "teks": "Keempat bot lolos T1–T9 paling lambat 31 Maret; yang belum lolos dihentikan",
      "status": "belum",
-     "catatan": "Peluang sedang. FX paling berat: T1 butuh mesin baru, bukan setelan baru",
-     "ukur": "lolos_live"
+     "catatan": "Peluang: intraday tinggi, Swing sedang, XAU sedang, FX rendah",
+     "ukur": "lolos_live",
+     "tipe": "kerja"
     },
     {
      "id": "2027-T2",
      "bot": "semua",
-     "teks": "Tiap bot punya ≥ 6 bulan live versi beku: PF > 1,1 dan drawdown ≤ 20%",
+     "teks": "Automation mulai April, semua bot yang lolos otomatis paling lambat 30 Juni",
      "status": "belum",
-     "catatan": "Versi harus beku paling lambat akhir Juni"
+     "tipe": "kerja"
     },
     {
      "id": "2027-T3",
      "bot": "semua",
-     "teks": "Pertumbuhan ≥ 10%/thn dinilai dari hasil live; drawdown gabungan 4 bot ≤ 20%",
+     "teks": "Kualitas model naik tiap kuartal: 2,4 → 2,5 → 2,7 → 2,9 → 3,1",
      "status": "belum",
-     "catatan": "Peluang sedang. T5 2026 baru dinilai dari backtest"
+     "catatan": "Diukur otomatis tiap hari dengan cara yang sama",
+     "ukur": "kualitas",
+     "tipe": "hasil"
     },
     {
      "id": "2027-T4",
      "bot": "semua",
-     "teks": "≥ 2 bot dieksekusi otomatis di akun asli",
+     "teks": "Pertumbuhan rata-rata per bulan: Q2 ≥ 2%, Q3 ≥ 3,5%, Q4 ≥ 5%",
      "status": "belum",
-     "catatan": "Peluang sedang. Tergantung VPS, saldo, dan 11 butir auditor"
+     "catatan": "Simulasi 4 bot dengan rem: 6,4% per bulan bila live sebaik backtest, 2,1% bila hanya separuhnya",
+     "tipe": "hasil"
     },
     {
      "id": "2027-T5",
-     "bot": "xau",
-     "teks": "XAU tanpa tahun minus sejak 2004",
+     "bot": "semua",
+     "teks": "Tidak ada kuartal rugi, dan bulan rugi maksimal 3 dari 9 (Apr–Des)",
      "status": "belum",
-     "catatan": "Peluang rendah. Tahun 2004–2014 belum pernah lolos (keputusan Anda 3 Des)"
+     "catatan": "Simulasi: 3–5 bulan rugi per tahun. Nol bulan rugi peluangnya di bawah 2%",
+     "tipe": "hasil"
     },
     {
      "id": "2027-T6",
      "bot": "semua",
-     "teks": "Skill pertama (SNR) lulus tahap 2 di keempat bot, ≥ 1 dipakai live",
+     "teks": "Drawdown gabungan tidak pernah melewati 30%",
      "status": "belum",
-     "catatan": "Peluang rendah. Sudah 3–7 putaran gagal per bot; butuh definisi baru",
-     "ukur": "skill"
+     "catatan": "Batas Anda. Rem: risiko separuh di 15%, semua berhenti di 25%. Di simulasi rem ini menurunkan peluang lewat 30% dari 8–33% menjadi 0%",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "2027-C1",
      "bot": "semua",
-     "teks": "Q1: selesaikan semua uji maju tanpa mengubah versinya",
-     "kapan": "Jan–Mar",
+     "teks": "Tiap bot punya versi cadangan yang diuji bersamaan sejak Januari, bukan setelah versi utama gagal",
+     "kapan": "mulai Januari",
      "status": "belum"
     },
     {
      "id": "2027-C2",
      "bot": "semua",
-     "teks": "Q2: naikkan yang lulus ke live, otomatiskan bot pertama",
-     "kapan": "Apr–Jun",
+     "teks": "Tiap target kerja yang meleset 7 hari dilaporkan ke Anda beserta gantinya",
+     "kapan": "sepanjang tahun",
      "status": "belum"
     },
     {
      "id": "2027-C3",
      "bot": "semua",
-     "teks": "Q3: otomatiskan bot kedua, jaga risiko gabungan",
-     "kapan": "Jul–Sep",
+     "teks": "Versi baru hanya menggantikan versi lama bila menang di data baru",
+     "kapan": "sepanjang tahun",
      "status": "belum"
     },
     {
      "id": "2027-C4",
      "bot": "semua",
-     "teks": "Q4: bekukan versi, audit independen, putuskan siap dijual atau belum",
-     "kapan": "Okt–Des",
+     "teks": "Profit diputar lagi; modal ditambah hanya setelah 3 bulan berturut-turut sesuai target",
+     "kapan": "mulai Juli",
      "status": "belum"
     }
    ],
-   "gerbang": "31 Des 2027: Anda memutuskan bot mana yang siap dijadikan produk, berdasarkan hasil live dan bukan backtest.",
-   "cadangan": "Target T1–T9 tidak dilonggarkan. Bot yang gagal dua kuartal berturut-turut dihentikan sinyalnya atau diganti mesinnya, atas keputusan Anda.",
+   "gerbang": "31 Des 2027: naikkan target di atas 5% per bulan, tambah modal, atau tahan.",
+   "cadangan": "Target kerja (uji, audit, pasang, putusan) wajib tercapai. Target hasil bergantung pada pasar: bila meleset satu kuartal, risiko diturunkan dan penyebabnya diaudit sebelum lanjut.",
    "hasil": ""
   },
   {
@@ -98,56 +103,57 @@
    "induk": "2027",
    "mulai": "2027-01-01",
    "selesai": "2027-06-30",
-   "judul": "Buktikan, lalu otomatiskan yang pertama",
-   "sasaran": "Semua uji maju yang berjalan sekarang mendapat vonis, dan satu bot sudah berjalan otomatis dengan risiko minimum.",
+   "judul": "Lolos, lalu mulai menghasilkan",
+   "sasaran": "Kuartal 1 menyelesaikan kelulusan. Kuartal 2 menjalankan uang sungguhan secara otomatis, mulai kecil.",
    "target": [
     {
      "id": "S1-T1",
      "bot": "semua",
-     "teks": "≥ 2 bot live lolos 9/9",
+     "teks": "4 slot bot punya putusan akhir pada 31 Maret: lolos atau berhenti",
      "status": "belum",
-     "catatan": "Kini 1 dari 4 (intraday)",
-     "ukur": "lolos_live"
+     "ukur": "lolos_live",
+     "tipe": "kerja"
     },
     {
      "id": "S1-T2",
      "bot": "semua",
-     "teks": "4 vonis uji maju: intraday, Swing K4, XAU-T8, FX M4",
-     "status": "belum"
+     "teks": "Automation berjalan ≥ 8 minggu tanpa salah order",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "S1-T3",
-     "bot": "intraday",
-     "teks": "Bot otomatis pertama berjalan di akun asli",
+     "bot": "semua",
+     "teks": "Pertumbuhan rata-rata kuartal 2 ≥ 2% per bulan",
      "status": "belum",
-     "catatan": "Calon terdekat menurut auditor"
+     "tipe": "hasil"
     },
     {
      "id": "S1-T4",
      "bot": "semua",
-     "teks": "Versi live tiap bot dibekukan paling lambat 30 Juni",
+     "teks": "Drawdown gabungan ≤ 20% selama semester 1",
      "status": "belum",
-     "catatan": "Supaya bukti live 6 bulan cukup di Desember"
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "S1-C1",
      "bot": "semua",
-     "teks": "Q1: kumpulkan trade uji maju, tidak ada pergantian versi di tengah uji",
+     "teks": "Q1: uji maju, mesin cadangan, dan uji eksekusi berjalan bersamaan",
      "kapan": "Jan–Mar",
      "status": "belum"
     },
     {
      "id": "S1-C2",
      "bot": "semua",
-     "teks": "Q2: pasang yang lulus, siapkan VPS dan eksekutor",
+     "teks": "Q2: ukuran minimum dulu, lalu risiko normal setelah 4 minggu bersih",
      "kapan": "Apr–Jun",
      "status": "belum"
     }
    ],
-   "gerbang": "30 Jun: pilih versi yang dibekukan untuk semester 2.",
-   "cadangan": "Bila baru 1 bot yang lolos 9/9, semester 2 dipusatkan ke satu bot berikutnya yang paling dekat, bukan dibagi rata.",
+   "gerbang": "30 Jun: tambah modal atau tahan di $100.",
+   "cadangan": "Bila hanya 2 bot yang lolos, automation tetap mulai April dengan 2 bot itu. Slot kosong diisi mesin baru, bukan bot yang belum lolos.",
    "hasil": ""
   },
   {
@@ -156,53 +162,58 @@
    "induk": "2027",
    "mulai": "2027-07-01",
    "selesai": "2027-12-31",
-   "judul": "Perluas dan kunci bukti live",
-   "sasaran": "Versi beku mengumpulkan bukti live, bot kedua otomatis, lalu audit penuh sebelum keputusan produk.",
+   "judul": "Tumbuh dengan komponding",
+   "sasaran": "Semua bot yang lolos bekerja sebagai satu modal. Laju dinaikkan bertahap sejalan dengan kualitas model.",
    "target": [
     {
      "id": "S2-T1",
      "bot": "semua",
-     "teks": "Keempat bot live lolos 9/9",
+     "teks": "Pertumbuhan rata-rata ≥ 4% per bulan",
      "status": "belum",
-     "ukur": "lolos_live"
+     "tipe": "hasil"
     },
     {
      "id": "S2-T2",
      "bot": "semua",
-     "teks": "≥ 2 bot otomatis, selisih eksekusi vs sinyal tercatat",
-     "status": "belum"
+     "teks": "0 kuartal rugi",
+     "status": "belum",
+     "catatan": "Simulasi 4 bot: peluang sekitar 50% untuk setahun penuh",
+     "tipe": "hasil"
     },
     {
      "id": "S2-T3",
      "bot": "semua",
-     "teks": "6 bulan live versi beku: PF > 1,1 dan drawdown ≤ 20% per bot",
-     "status": "belum"
+     "teks": "Kualitas model ≥ 3,1",
+     "status": "belum",
+     "ukur": "kualitas",
+     "tipe": "hasil"
     },
     {
      "id": "S2-T4",
      "bot": "semua",
-     "teks": "Audit independen keempat bot selesai",
-     "status": "belum"
+     "teks": "Audit independen semua bot live selesai",
+     "status": "belum",
+     "tipe": "kerja"
     }
    ],
    "cara": [
     {
      "id": "S2-C1",
      "bot": "semua",
-     "teks": "Q3: bot otomatis kedua dan batas risiko gabungan",
+     "teks": "Q3: laju 3,5% dan slot kosong terisi",
      "kapan": "Jul–Sep",
      "status": "belum"
     },
     {
      "id": "S2-C2",
      "bot": "semua",
-     "teks": "Q4: bekukan, audit, putuskan",
+     "teks": "Q4: laju 5% dan audit tahunan",
      "kapan": "Okt–Des",
      "status": "belum"
     }
    ],
-   "gerbang": "31 Des: keputusan produk dan target 2028.",
-   "cadangan": "Bila bukti live belum 6 bulan, keputusan produk digeser ke kuartal 1 2028. Buktinya tidak dipersingkat.",
+   "gerbang": "31 Des: target, modal, dan rencana produk 2028.",
+   "cadangan": "Bila Q3 tidak mencapai 2% per bulan, Q4 tidak menaikkan risiko. Yang dikejar kualitas model lebih dulu.",
    "hasil": ""
   },
   {
@@ -211,63 +222,96 @@
    "induk": "S1",
    "mulai": "2027-01-01",
    "selesai": "2027-03-31",
-   "judul": "Uji maju selesai",
-   "sasaran": "Mengumpulkan data baru sampai cukup untuk vonis. Setelan versi uji tidak disentuh.",
+   "judul": "Semua lolos, tanpa toleransi",
+   "sasaran": "Tiap bot punya jalur utama dan cadangan. Keduanya berjalan sejak Januari.",
    "target": [
     {
      "id": "Q1-T1",
      "bot": "intraday",
-     "teks": "Lulus uji maju: ≥ 6 minggu dan ≥ 30 trade",
+     "teks": "Lulus uji maju: ≥ 30 trade dan ≥ 6 minggu",
      "status": "belum",
-     "catatan": "Mulai 21 Des. Laju lama ±4,5 trade/minggu → sekitar pertengahan Februari"
+     "catatan": "Sudah 9/9. Perkiraan pertengahan Februari",
+     "tipe": "hasil"
     },
     {
      "id": "Q1-T2",
      "bot": "crypto",
-     "teks": "Vonis K4: ≥ 40 trade, R/trade ≥ 0,042, tidak lebih buruk dari live − 2R",
+     "teks": "K4 lulus (≥ 40 trade), terpasang di live, 9/9",
      "status": "belum",
-     "catatan": "20/40 trade per 23 Des"
+     "catatan": "20/40 trade per 23 Des. T9 ditutup lewat uji maju",
+     "tipe": "hasil"
     },
     {
      "id": "Q1-T3",
      "bot": "xau",
-     "teks": "Vonis XAU-T8: ≥ 6 minggu dan ≥ 30 trade, lebih baik dari bot live",
+     "teks": "XAU-T8 lulus dan T7 lolos di dua sumber data",
      "status": "belum",
-     "catatan": "Mulai 23 Des. Paling cepat 3 Februari"
+     "catatan": "T7 di sumber kedua masih gagal: runtun 12, batas 10",
+     "tipe": "hasil"
     },
     {
      "id": "Q1-T4",
      "bot": "fx",
-     "teks": "Laporan tengah M4: ±50 dari 60 trade",
+     "teks": "Mesin baru lolos T1–T8 paling lambat 31 Januari, uji maju selesai 31 Maret",
      "status": "belum",
-     "catatan": "Laju ±4 trade/minggu, jadi vonis baru sekitar pertengahan April"
+     "catatan": "Peluang rendah. M4 tidak bisa lolos T1 karena 2023 dan 2025 sudah minus",
+     "tipe": "hasil"
+    },
+    {
+     "id": "Q1-T5",
+     "bot": "semua",
+     "teks": "Eksekusi otomatis lulus uji demo 4 minggu",
+     "status": "belum",
+     "tipe": "kerja"
+    },
+    {
+     "id": "Q1-T6",
+     "bot": "semua",
+     "teks": "Kualitas model ≥ 2,5",
+     "status": "belum",
+     "ukur": "kualitas",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "Q1-C1",
-     "bot": "semua",
-     "teks": "2 sesi riset per bot tiap minggu, ditambah rutinitas dan saringan otomatis tiap hari",
-     "kapan": "sepanjang kuartal",
-     "status": "belum"
-    },
-    {
-     "id": "Q1-C2",
-     "bot": "semua",
-     "teks": "Uji stres biaya −0,03R untuk tiap versi live, diaudit",
+     "bot": "fx",
+     "teks": "3 mesin baru yang tidak saling mirip diuji bersamaan di data yang belum dipakai",
      "kapan": "Januari",
      "status": "belum"
     },
     {
+     "id": "Q1-C2",
+     "bot": "xau",
+     "teks": "Cadangan: versi dengan kunci runtun lebih ketat, masuk uji bayangan",
+     "kapan": "mulai pertengahan Januari",
+     "status": "belum"
+    },
+    {
      "id": "Q1-C3",
-     "bot": "fx",
-     "teks": "Cari mesin baru untuk tahun breakout palsu (2023, 2025)",
-     "kapan": "sepanjang kuartal",
+     "bot": "crypto",
+     "teks": "Cadangan: penantang kedua setelah K4, masuk uji bayangan",
+     "kapan": "mulai pertengahan Januari",
+     "status": "belum"
+    },
+    {
+     "id": "Q1-C4",
+     "bot": "semua",
+     "teks": "Token tambahan diajukan Jumat bila ada pekerjaan yang jelas menaikkan peluang",
+     "kapan": "tiap Jumat sebelum 17:00",
+     "status": "belum"
+    },
+    {
+     "id": "Q1-C5",
+     "bot": "semua",
+     "teks": "Audit independen untuk tiap klaim lolos",
+     "kapan": "sebelum dipasang",
      "status": "belum"
     }
    ],
-   "gerbang": "31 Mar: versi yang lulus dipasang ke live satu per satu. Putuskan sewa VPS bila intraday lulus.",
-   "cadangan": "Versi yang gagal uji maju dipensiunkan, dan penantang berikutnya memulai uji maju dari nol. Hasilnya tidak ditawar.",
+   "gerbang": "31 Mar: bot yang belum lolos dihentikan, modalnya pindah ke bot yang lolos (keputusan Anda 24 Des).",
+   "cadangan": "Tanpa FX, simulasi portofolio turun hanya dari 7,2% ke 6,2% per bulan dengan drawdown lebih kecil. Jadi berhentinya FX tidak menggagalkan target tahunan.",
    "hasil": ""
   },
   {
@@ -276,60 +320,71 @@
    "induk": "S1",
    "mulai": "2027-04-01",
    "selesai": "2027-06-30",
-   "judul": "Naik live dan otomatis pertama",
-   "sasaran": "Versi yang lulus menggantikan versi lama, dan satu bot dieksekusi otomatis dengan risiko minimum.",
+   "judul": "Automation berjalan",
+   "sasaran": "Bot yang lolos dieksekusi otomatis. Ukuran minimum dulu, risiko normal setelah terbukti bersih.",
    "target": [
     {
      "id": "Q2-T1",
      "bot": "semua",
-     "teks": "≥ 2 bot live lolos 9/9",
+     "teks": "≥ 2 bot otomatis di akun asli paling lambat 30 April",
      "status": "belum",
-     "ukur": "lolos_live"
+     "tipe": "kerja"
     },
     {
      "id": "Q2-T2",
-     "bot": "fx",
-     "teks": "Vonis M4: ≥ 60 trade dan ≥ 8 minggu, PF > 1,1, drawdown ≤ 10%",
-     "status": "belum"
+     "bot": "semua",
+     "teks": "Semua bot yang lolos otomatis paling lambat 30 Juni",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "Q2-T3",
-     "bot": "intraday",
-     "teks": "Otomatis ≥ 4 minggu tanpa salah order",
-     "status": "belum"
+     "bot": "semua",
+     "teks": "Rata-rata ≥ 2% per bulan",
+     "status": "belum",
+     "tipe": "hasil"
     },
     {
      "id": "Q2-T4",
-     "bot": "xau",
-     "teks": "Rancangan untuk tahun minus 2004–2014 diuji walk-forward",
-     "status": "belum"
+     "bot": "semua",
+     "teks": "Kuartal 2 tidak rugi, drawdown ≤ 20%",
+     "status": "belum",
+     "tipe": "hasil"
+    },
+    {
+     "id": "Q2-T5",
+     "bot": "semua",
+     "teks": "Kualitas model ≥ 2,7",
+     "status": "belum",
+     "ukur": "kualitas",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "Q2-C1",
      "bot": "semua",
-     "teks": "Pasang versi lulus: persetujuan Anda → uji kesetaraan → live",
-     "kapan": "April",
+     "teks": "April ukuran minimum, Mei risiko separuh, Juni risiko penuh",
+     "kapan": "Apr–Jun",
      "status": "belum"
     },
     {
      "id": "Q2-C2",
      "bot": "semua",
-     "teks": "VPS disiapkan, eksekutor diuji dalam mode cek",
-     "kapan": "April–Mei",
+     "teks": "Tiap order dicocokkan dengan sinyal: harga, ukuran, SL, TP",
+     "kapan": "tiap hari",
      "status": "belum"
     },
     {
      "id": "Q2-C3",
-     "bot": "intraday",
-     "teks": "Mulai otomatis dengan ukuran minimum 2 minggu, lalu naik bertahap",
-     "kapan": "Mei–Juni",
+     "bot": "semua",
+     "teks": "Slot bot yang berhenti diisi mesin baru lewat jalur uji yang sama",
+     "kapan": "Apr–Jun",
      "status": "belum"
     }
    ],
-   "gerbang": "30 Jun: bekukan versi tiap bot.",
-   "cadangan": "Bila VPS tidak disewa, sinyal tetap dieksekusi manual dan target otomatis pindah ke semester 2.",
+   "gerbang": "30 Jun: naikkan risiko gabungan untuk mengejar 3,5% per bulan, atau tahan.",
+   "cadangan": "Bila eksekusi bermasalah, bot kembali ke sinyal manual hari itu juga dan perbaikan diuji di demo.",
    "hasil": ""
   },
   {
@@ -338,61 +393,80 @@
    "induk": "S2",
    "mulai": "2027-07-01",
    "selesai": "2027-09-30",
-   "judul": "Perluas dengan risiko terkendali",
-   "sasaran": "Bot kedua otomatis. Keempat bot dinilai sebagai satu portofolio, bukan sendiri-sendiri.",
+   "judul": "Naikkan laju",
+   "sasaran": "Laju naik dari kualitas model dan jumlah bot, bukan hanya dari menaikkan risiko.",
    "target": [
     {
      "id": "Q3-T1",
      "bot": "semua",
-     "teks": "Bot otomatis kedua berjalan",
+     "teks": "Rata-rata ≥ 3,5% per bulan",
      "status": "belum",
-     "catatan": "XAU atau Swing, mana yang lolos auditor lebih dulu"
+     "tipe": "hasil"
     },
     {
      "id": "Q3-T2",
      "bot": "semua",
-     "teks": "Drawdown gabungan 4 bot ≤ 20%",
-     "status": "belum"
+     "teks": "Kuartal 3 tidak rugi, bulan rugi maksimal 1",
+     "status": "belum",
+     "tipe": "hasil"
     },
     {
      "id": "Q3-T3",
      "bot": "semua",
-     "teks": "SNR lulus tahap 2 di ≥ 2 bot",
+     "teks": "Pembagian risiko antar bot teruji dan terpasang",
      "status": "belum",
-     "ukur": "skill"
+     "tipe": "kerja"
     },
     {
      "id": "Q3-T4",
      "bot": "semua",
-     "teks": "3 bulan pertama versi beku: tiap bot PF > 1,0",
-     "status": "belum"
+     "teks": "4 slot terisi bot yang lolos 9/9",
+     "status": "belum",
+     "ukur": "lolos_live",
+     "tipe": "hasil"
+    },
+    {
+     "id": "Q3-T5",
+     "bot": "semua",
+     "teks": "SNR lulus tahap 2 di ≥ 2 bot, dengan definisi baru",
+     "status": "belum",
+     "ukur": "skill",
+     "tipe": "hasil"
+    },
+    {
+     "id": "Q3-T6",
+     "bot": "semua",
+     "teks": "Kualitas model ≥ 2,9",
+     "status": "belum",
+     "ukur": "kualitas",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "Q3-C1",
      "bot": "semua",
-     "teks": "Uji korelasi dan risiko terbuka bersamaan keempat bot",
+     "teks": "Bagi risiko antar bot menurut korelasi, dihitung ulang tiap bulan",
      "kapan": "Juli",
      "status": "belum"
     },
     {
      "id": "Q3-C2",
      "bot": "xau",
-     "teks": "EA MT5 untuk XAU dan FX diuji di akun demo",
-     "kapan": "Juli–Agustus",
+     "teks": "Rancangan untuk tahun minus 2004–2014",
+     "kapan": "Juli–September",
      "status": "belum"
     },
     {
      "id": "Q3-C3",
      "bot": "semua",
-     "teks": "Jurnal dengan login dibangun setelah VPS berjalan",
-     "kapan": "Agustus–September",
+     "teks": "Jurnal dengan login disiapkan bila sudah ada server",
+     "kapan": "Agustus",
      "status": "belum"
     }
    ],
-   "gerbang": "30 Sep: tentukan bot yang masuk calon produk.",
-   "cadangan": "Bila drawdown gabungan melewati 20%, risiko semua bot diturunkan dulu sebelum menambah bot otomatis.",
+   "gerbang": "30 Sep: tambah modal bila 3 bulan berturut-turut sesuai target.",
+   "cadangan": "Bila drawdown melewati 15%, risiko dipotong separuh otomatis sampai pulih.",
    "hasil": ""
   },
   {
@@ -401,60 +475,65 @@
    "induk": "S2",
    "mulai": "2027-10-01",
    "selesai": "2027-12-31",
-   "judul": "Kunci bukti dan putuskan",
-   "sasaran": "Tidak ada strategi baru di bot live. Bukti dikumpulkan, diaudit, lalu diputuskan.",
+   "judul": "Laju 5% per bulan",
+   "sasaran": "Mengejar target 5% dengan sistem yang sudah stabil, sambil mengunci bukti setahun.",
    "target": [
     {
      "id": "Q4-T1",
      "bot": "semua",
-     "teks": "Keempat bot live lolos 9/9",
+     "teks": "Rata-rata ≥ 5% per bulan",
      "status": "belum",
-     "ukur": "lolos_live"
+     "catatan": "Simulasi: peluang rata-rata ≥ 5% setahun 64% bila live sebaik backtest, 22% bila separuhnya",
+     "tipe": "hasil"
     },
     {
      "id": "Q4-T2",
      "bot": "semua",
-     "teks": "6 bulan live versi beku per bot, PF > 1,1 dan drawdown ≤ 20%",
-     "status": "belum"
+     "teks": "Kuartal 4 tidak rugi, drawdown ≤ 30%",
+     "status": "belum",
+     "tipe": "hasil"
     },
     {
      "id": "Q4-T3",
      "bot": "semua",
-     "teks": "Audit independen selesai tanpa temuan kritis",
-     "status": "belum"
+     "teks": "Kualitas model ≥ 3,1",
+     "status": "belum",
+     "ukur": "kualitas",
+     "tipe": "hasil"
     },
     {
      "id": "Q4-T4",
      "bot": "semua",
-     "teks": "Keputusan produk dan target 2028 dikunci",
-     "status": "belum"
+     "teks": "Audit independen semua bot selesai",
+     "status": "belum",
+     "tipe": "kerja"
+    },
+    {
+     "id": "Q4-T5",
+     "bot": "semua",
+     "teks": "Rencana 2028 dikunci di awal Desember",
+     "status": "belum",
+     "tipe": "kerja"
     }
    ],
    "cara": [
     {
      "id": "Q4-C1",
      "bot": "semua",
-     "teks": "Bekukan perubahan strategi live, kecuali perbaikan bug",
-     "kapan": "Oktober–Desember",
+     "teks": "Tidak ada strategi baru di live selama audit, kecuali perbaikan bug",
+     "kapan": "November",
      "status": "belum"
     },
     {
      "id": "Q4-C2",
      "bot": "semua",
-     "teks": "Audit independen per bot",
-     "kapan": "November",
-     "status": "belum"
-    },
-    {
-     "id": "Q4-C3",
-     "bot": "semua",
-     "teks": "Laporan tahunan dan usulan 2028",
+     "teks": "Laporan tahunan: target vs hasil, per bot dan gabungan",
      "kapan": "Desember",
      "status": "belum"
     }
    ],
-   "gerbang": "31 Des: siap dijual, lanjut diuji, atau dihentikan. Diputuskan per bot.",
-   "cadangan": "Bot tanpa bukti cukup tidak dijual dan masuk rencana 2028.",
+   "gerbang": "Target 2028, tambahan modal, dan bot mana yang siap dijual.",
+   "cadangan": "Bila 5% belum tercapai, target 2028 ditentukan dari hasil live, bukan dari simulasi.",
    "hasil": ""
   },
   {
@@ -463,68 +542,78 @@
    "induk": "Q1",
    "mulai": "2027-01-01",
    "selesai": "2027-01-31",
-   "judul": "Mulai tahun dan vonis Swing K4",
-   "sasaran": "Riset AI per bot aktif lagi, dan uji maju pertama mendapat vonis.",
+   "judul": "Putusan Swing, mesin baru FX",
+   "sasaran": "Bulan paling menentukan. FX harus punya mesin baru bulan ini supaya sempat diuji sampai Maret.",
    "target": [
     {
      "id": "01-T1",
      "bot": "crypto",
-     "teks": "K4 mencapai ≥ 40 trade dan diberi vonis",
+     "teks": "K4 mencapai 40 trade dan diputuskan",
      "status": "belum",
-     "catatan": "20/40 per 23 Des, perkiraan pertengahan Januari"
+     "catatan": "Perkiraan pertengahan Januari",
+     "tipe": "kerja"
     },
     {
      "id": "01-T2",
-     "bot": "semua",
-     "teks": "Hasil uji stres biaya versi live teraudit untuk ≥ 2 bot",
+     "bot": "fx",
+     "teks": "≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju",
      "status": "belum",
-     "catatan": "Celah A3 di auditor"
+     "catatan": "Batas keras 31 Januari",
+     "tipe": "hasil"
     },
     {
      "id": "01-T3",
-     "bot": "crypto",
-     "teks": "Revenge atau susulan untuk bot live siap diusulkan",
+     "bot": "xau",
+     "teks": "Penyebab runtun 12 di sumber kedua ditemukan, versi cadangan masuk bayangan",
      "status": "belum",
-     "catatan": "Celah A2 di auditor"
+     "tipe": "kerja"
     },
     {
      "id": "01-T4",
+     "bot": "intraday",
+     "teks": "≥ 12 trade uji maju, selisih live vs mesin 0",
+     "status": "belum",
+     "tipe": "kerja"
+    },
+    {
+     "id": "01-T5",
      "bot": "semua",
-     "teks": "Target 2027 dikunci pemilik",
-     "status": "belum"
+     "teks": "Keempat bot punya versi cadangan yang sedang diuji",
+     "status": "belum",
+     "tipe": "kerja"
     }
    ],
    "cara": [
     {
      "id": "01-C1",
-     "bot": "semua",
-     "teks": "Libur pasar 1 Januari: XAU dan FX tanpa sinyal",
-     "kapan": "1 Jan",
+     "bot": "fx",
+     "teks": "3 mesin baru: aturan ditulis dulu, data uji dibuka satu kali",
+     "kapan": "minggu ke-1 sampai 3",
      "status": "belum"
     },
     {
      "id": "01-C2",
-     "bot": "semua",
-     "teks": "8 sesi riset per minggu dimulai",
-     "kapan": "mulai 1 Jan",
+     "bot": "crypto",
+     "teks": "Hitung ulang risiko K4 (aturan tiap 1 Januari), lalu siapkan paket pasang",
+     "kapan": "minggu ke-1 dan 2",
      "status": "belum"
     },
     {
      "id": "01-C3",
-     "bot": "crypto",
-     "teks": "Hitung ulang risiko K4 (aturan tiap 1 Januari)",
-     "kapan": "sesi pertama",
+     "bot": "semua",
+     "teks": "Uji stres biaya dan audit independen untuk versi yang lulus",
+     "kapan": "minggu ke-3",
      "status": "belum"
     },
     {
      "id": "01-C4",
      "bot": "semua",
-     "teks": "Evaluasi bulan dan isi hasil di halaman ini",
+     "teks": "Laporan bulan: target tercapai atau gagal, dan sebabnya",
      "kapan": "31 Jan",
      "status": "belum"
     }
    ],
-   "gerbang": "Pasang K4 ke bot swing live bila lulus.",
+   "gerbang": "Pasang K4 bila lulus. Bila FX belum punya mesin baru, hentikan FX lebih awal.",
    "cadangan": "",
    "hasil": ""
   },
@@ -534,62 +623,78 @@
    "induk": "Q1",
    "mulai": "2027-02-01",
    "selesai": "2027-02-28",
-   "judul": "Vonis intraday dan XAU-T8",
-   "sasaran": "Dua uji maju terpenting mencapai syarat waktu di awal bulan.",
+   "judul": "Putusan intraday dan XAU, uji eksekusi",
+   "sasaran": "Dua uji maju selesai, dan eksekusi otomatis mulai diuji di akun demo.",
    "target": [
     {
      "id": "02-T1",
      "bot": "intraday",
-     "teks": "≥ 30 trade versi baru dan hasil dalam rentang backtest",
+     "teks": "Lulus uji maju ≥ 30 trade",
      "status": "belum",
-     "catatan": "6 minggu tercapai 1 Februari"
+     "catatan": "6 minggu tercapai 1 Februari",
+     "tipe": "hasil"
     },
     {
      "id": "02-T2",
      "bot": "xau",
-     "teks": "XAU-T8 mendapat vonis",
+     "teks": "XAU-T8 diputuskan",
      "status": "belum",
-     "catatan": "6 minggu tercapai 3 Februari, tetap menunggu 30 trade"
+     "catatan": "6 minggu tercapai 3 Februari, tetap menunggu 30 trade",
+     "tipe": "kerja"
     },
     {
      "id": "02-T3",
      "bot": "fx",
-     "teks": "M4 melewati 8 minggu, laporan trade sementara",
+     "teks": "Mesin baru berjalan ≥ 4 minggu di uji maju tanpa ganti setelan",
      "status": "belum",
-     "catatan": "8 minggu tercapai 17 Februari, tetapi trade baru ±30 dari 60"
+     "tipe": "kerja"
+    },
+    {
+     "id": "02-T4",
+     "bot": "semua",
+     "teks": "Eksekutor mengirim, mengubah, dan menutup order demo 2 minggu tanpa salah",
+     "status": "belum",
+     "tipe": "kerja"
+    },
+    {
+     "id": "02-T5",
+     "bot": "semua",
+     "teks": "Ukuran order terkecil dicek terhadap modal $100",
+     "status": "belum",
+     "tipe": "kerja"
     }
    ],
    "cara": [
     {
      "id": "02-C1",
-     "bot": "intraday",
-     "teks": "Cek 11 butir auditor, tutup sisanya",
-     "kapan": "minggu ke-2",
-     "status": "belum"
-    },
-    {
-     "id": "02-C2",
-     "bot": "xau",
-     "teks": "Sebelum live: cek risiko lot minimum emas ≤ 1,0% saldo",
+     "bot": "semua",
+     "teks": "Uji jalur eksekusi tanpa biaya bulanan untuk akun Cent, bandingkan dengan sewa server",
      "kapan": "minggu ke-1",
      "status": "belum"
     },
     {
+     "id": "02-C2",
+     "bot": "semua",
+     "teks": "Aturan rem drawdown (15% separuh, 25% berhenti) diuji di data sejarah",
+     "kapan": "minggu ke-2",
+     "status": "belum"
+    },
+    {
      "id": "02-C3",
-     "bot": "fx",
-     "teks": "Uji mesin baru di data yang belum pernah dipakai",
-     "kapan": "sepanjang bulan",
+     "bot": "xau",
+     "teks": "Risiko lot terkecil emas ≤ 1,0% saldo",
+     "kapan": "minggu ke-1",
      "status": "belum"
     },
     {
      "id": "02-C4",
      "bot": "semua",
-     "teks": "Evaluasi bulan",
+     "teks": "Laporan bulan",
      "kapan": "28 Feb",
      "status": "belum"
     }
    ],
-   "gerbang": "Pasang XAU-T8 bila lulus. Risiko 1,0% sudah Anda setujui.",
+   "gerbang": "Pilih tempat eksekusi: jalur gratis atau server berbayar.",
    "cadangan": "",
    "hasil": ""
   },
@@ -599,36 +704,45 @@
    "induk": "Q1",
    "mulai": "2027-03-01",
    "selesai": "2027-03-31",
-   "judul": "Evaluasi kuartal 1",
-   "sasaran": "Merapikan hasil uji maju menjadi keputusan pasang, lanjut, atau pensiun.",
+   "judul": "Lolos atau berhenti",
+   "sasaran": "Tidak ada perpanjangan. Tiap bot mendapat putusan akhir dengan bukti.",
    "target": [
     {
      "id": "03-T1",
      "bot": "semua",
-     "teks": "Vonis tertulis untuk 3 dari 4 uji maju",
+     "teks": "Putusan akhir 4 bot, teraudit",
      "status": "belum",
-     "catatan": "FX menyusul April"
+     "tipe": "kerja"
     },
     {
      "id": "03-T2",
-     "bot": "semua",
-     "teks": "Paket keputusan VPS: biaya, spesifikasi, bot yang dijalankan",
-     "status": "belum"
+     "bot": "fx",
+     "teks": "Uji maju mesin baru ≥ 30 trade dan ≥ 8 minggu",
+     "status": "belum",
+     "catatan": "Bila tidak lulus, sinyal FX dihentikan",
+     "tipe": "hasil"
     },
     {
      "id": "03-T3",
      "bot": "semua",
-     "teks": "SNR dengan definisi baru diuji di keempat bot",
+     "teks": "Demo otomatis genap 4 minggu tanpa salah order",
      "status": "belum",
-     "catatan": "Tahap 2, gerbang tetap P ≥ 0,90"
+     "tipe": "kerja"
+    },
+    {
+     "id": "03-T4",
+     "bot": "semua",
+     "teks": "Paket mulai automation: daftar bot, risiko, rem, cara mematikan",
+     "status": "belum",
+     "tipe": "kerja"
     }
    ],
    "cara": [
     {
      "id": "03-C1",
      "bot": "semua",
-     "teks": "Bandingkan 2–3 VPS yang bisa menjalankan 4 bot dan MT5 sekaligus",
-     "kapan": "minggu ke-2",
+     "teks": "Audit independen semua versi yang akan otomatis",
+     "kapan": "minggu ke-2 dan 3",
      "status": "belum"
     },
     {
@@ -641,12 +755,12 @@
     {
      "id": "03-C3",
      "bot": "semua",
-     "teks": "Evaluasi kuartal",
+     "teks": "Laporan bulan dan kuartal",
      "kapan": "31 Mar",
      "status": "belum"
     }
    ],
-   "gerbang": "Sewa VPS atau tetap manual.",
+   "gerbang": "31 Mar: bot mana yang mulai otomatis pada April.",
    "cadangan": "",
    "hasil": ""
   },
@@ -656,54 +770,62 @@
    "induk": "Q2",
    "mulai": "2027-04-01",
    "selesai": "2027-04-30",
-   "judul": "Pasang versi lulus",
-   "sasaran": "Versi yang lulus naik ke live satu per satu supaya penyebab masalah mudah dilacak.",
+   "judul": "Automation mulai, ukuran minimum",
+   "sasaran": "Uang sungguhan mulai bekerja. Yang dinilai bulan ini adalah eksekusinya.",
    "target": [
     {
      "id": "04-T1",
      "bot": "semua",
-     "teks": "Versi yang lulus terpasang dan identik dengan mesin riset",
-     "status": "belum"
+     "teks": "≥ 2 bot otomatis di akun asli",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "04-T2",
-     "bot": "fx",
-     "teks": "M4 mencapai 60 trade dan diberi vonis",
+     "bot": "semua",
+     "teks": "0 salah order selama 2 minggu pertama",
      "status": "belum",
-     "catatan": "Perkiraan pertengahan April"
+     "tipe": "kerja"
     },
     {
      "id": "04-T3",
      "bot": "semua",
-     "teks": "VPS siap dan stabil 7 hari",
+     "teks": "Tombol berhenti dan rem drawdown terbukti bekerja di akun asli",
      "status": "belum",
-     "catatan": "Hanya bila disewa"
+     "tipe": "kerja"
+    },
+    {
+     "id": "04-T4",
+     "bot": "semua",
+     "teks": "Rugi bulan ini, bila ada, ≤ 5% modal",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "04-C1",
      "bot": "semua",
-     "teks": "Satu pemasangan per minggu, bukan sekaligus",
+     "teks": "Bot pertama minggu ke-1, bot kedua minggu ke-3",
      "kapan": "sepanjang bulan",
      "status": "belum"
     },
     {
      "id": "04-C2",
-     "bot": "fx",
-     "teks": "Bila M4 gagal: pilih mesin baru dari hasil kuartal 1",
-     "kapan": "setelah vonis",
+     "bot": "semua",
+     "teks": "Cocokkan tiap order dengan sinyal",
+     "kapan": "tiap hari",
      "status": "belum"
     },
     {
      "id": "04-C3",
      "bot": "semua",
-     "teks": "Evaluasi bulan",
+     "teks": "Laporan bulan",
      "kapan": "30 Apr",
      "status": "belum"
     }
    ],
-   "gerbang": "FX: pasang M4, ganti mesin, atau hentikan sinyal sementara.",
+   "gerbang": "Naik ke risiko separuh di Mei, atau tahan.",
    "cadangan": "",
    "hasil": ""
   },
@@ -713,52 +835,48 @@
    "induk": "Q2",
    "mulai": "2027-05-01",
    "selesai": "2027-05-31",
-   "judul": "Otomatis pertama, ukuran minimum",
-   "sasaran": "Intraday mulai dieksekusi otomatis dengan ukuran terkecil. Yang diuji adalah eksekusinya, bukan labanya.",
+   "judul": "Risiko separuh",
+   "sasaran": "Risiko naik ke separuh normal setelah eksekusi terbukti bersih.",
    "target": [
     {
      "id": "05-T1",
-     "bot": "intraday",
-     "teks": "2 minggu otomatis tanpa salah order",
-     "status": "belum"
+     "bot": "semua",
+     "teks": "4 minggu berturut-turut tanpa salah order",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "05-T2",
-     "bot": "intraday",
-     "teks": "Selisih harga eksekusi vs sinyal tercatat",
-     "status": "belum"
+     "bot": "semua",
+     "teks": "Selisih harga eksekusi vs sinyal ≤ yang dipakai di backtest",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "05-T3",
      "bot": "semua",
-     "teks": "Batas rugi harian dan tombol STOP teruji",
-     "status": "belum"
+     "teks": "Bulan ini ≥ 1,5%",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "05-C1",
-     "bot": "intraday",
-     "teks": "Mode cek 3 hari, lalu akun asli ukuran minimum",
-     "kapan": "minggu ke-1",
+     "bot": "semua",
+     "teks": "Bot ketiga masuk bila lolos",
+     "kapan": "minggu ke-2",
      "status": "belum"
     },
     {
      "id": "05-C2",
-     "bot": "crypto",
-     "teks": "Verifikasi ukuran minimum Binance terhadap saldo",
-     "kapan": "minggu ke-1",
-     "status": "belum"
-    },
-    {
-     "id": "05-C3",
      "bot": "semua",
-     "teks": "Evaluasi bulan",
+     "teks": "Laporan bulan",
      "kapan": "31 Mei",
      "status": "belum"
     }
    ],
-   "gerbang": "Naikkan ukuran otomatis atau tahan.",
+   "gerbang": "Naik ke risiko penuh di Juni, atau tahan.",
    "cadangan": "",
    "hasil": ""
   },
@@ -768,45 +886,48 @@
    "induk": "Q2",
    "mulai": "2027-06-01",
    "selesai": "2027-06-30",
-   "judul": "Bekukan versi, evaluasi semester 1",
-   "sasaran": "Versi tiap bot dikunci supaya bukti live semester 2 bersih.",
+   "judul": "Risiko penuh, evaluasi semester",
+   "sasaran": "Semua bot yang lolos berjalan pada risiko yang disetujui.",
    "target": [
     {
      "id": "06-T1",
      "bot": "semua",
-     "teks": "Versi live keempat bot dibekukan",
-     "status": "belum"
+     "teks": "Semua bot yang lolos otomatis",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "06-T2",
-     "bot": "intraday",
-     "teks": "Otomatis pada risiko normal ≥ 2 minggu",
-     "status": "belum"
+     "bot": "semua",
+     "teks": "Rapor semester 1: target vs hasil per bot",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "06-T3",
-     "bot": "xau",
-     "teks": "Hasil walk-forward rancangan 2004–2014",
-     "status": "belum"
+     "bot": "semua",
+     "teks": "Rata-rata kuartal 2 ≥ 2% per bulan",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "06-C1",
      "bot": "semua",
-     "teks": "Rapor semester: target vs hasil live per bot",
-     "kapan": "minggu ke-4",
+     "teks": "Bandingkan hasil live dengan simulasi, perbaiki simulasinya bila terlalu optimistis",
+     "kapan": "minggu ke-3",
      "status": "belum"
     },
     {
      "id": "06-C2",
      "bot": "semua",
-     "teks": "Biaya riset semester 1 vs target yang naik",
+     "teks": "Laporan bulan, kuartal, semester",
      "kapan": "30 Jun",
      "status": "belum"
     }
    ],
-   "gerbang": "Bot yang gagal dua kuartal: hentikan atau ganti mesin.",
+   "gerbang": "Tambah modal atau tahan.",
    "cadangan": "",
    "hasil": ""
   },
@@ -816,52 +937,48 @@
    "induk": "Q3",
    "mulai": "2027-07-01",
    "selesai": "2027-07-31",
-   "judul": "Risiko gabungan",
-   "sasaran": "Keempat bot dihitung sebagai satu portofolio sebelum bot otomatis ditambah.",
+   "judul": "Bagi risiko antar bot",
+   "sasaran": "Risiko dibagi menurut korelasi supaya laju naik tanpa memperdalam drawdown.",
    "target": [
     {
      "id": "07-T1",
      "bot": "semua",
-     "teks": "Drawdown gabungan dan korelasi keempat bot terukur",
-     "status": "belum"
+     "teks": "Pembagian risiko baru lolos uji dan disetujui",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "07-T2",
      "bot": "semua",
-     "teks": "Batas risiko terbuka bersamaan ditetapkan",
-     "status": "belum"
+     "teks": "Mesin pengisi slot kosong masuk uji maju",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "07-T3",
-     "bot": "xau",
-     "teks": "EA MT5 untuk XAU siap diuji di demo",
-     "status": "belum"
+     "bot": "semua",
+     "teks": "Bulan ini ≥ 3%",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "07-C1",
      "bot": "semua",
-     "teks": "Simulasi portofolio dari trade live dan backtest",
+     "teks": "Uji pembagian risiko di data yang belum dipakai",
      "kapan": "minggu ke-1 dan 2",
      "status": "belum"
     },
     {
      "id": "07-C2",
-     "bot": "xau",
-     "teks": "Uji EA di akun demo",
-     "kapan": "minggu ke-3 dan 4",
-     "status": "belum"
-    },
-    {
-     "id": "07-C3",
      "bot": "semua",
-     "teks": "Evaluasi bulan",
+     "teks": "Laporan bulan",
      "kapan": "31 Jul",
      "status": "belum"
     }
    ],
-   "gerbang": "Setujui batas risiko gabungan.",
+   "gerbang": "Setujui pembagian risiko baru.",
    "cadangan": "",
    "hasil": ""
   },
@@ -871,52 +988,49 @@
    "induk": "Q3",
    "mulai": "2027-08-01",
    "selesai": "2027-08-31",
-   "judul": "Otomatis kedua",
-   "sasaran": "Bot kedua masuk eksekusi otomatis dengan pola yang sama: mode cek, ukuran minimum, lalu naik.",
+   "judul": "Pertajam entry",
+   "sasaran": "Mengurangi SL yang tidak perlu. Skill hanya dipakai bila menang di data baru.",
    "target": [
     {
      "id": "08-T1",
      "bot": "semua",
-     "teks": "Bot kedua otomatis 2 minggu tanpa salah order",
-     "status": "belum"
+     "teks": "1 skill dengan definisi baru lulus tahap 2 di ≥ 1 bot",
+     "status": "belum",
+     "ukur": "skill",
+     "tipe": "hasil"
     },
     {
      "id": "08-T2",
      "bot": "semua",
-     "teks": "SNR: bot yang lulus tahap 2 masuk uji bayangan ≥ 4 minggu",
-     "status": "belum"
+     "teks": "Penyebab SL terbesar tiap bot punya perbaikan yang teruji",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "08-T3",
      "bot": "semua",
-     "teks": "Versi beku melewati 2 bulan, dicatat apa adanya",
-     "status": "belum"
+     "teks": "Bulan ini ≥ 3,5%",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "08-C1",
      "bot": "semua",
-     "teks": "Mode cek, lalu ukuran minimum",
-     "kapan": "minggu ke-1 dan 2",
+     "teks": "Bedah semua SL live sejak April",
+     "kapan": "minggu ke-1",
      "status": "belum"
     },
     {
      "id": "08-C2",
      "bot": "semua",
-     "teks": "Mulai jurnal dengan login",
-     "kapan": "minggu ke-3",
-     "status": "belum"
-    },
-    {
-     "id": "08-C3",
-     "bot": "semua",
-     "teks": "Evaluasi bulan",
+     "teks": "Laporan bulan",
      "kapan": "31 Agu",
      "status": "belum"
     }
    ],
-   "gerbang": "Naikkan ukuran bot kedua atau tahan.",
+   "gerbang": "Pasang perbaikan yang menang di data baru.",
    "cadangan": "",
    "hasil": ""
   },
@@ -926,45 +1040,49 @@
    "induk": "Q3",
    "mulai": "2027-09-01",
    "selesai": "2027-09-30",
-   "judul": "Evaluasi kuartal 3",
-   "sasaran": "Tiga bulan bukti versi beku cukup untuk memilih calon produk.",
+   "judul": "Empat slot penuh",
+   "sasaran": "Slot kosong terisi, dan syarat tambah modal dinilai.",
    "target": [
     {
      "id": "09-T1",
      "bot": "semua",
-     "teks": "Rapor 3 bulan versi beku per bot",
-     "status": "belum"
+     "teks": "4 slot terisi bot yang lolos",
+     "status": "belum",
+     "ukur": "lolos_live",
+     "tipe": "hasil"
     },
     {
      "id": "09-T2",
      "bot": "semua",
-     "teks": "Daftar calon produk beserta kekurangannya",
-     "status": "belum"
+     "teks": "Rapor 6 bulan automation",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "09-T3",
      "bot": "semua",
-     "teks": "Drawdown gabungan live ≤ 20%",
-     "status": "belum"
+     "teks": "Rata-rata kuartal 3 ≥ 3,5% per bulan",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "09-C1",
      "bot": "semua",
-     "teks": "Bandingkan hasil live dengan rentang backtest",
-     "kapan": "minggu ke-3",
+     "teks": "Audit mesin baru sebelum masuk live",
+     "kapan": "minggu ke-2",
      "status": "belum"
     },
     {
      "id": "09-C2",
      "bot": "semua",
-     "teks": "Evaluasi kuartal",
+     "teks": "Laporan bulan dan kuartal",
      "kapan": "30 Sep",
      "status": "belum"
     }
    ],
-   "gerbang": "Pilih calon produk.",
+   "gerbang": "Tambah modal bila 3 bulan berturut-turut sesuai target.",
    "cadangan": "",
    "hasil": ""
   },
@@ -974,39 +1092,48 @@
    "induk": "Q4",
    "mulai": "2027-10-01",
    "selesai": "2027-10-31",
-   "judul": "Beku total",
-   "sasaran": "Tidak ada perubahan strategi di bot live. Riset hanya berjalan di bayangan.",
+   "judul": "Laju penuh",
+   "sasaran": "Risiko gabungan mendekati batas yang Anda setujui, dijaga oleh rem drawdown.",
    "target": [
     {
      "id": "10-T1",
      "bot": "semua",
-     "teks": "0 perubahan strategi live, kecuali perbaikan bug",
-     "status": "belum"
+     "teks": "Risiko gabungan disetel untuk drawdown simulasi ≤ 30%",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "10-T2",
      "bot": "semua",
-     "teks": "Data dan catatan trade lengkap untuk audit",
-     "status": "belum"
+     "teks": "Rem drawdown diuji ulang di akun asli",
+     "status": "belum",
+     "tipe": "kerja"
+    },
+    {
+     "id": "10-T3",
+     "bot": "semua",
+     "teks": "Bulan ini ≥ 4,5%",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
     {
      "id": "10-C1",
      "bot": "semua",
-     "teks": "Siapkan bahan audit per bot",
-     "kapan": "sepanjang bulan",
+     "teks": "Naikkan risiko hanya bila Q3 tercapai",
+     "kapan": "minggu ke-1",
      "status": "belum"
     },
     {
      "id": "10-C2",
      "bot": "semua",
-     "teks": "Evaluasi bulan",
+     "teks": "Laporan bulan",
      "kapan": "31 Okt",
      "status": "belum"
     }
    ],
-   "gerbang": "Setujui anggaran audit independen.",
+   "gerbang": "Setujui kenaikan risiko.",
    "cadangan": "",
    "hasil": ""
   },
@@ -1016,20 +1143,29 @@
    "induk": "Q4",
    "mulai": "2027-11-01",
    "selesai": "2027-11-30",
-   "judul": "Audit independen",
+   "judul": "Audit tahunan",
    "sasaran": "Pemeriksa terpisah menghitung ulang semua klaim dari data mentah.",
    "target": [
     {
      "id": "11-T1",
      "bot": "semua",
-     "teks": "Audit 4 bot selesai",
-     "status": "belum"
+     "teks": "Audit semua bot live selesai",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "11-T2",
      "bot": "semua",
-     "teks": "Semua temuan kritis ditutup atau diakui",
-     "status": "belum"
+     "teks": "Jadwal riset Desember dan draf target 2028 siap",
+     "status": "belum",
+     "tipe": "kerja"
+    },
+    {
+     "id": "11-T3",
+     "bot": "semua",
+     "teks": "Bulan ini ≥ 5%",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
@@ -1043,7 +1179,7 @@
     {
      "id": "11-C2",
      "bot": "semua",
-     "teks": "Tetapkan jadwal riset Desember dan 2028",
+     "teks": "Laporan bulan",
      "kapan": "30 Nov",
      "status": "belum"
     }
@@ -1058,26 +1194,30 @@
    "induk": "Q4",
    "mulai": "2027-12-01",
    "selesai": "2027-12-31",
-   "judul": "Keputusan akhir",
-   "sasaran": "Hasil setahun dibandingkan dengan target di halaman ini, apa adanya.",
+   "judul": "Tutup tahun, kunci 2028",
+   "sasaran": "Hasil setahun dibandingkan dengan halaman ini, apa adanya.",
    "target": [
     {
      "id": "12-T1",
      "bot": "semua",
-     "teks": "Laporan tahunan 2027",
-     "status": "belum"
+     "teks": "Rencana 2028 dikunci sebelum 10 Desember",
+     "status": "belum",
+     "catatan": "Pelajaran 2026: rencana terlambat berarti cadangan terlambat",
+     "tipe": "kerja"
     },
     {
      "id": "12-T2",
      "bot": "semua",
-     "teks": "Keputusan per bot: siap dijual, lanjut diuji, atau dihentikan",
-     "status": "belum"
+     "teks": "Laporan tahunan 2027",
+     "status": "belum",
+     "tipe": "kerja"
     },
     {
      "id": "12-T3",
      "bot": "semua",
-     "teks": "Target 2028 dikunci",
-     "status": "belum"
+     "teks": "Rata-rata kuartal 4 ≥ 5% per bulan",
+     "status": "belum",
+     "tipe": "hasil"
     }
    ],
    "cara": [
@@ -1092,11 +1232,11 @@
      "id": "12-C2",
      "bot": "semua",
      "teks": "Evaluasi tahunan bersama Anda",
-     "kapan": "minggu ke-4",
+     "kapan": "minggu ke-3",
      "status": "belum"
     }
    ],
-   "gerbang": "Keputusan produk dan target 2028.",
+   "gerbang": "Target 2028, modal, dan rencana produk.",
    "cadangan": "",
    "hasil": ""
   }
@@ -1104,41 +1244,51 @@
  "cara_kerja": [
   [
    "Tiap hari",
-   "Mesin otomatis menguji ide, mencocokkan bot live dengan mesin riset, dan menilai kelayakan otomatis."
+   "Mesin menguji ide baru, mencocokkan bot live dengan mesin riset, dan mengukur kualitas model."
   ],
   [
    "2x seminggu per bot",
    "Sesi riset AI mengerjakan target bulan berjalan dan mencatat hasilnya di halaman ini."
   ],
   [
-   "Akhir bulan",
-   "Tiap target ditandai tercapai atau gagal, beserta sebabnya. Yang gagal dibawa ke bulan berikutnya."
+   "Meleset 7 hari",
+   "Target kerja yang terlambat dilaporkan ke Anda beserta cadangannya. Tidak menunggu akhir bulan."
   ],
   [
-   "Akhir kuartal",
-   "Anda memutuskan: pasang, lanjut diuji, atau hentikan."
+   "Akhir bulan dan kuartal",
+   "Tercapai atau gagal ditulis dengan angka. Anda memutuskan langkah berikutnya."
   ]
  ],
  "proses": [
   {
    "tanggal": "2026-12-24",
-   "judul": "Rencana 2027 disusun",
-   "isi": "Dasarnya: audit akhir tahun, 6 indikator Q4, 11 butir auditor kelayakan, dan laju trade uji maju yang nyata. T1–T9 tidak diubah."
+   "judul": "Draf pertama ditolak pemilik",
+   "isi": "Terlalu konservatif. Permintaan: semua bot lolos paling lambat kuartal 1, automation kuartal 2, target agresif, komponding, dan milestone tiap bulan."
   },
   {
    "tanggal": "2026-12-24",
-   "judul": "Perkiraan vonis FX M4 dikoreksi",
-   "isi": "Dari akhir Februari menjadi sekitar pertengahan April: syaratnya 60 trade, sedangkan lajunya ±4 trade per minggu (21 trade pada 14 Nov–21 Des)."
+   "judul": "Kenapa kuartal 4 2026 gagal",
+   "isi": "Tenggat dipasang pada uji yang butuh waktu, cadangan baru dicari setelah versi utama gagal, dan dua cacat data ditemukan terlambat. Sekarang cadangan berjalan sejak Januari dan target kerja dipisah dari target hasil."
   },
   {
    "tanggal": "2026-12-24",
-   "judul": "Riset 2x seminggu per bot disetujui",
-   "isi": "Mulai 1 Januari 2027, menggantikan riset 4x sehari yang berakhir 31 Desember."
+   "judul": "Target 5% per bulan diuji ke data 2022–2026",
+   "isi": "Empat bot sebagai satu modal: 7,2% per bulan dengan drawdown 28% di backtest. Akun Cent saja (emas dan forex): 2,5%. Lima persen hanya masuk akal bila bot crypto ikut."
   },
   {
    "tanggal": "2026-12-24",
-   "judul": "Risiko crypto swing live 1,0% → 0,8%",
-   "isi": "Drawdown backtest 23,3% pada risiko 1% melewati batas T6."
+   "judul": "Tanpa bulan rugi tidak dijadikan syarat keras",
+   "isi": "Peluang 12 bulan tanpa rugi di bawah 2%, bahkan bila live sebaik backtest. Penggantinya: 0 kuartal rugi dan maksimal 3 bulan rugi dari 9."
+  },
+  {
+   "tanggal": "2026-12-24",
+   "judul": "Batas dari pemilik",
+   "isi": "Drawdown gabungan maksimal 30%, modal awal $100 di akun Cent, bot yang belum lolos pada 31 Maret dihentikan."
+  },
+  {
+   "tanggal": "2026-12-24",
+   "judul": "Riset 2x seminggu per bot dan risiko Swing 0,8%",
+   "isi": "Riset mulai 1 Januari 2027. Risiko Swing sudah terpasang."
   }
  ]
 }

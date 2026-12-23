@@ -4,298 +4,309 @@ Status: **draf** · diperbarui 2026-12-24. Berkas ini DIBUAT OTOMATIS dari `renc
 
 Target T1-T9 di `MILESTONE_2026.md` tetap berlaku apa adanya. Sesi riset cukup menjalankan `python riset/rencana.py <bot>`.
 
-## 2027 · Dari lolos uji menjadi terbukti live
-2027-01-01 s.d. 2027-12-31. Tahun 2026 membangun mesin dan standar. Tahun 2027 membuktikannya di hasil live, lalu mengotomatiskan bot yang terbukti.
+## 2027 · Lolos di kuartal 1, otomatis di kuartal 2, lalu tumbuh
+2027-01-01 s.d. 2027-12-31. Empat bot dijalankan sebagai satu modal yang diputar terus. Setahun dibagi tiga tahap: lolos (Jan–Mar), otomatis (Apr–Jun), tumbuh (Jul–Des).
 
 Target:
-- Semua: Keempat bot LIVE lolos T1–T9 (Peluang sedang. FX paling berat: T1 butuh mesin baru, bukan setelan baru)
-- Semua: Tiap bot punya ≥ 6 bulan live versi beku: PF > 1,1 dan drawdown ≤ 20% (Versi harus beku paling lambat akhir Juni)
-- Semua: Pertumbuhan ≥ 10%/thn dinilai dari hasil live; drawdown gabungan 4 bot ≤ 20% (Peluang sedang. T5 2026 baru dinilai dari backtest)
-- Semua: ≥ 2 bot dieksekusi otomatis di akun asli (Peluang sedang. Tergantung VPS, saldo, dan 11 butir auditor)
-- XAU: XAU tanpa tahun minus sejak 2004 (Peluang rendah. Tahun 2004–2014 belum pernah lolos (keputusan Anda 3 Des))
-- Semua: Skill pertama (SNR) lulus tahap 2 di keempat bot, ≥ 1 dipakai live (Peluang rendah. Sudah 3–7 putaran gagal per bot; butuh definisi baru)
+- Semua: Keempat bot lolos T1–T9 paling lambat 31 Maret; yang belum lolos dihentikan (Peluang: intraday tinggi, Swing sedang, XAU sedang, FX rendah)
+- Semua: Automation mulai April, semua bot yang lolos otomatis paling lambat 30 Juni
+- Semua: Kualitas model naik tiap kuartal: 2,4 → 2,5 → 2,7 → 2,9 → 3,1 (Diukur otomatis tiap hari dengan cara yang sama)
+- Semua: Pertumbuhan rata-rata per bulan: Q2 ≥ 2%, Q3 ≥ 3,5%, Q4 ≥ 5% (Simulasi 4 bot dengan rem: 6,4% per bulan bila live sebaik backtest, 2,1% bila hanya separuhnya)
+- Semua: Tidak ada kuartal rugi, dan bulan rugi maksimal 3 dari 9 (Apr–Des) (Simulasi: 3–5 bulan rugi per tahun. Nol bulan rugi peluangnya di bawah 2%)
+- Semua: Drawdown gabungan tidak pernah melewati 30% (Batas Anda. Rem: risiko separuh di 15%, semua berhenti di 25%. Di simulasi rem ini menurunkan peluang lewat 30% dari 8–33% menjadi 0%)
 
 Cara:
-- Semua: Q1: selesaikan semua uji maju tanpa mengubah versinya (Jan–Mar)
-- Semua: Q2: naikkan yang lulus ke live, otomatiskan bot pertama (Apr–Jun)
-- Semua: Q3: otomatiskan bot kedua, jaga risiko gabungan (Jul–Sep)
-- Semua: Q4: bekukan versi, audit independen, putuskan siap dijual atau belum (Okt–Des)
+- Semua: Tiap bot punya versi cadangan yang diuji bersamaan sejak Januari, bukan setelah versi utama gagal (mulai Januari)
+- Semua: Tiap target kerja yang meleset 7 hari dilaporkan ke Anda beserta gantinya (sepanjang tahun)
+- Semua: Versi baru hanya menggantikan versi lama bila menang di data baru (sepanjang tahun)
+- Semua: Profit diputar lagi; modal ditambah hanya setelah 3 bulan berturut-turut sesuai target (mulai Juli)
 
-Keputusan pemilik: 31 Des 2027: Anda memutuskan bot mana yang siap dijadikan produk, berdasarkan hasil live dan bukan backtest.
-Bila gagal: Target T1–T9 tidak dilonggarkan. Bot yang gagal dua kuartal berturut-turut dihentikan sinyalnya atau diganti mesinnya, atas keputusan Anda.
+Keputusan pemilik: 31 Des 2027: naikkan target di atas 5% per bulan, tambah modal, atau tahan.
+Bila gagal: Target kerja (uji, audit, pasang, putusan) wajib tercapai. Target hasil bergantung pada pasar: bila meleset satu kuartal, risiko diturunkan dan penyebabnya diaudit sebelum lanjut.
 
-## S1 · Buktikan, lalu otomatiskan yang pertama
-2027-01-01 s.d. 2027-06-30. Semua uji maju yang berjalan sekarang mendapat vonis, dan satu bot sudah berjalan otomatis dengan risiko minimum.
+## S1 · Lolos, lalu mulai menghasilkan
+2027-01-01 s.d. 2027-06-30. Kuartal 1 menyelesaikan kelulusan. Kuartal 2 menjalankan uang sungguhan secara otomatis, mulai kecil.
 
 Target:
-- Semua: ≥ 2 bot live lolos 9/9 (Kini 1 dari 4 (intraday))
-- Semua: 4 vonis uji maju: intraday, Swing K4, XAU-T8, FX M4
-- Intraday: Bot otomatis pertama berjalan di akun asli (Calon terdekat menurut auditor)
-- Semua: Versi live tiap bot dibekukan paling lambat 30 Juni (Supaya bukti live 6 bulan cukup di Desember)
+- Semua: 4 slot bot punya putusan akhir pada 31 Maret: lolos atau berhenti
+- Semua: Automation berjalan ≥ 8 minggu tanpa salah order
+- Semua: Pertumbuhan rata-rata kuartal 2 ≥ 2% per bulan
+- Semua: Drawdown gabungan ≤ 20% selama semester 1
 
 Cara:
-- Semua: Q1: kumpulkan trade uji maju, tidak ada pergantian versi di tengah uji (Jan–Mar)
-- Semua: Q2: pasang yang lulus, siapkan VPS dan eksekutor (Apr–Jun)
+- Semua: Q1: uji maju, mesin cadangan, dan uji eksekusi berjalan bersamaan (Jan–Mar)
+- Semua: Q2: ukuran minimum dulu, lalu risiko normal setelah 4 minggu bersih (Apr–Jun)
 
-Keputusan pemilik: 30 Jun: pilih versi yang dibekukan untuk semester 2.
-Bila gagal: Bila baru 1 bot yang lolos 9/9, semester 2 dipusatkan ke satu bot berikutnya yang paling dekat, bukan dibagi rata.
+Keputusan pemilik: 30 Jun: tambah modal atau tahan di $100.
+Bila gagal: Bila hanya 2 bot yang lolos, automation tetap mulai April dengan 2 bot itu. Slot kosong diisi mesin baru, bukan bot yang belum lolos.
 
-## S2 · Perluas dan kunci bukti live
-2027-07-01 s.d. 2027-12-31. Versi beku mengumpulkan bukti live, bot kedua otomatis, lalu audit penuh sebelum keputusan produk.
+## S2 · Tumbuh dengan komponding
+2027-07-01 s.d. 2027-12-31. Semua bot yang lolos bekerja sebagai satu modal. Laju dinaikkan bertahap sejalan dengan kualitas model.
 
 Target:
-- Semua: Keempat bot live lolos 9/9
-- Semua: ≥ 2 bot otomatis, selisih eksekusi vs sinyal tercatat
-- Semua: 6 bulan live versi beku: PF > 1,1 dan drawdown ≤ 20% per bot
-- Semua: Audit independen keempat bot selesai
+- Semua: Pertumbuhan rata-rata ≥ 4% per bulan
+- Semua: 0 kuartal rugi (Simulasi 4 bot: peluang sekitar 50% untuk setahun penuh)
+- Semua: Kualitas model ≥ 3,1
+- Semua: Audit independen semua bot live selesai
 
 Cara:
-- Semua: Q3: bot otomatis kedua dan batas risiko gabungan (Jul–Sep)
-- Semua: Q4: bekukan, audit, putuskan (Okt–Des)
+- Semua: Q3: laju 3,5% dan slot kosong terisi (Jul–Sep)
+- Semua: Q4: laju 5% dan audit tahunan (Okt–Des)
 
-Keputusan pemilik: 31 Des: keputusan produk dan target 2028.
-Bila gagal: Bila bukti live belum 6 bulan, keputusan produk digeser ke kuartal 1 2028. Buktinya tidak dipersingkat.
+Keputusan pemilik: 31 Des: target, modal, dan rencana produk 2028.
+Bila gagal: Bila Q3 tidak mencapai 2% per bulan, Q4 tidak menaikkan risiko. Yang dikejar kualitas model lebih dulu.
 
-## Q1 · Uji maju selesai
-2027-01-01 s.d. 2027-03-31. Mengumpulkan data baru sampai cukup untuk vonis. Setelan versi uji tidak disentuh.
+## Q1 · Semua lolos, tanpa toleransi
+2027-01-01 s.d. 2027-03-31. Tiap bot punya jalur utama dan cadangan. Keduanya berjalan sejak Januari.
 
 Target:
-- Intraday: Lulus uji maju: ≥ 6 minggu dan ≥ 30 trade (Mulai 21 Des. Laju lama ±4,5 trade/minggu → sekitar pertengahan Februari)
-- Swing: Vonis K4: ≥ 40 trade, R/trade ≥ 0,042, tidak lebih buruk dari live − 2R (20/40 trade per 23 Des)
-- XAU: Vonis XAU-T8: ≥ 6 minggu dan ≥ 30 trade, lebih baik dari bot live (Mulai 23 Des. Paling cepat 3 Februari)
-- FX: Laporan tengah M4: ±50 dari 60 trade (Laju ±4 trade/minggu, jadi vonis baru sekitar pertengahan April)
+- Intraday: Lulus uji maju: ≥ 30 trade dan ≥ 6 minggu (Sudah 9/9. Perkiraan pertengahan Februari)
+- Swing: K4 lulus (≥ 40 trade), terpasang di live, 9/9 (20/40 trade per 23 Des. T9 ditutup lewat uji maju)
+- XAU: XAU-T8 lulus dan T7 lolos di dua sumber data (T7 di sumber kedua masih gagal: runtun 12, batas 10)
+- FX: Mesin baru lolos T1–T8 paling lambat 31 Januari, uji maju selesai 31 Maret (Peluang rendah. M4 tidak bisa lolos T1 karena 2023 dan 2025 sudah minus)
+- Semua: Eksekusi otomatis lulus uji demo 4 minggu
+- Semua: Kualitas model ≥ 2,5
 
 Cara:
-- Semua: 2 sesi riset per bot tiap minggu, ditambah rutinitas dan saringan otomatis tiap hari (sepanjang kuartal)
-- Semua: Uji stres biaya −0,03R untuk tiap versi live, diaudit (Januari)
-- FX: Cari mesin baru untuk tahun breakout palsu (2023, 2025) (sepanjang kuartal)
+- FX: 3 mesin baru yang tidak saling mirip diuji bersamaan di data yang belum dipakai (Januari)
+- XAU: Cadangan: versi dengan kunci runtun lebih ketat, masuk uji bayangan (mulai pertengahan Januari)
+- Swing: Cadangan: penantang kedua setelah K4, masuk uji bayangan (mulai pertengahan Januari)
+- Semua: Token tambahan diajukan Jumat bila ada pekerjaan yang jelas menaikkan peluang (tiap Jumat sebelum 17:00)
+- Semua: Audit independen untuk tiap klaim lolos (sebelum dipasang)
 
-Keputusan pemilik: 31 Mar: versi yang lulus dipasang ke live satu per satu. Putuskan sewa VPS bila intraday lulus.
-Bila gagal: Versi yang gagal uji maju dipensiunkan, dan penantang berikutnya memulai uji maju dari nol. Hasilnya tidak ditawar.
+Keputusan pemilik: 31 Mar: bot yang belum lolos dihentikan, modalnya pindah ke bot yang lolos (keputusan Anda 24 Des).
+Bila gagal: Tanpa FX, simulasi portofolio turun hanya dari 7,2% ke 6,2% per bulan dengan drawdown lebih kecil. Jadi berhentinya FX tidak menggagalkan target tahunan.
 
-## Q2 · Naik live dan otomatis pertama
-2027-04-01 s.d. 2027-06-30. Versi yang lulus menggantikan versi lama, dan satu bot dieksekusi otomatis dengan risiko minimum.
+## Q2 · Automation berjalan
+2027-04-01 s.d. 2027-06-30. Bot yang lolos dieksekusi otomatis. Ukuran minimum dulu, risiko normal setelah terbukti bersih.
 
 Target:
-- Semua: ≥ 2 bot live lolos 9/9
-- FX: Vonis M4: ≥ 60 trade dan ≥ 8 minggu, PF > 1,1, drawdown ≤ 10%
-- Intraday: Otomatis ≥ 4 minggu tanpa salah order
-- XAU: Rancangan untuk tahun minus 2004–2014 diuji walk-forward
+- Semua: ≥ 2 bot otomatis di akun asli paling lambat 30 April
+- Semua: Semua bot yang lolos otomatis paling lambat 30 Juni
+- Semua: Rata-rata ≥ 2% per bulan
+- Semua: Kuartal 2 tidak rugi, drawdown ≤ 20%
+- Semua: Kualitas model ≥ 2,7
 
 Cara:
-- Semua: Pasang versi lulus: persetujuan Anda → uji kesetaraan → live (April)
-- Semua: VPS disiapkan, eksekutor diuji dalam mode cek (April–Mei)
-- Intraday: Mulai otomatis dengan ukuran minimum 2 minggu, lalu naik bertahap (Mei–Juni)
+- Semua: April ukuran minimum, Mei risiko separuh, Juni risiko penuh (Apr–Jun)
+- Semua: Tiap order dicocokkan dengan sinyal: harga, ukuran, SL, TP (tiap hari)
+- Semua: Slot bot yang berhenti diisi mesin baru lewat jalur uji yang sama (Apr–Jun)
 
-Keputusan pemilik: 30 Jun: bekukan versi tiap bot.
-Bila gagal: Bila VPS tidak disewa, sinyal tetap dieksekusi manual dan target otomatis pindah ke semester 2.
+Keputusan pemilik: 30 Jun: naikkan risiko gabungan untuk mengejar 3,5% per bulan, atau tahan.
+Bila gagal: Bila eksekusi bermasalah, bot kembali ke sinyal manual hari itu juga dan perbaikan diuji di demo.
 
-## Q3 · Perluas dengan risiko terkendali
-2027-07-01 s.d. 2027-09-30. Bot kedua otomatis. Keempat bot dinilai sebagai satu portofolio, bukan sendiri-sendiri.
+## Q3 · Naikkan laju
+2027-07-01 s.d. 2027-09-30. Laju naik dari kualitas model dan jumlah bot, bukan hanya dari menaikkan risiko.
 
 Target:
-- Semua: Bot otomatis kedua berjalan (XAU atau Swing, mana yang lolos auditor lebih dulu)
-- Semua: Drawdown gabungan 4 bot ≤ 20%
-- Semua: SNR lulus tahap 2 di ≥ 2 bot
-- Semua: 3 bulan pertama versi beku: tiap bot PF > 1,0
+- Semua: Rata-rata ≥ 3,5% per bulan
+- Semua: Kuartal 3 tidak rugi, bulan rugi maksimal 1
+- Semua: Pembagian risiko antar bot teruji dan terpasang
+- Semua: 4 slot terisi bot yang lolos 9/9
+- Semua: SNR lulus tahap 2 di ≥ 2 bot, dengan definisi baru
+- Semua: Kualitas model ≥ 2,9
 
 Cara:
-- Semua: Uji korelasi dan risiko terbuka bersamaan keempat bot (Juli)
-- XAU: EA MT5 untuk XAU dan FX diuji di akun demo (Juli–Agustus)
-- Semua: Jurnal dengan login dibangun setelah VPS berjalan (Agustus–September)
+- Semua: Bagi risiko antar bot menurut korelasi, dihitung ulang tiap bulan (Juli)
+- XAU: Rancangan untuk tahun minus 2004–2014 (Juli–September)
+- Semua: Jurnal dengan login disiapkan bila sudah ada server (Agustus)
 
-Keputusan pemilik: 30 Sep: tentukan bot yang masuk calon produk.
-Bila gagal: Bila drawdown gabungan melewati 20%, risiko semua bot diturunkan dulu sebelum menambah bot otomatis.
+Keputusan pemilik: 30 Sep: tambah modal bila 3 bulan berturut-turut sesuai target.
+Bila gagal: Bila drawdown melewati 15%, risiko dipotong separuh otomatis sampai pulih.
 
-## Q4 · Kunci bukti dan putuskan
-2027-10-01 s.d. 2027-12-31. Tidak ada strategi baru di bot live. Bukti dikumpulkan, diaudit, lalu diputuskan.
+## Q4 · Laju 5% per bulan
+2027-10-01 s.d. 2027-12-31. Mengejar target 5% dengan sistem yang sudah stabil, sambil mengunci bukti setahun.
 
 Target:
-- Semua: Keempat bot live lolos 9/9
-- Semua: 6 bulan live versi beku per bot, PF > 1,1 dan drawdown ≤ 20%
-- Semua: Audit independen selesai tanpa temuan kritis
-- Semua: Keputusan produk dan target 2028 dikunci
+- Semua: Rata-rata ≥ 5% per bulan (Simulasi: peluang rata-rata ≥ 5% setahun 64% bila live sebaik backtest, 22% bila separuhnya)
+- Semua: Kuartal 4 tidak rugi, drawdown ≤ 30%
+- Semua: Kualitas model ≥ 3,1
+- Semua: Audit independen semua bot selesai
+- Semua: Rencana 2028 dikunci di awal Desember
 
 Cara:
-- Semua: Bekukan perubahan strategi live, kecuali perbaikan bug (Oktober–Desember)
-- Semua: Audit independen per bot (November)
-- Semua: Laporan tahunan dan usulan 2028 (Desember)
+- Semua: Tidak ada strategi baru di live selama audit, kecuali perbaikan bug (November)
+- Semua: Laporan tahunan: target vs hasil, per bot dan gabungan (Desember)
 
-Keputusan pemilik: 31 Des: siap dijual, lanjut diuji, atau dihentikan. Diputuskan per bot.
-Bila gagal: Bot tanpa bukti cukup tidak dijual dan masuk rencana 2028.
+Keputusan pemilik: Target 2028, tambahan modal, dan bot mana yang siap dijual.
+Bila gagal: Bila 5% belum tercapai, target 2028 ditentukan dari hasil live, bukan dari simulasi.
 
-## Bulan 01 · Mulai tahun dan vonis Swing K4
-2027-01-01 s.d. 2027-01-31. Riset AI per bot aktif lagi, dan uji maju pertama mendapat vonis.
+## Bulan 01 · Putusan Swing, mesin baru FX
+2027-01-01 s.d. 2027-01-31. Bulan paling menentukan. FX harus punya mesin baru bulan ini supaya sempat diuji sampai Maret.
 
 Target:
-- Swing: K4 mencapai ≥ 40 trade dan diberi vonis (20/40 per 23 Des, perkiraan pertengahan Januari)
-- Semua: Hasil uji stres biaya versi live teraudit untuk ≥ 2 bot (Celah A3 di auditor)
-- Swing: Revenge atau susulan untuk bot live siap diusulkan (Celah A2 di auditor)
-- Semua: Target 2027 dikunci pemilik
+- Swing: K4 mencapai 40 trade dan diputuskan (Perkiraan pertengahan Januari)
+- FX: ≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju (Batas keras 31 Januari)
+- XAU: Penyebab runtun 12 di sumber kedua ditemukan, versi cadangan masuk bayangan
+- Intraday: ≥ 12 trade uji maju, selisih live vs mesin 0
+- Semua: Keempat bot punya versi cadangan yang sedang diuji
 
 Cara:
-- Semua: Libur pasar 1 Januari: XAU dan FX tanpa sinyal (1 Jan)
-- Semua: 8 sesi riset per minggu dimulai (mulai 1 Jan)
-- Swing: Hitung ulang risiko K4 (aturan tiap 1 Januari) (sesi pertama)
-- Semua: Evaluasi bulan dan isi hasil di halaman ini (31 Jan)
+- FX: 3 mesin baru: aturan ditulis dulu, data uji dibuka satu kali (minggu ke-1 sampai 3)
+- Swing: Hitung ulang risiko K4 (aturan tiap 1 Januari), lalu siapkan paket pasang (minggu ke-1 dan 2)
+- Semua: Uji stres biaya dan audit independen untuk versi yang lulus (minggu ke-3)
+- Semua: Laporan bulan: target tercapai atau gagal, dan sebabnya (31 Jan)
 
-Keputusan pemilik: Pasang K4 ke bot swing live bila lulus.
+Keputusan pemilik: Pasang K4 bila lulus. Bila FX belum punya mesin baru, hentikan FX lebih awal.
 
-## Bulan 02 · Vonis intraday dan XAU-T8
-2027-02-01 s.d. 2027-02-28. Dua uji maju terpenting mencapai syarat waktu di awal bulan.
+## Bulan 02 · Putusan intraday dan XAU, uji eksekusi
+2027-02-01 s.d. 2027-02-28. Dua uji maju selesai, dan eksekusi otomatis mulai diuji di akun demo.
 
 Target:
-- Intraday: ≥ 30 trade versi baru dan hasil dalam rentang backtest (6 minggu tercapai 1 Februari)
-- XAU: XAU-T8 mendapat vonis (6 minggu tercapai 3 Februari, tetap menunggu 30 trade)
-- FX: M4 melewati 8 minggu, laporan trade sementara (8 minggu tercapai 17 Februari, tetapi trade baru ±30 dari 60)
+- Intraday: Lulus uji maju ≥ 30 trade (6 minggu tercapai 1 Februari)
+- XAU: XAU-T8 diputuskan (6 minggu tercapai 3 Februari, tetap menunggu 30 trade)
+- FX: Mesin baru berjalan ≥ 4 minggu di uji maju tanpa ganti setelan
+- Semua: Eksekutor mengirim, mengubah, dan menutup order demo 2 minggu tanpa salah
+- Semua: Ukuran order terkecil dicek terhadap modal $100
 
 Cara:
-- Intraday: Cek 11 butir auditor, tutup sisanya (minggu ke-2)
-- XAU: Sebelum live: cek risiko lot minimum emas ≤ 1,0% saldo (minggu ke-1)
-- FX: Uji mesin baru di data yang belum pernah dipakai (sepanjang bulan)
-- Semua: Evaluasi bulan (28 Feb)
+- Semua: Uji jalur eksekusi tanpa biaya bulanan untuk akun Cent, bandingkan dengan sewa server (minggu ke-1)
+- Semua: Aturan rem drawdown (15% separuh, 25% berhenti) diuji di data sejarah (minggu ke-2)
+- XAU: Risiko lot terkecil emas ≤ 1,0% saldo (minggu ke-1)
+- Semua: Laporan bulan (28 Feb)
 
-Keputusan pemilik: Pasang XAU-T8 bila lulus. Risiko 1,0% sudah Anda setujui.
+Keputusan pemilik: Pilih tempat eksekusi: jalur gratis atau server berbayar.
 
-## Bulan 03 · Evaluasi kuartal 1
-2027-03-01 s.d. 2027-03-31. Merapikan hasil uji maju menjadi keputusan pasang, lanjut, atau pensiun.
+## Bulan 03 · Lolos atau berhenti
+2027-03-01 s.d. 2027-03-31. Tidak ada perpanjangan. Tiap bot mendapat putusan akhir dengan bukti.
 
 Target:
-- Semua: Vonis tertulis untuk 3 dari 4 uji maju (FX menyusul April)
-- Semua: Paket keputusan VPS: biaya, spesifikasi, bot yang dijalankan
-- Semua: SNR dengan definisi baru diuji di keempat bot (Tahap 2, gerbang tetap P ≥ 0,90)
+- Semua: Putusan akhir 4 bot, teraudit
+- FX: Uji maju mesin baru ≥ 30 trade dan ≥ 8 minggu (Bila tidak lulus, sinyal FX dihentikan)
+- Semua: Demo otomatis genap 4 minggu tanpa salah order
+- Semua: Paket mulai automation: daftar bot, risiko, rem, cara mematikan
 
 Cara:
-- Semua: Bandingkan 2–3 VPS yang bisa menjalankan 4 bot dan MT5 sekaligus (minggu ke-2)
+- Semua: Audit independen semua versi yang akan otomatis (minggu ke-2 dan 3)
 - XAU: Jumat Agung: emas libur, FX tetap mengirim sinyal (26 Mar)
-- Semua: Evaluasi kuartal (31 Mar)
+- Semua: Laporan bulan dan kuartal (31 Mar)
 
-Keputusan pemilik: Sewa VPS atau tetap manual.
+Keputusan pemilik: 31 Mar: bot mana yang mulai otomatis pada April.
 
-## Bulan 04 · Pasang versi lulus
-2027-04-01 s.d. 2027-04-30. Versi yang lulus naik ke live satu per satu supaya penyebab masalah mudah dilacak.
-
-Target:
-- Semua: Versi yang lulus terpasang dan identik dengan mesin riset
-- FX: M4 mencapai 60 trade dan diberi vonis (Perkiraan pertengahan April)
-- Semua: VPS siap dan stabil 7 hari (Hanya bila disewa)
-
-Cara:
-- Semua: Satu pemasangan per minggu, bukan sekaligus (sepanjang bulan)
-- FX: Bila M4 gagal: pilih mesin baru dari hasil kuartal 1 (setelah vonis)
-- Semua: Evaluasi bulan (30 Apr)
-
-Keputusan pemilik: FX: pasang M4, ganti mesin, atau hentikan sinyal sementara.
-
-## Bulan 05 · Otomatis pertama, ukuran minimum
-2027-05-01 s.d. 2027-05-31. Intraday mulai dieksekusi otomatis dengan ukuran terkecil. Yang diuji adalah eksekusinya, bukan labanya.
+## Bulan 04 · Automation mulai, ukuran minimum
+2027-04-01 s.d. 2027-04-30. Uang sungguhan mulai bekerja. Yang dinilai bulan ini adalah eksekusinya.
 
 Target:
-- Intraday: 2 minggu otomatis tanpa salah order
-- Intraday: Selisih harga eksekusi vs sinyal tercatat
-- Semua: Batas rugi harian dan tombol STOP teruji
+- Semua: ≥ 2 bot otomatis di akun asli
+- Semua: 0 salah order selama 2 minggu pertama
+- Semua: Tombol berhenti dan rem drawdown terbukti bekerja di akun asli
+- Semua: Rugi bulan ini, bila ada, ≤ 5% modal
 
 Cara:
-- Intraday: Mode cek 3 hari, lalu akun asli ukuran minimum (minggu ke-1)
-- Swing: Verifikasi ukuran minimum Binance terhadap saldo (minggu ke-1)
-- Semua: Evaluasi bulan (31 Mei)
+- Semua: Bot pertama minggu ke-1, bot kedua minggu ke-3 (sepanjang bulan)
+- Semua: Cocokkan tiap order dengan sinyal (tiap hari)
+- Semua: Laporan bulan (30 Apr)
 
-Keputusan pemilik: Naikkan ukuran otomatis atau tahan.
+Keputusan pemilik: Naik ke risiko separuh di Mei, atau tahan.
 
-## Bulan 06 · Bekukan versi, evaluasi semester 1
-2027-06-01 s.d. 2027-06-30. Versi tiap bot dikunci supaya bukti live semester 2 bersih.
+## Bulan 05 · Risiko separuh
+2027-05-01 s.d. 2027-05-31. Risiko naik ke separuh normal setelah eksekusi terbukti bersih.
 
 Target:
-- Semua: Versi live keempat bot dibekukan
-- Intraday: Otomatis pada risiko normal ≥ 2 minggu
-- XAU: Hasil walk-forward rancangan 2004–2014
+- Semua: 4 minggu berturut-turut tanpa salah order
+- Semua: Selisih harga eksekusi vs sinyal ≤ yang dipakai di backtest
+- Semua: Bulan ini ≥ 1,5%
 
 Cara:
-- Semua: Rapor semester: target vs hasil live per bot (minggu ke-4)
-- Semua: Biaya riset semester 1 vs target yang naik (30 Jun)
+- Semua: Bot ketiga masuk bila lolos (minggu ke-2)
+- Semua: Laporan bulan (31 Mei)
 
-Keputusan pemilik: Bot yang gagal dua kuartal: hentikan atau ganti mesin.
+Keputusan pemilik: Naik ke risiko penuh di Juni, atau tahan.
 
-## Bulan 07 · Risiko gabungan
-2027-07-01 s.d. 2027-07-31. Keempat bot dihitung sebagai satu portofolio sebelum bot otomatis ditambah.
+## Bulan 06 · Risiko penuh, evaluasi semester
+2027-06-01 s.d. 2027-06-30. Semua bot yang lolos berjalan pada risiko yang disetujui.
 
 Target:
-- Semua: Drawdown gabungan dan korelasi keempat bot terukur
-- Semua: Batas risiko terbuka bersamaan ditetapkan
-- XAU: EA MT5 untuk XAU siap diuji di demo
+- Semua: Semua bot yang lolos otomatis
+- Semua: Rapor semester 1: target vs hasil per bot
+- Semua: Rata-rata kuartal 2 ≥ 2% per bulan
 
 Cara:
-- Semua: Simulasi portofolio dari trade live dan backtest (minggu ke-1 dan 2)
-- XAU: Uji EA di akun demo (minggu ke-3 dan 4)
-- Semua: Evaluasi bulan (31 Jul)
+- Semua: Bandingkan hasil live dengan simulasi, perbaiki simulasinya bila terlalu optimistis (minggu ke-3)
+- Semua: Laporan bulan, kuartal, semester (30 Jun)
 
-Keputusan pemilik: Setujui batas risiko gabungan.
+Keputusan pemilik: Tambah modal atau tahan.
 
-## Bulan 08 · Otomatis kedua
-2027-08-01 s.d. 2027-08-31. Bot kedua masuk eksekusi otomatis dengan pola yang sama: mode cek, ukuran minimum, lalu naik.
+## Bulan 07 · Bagi risiko antar bot
+2027-07-01 s.d. 2027-07-31. Risiko dibagi menurut korelasi supaya laju naik tanpa memperdalam drawdown.
 
 Target:
-- Semua: Bot kedua otomatis 2 minggu tanpa salah order
-- Semua: SNR: bot yang lulus tahap 2 masuk uji bayangan ≥ 4 minggu
-- Semua: Versi beku melewati 2 bulan, dicatat apa adanya
+- Semua: Pembagian risiko baru lolos uji dan disetujui
+- Semua: Mesin pengisi slot kosong masuk uji maju
+- Semua: Bulan ini ≥ 3%
 
 Cara:
-- Semua: Mode cek, lalu ukuran minimum (minggu ke-1 dan 2)
-- Semua: Mulai jurnal dengan login (minggu ke-3)
-- Semua: Evaluasi bulan (31 Agu)
+- Semua: Uji pembagian risiko di data yang belum dipakai (minggu ke-1 dan 2)
+- Semua: Laporan bulan (31 Jul)
 
-Keputusan pemilik: Naikkan ukuran bot kedua atau tahan.
+Keputusan pemilik: Setujui pembagian risiko baru.
 
-## Bulan 09 · Evaluasi kuartal 3
-2027-09-01 s.d. 2027-09-30. Tiga bulan bukti versi beku cukup untuk memilih calon produk.
+## Bulan 08 · Pertajam entry
+2027-08-01 s.d. 2027-08-31. Mengurangi SL yang tidak perlu. Skill hanya dipakai bila menang di data baru.
 
 Target:
-- Semua: Rapor 3 bulan versi beku per bot
-- Semua: Daftar calon produk beserta kekurangannya
-- Semua: Drawdown gabungan live ≤ 20%
+- Semua: 1 skill dengan definisi baru lulus tahap 2 di ≥ 1 bot
+- Semua: Penyebab SL terbesar tiap bot punya perbaikan yang teruji
+- Semua: Bulan ini ≥ 3,5%
 
 Cara:
-- Semua: Bandingkan hasil live dengan rentang backtest (minggu ke-3)
-- Semua: Evaluasi kuartal (30 Sep)
+- Semua: Bedah semua SL live sejak April (minggu ke-1)
+- Semua: Laporan bulan (31 Agu)
 
-Keputusan pemilik: Pilih calon produk.
+Keputusan pemilik: Pasang perbaikan yang menang di data baru.
 
-## Bulan 10 · Beku total
-2027-10-01 s.d. 2027-10-31. Tidak ada perubahan strategi di bot live. Riset hanya berjalan di bayangan.
+## Bulan 09 · Empat slot penuh
+2027-09-01 s.d. 2027-09-30. Slot kosong terisi, dan syarat tambah modal dinilai.
 
 Target:
-- Semua: 0 perubahan strategi live, kecuali perbaikan bug
-- Semua: Data dan catatan trade lengkap untuk audit
+- Semua: 4 slot terisi bot yang lolos
+- Semua: Rapor 6 bulan automation
+- Semua: Rata-rata kuartal 3 ≥ 3,5% per bulan
 
 Cara:
-- Semua: Siapkan bahan audit per bot (sepanjang bulan)
-- Semua: Evaluasi bulan (31 Okt)
+- Semua: Audit mesin baru sebelum masuk live (minggu ke-2)
+- Semua: Laporan bulan dan kuartal (30 Sep)
 
-Keputusan pemilik: Setujui anggaran audit independen.
+Keputusan pemilik: Tambah modal bila 3 bulan berturut-turut sesuai target.
 
-## Bulan 11 · Audit independen
+## Bulan 10 · Laju penuh
+2027-10-01 s.d. 2027-10-31. Risiko gabungan mendekati batas yang Anda setujui, dijaga oleh rem drawdown.
+
+Target:
+- Semua: Risiko gabungan disetel untuk drawdown simulasi ≤ 30%
+- Semua: Rem drawdown diuji ulang di akun asli
+- Semua: Bulan ini ≥ 4,5%
+
+Cara:
+- Semua: Naikkan risiko hanya bila Q3 tercapai (minggu ke-1)
+- Semua: Laporan bulan (31 Okt)
+
+Keputusan pemilik: Setujui kenaikan risiko.
+
+## Bulan 11 · Audit tahunan
 2027-11-01 s.d. 2027-11-30. Pemeriksa terpisah menghitung ulang semua klaim dari data mentah.
 
 Target:
-- Semua: Audit 4 bot selesai
-- Semua: Semua temuan kritis ditutup atau diakui
+- Semua: Audit semua bot live selesai
+- Semua: Jadwal riset Desember dan draf target 2028 siap
+- Semua: Bulan ini ≥ 5%
 
 Cara:
 - Semua: Audit satu bot per minggu (minggu ke-1 sampai 4)
-- Semua: Tetapkan jadwal riset Desember dan 2028 (30 Nov)
+- Semua: Laporan bulan (30 Nov)
 
 Keputusan pemilik: Jadwal riset Desember: jadwal otomatis berakhir 30 November.
 
-## Bulan 12 · Keputusan akhir
-2027-12-01 s.d. 2027-12-31. Hasil setahun dibandingkan dengan target di halaman ini, apa adanya.
+## Bulan 12 · Tutup tahun, kunci 2028
+2027-12-01 s.d. 2027-12-31. Hasil setahun dibandingkan dengan halaman ini, apa adanya.
 
 Target:
+- Semua: Rencana 2028 dikunci sebelum 10 Desember (Pelajaran 2026: rencana terlambat berarti cadangan terlambat)
 - Semua: Laporan tahunan 2027
-- Semua: Keputusan per bot: siap dijual, lanjut diuji, atau dihentikan
-- Semua: Target 2028 dikunci
+- Semua: Rata-rata kuartal 4 ≥ 5% per bulan
 
 Cara:
 - Semua: Libur Natal: emas tutup 24 Desember (24 Des)
-- Semua: Evaluasi tahunan bersama Anda (minggu ke-4)
+- Semua: Evaluasi tahunan bersama Anda (minggu ke-3)
 
-Keputusan pemilik: Keputusan produk dan target 2028.
+Keputusan pemilik: Target 2028, modal, dan rencana produk.

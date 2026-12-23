@@ -16,7 +16,7 @@ GitHub Actions. Bot **hanya mengirim sinyal ke Telegram dan situs**; tidak ada y
 | 6 | Perintah Telegram | proses perintah segera (manual) | saat diminta | `commands.py` · `commands.yml` |
 | | **Tim riset** | | | |
 | 7 | Rutinitas harian | unduh data, uji live = mesin riset, penyebab SL, uji bayangan | 23:40 | `riset/harian.py` · `riset-harian.yml` |
-| 8 | Saringan massal | menguji ratusan varian ide | 01:20 dan 12:20 | `riset/massal/` · `saringan-malam.yml` |
+| 8 | Saringan massal | menguji ratusan varian ide, mengukur kualitas model (`riset/kualitas_model.py`) | 01:20 dan 12:20 | `riset/massal/` · `saringan-malam.yml` |
 | 9 | Peneliti AI | s.d. 31 Des 2026: Duet 4x sehari. Mulai 1 Jan 2027: satu sesi per bot, 2x seminggu | XAU Sen & Kam 02:18 · Swing Sel & Jum 02:59 · FX Rab & Min 03:17 · Intraday Rab & Sab 04:37 | tugas terjadwal Claude; target dari `riset/rencana.py` |
 | 10 | Kurir laporan riset | kirim ringkasan ke pemilik, salin hasil ke main | tiap ada laporan | `kirim-laporan-riset.yml` |
 | 11 | Direktur | menilai perlu tidaknya biaya riset tambahan | Jumat 13:43 | tugas terjadwal Claude |

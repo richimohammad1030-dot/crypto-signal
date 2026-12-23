@@ -456,10 +456,10 @@
   {
    "id": "R27",
    "bot": "semua",
-   "judul": "Kunci target dan rencana 2027",
+   "judul": "Kunci target dan rencana 2027 (revisi 2)",
    "sejak": "2026-12-24",
    "status": "menunggu",
-   "detail": "Rencana 2027 sudah disusun di tab Rencana: 6 target tahunan, 2 semester, 4 kuartal, 12 bulan.\n\nYang baru dibanding 2026: T1–T9 dinilai di bot live, bukti live 6 bulan, minimal 2 bot otomatis, drawdown gabungan ≤ 20%.\n\nSetujui = target dikunci dan dipakai semua sesi riset mulai 1 Januari. Tulis catatan bila ada target yang ingin diubah."
+   "detail": "Revisi setelah arahan Anda 24 Des, di tab Rencana:\n• Semua bot lolos atau berhenti pada 31 Maret\n• Automation mulai April\n• Rata-rata per bulan ≥ 2% (Q2), ≥ 3,5% (Q3), ≥ 5% (Q4)\n• 0 kuartal rugi, maksimal 3 bulan rugi dari 9\n• Drawdown gabungan ≤ 30%, semua berhenti di 25%\n\nSetujui = target dikunci dan dipakai semua sesi riset mulai 1 Januari."
   }
  ],
  "jadwal": [
@@ -507,12 +507,13 @@
   {
    "tanggal": "2026-12-24",
    "dikerjakan": [
-    "Rencana 2027 disusun: tahun, semester, kuartal, bulan",
-    "Risiko crypto swing live diturunkan 1,0% → 0,8%",
-    "Jadwal riset 2x seminggu per bot disiapkan mulai 1 Januari"
+    "Rencana 2027 disusun ulang: lolos Q1, automation Q2, 5% per bulan di Q4",
+    "Simulasi 4 bot sebagai satu modal, data 2022–2026",
+    "Risiko crypto swing live diturunkan 1,0% → 0,8%"
    ],
    "tercapai": [
-    "Rencana 2027 tampil di Ruang Owner dan versi publiknya di MyTradePro"
+    "Pengukur kualitas model otomatis terpasang (indeks awal 2,4)",
+    "Riset 2x seminggu per bot siap mulai 1 Januari"
    ]
   },
   {

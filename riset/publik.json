@@ -84,7 +84,7 @@
     [
       "24 Des 2026",
       "Rencana pengembangan 2027 disusun",
-      "Fokus bergeser dari pengujian historis ke pembuktian hasil pada data baru."
+      "Seluruh sistem ditargetkan memenuhi standar pada kuartal pertama 2027."
     ],
     [
       "31 Des 2026",
@@ -93,8 +93,8 @@
     ],
     [
       "2027",
-      "Pembuktian pada sistem live",
-      "Rincian per kuartal tersedia pada Rencana 2027."
+      "Seluruh sistem memenuhi standar",
+      "Target kuartal pertama. Rincian tersedia pada Rencana 2027."
     ]
   ],
   "berikut": {
@@ -103,32 +103,32 @@
   },
   "rencana": {
     "judul": "Rencana 2027",
-    "tujuan": "Tahun 2026 membangun standar. Tahun 2027 membuktikannya: setiap sistem dinilai dari hasil sinyal yang benar-benar dipublikasikan.",
+    "tujuan": "Seluruh sistem wajib memenuhi standar pada kuartal pertama. Setelah itu fokusnya konsistensi hasil sinyal yang dipublikasikan.",
     "sasaran": [
-      "Seluruh sistem live memenuhi standar kualitas",
-      "Rekam jejak live minimal enam bulan pada versi yang sama",
-      "Penurunan ekuitas gabungan seluruh sistem maksimal 20%"
+      "Sistem yang belum memenuhi standar pada 31 Maret 2027 dihentikan sementara",
+      "Kualitas sistem diukur setiap hari dengan metode yang sama",
+      "Penurunan ekuitas dijaga oleh pengurangan risiko bertahap"
     ],
     "semester": [
       {
         "nama": "Semester 1",
-        "judul": "Pembuktian",
+        "judul": "Kelulusan standar",
         "kuartal": [
           {
             "nama": "Kuartal 1",
-            "judul": "Pengujian pada data baru",
+            "judul": "Seluruh sistem memenuhi standar",
             "bulan": [
               [
                 "Jan",
-                "Pengujian versi kandidat berlanjut, sistem crypto swing dievaluasi lebih dulu"
+                "Evaluasi versi kandidat crypto swing dan pengembangan sistem forex"
               ],
               [
                 "Feb",
-                "Evaluasi versi kandidat sistem intraday dan emas"
+                "Evaluasi versi kandidat crypto intraday dan emas"
               ],
               [
                 "Mar",
-                "Evaluasi kuartal dan pemilihan versi yang layak rilis"
+                "Keputusan akhir setiap sistem, lolos atau dihentikan sementara"
               ]
             ]
           },
@@ -138,15 +138,15 @@
             "bulan": [
               [
                 "Apr",
-                "Rilis bertahap versi yang memenuhi standar, evaluasi sistem forex"
+                "Rilis bertahap versi yang memenuhi standar"
               ],
               [
                 "Mei",
-                "Pemantauan kualitas eksekusi dan harga"
+                "Pemantauan kualitas harga dan ketepatan sinyal"
               ],
               [
                 "Jun",
-                "Versi setiap sistem dikunci untuk penilaian semester 2"
+                "Evaluasi semester pertama"
               ]
             ]
           }
@@ -154,23 +154,23 @@
       },
       {
         "nama": "Semester 2",
-        "judul": "Rekam jejak",
+        "judul": "Konsistensi",
         "kuartal": [
           {
             "nama": "Kuartal 3",
-            "judul": "Risiko sebagai satu portofolio",
+            "judul": "Empat sistem sebagai satu portofolio",
             "bulan": [
               [
                 "Jul",
-                "Pengukuran risiko gabungan empat sistem"
+                "Pembagian risiko antar sistem"
               ],
               [
                 "Agu",
-                "Pengembangan jurnal dengan login"
+                "Penyempurnaan ketepatan entry"
               ],
               [
                 "Sep",
-                "Evaluasi tiga bulan versi terkunci"
+                "Evaluasi enam bulan rekam jejak"
               ]
             ]
           },
@@ -180,7 +180,7 @@
             "bulan": [
               [
                 "Okt",
-                "Tidak ada perubahan strategi pada sistem live"
+                "Pengujian ulang pengaman risiko"
               ],
               [
                 "Nov",
