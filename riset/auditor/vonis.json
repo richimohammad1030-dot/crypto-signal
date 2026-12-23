@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-23 02:42 WIB",
+ "tanggal": "2026-12-24 00:32 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,18 +23,18 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.1/6 mgg, 1/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.2/6 mgg, 2/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
      "status": "belum",
-     "bukti": "baru 1 trade live sejak versi ini",
+     "bukti": "baru 2 trade live sejak versi ini",
      "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
-     "status": "ok",
-     "bukti": "live = replay",
-     "tindakan": ""
+     "status": "gagal",
+     "bukti": "replay harian BEDA/GAGAL",
+     "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/xau.md)"
     },
     "C7": {
      "status": "ok",
@@ -67,10 +67,11 @@
     "A3",
     "B4",
     "B5",
+    "B6",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5 ditambal"
+   "perkiraan": "setelah celah A1, A3, B5, B6 ditambal"
   },
   "fx": {
    "nama": "FX major",
@@ -93,7 +94,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru -0.0/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.1/6 mgg, 0/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
@@ -102,9 +103,9 @@
      "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
-     "status": "gagal",
-     "bukti": "replay harian BEDA/GAGAL",
-     "tindakan": "manajer: samakan mesin live & riset (lihat riset/harian/fx.md)"
+     "status": "ok",
+     "bukti": "live = replay",
+     "tindakan": ""
     },
     "C7": {
      "status": "ok",
@@ -137,11 +138,10 @@
     "A3",
     "B4",
     "B5",
-    "B6",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5, B6 ditambal"
+   "perkiraan": "setelah celah A1, A3, B5 ditambal"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -149,8 +149,8 @@
    "butir": {
     "A1": {
      "status": "gagal",
-     "bukti": "versi live gagal T7, T9",
-     "tindakan": "riset manajer bot: tutup T7, T9 lalu minta audit independen"
+     "bukti": "versi live gagal T6, T7, T9",
+     "tindakan": "riset manajer bot: tutup T6, T7, T9 lalu minta audit independen"
     },
     "A2": {
      "status": "gagal",
@@ -164,12 +164,12 @@
     },
     "B4": {
      "status": "ok",
-     "bukti": "8.6 mgg, 61 trade sejak 24 Oct",
+     "bukti": "8.7 mgg, 63 trade sejak 24 Oct",
      "tindakan": ""
     },
     "B5": {
      "status": "ok",
-     "bukti": "live +15.25R vs ekspektasi +17.41R (z -0.29)",
+     "bukti": "live +14.17R vs ekspektasi +17.96R (z -0.51)",
      "tindakan": ""
     },
     "B6": {
@@ -233,7 +233,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.2/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.4/6 mgg, 0/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {

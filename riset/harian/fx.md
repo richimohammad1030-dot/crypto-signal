@@ -1,14 +1,14 @@
-# Rutinitas harian FX · Wed 23 Dec 2026 01:58 WIB
+# Rutinitas harian FX · Wed 23 Dec 2026 23:47 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (12.1 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (9.9 mnt)
 ```
-Live sejak 20 Nov 2026 · 23 hari bursa selesai · trade live tercatat 13
+Live sejak 20 Nov 2026 · 24 hari bursa selesai · trade live tercatat 13
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
-live 13 trade · replay 13 trade -> BEDA (di luar 1 selisih yang sudah dijelaskan)
+live 13 trade · replay 13 trade -> IDENTIK (di luar 2 selisih yang sudah dijelaskan)
   DIKETAHUI NZDUSD 27 Nov: mesin lama membiarkan posisi tanpa SL setelah SL pindah ke entry (R -3,3; seharusnya -1,1); diperbaiki 22 Des
-  BEDA ('NZDUSD', 'SUS', 1, 1797944400) live -0.667 replay -0.5860218259002484
+  DIKETAHUI NZDUSD 22 Dec: harga tutup 23:00 beda 0.9 pip (candle terakhir dari sumber cadangan)
 
 ## 2. Penyebab SL 7 hari terakhir
 - Tue 22 Dec 20:00 WIB NZDUSD BUY [SUSULAN] MFE +0.21R · 2 jam ke SL · Breakout palsu (SL <= 2 jam, MFE < 0,3R)
@@ -30,9 +30,9 @@ Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingg
 - SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 10 trade · +0.64R · WR 40%
 ```
 
-### Bayangan kandidat M4 (uji maju sejak 23 Des) OK (0.4 mnt)
+### Bayangan kandidat M4 (uji maju sejak 23 Des) OK (0.6 mnt)
 ```
-Uji maju sejak 23 Des 2026 · data s.d. 22 Dec 2026 06:55 WIB · harga & spread akun Exness Cent
+Uji maju sejak 23 Des 2026 · data s.d. 23 Dec 2026 06:55 WIB · harga & spread akun Exness Cent
 M4 : 0 trade · +0.00% · WR 0% · DD 0.00% · runtun rugi 0 · terbuka 0
 LIVE: 0 trade · +0.00% (0,75%/trade, catatan bot)
 ```
