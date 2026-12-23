@@ -513,5 +513,30 @@
   "btc": 1,
   "skor": 0,
   "fund": 1.2232791666666668e-05
+ },
+ {
+  "waktu_tutup_wib": "2026-12-23 12:00",
+  "sym": "PEPEUSDT",
+  "d": 1,
+  "t0": 1797505200,
+  "t1": 1798002000,
+  "entry": 3.87e-06,
+  "exit": 3.82e-06,
+  "R": -0.086,
+  "alasan": "kena SL",
+  "label": "LOW",
+  "mfe": 0.737,
+  "mae": -0.274,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 15.068,
+  "ext": 2.624,
+  "trend": 0.261,
+  "dist": 1.509,
+  "mom20": 4.155,
+  "rank": 32,
+  "btc": -1,
+  "skor": -2
  }
 ]
