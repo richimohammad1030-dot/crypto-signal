@@ -62,7 +62,7 @@
     },
     "crypto": {
       "nama": "Crypto swing",
-      "risiko": 1.0
+      "risiko": 0.8
     },
     "intraday": {
       "nama": "Crypto intraday",

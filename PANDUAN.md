@@ -35,7 +35,7 @@ Di repository: **Settings → Secrets and variables → Actions**
   - `TELEGRAM_TOKEN` = token dari BotFather
   - `TELEGRAM_CHAT_ID` = chat id Anda
 - Tab **Variables** → **New repository variable** (opsional, untuk menghitung ukuran posisi):
-  - `RISK_PCT` = risiko per trade dalam persen, misalnya `1` (default) atau `0.5` untuk lebih aman. **Jika variable `RISK_PCT` sudah diisi di GitHub, nilai itu yang dipakai.**
+  - `RISK_PCT` = risiko per trade dalam persen, misalnya `0.8` (default) atau `0.5` untuk lebih aman. **Jika variable `RISK_PCT` sudah diisi di GitHub, nilai itu yang dipakai.**
   - `MODAL_USDT` = modal futures Anda dalam USDT, misalnya `1000`
 
 Lalu **Settings → Actions → General → Workflow permissions** → pilih **Read and write permissions** → Save.

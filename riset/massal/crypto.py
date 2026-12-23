@@ -8,7 +8,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 import inti
 
-RISIKO = 1.0
+RISIKO = 0.8                       # = risiko bot live (pemilik 24 Des 2026; sebelumnya 1,0)
 MINGGU_MIN = 3.0
 STRES = 0.03                       # biaya tambahan R/trade untuk uji anti-optimis (FX lebih besar: H1 lebih optimis dari M5)
 PERIODE = (("2020-01-01", "2024-01-01"), ("2024-01-01", None))

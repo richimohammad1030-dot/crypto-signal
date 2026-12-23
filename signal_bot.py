@@ -12,7 +12,7 @@ Aturan (sama dengan versi terbaik hasil backtest 2020-2026):
 - Setiap cek: SL digeser ke low 72 candle (long) / high 72 candle (short), hanya ke arah untung.
 - Cut-loss stagnan: setiap cek, posisi yang sudah >= 2 hari dan R berjalan < -0,2R ditutup di harga close.
 - Maksimal 10 slot (posisi terbuka + order pending). Prioritas sesuai peringkat market cap.
-- Risiko default 1% modal per trade (variable RISK_PCT).
+- Risiko default 0,8% modal per trade (variable RISK_PCT; pemilik 24 Des 2026, sebelumnya 1%).
 Versi 24 Okt 2026 (riset 23 Okt): cut-loss stagnan + TP 25% di 1R, replay penuh 2019-2026.
 
 Bot ini hanya membaca data publik dan mengirim pesan. Bot TIDAK punya akses ke akun exchange.
@@ -28,7 +28,7 @@ MAX_SLOTS = 10
 TP1_R, TP1_FRAC = 1.0, 0.25          # TP sebagian: 25% posisi di entry ± 1R
 FUND_GAGAL_MAKS = 6                  # order SELL lama bertahan maks 6 cek (24 jam) tanpa data funding, lalu dibatalkan
 STAG_DAYS, STAG_R = 2.0, -0.2        # cut-loss stagnan: umur >= 2 hari dan R berjalan < -0,2R
-DEFAULT_RISK_PCT = "1"
+DEFAULT_RISK_PCT = "0.8"
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
 
 # ---------------------------------------------------------------- utilitas

@@ -8,8 +8,8 @@ PANDUAN_UMUM = """<b>📘 Panduan umum strategi</b>
 
 <b>1. Risiko per trade</b>
 Bot menghitung ukuran posisi dari variable <code>MODAL_USDT</code> dan <code>RISK_PCT</code> di GitHub.
-Default 1%. Contoh modal 1.000 USDT, risiko 1% → rugi maksimal per trade 10 USDT jika kena SL awal (1R).
-Maksimal 10 posisi sekaligus, jadi risiko total maksimal ±10× risiko per trade (±10% pada risiko 1%).
+Default 0,8%. Contoh modal 1.000 USDT, risiko 0,8% → rugi maksimal per trade 8 USDT jika kena SL awal (1R).
+Maksimal 10 posisi sekaligus, jadi risiko total maksimal ±10× risiko per trade (±8% pada risiko 0,8%).
 
 <b>2. Margin & leverage</b>
 • Selalu <b>Isolated</b> (bukan Cross).
@@ -113,8 +113,8 @@ Begitu SL melewati harga entry, posisi berstatus SL+ (tidak bisa rugi lagi). Jan
 
 <b>1. Ukuran posisi (WAJIB dihitung sendiri)</b>
 Ukuran (koin) = (Modal × Risiko%) ÷ |Entry − SL|
-Contoh: modal 1.000 USDT, risiko 1% = 10 USDT; entry 100, SL 95 → 10 ÷ 5 = 2 koin. TP 25% = 0,5 koin di 105.
-Risiko standar 1% per trade; baru mengenal trading → mulai 0,5%. Maksimal 10 posisi bersamaan.
+Contoh: modal 1.000 USDT, risiko 0,8% = 8 USDT; entry 100, SL 95 → 8 ÷ 5 = 1,6 koin. TP 25% = 0,4 koin di 105.
+Risiko standar 0,8% per trade; baru mengenal trading → mulai 0,5%. Maksimal 10 posisi bersamaan.
 
 <b>2. Margin & leverage</b>
 • Selalu <b>Isolated</b>.
@@ -386,7 +386,7 @@ def handle(state, text, last_price, fmt, exit_label, wib):
     if cmd in ("/rekap", "/rekap_channel"):
         kind = "bulan" if len(parts) > 1 and parts[1].lower().startswith("bul") else "minggu"
         prev = len(parts) > 2 and parts[2].lower() in ("lalu", "kemarin", "sebelumnya")
-        txt = build_recap(state, kind, prev, float(os.environ.get("RISK_PCT") or "1"), fmt=fmt)
+        txt = build_recap(state, kind, prev, float(os.environ.get("RISK_PCT") or "0.8"), fmt=fmt)
         if cmd == "/rekap_channel":
             if not state.get("channel_id"):
                 return "Belum ada channel."

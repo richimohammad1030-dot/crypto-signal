@@ -1,6 +1,6 @@
 {
   "nama": "Crypto swing",
-  "risiko": 1.0,
+  "risiko": 0.8,
   "t2": true,
   "t9": false,
   "keyakinan": 10,
@@ -112,6 +112,14 @@
       "judul": "Data funding gagal diambil dianggap \"tidak positif\" (order SELL dibatalkan)",
       "detail": "Dipasang 22 Des (pemilik: oke). Order SELL lama dipertahankan maks 6 cek (24 jam) bila data funding gagal diambil; order SELL baru tetap butuh funding > 0. Backtest identik. · 12 Des 15:00 PUMP: 1 dari 813 langkah live. Usulan: bila pengambilan gagal, order SELL lama dipertahankan sampai cek berikutnya dan tidak ada order SELL baru. Order baru tetap butuh funding > 0.",
       "sejak": "2026-12-22",
+      "status": "selesai"
+    },
+    {
+      "id": "B-CRYPTO-R08",
+      "bot": "crypto",
+      "judul": "Risiko bot live 1,0% → 0,8%",
+      "detail": "Pemilik 24 Des 2026: setuju turun ke 0,8%. Sebab: drawdown backtest 23,3% pada 1% (T6 gagal sejak riset memakai funding yang sama dengan bot live). Terpasang 24 Des (DEFAULT_RISK_PCT di signal_bot.py; saringan massal ikut 0,8%).",
+      "sejak": "2026-12-24",
       "status": "selesai"
     }
   ],
