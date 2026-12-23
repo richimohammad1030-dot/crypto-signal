@@ -3975,5 +3975,44 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.5 k6_q0.6 w_rez0.5 mon_hari540 mon_amb1.1 mon_w0.5 mon_n20 oco_hari270 oco_amb1.2 oco_n20": {
+  "sejak": "2026-12-24",
+  "is_": 0.4055779427909937,
+  "oos": 1.7778013086208637,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X004 bobot KOMBO1.5 MR0.5 K60.5 SUS1.5": {
+  "sejak": "2026-12-24",
+  "is_": 0.3034056671704138,
+  "oos": 1.5537103711573907,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X004 bobot KOMBO1.0 MR0.5 K60.5 SUS1.0": {
+  "sejak": "2026-12-24",
+  "is_": 0.29701900805687226,
+  "oos": 1.4956165044118048,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.1 mon(180, 0.8, 0.0) kombo1.5": {
+  "sejak": "2026-12-24",
+  "is_": 0.6142838717810286,
+  "oos": 2.1448782475180055,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.5+PDR-ikut-1.0-Nonew1.0 rezim(1, 0) kunciNone": {
+  "sejak": "2026-12-24",
+  "is_": 0.5429771850340475,
+  "oos": 1.9080805959418992,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
  }
 }

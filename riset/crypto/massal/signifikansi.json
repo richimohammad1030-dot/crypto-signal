@@ -526,5 +526,35 @@
   "P_semua": 0.157,
   "P_oos": 0.199,
   "siap": false
+ },
+ "CM002 kurva-ekuitas n20 w0.5": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.691,
+  "P_oos": 0.335,
+  "siap": false
+ },
+ "CM009 ACAK TP0.2@0.5R stag3h<-0.2 impas+0.1 kunci0.5@2": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.221,
+  "P_oos": 0.284,
+  "siap": false
+ },
+ "CM009 ACAK TP0.2@0.5R stag1.5h<-0.1 impas+0.1 kunci0.1@1": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.406,
+  "P_oos": 0.397,
+  "siap": false
+ },
+ "CM009 ACAK TP0.25@0.5R stag3h<-0.1 impas+0.1 kunci1@3": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.206,
+  "P_oos": 0.236,
+  "siap": false
+ },
+ "CM009 ACAK TP0.2@0.4R stag4h<-0.2 impas+0.1 kunci1@3": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.175,
+  "P_oos": 0.277,
+  "siap": false
  }
 }

@@ -1372,5 +1372,29 @@
   "P_semua": 0.888,
   "P_oos": 0.81,
   "siap": false
+ },
+ "F012 ACAK snr0.5/1.25 N3 er5 atas q0.8 w0 monPF pair 180h<1.0": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.886,
+  "P_oos": 0.617,
+  "siap": false
+ },
+ "F012 ACAK snr0.75/1.5 N3 rng5 bawah q0.2 w0 N3 rng5 atas q0.8 w0 monPF pair 180h<1.1": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.926,
+  "P_oos": 0.697,
+  "siap": false
+ },
+ "F012 ACAK snr0.75/1.25 B3 rng5 atas q0.9 w0.5 N3 vol atas q0.9 w0 monPF pair 180h<1.1": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.987,
+  "P_oos": 0.98,
+  "siap": true
+ },
+ "F026 ACAK ansambel K5 #2026122318-24": {
+  "tanggal": "2026-12-24",
+  "P_semua": 0.559,
+  "P_oos": 0.47,
+  "siap": false
  }
 }

@@ -740,5 +740,68 @@
   "oos": 1.876813016484029,
   "minus": [],
   "status": "penantang"
+ },
+ "CM009 ACAK TP0.2@0.5R stag3h<-0.2 impas+0.1 kunci0.5@2": {
+  "sejak": "2026-12-24",
+  "is_": 4.368967057765429,
+  "oos": 2.4738942975910576,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.2@0.5R stag1.5h<-0.1 impas+0.1 kunci0.1@1": {
+  "sejak": "2026-12-24",
+  "is_": 4.184044404663494,
+  "oos": 2.5415284066313775,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.25@0.5R stag3h<-0.1 impas+0.1 kunci1@3": {
+  "sejak": "2026-12-24",
+  "is_": 4.183339097428504,
+  "oos": 2.21848456997863,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.2@0.4R stag4h<-0.2 impas+0.1 kunci1@3": {
+  "sejak": "2026-12-24",
+  "is_": 3.7202824824291665,
+  "oos": 2.094431247669797,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.2 pNone f0.0 jeda3": {
+  "sejak": "2026-12-24",
+  "is_": 3.610970239748408,
+  "oos": 2.041282993752515,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.5 k0.2 p0.75 f0.5 jeda3": {
+  "sejak": "2026-12-24",
+  "is_": 3.5712816918784447,
+  "oos": 1.8682389357576528,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.25@0.4R stag3h<-0.1 impas+0.1 kunci1@3": {
+  "sejak": "2026-12-24",
+  "is_": 3.432932427627939,
+  "oos": 1.8863973434360939,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar AB PW b0.3 k0.2 p1.5 d0.25 buf0.25 jedaNone": {
+  "sejak": "2026-12-24",
+  "is_": 2.2422056845945257,
+  "oos": 1.9280631649948052,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM002 kurva-ekuitas n20 w0.5": {
+  "sejak": "2026-12-24",
+  "is_": 7.568916985432381,
+  "oos": 2.3537137318071157,
+  "minus": [],
+  "status": "penantang"
  }
 }
