@@ -1,0 +1,39 @@
+# Agenda pencarian mesin FX — batas 31 Desember 2026
+
+Permintaan pemilik (24 Des 2026): mesin FX baru dicari dulu dan ditargetkan ketemu sebelum 31 Des 2026; sesudah itu baru uji maju Kuartal 1 2027.
+
+**"Ketemu" artinya**: satu mesin — berdiri sendiri, atau TRIO + pelengkap yang sah — lolos **T1–T8 pada 2015–2026** dengan biaya akun Cent, dan tetap PF > 1,1 pada stres biaya. T9 dibuktikan lewat uji maju Q1 2027. Target tidak dilonggarkan. Kalau tidak ada yang lolos, tulis apa adanya.
+
+## Titik awal
+- TRIO (`trio.py`): +10,9%/thn, DD 16,9%, Sharpe 1,47, WR 57%, 4,2 trade/minggu. **Gagal T1** (2023 −12,5%) dan **T7** (rugi beruntun 11, batas 10). Sudah uji bayangan sejak 24 Des.
+- Yang dicari: sumber untung yang **tidak bergerak bersama TRIO** (korelasi bulanan |r| < 0,2), paling sedikit ±1 trade/minggu.
+- R1–R9 dan semua baris di `riset/fx/ide.md` sudah gagal: jangan diulang, juga dengan nama lain.
+
+## Aturan (berlaku tiap sesi)
+1. **Pra-daftar dulu**: tulis aturan lengkap di `PRADAFTAR_<kode>.md` (sinyal, jam, stop, target, jumlah varian ≤ 12, alasan ekonomi), commit **dan push** sebelum menjalankan angka apa pun.
+2. **PILIH 2006–2016** untuk memilih varian; **UJI 2017–2026** hanya dibuka bila gerbang PILIH lolos: Sharpe ≥ 0,7, PF ≥ 1,15, ≥ 7 dari 11 tahun untung, ≥ 40 trade/tahun (keluarga jadwal bank sentral: ≥ 15/tahun), masih untung pada stres biaya, dan varian tetangga juga untung.
+3. **Lolos UJI** (pelengkap sah): Sharpe ≥ 0,5, PF ≥ 1,10, ≥ 7 dari 10 tahun untung, untung pada stres biaya, |korelasi bulanan dengan TRIO| < 0,2. Satu kali buka per keluarga; catat di `BUKA_UJI.md`.
+4. Pelengkap **tidak boleh dipilih, disetel, atau dibela karena hasilnya di 2023**. Hasil 2023 dilihat hanya lewat `trio.mesin_akhir()`.
+5. Data makro dipakai **setelah terbit**: suku bunga hari D dipakai paling cepat 00:00 UTC D+1 (Jepang/Australia boleh D 12:00 UTC); COT (posisi Selasa, terbit Jumat) dipakai mulai Senin.
+6. Biaya selalu dari `alat.spread` (sudah termasuk selip). Simulasi memakai `alat.sim`/`alat.trade`; entry di open M5 sesudah sinyal.
+7. Hasil terlalu bagus (Sharpe UJI > 1,5) = curigai bocor data; periksa ulang sebelum ditulis.
+
+## Antrean keluarga (satu per sesi, dari atas)
+| Kode | Keluarga | Data (`$FXD/sumber`) | Gagasan |
+|---|---|---|---|
+| R10 | Selisih suku bunga 2 tahun antarnegara | us_DGS2, de_2y/eu_2y, jp_all, ca_2y, uk_kurva, au_2y, ch_yield | Perubahan selisih 5–20 hari menuntun arah pasangan; tahan 1–5 hari |
+| R11 | Jadwal bank sentral | fomc_*.htm (+ECB bila perlu) | Gerak sebelum/sesudah keputusan yang jadwalnya sudah diketahui |
+| R12 | Posisi trader besar (COT) | cot_*.zip | Posisi spekulan ekstrem → arah mingguan |
+| R13 | Aset lain menuntun FX dalam hari | m5 SPXUSD, NSXUSD, WTIUSD, XAGUSD | Indeks → JPY/AUD, minyak → CAD, saat FX belum menyusul |
+| R14 | Instrumen lain di akun Cent | m5 SPXUSD, NSXUSD, XAGUSD, WTIUSD (HistData ±2010+; PILIH 2011–2016) | Efek jam/hari yang dikenal di indeks saham; hanya sebagai pelengkap mesin |
+| R15 | Gabungan | pelengkap yang lolos | TRIO + pelengkap, risiko rata, `trio.mesin_akhir()` |
+
+Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis di pra-daftar.
+
+## Status
+| Kode | Sesi | Hasil |
+|---|---|---|
+| – | – | belum ada |
+
+## Penutup 31 Desember
+Sesi terakhir menulis putusan: **KETEMU** (nama mesin, tabel T1–T8, mulai uji maju 1 Jan) atau **BELUM KETEMU** (kandidat terbaik yang tetap diuji di Q1, kekurangannya, dan apa yang akan dicoba berikutnya). Aturan 31 Maret tetap berlaku: belum lolos → FX stop dan modal pindah ke bot yang lolos.

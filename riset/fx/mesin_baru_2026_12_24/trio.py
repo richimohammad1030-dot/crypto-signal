@@ -1,15 +1,15 @@
 """TRIO = tiga edge FX yang aturannya sudah lolos di tiga masa terpisah: SUSULAN TP 1R (+LANJUT), gotobi beli, gotobi balik. Aturan persis push 22 Des (fx_h4.tp1, fx_k1.K1/K2); tidak ada setelan baru.
 Tahap: python trio.py bahan | python trio.py nilai"""
-import os, sys, glob, pickle, shutil; H0 = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H0 + "/../../.."); FXD = os.environ.setdefault("FXD", "/home/claude/fxd")
+import os, sys, glob, pickle, shutil; H0 = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H0 + "/../../.."); FXD = os.environ.setdefault("FXD", os.path.expanduser("~/fxd"))
 sys.path[:0] = [H0, R, R + "/riset", R + "/riset/massal", R + "/forex_major", R + "/riset/fx/eksperimen"]; from alat import *
 def tambal():
+    """HistData Feb-Jul 2023 cacat -> candle dari tick akun Cent (bekal/tick_*.npz), yang juga menyambung data sesudah HistData berakhir."""
     A, B = TS("2023-02-01"), TS("2023-08-01"); os.makedirs(f"{FXD}/m5_asli", exist_ok=True)
     for p in MAYOR:
         f, g = f"{FXD}/m5/{p}.npz", f"{FXD}/m5_asli/{p}.npz"
         if not os.path.exists(g): shutil.copy(f, g)
-        z = np.load(g); X = [np.load(q) for q in sorted(glob.glob(f"{FXD}/tk/{p}c_2023_*.npz"))]; assert len(X) == 6, p; O = {}; T0 = z["t"]; T1 = np.concatenate([x["t"] for x in X]); m = (T0 < A) | (T0 >= B); k = (T1 >= A) & (T1 < B)
-        for q in "tohlcn": O[q] = np.concatenate([z[q][m], np.concatenate([x[q] for x in X])[k]])
-        o = np.argsort(O["t"], kind="stable"); np.savez_compressed(f, **{q: v[o] for q, v in O.items()}); print(p, "candle", int((~m).sum()), "->", int(k.sum()), flush=True)
+        z, x = np.load(g), np.load(f"{H0}/bekal/tick_{p}.npz"); T0, T1 = z["t"].astype(np.int64), x["t"].astype(np.int64); m = (T0 < A) | (T0 >= B); k = ((T1 >= A) & (T1 < B)) | (T1 > T0[-1]); O = {q: np.concatenate([z[q][m].astype(float), x[q][k].astype(float)]) for q in "ohlc"}; O["t"] = np.concatenate([T0[m], T1[k]])
+        o = np.argsort(O["t"], kind="stable"); np.savez_compressed(f, **{q: v[o] for q, v in O.items()})
 def bahan():
     tambal(); import t7_keluar_fx as T, backtest as B, fx_live as FL; L = []
     for p in FL.PAIRS:
@@ -52,6 +52,11 @@ def monitor(T):
         h = [y["r"] for y in T if y["s"] == z["s"] and z["t0"] - 365 * HARI <= y["t1"] <= z["t0"]]; rugi = -sum(v for v in h if v < 0); w = .5 if len(h) >= 20 and sum(v for v in h if v > 0) < rugi else 1.0
         out.append(dict(z, r=z["r"] * w, rs=z["rs"] * w))
     return out
+def mesin_akhir(pelengkap):
+    """Penilaian mesin FX baru: TRIO + pelengkap SAH (daftar trade dict t0,t1,r,rs,s), risiko rata, monitor baku. Dipanggil SEKALI per susunan; catat di BUKA_UJI.md."""
+    T = monitor(susulan() + sum(gotobi2(), []) + list(pelengkap)); print("TRIO + pelengkap")
+    for r in (.75, .6): ok = t1t8(T, 2015, 2027, r); t1t8(T, 2015, 2027, r, "rs")
+    t1t8(T, 2006, 2015, .75); return ok
 if __name__ == "__main__":
     if sys.argv[1] == "bahan": bahan()
     else:

@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 1,
-  "fokus": "24 Des: pencarian mesin baru (28 pasangan, 2005-26): 9 mesin, 0 lolos; mesin belajar lolos pilih tetapi gagal uji (-0,40). Kandidat terkuat = TRIO (SUSULAN TP1 + gotobi beli + balik): uji maju di bayangan sejak 24 Des bersama M4, syarat 30 trade & 8 minggu (riset/fx/mesin_baru_2026_12_24/PRADAFTAR.md). TRIO masih gagal T1 (2023 -12,5%) dan T7 (11). Berikutnya: pelengkap yang untung di 2023 dari SUMBER DATA BARU, bukan mengulang keluarga R1-R9. 22 Des: aturan KIRIM bot live diganti (permintaan pemilik): order hanya dikirim saat harga dekat level (<= 0,15 ATR, cek 15 menit; dilonggarkan 23 Des atas pilihan pemilik), terjemput 75-80% (dulu 5%). Uji maju versi ini sejak 23 Des. M4 di BAYANGAN sejak 23 Des 2026 (harga & spread asli akun Exness Cent). Syarat lulus: >= 60 trade & 8 minggu, total > 0, PF > 1,1, DD <= 10%, lebih baik dari live. Backtest 6/7 (T1 gagal). 14 Nov-21 Des (data baru, tidak dihitung): 21 trade -3,2%. 23 Des (direktur): #44 kunci laba tahunan di atas P3 H1 gagal (P 0,38); basis P3 H1 tidak sah. Data M5/HistData tidak ada di sesi Duet.",
+  "fokus": "24 Des: pencarian mesin baru (28 pasangan, 2005-26): 9 mesin, 0 lolos; mesin belajar lolos pilih tetapi gagal uji (-0,40). Kandidat terkuat = TRIO (SUSULAN TP1 + gotobi beli + balik): uji maju di bayangan sejak 24 Des bersama M4, syarat 30 trade & 8 minggu (riset/fx/mesin_baru_2026_12_24/PRADAFTAR.md). TRIO masih gagal T1 (2023 -12,5%) dan T7 (11). Berikutnya: pelengkap dari SUMBER DATA BARU yang tidak bergerak bersama TRIO, 2x sehari s.d. 31 Des (riset/fx/mesin_baru_2026_12_24/AGENDA.md), bukan mengulang keluarga R1-R9. 22 Des: aturan KIRIM bot live diganti (permintaan pemilik): order hanya dikirim saat harga dekat level (<= 0,15 ATR, cek 15 menit; dilonggarkan 23 Des atas pilihan pemilik), terjemput 75-80% (dulu 5%). Uji maju versi ini sejak 23 Des. M4 di BAYANGAN sejak 23 Des 2026 (harga & spread asli akun Exness Cent). Syarat lulus: >= 60 trade & 8 minggu, total > 0, PF > 1,1, DD <= 10%, lebih baik dari live. Backtest 6/7 (T1 gagal). 14 Nov-21 Des (data baru, tidak dihitung): 21 trade -3,2%. 23 Des (direktur): #44 kunci laba tahunan di atas P3 H1 gagal (P 0,38); basis P3 H1 tidak sah. Data M5/HistData tidak ada di sesi Duet.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -390,6 +390,11 @@
     "01-C1": {
       "status": "jalan",
       "hasil": "24 Des: 9 mesin baru gagal; TRIO mulai uji maju",
+      "tanggal": "2026-12-24"
+    },
+    "01-T2": {
+      "status": "jalan",
+      "hasil": "Dicari lebih awal: 2x sehari 24–31 Des 2026. 9 mesin pertama gagal; TRIO masuk uji maju",
       "tanggal": "2026-12-24"
     }
   }

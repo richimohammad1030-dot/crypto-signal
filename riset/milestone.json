@@ -492,6 +492,10 @@
    "kapan": "Rabu & Sabtu, mulai 2 Jan"
   },
   {
+   "apa": "Pencarian mesin FX baru",
+   "kapan": "24–31 Des, tiap hari 13:23 & 19:23 WIB"
+  },
+  {
    "apa": "Direktur: pengajuan biaya riset",
    "kapan": "Jumat 13:43 WIB"
   }
@@ -510,7 +514,8 @@
     "Rencana 2027 disusun ulang: lolos Q1, automation Q2, 5% per bulan di Q4",
     "Simulasi 4 bot sebagai satu modal, data 2022–2026",
     "Risiko crypto swing live diturunkan 1,0% → 0,8%",
-    "9 mesin FX baru diuji di 28 pasangan, data 2005–2026: tidak ada yang lolos"
+    "9 mesin FX baru diuji di 28 pasangan, data 2005–2026: tidak ada yang lolos",
+    "Pencarian mesin FX dilanjutkan 2x sehari sampai 31 Des, dengan sumber data baru: suku bunga 7 negara, jadwal bank sentral, posisi trader besar"
    ],
    "tercapai": [
     "Pengukur kualitas model otomatis terpasang (indeks awal 2,4)",

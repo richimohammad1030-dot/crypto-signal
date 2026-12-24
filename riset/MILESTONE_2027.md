@@ -142,7 +142,7 @@ Target:
 - Semua: Keempat bot punya versi cadangan yang sedang diuji
 
 Cara:
-- FX: Cari pelengkap TRIO yang untung di 2023, dari sumber data baru; aturan ditulis dulu, data uji dibuka satu kali (minggu ke-1 sampai 3)
+- FX: Cari pelengkap TRIO yang tidak bergerak bersama TRIO, dari sumber data baru; aturan ditulis dulu, data uji dibuka satu kali (24–31 Des 2026, sisanya minggu ke-1 sampai 3)
 - Swing: Hitung ulang risiko K4 (aturan tiap 1 Januari), lalu siapkan paket pasang (minggu ke-1 dan 2)
 - Semua: Uji stres biaya dan audit independen untuk versi yang lulus (minggu ke-3)
 - Semua: Laporan bulan: target tercapai atau gagal, dan sebabnya (31 Jan)

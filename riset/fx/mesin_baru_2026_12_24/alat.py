@@ -1,7 +1,7 @@
-"""Alat bersama mesin baru FX (24 Des 2026). Data: $FXD/m5/*.npz (HistData bid UTC), $FXD/spr/*.npz (spread tick akun Cent). Lihat PRADAFTAR.md."""
-import os, glob, functools, numpy as np, pandas as pd
+"""Alat bersama mesin baru FX (24 Des 2026). Data: $FXD/m5/*.npz (HistData bid UTC), bekal/spread.json (rata spread per jam dari tick akun Cent). Lihat PRADAFTAR.md."""
+import os, glob, json, functools, numpy as np, pandas as pd
 from numba import njit
-FXD = os.environ.get("FXD", "/home/claude/fxd"); HARI = 86400
+FXD = os.environ.get("FXD", os.path.expanduser("~/fxd")); HARI = 86400
 MU = ("EUR", "GBP", "AUD", "NZD", "USD", "CAD", "CHF", "JPY")
 CENT = ["AUDCAD","AUDCHF","AUDJPY","AUDNZD","AUDUSD","CADJPY","CHFJPY","EURAUD","EURCAD","EURCHF","EURGBP","EURJPY","EURNZD","EURUSD","GBPAUD","GBPCAD","GBPCHF","GBPJPY","GBPNZD","GBPUSD","NZDJPY","NZDUSD","USDCAD","USDCHF","USDJPY"]
 SEMUA = CENT + ["CADCHF", "NZDCAD", "NZDCHF"]; MAYOR = ["EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","USDCHF","NZDUSD"]
@@ -11,11 +11,9 @@ pip = lambda p: .01 if p.endswith("JPY") else (.0001 if p not in ("XAGUSD", "WTI
 @functools.lru_cache(None)
 def spread(p):
     """spread rata per jam UTC (harga) + 0,2 pip; rata 3 bulan sampel 2024-26"""
-    f = glob.glob(f"{FXD}/spr/{p}c_*.npz")
-    if not f: return np.full(24, dict(XAGUSD=.04, WTIUSD=.04).get(p, 3 * pip(p)))
-    H = []
-    for x in f: z = np.load(x); H.append([np.mean(z["rata"][z["m"] // 12 == k]) if (z["m"] // 12 == k).any() else np.nan for k in range(24)])
-    h = np.nanmean(H, 0); return np.where(np.isfinite(h), h, np.nanmedian(h)) + .2 * pip(p)
+    b = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bekal", "spread.json")))
+    if p not in b: return np.full(24, 3.2 * pip(p))                                          # tidak ada di akun Cent
+    slip = .2 * pip(p) if len(p) == 6 and p[:3] in MU and p[3:] in MU else .1 * float(np.median(b[p])); return np.array(b[p]) + slip
 
 class Pair:
     def __init__(s, p):
