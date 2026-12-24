@@ -1,0 +1,32 @@
+🔬 CARI MESIN FX BARU · Kamis 24 Des, sesi 19:23
+
+Putusan: BELUM KETEMU. Dua keluarga diuji, dua-duanya gagal di 2006-2016. Masa 2017-2026 tetap belum dibuka.
+
+1️⃣ R11B · Ikut reaksi keputusan bank sentral, di bank yang belum pernah dilihat: GAGAL
+• Siang tadi aturan ini tampak bagus di Fed, ECB, dan BoE (Sharpe +1,00). Malam ini aturan yang sama persis diuji di Kanada, Australia, dan Swiss.
+• Hasil bank baru: 99 keputusan, Sharpe −0,11, PF 0,91, 4 dari 10 tahun untung.
+• Per bank: Kanada −0,06R, Australia +0,01R, Swiss +0,02R per keputusan. Praktis nol atau rugi.
+• Bila enam bank digabung, angkanya masih terlihat bagus (Sharpe +0,73, PF 1,49). Itu tidak saya pakai, karena seluruh untungnya datang dari tiga bank lama yang dipakai memilih aturannya.
+• Artinya: sinyal siang tadi dianggap kebetulan. Ide ini ditutup.
+• Catatan data: Selandia Baru tidak dipakai karena situs resminya tidak bisa dibaca. Swiss hanya 2006-2010, karena jam pengumuman resminya hanya terbukti untuk masa itu.
+
+2️⃣ R12 · Posisi trader besar yang ekstrem (laporan mingguan COT): GAGAL
+• Idenya: saat hampir semua spekulan sudah searah, harga rawan berbalik.
+• 7 mata uang lawan USD, 12 varian.
+• Melawan spekulan: Sharpe −0,40 s.d. −0,65.
+• Melawan trader kecil: −0,63 s.d. −0,84.
+• Menunggu posisi mulai dibongkar lalu ikut: −0,12 s.d. +0,20 (syarat 0,70). Yang terbaik hanya 20 trade per tahun.
+• Artinya: posisi ekstrem biasanya masih berlanjut, bukan berbalik. Arahnya tidak saya balik supaya terlihat untung. Itu memilih sesudah melihat hasil, dan isinya sama dengan ikut tren mingguan yang sudah gagal.
+
+📊 Rekap pencarian 24-31 Des
+• R10 selisih suku bunga: gagal
+• R11 dan R11B jadwal bank sentral: gagal
+• R12 posisi trader besar: gagal
+• Sisa antrean: R13 dan R14
+
+📌 Sisa jatah masa UJI: 6 dari 6. Susunan TRIO + pelengkap: 2 dari 2.
+
+➡️ Sesi berikutnya (25 Des 13:23)
+R13: apakah gerak indeks saham menuntun JPY dan AUD, dan minyak menuntun CAD, dalam hari yang sama. Sesudah itu R14 (efek jam di indeks saham).
+
+Jujur soal peluang: sumber ide yang tersisa tinggal dua, jadi kemungkinan "belum ketemu" di 31 Des cukup besar. TRIO tetap kandidat terkuat dan tetap uji maju. Bot live tidak diubah.
