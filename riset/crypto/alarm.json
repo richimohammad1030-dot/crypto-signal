@@ -1,8 +1,10 @@
 {
- "tanggal": "2026-12-23",
- "alarm": [],
+ "tanggal": "2026-12-24",
+ "alarm": [
+  "SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task"
+ ],
  "info": [
-  "live: minggu lalu +1.84R · minggu ini -2.71R",
+  "live: minggu lalu +1.84R · minggu ini -3.27R",
   "saringan malam: 169 varian",
   "sesi riset terakhir 2026-12-18"
  ]

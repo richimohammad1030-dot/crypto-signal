@@ -1,9 +1,9 @@
-# Rutinitas harian FX · Wed 23 Dec 2026 23:47 WIB
+# Rutinitas harian FX · Thu 24 Dec 2026 23:47 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (9.9 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (11.9 mnt)
 ```
-Live sejak 20 Nov 2026 · 24 hari bursa selesai · trade live tercatat 13
+Live sejak 20 Nov 2026 · 25 hari bursa selesai · trade live tercatat 13
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
 live 13 trade · replay 13 trade -> IDENTIK (di luar 2 selisih yang sudah dijelaskan)
@@ -23,16 +23,19 @@ Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingg
 - Total: 13 trade · -3.20R · DD 5.8R (backtest DD maks 36R = batas peringatan)
 
 ## 3. Live vs bayangan (sejak live, hari yang sama)
-- Aturan kirim lama (semua order 07:00/15:00): 13 trade · -0.91R · WR 38%
-- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 12 trade · -2.43R · WR 25%
-- Dengan Senin: 13 trade · -0.91R · WR 38%
-- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 16 trade · -4.49R · WR 31%
-- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 10 trade · +0.64R · WR 40%
+- Aturan kirim lama (semua order 07:00/15:00): 15 trade · -2.39R · WR 33%
+- Tanpa pecah (UTAMA s/d 23:00, tanpa susulan): 14 trade · -3.92R · WR 21%
+- Dengan Senin: 15 trade · -2.39R · WR 33%
+- LIVE + BALAS (balik, SL/TP 0,15/0,3 ATR): 18 trade · -5.97R · WR 28%
+- SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 12 trade · -0.85R · WR 33%
 ```
 
 ### Bayangan kandidat M4 (uji maju sejak 23 Des) OK (0.6 mnt)
 ```
-Uji maju sejak 23 Des 2026 · data s.d. 23 Dec 2026 06:55 WIB · harga & spread akun Exness Cent
-M4 : 0 trade · +0.00% · WR 0% · DD 0.00% · runtun rugi 0 · terbuka 0
+Uji maju sejak 23 Des 2026 · data s.d. 24 Dec 2026 03:55 WIB · harga & spread akun Exness Cent
+M4 : 0 trade · +0.00% · WR 0% · DD 0.00% · runtun rugi 0 · terbuka 2
 LIVE: 0 trade · +0.00% (0,75%/trade, catatan bot)
+  - 24 Dec 03:55 WIB N7   BUY US500c @ 7385 SL 7238.3 · TERBUKA +0.08R x 0.38% = +0.03%
+  - 24 Dec 03:55 WIB N7   BUY USTECc @ 27879 SL 27097 · TERBUKA +0.06R x 0.38% = +0.02%
+TRIO (sejak 24 Des): 0 trade · +0.00% · WR 0% · PF 0.00 · DD 0.00% · terbuka 0 · syarat 30 trade & 8 minggu
 ```

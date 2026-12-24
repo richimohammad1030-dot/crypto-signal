@@ -1,12 +1,12 @@
 {
- "tanggal": "2026-12-23",
+ "tanggal": "2026-12-24",
  "alarm": [
   "KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
  ],
  "info": [
   "data Dukascopy XAU 21 hari: 0 hari bursa < 20 candle",
-  "live: minggu lalu +1.59R · minggu ini +1.00R",
-  "saringan malam: 488 varian",
+  "live: minggu lalu +1.59R · minggu ini +0.01R",
+  "saringan malam: 474 varian",
   "sesi riset terakhir 2026-12-22"
  ]
 }

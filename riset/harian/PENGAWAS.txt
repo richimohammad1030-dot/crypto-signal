@@ -1,14 +1,16 @@
-🛰 <b>PENGAWAS HARIAN</b> · Thu 24 Dec 00:32 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Fri 25 Dec 00:29 WIB
 
-🟠 <b>XAU</b> · data Dukascopy XAU 21 hari: 0 hari bursa &lt; 20 candle · live: minggu lalu +1.59R · minggu ini +1.00R · saringan malam: 488 varian · sesi riset terakhir 2026-12-22
+🟠 <b>XAU</b> · data Dukascopy XAU 21 hari: 0 hari bursa &lt; 20 candle · live: minggu lalu +1.59R · minggu ini +0.01R · saringan malam: 474 varian · sesi riset terakhir 2026-12-22
 • KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)
 
-🟠 <b>FX</b> · live: minggu lalu +0.00R · minggu ini -0.67R · saringan malam: 587 varian · sesi riset terakhir 2026-12-23
-🔴 BARU PENANTANG SIAP (4, P ≥ 0,90): F012 ACAK snr0.75/1 N3 mom20 atas q0.7 w0 B3 er20 atas q0.9 w0 monPF s → sesi berikutnya WAJIB walk-forward + bayangan
+🟠 <b>FX</b> · live: minggu lalu +0.00R · minggu ini -0.67R · saringan malam: 582 varian · sesi riset terakhir 2026-12-24
+🔴 BARU PENANTANG SIAP (6, P ≥ 0,90): F012 ACAK snr0.75/1.5 N3 er20 atas q0.85 w0 B3 mom20 atas q0.7 w0.5 mo → sesi berikutnya WAJIB walk-forward + bayangan
 
-✅ <b>Crypto swing</b> · live: minggu lalu +1.84R · minggu ini -2.71R · saringan malam: 169 varian · sesi riset terakhir 2026-12-18
+🟠 <b>Crypto swing</b> · live: minggu lalu +1.84R · minggu ini -3.27R · saringan malam: 169 varian · sesi riset terakhir 2026-12-18
+🔴 BARU SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task
 
-🟠 <b>Crypto intraday</b> · live: minggu lalu +0.00R · minggu ini +0.00R · saringan malam: 582 varian · sesi riset terakhir 2026-12-18
-• PENANTANG SIAP (3, P ≥ 0,90): IM014 ACAK snr-rezim hari pad0.5 A lawan1 searah1.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
+🟠 <b>Crypto intraday</b> · live: minggu lalu +0.00R · minggu ini +0.00R · saringan malam: 576 varian · sesi riset terakhir 2026-12-18
+🔴 BARU PENANTANG SIAP (1, P ≥ 0,90): IM013 ACAK snr-keluar A dua n3 u60 b1.0 k0.2 pNone buf0.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan
+• SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task
 
 🚀 Layak automation: belum ada
