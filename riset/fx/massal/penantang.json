@@ -4024,5 +4024,91 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122418-5": {
+  "sejak": "2026-12-25",
+  "is_": 1.0491953805703145,
+  "oos": 0.7289459307437306,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.67 + F026 jeda- #2026122418-37": {
+  "sejak": "2026-12-25",
+  "is_": 1.0015819326832769,
+  "oos": 0.5202062603963581,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.5 SUS+N3 er5 atas q0.8 w0.5 N3 rng5 bawah q0.15 w0 monPF pair 365h<0.9": {
+  "sejak": "2026-12-25",
+  "is_": 0.9466603711920079,
+  "oos": 0.7591871576322878,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026122418-13": {
+  "sejak": "2026-12-25",
+  "is_": 0.8430879222685049,
+  "oos": 0.6887685101807656,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F028 ACAK NFP w0.0 atas ACAK lintas F012x1 w0.33 + F026 jeda- #2026122418-12": {
+  "sejak": "2026-12-25",
+  "is_": 0.8399501438920518,
+  "oos": 0.6679317858995665,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F028 ACAK NFP w0.5 atas ACAK lintas F012x1 w0.33 + F026 jeda- #2026122418-3": {
+  "sejak": "2026-12-25",
+  "is_": 0.8358558376599332,
+  "oos": 0.6786581452758765,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122418-2": {
+  "sejak": "2026-12-25",
+  "is_": 0.831746563720571,
+  "oos": 0.6809173025683463,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p1.5 f0.33 rng5:w0.5 biaya:w0.5 mon:-": {
+  "sejak": "2026-12-25",
+  "is_": 0.7902843038758668,
+  "oos": 0.7923287728846865,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F016 ACAK t7-keluar b1.0 k0.05 p1.0 f0.5 rng50 monPF0.5 jedaNone": {
+  "sejak": "2026-12-25",
+  "is_": 0.7368309303747477,
+  "oos": 0.5282992664847473,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F016 ACAK t7-keluar b1.25 k0.2 p1.0 f0.33 rng50 monPF0.5 jedaNone": {
+  "sejak": "2026-12-25",
+  "is_": 0.6520183145694415,
+  "oos": 0.5148166411181242,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
  }
 }
