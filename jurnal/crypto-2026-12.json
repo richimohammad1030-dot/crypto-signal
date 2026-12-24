@@ -538,5 +538,31 @@
   "rank": 32,
   "btc": -1,
   "skor": -2
+ },
+ {
+  "waktu_tutup_wib": "2026-12-24 14:00",
+  "sym": "NEARUSDT",
+  "d": -1,
+  "t0": 1797915600,
+  "t1": 1798095600,
+  "entry": 2.119,
+  "exit": 2.238,
+  "R": -0.557,
+  "alasan": "cut-loss stagnan",
+  "label": "MEDIUM",
+  "mfe": 0.412,
+  "mae": -0.926,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 10.088,
+  "ext": 7.916,
+  "trend": 2.482,
+  "dist": 1.347,
+  "mom20": 30.573,
+  "rank": 11,
+  "btc": 1,
+  "skor": 0,
+  "fund": 1.1124479166666667e-05
  }
 ]
