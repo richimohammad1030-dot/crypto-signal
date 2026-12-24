@@ -18,6 +18,9 @@ def spread(p):
 class Pair:
     def __init__(s, p):
         z = np.load(f"{FXD}/m5/{p}.npz"); s.p = p; s.t, s.o, s.h, s.l, s.c = (z[k] for k in "tohlc"); s.t = s.t.astype(np.int64)
+        m = pd.Series(s.c).rolling(25, center=True, min_periods=1).median().values; k = (np.maximum(s.h, s.o) < 1.6 * m) & (np.minimum(s.l, s.o) > .6 * m) & (s.c < 1.6 * m) & (s.c > .6 * m)   # buang candle mustahil (GBPCHF 121,2 pada 6 Agu 2007; ditemukan di R10)
+        k |= not (p[:3] in MU and p[3:] in MU)                                                       # hanya pasangan FX; WTI 2020 memang bergerak ekstrem
+        s.buang = [(int(q), float(w)) for q, w in zip(s.t[~k], s.h[~k])]; s.t, s.o, s.h, s.l, s.c = (v[k] for v in (s.t, s.o, s.h, s.l, s.c))
         d = s.t // HARI; wd = (d + 3) % 7; d = np.where(wd == 6, d + 1, d)                       # Minggu malam digabung ke Senin
         s.d = d; ok = ((d + 3) % 7) < 5; u, a = np.unique(d, return_index=True); b = np.r_[a[1:], len(d)]
         s.D = pd.DataFrame(dict(o=s.o[a], h=np.maximum.reduceat(s.h, a), l=np.minimum.reduceat(s.l, a), c=s.c[b - 1], n=b - a, a=a), index=u); s.D = s.D[(s.D.index + 3) % 7 < 5]

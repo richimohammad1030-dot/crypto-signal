@@ -23,6 +23,7 @@ Permintaan pemilik (24 Des 2026): mesin FX baru dicari dulu dan ditargetkan kete
 |---|---|---|---|
 | R10 | Selisih suku bunga 2 tahun antarnegara | us_DGS2, de_2y/eu_2y, jp_all, ca_2y, uk_kurva, au_2y, ch_yield | Perubahan selisih 5–20 hari menuntun arah pasangan; tahan 1–5 hari |
 | R11 | Jadwal bank sentral | fomc_*.htm (+ECB bila perlu) | Gerak sebelum/sesudah keputusan yang jadwalnya sudah diketahui |
+| R11B | Aturan R11 B di bank yang belum dilihat | jadwal BoC, RBA, RBNZ, SNB (perlu diambil) | **Kerjakan lebih dulu dari R12**; aturan dikunci di PRADAFTAR_R11B.md |
 | R12 | Posisi trader besar (COT) | cot_*.zip | Posisi spekulan ekstrem → arah mingguan |
 | R13 | Aset lain menuntun FX dalam hari | m5 SPXUSD, NSXUSD, WTIUSD, XAGUSD | Indeks → JPY/AUD, minyak → CAD, saat FX belum menyusul |
 | R14 | Instrumen lain di akun Cent | m5 SPXUSD, NSXUSD, XAGUSD, WTIUSD (HistData ±2010+; PILIH 2011–2016) | Efek jam/hari yang dikenal di indeks saham; hanya sebagai pelengkap mesin |
@@ -33,7 +34,9 @@ Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis d
 ## Status
 | Kode | Sesi | Hasil |
 |---|---|---|
-| – | – | belum ada |
+| R10 | 24 Des 13:23 | GAGAL di PILIH: 12 varian, terbaik A10/5 Sharpe +0,40 (syarat 0,70). Kurs dan yield bergerak di hari yang sama; sisanya habis. UJI tersegel |
+| R11 | 24 Des 13:23 | GAGAL gerbang jumlah: "ikut reaksi 24 jam" Sharpe +1,00, PF 2,04, 9/11 tahun, tetapi 14,5 keputusan/tahun (syarat 15). UJI tersegel |
+| R11B | berikutnya | Pra-daftar sudah di-push (PRADAFTAR_R11B.md): aturan sama di BoC, RBA, RBNZ, SNB. Belum dijalankan |
 
 ## Penutup 31 Desember
 Sesi terakhir menulis putusan: **KETEMU** (nama mesin, tabel T1–T8, mulai uji maju 1 Jan) atau **BELUM KETEMU** (kandidat terbaik yang tetap diuji di Q1, kekurangannya, dan apa yang akan dicoba berikutnya). Aturan 31 Maret tetap berlaku: belum lolos → FX stop dan modal pindah ke bot yang lolos.

@@ -1,0 +1,29 @@
+🔬 CARI MESIN FX BARU · Kamis 24 Des, sesi 13:23
+
+Putusan: BELUM KETEMU. Dua keluarga diuji, dua-duanya tidak lolos gerbang. Satu di antaranya punya sinyal yang layak dikejar.
+
+1️⃣ R10 · Selisih suku bunga 2 tahun antarnegara: GAGAL
+• Idenya: suku bunga suatu negara naik, mata uangnya menyusul beberapa hari kemudian.
+• 20 pasangan, 12 varian, tahun 2006-2016.
+• Terbaik: Sharpe +0,40 (syarat 0,70), PF 1,07, 8 dari 11 tahun untung.
+• Artinya: kurs dan suku bunga bergerak di hari yang sama. Setelah suku bunganya kita ketahui, sisa untungnya terlalu tipis.
+
+2️⃣ R11 · Jadwal bank sentral (Fed, ECB, BoE): GAGAL GERBANG, tetapi menarik
+• Jual sebelum keputusan: tidak ada untung (Sharpe −0,33 s.d. +0,07).
+• Ikut perubahan suku bunga di hari keputusan: +0,21 s.d. +0,54, kurang.
+• Ikut reaksi pasar 2 jam setelah keputusan, tahan 24 jam: Sharpe +1,00, PF 2,04, menang 62%, 9 dari 11 tahun untung. Untung di ketiga bank, dan tetap +0,91 bila telat masuk 15 menit.
+• Kenapa tetap gagal: hanya 14,5 keputusan per tahun, syaratnya 15. Versi dengan Sharpe tertinggi (+1,10) malah hanya 7,5 per tahun. Syarat tidak saya longgarkan.
+• Ukurannya kecil: sekitar 2,2R setahun, atau ±1,7% per tahun pada risiko 0,75%. Kalau pun lolos, ini pelengkap TRIO, bukan mesin utama.
+• Angka ini baru dari 2006-2016. Belum terbukti di 2017-2026.
+
+🔧 Perbaikan data
+• Satu candle GBPCHF rusak (121,2 di tahun 2007) sempat membuat rugi palsu 3.500R. Candle mustahil sekarang dibuang otomatis.
+• Beberapa tanggal rapat BoE salah satu hari, sudah dibetulkan. Putusan tidak berubah.
+• Unduhan suku bunga AS di skrip persiapan gagal, sudah diperbaiki.
+
+📌 Sisa jatah masa UJI: 6 dari 6 (belum ada yang dibuka). Susunan TRIO + pelengkap: 2 dari 2.
+
+➡️ Sesi berikutnya (19:23)
+R11B: aturan "ikut reaksi 24 jam" yang sama persis diuji di bank sentral yang belum pernah dilihat (Kanada, Australia, Selandia Baru, Swiss). Aturannya sudah dikunci sebelum ada angka. Bila bank baru juga untung dan gabungannya lolos gerbang, barulah masa 2017-2026 dibuka. Bila tidak, ide ini ditutup dan lanjut ke R12 (posisi trader besar).
+
+TRIO tetap uji maju seperti biasa. Bot live tidak diubah.

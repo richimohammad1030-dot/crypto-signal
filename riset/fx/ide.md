@@ -69,3 +69,5 @@ Riset literatur (agen CAPEX, tanpa backtest). Tujuan: sumber edge intraday yang 
 Catatan: ide 1-2 paling layak (data H1/M5 cukup, mekanisme struktural, korelasi rendah dengan N3 breakout). Hindari grid besar: pra-registrasi ≤ 12 varian per keluarga.
 
 **22 Des 2026 (push pemilik):** F1 yield, F2 noise-area, F3 reversal lintas, F4 momentum lintas, F5 COT, F6 VIX, F7 balik Asia — semua `gagal` saringan IS (21 varian). Aturan: riset/push_2026_12_22/PRADAFTAR.md
+
+**24 Des 2026, sesi 13:23 (pencarian mesin baru, PILIH 2006-2016):** R10 selisih yield 2 tahun antarnegara (ikut / belum menyusul / nilai wajar, 12 varian) `gagal`, terbaik Sharpe +0,40. R11 jadwal Fed/ECB/BoE (11 varian): jual sebelum keputusan `gagal` (−0,33..+0,07); ikut yield hari keputusan `gagal` (+0,21..+0,54); ikut reaksi 2 jam lalu tahan 24 jam Sharpe +1,00, PF 2,04, 9/11 tahun, tetapi 14,5 keputusan/tahun < 15 → `gagal gerbang`, UJI tidak dibuka. Lanjutan sah: R11B (aturan sama di BoC, RBA, RBNZ, SNB). Rincian: riset/fx/mesin_baru_2026_12_24/PRADAFTAR_R10.md, _R11.md, _R11B.md.
