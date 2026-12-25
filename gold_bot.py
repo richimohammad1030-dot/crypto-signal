@@ -110,6 +110,7 @@ def _jam_tutup(k):
     """Candle H1 (open k, UTC) di jam pasar tutup/istirahat: 17:00 ET tiap hari, Jumat >= 17:00 ET s.d. Minggu < 18:00 ET.
     Candle seperti ini (mis. Jumat 21:00 UTC di musim panas AS) hanya berisi kuotasi spread lebar -> dibuang (ide #47)."""
     w = dt.datetime.fromtimestamp(k, dt.timezone.utc).astimezone(NY)
+    if (w.month, w.day) == (12, 24) and w.hour >= 14: return True      # malam Natal tutup 13:45 ET (candle terakhir 18:00 UTC, sama tiap tahun 2015-2026)
     return w.hour == 17 or w.weekday() == 5 or (w.weekday() == 4 and w.hour >= 17) or (w.weekday() == 6 and w.hour < 18)
 
 

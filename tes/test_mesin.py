@@ -145,6 +145,10 @@ class UnduhXau(unittest.TestCase):
     def test_libur_tidak_diunduh(self):
         U = self.utc; self.jalan(U(2026, 12, 25, 16) + 300, U(2026, 12, 24, 18)); self.assertFalse([m for m in self.minta if m.startswith("25/")])
 
+    def test_senin_setelah_natal(self):
+        U = self.utc; a = self.jalan(U(2026, 12, 28, 0) + 300, U(2026, 12, 24, 18))
+        self.assertEqual([r[0] for r in a], [U(2026, 12, 27, 23)]); self.assertEqual(self.minta, ["27/23h"])
+
     def test_batas_waktu_ditaati(self):
         import http.server, threading, time as T
         g = self.g; g._duka_get, g.time = self.asli[0], self.asli[3]
