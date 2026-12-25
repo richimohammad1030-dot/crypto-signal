@@ -1,40 +1,41 @@
 {
- "diperbarui": "2026-12-25 00:29",
+ "diperbarui": "2026-12-26 00:30",
  "alarm": {
   "xau": [
+   "BOT: state tidak maju 19 jam kerja (bot berhenti / data macet?)",
    "KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
   ],
   "fx": [
-   "PENANTANG SIAP (6, P ≥ 0,90): F012 ACAK snr0.75/1.5 N3 er20 atas q0.85 w0 B3 mom20 atas q0.7 w0.5 mo → sesi berikutnya WAJIB walk-forward + bayangan"
+   "BOT: state tidak maju 24 jam kerja (bot berhenti / data macet?)",
+   "PENANTANG SIAP (6, P ≥ 0,90): F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026122305-27 → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
   "crypto": [
-   "SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task"
+   "SESI RISET TERLAMBAT: laporan terakhir 7 hari lalu (jadwal 2x/minggu) → cek scheduled task"
   ],
   "intraday": [
-   "PENANTANG SIAP (1, P ≥ 0,90): IM013 ACAK snr-keluar A dua n3 u60 b1.0 k0.2 pNone buf0.25 +I51 → sesi berikutnya WAJIB walk-forward + bayangan",
-   "SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task"
+   "SESI RISET TERLAMBAT: laporan terakhir 7 hari lalu (jadwal 2x/minggu) → cek scheduled task"
   ]
  },
  "info": {
   "xau": [
    "data Dukascopy XAU 21 hari: 0 hari bursa < 20 candle",
    "live: minggu lalu +1.59R · minggu ini +0.01R",
-   "saringan malam: 474 varian",
+   "saringan malam: 483 varian",
    "sesi riset terakhir 2026-12-22"
   ],
   "fx": [
    "live: minggu lalu +0.00R · minggu ini -0.67R",
-   "saringan malam: 582 varian",
-   "sesi riset terakhir 2026-12-24"
+   "saringan malam: 585 varian",
+   "sesi riset terakhir 2026-12-25"
   ],
   "crypto": [
    "live: minggu lalu +1.84R · minggu ini -3.27R",
-   "saringan malam: 169 varian",
+   "saringan malam: 167 varian",
    "sesi riset terakhir 2026-12-18"
   ],
   "intraday": [
    "live: minggu lalu +0.00R · minggu ini +0.00R",
-   "saringan malam: 576 varian",
+   "saringan malam: 578 varian",
    "sesi riset terakhir 2026-12-18"
   ]
  },
@@ -45,6 +46,7 @@
   "fx|BLOCKER menunggu jawaban Anda: Mesin BE FX bisa menghasilkan R < −# (riset_putaran#_exit_b",
   "fx|BLOCKER menunggu jawaban Anda: Replay harian BEDA palsu: harian_fx#py fetch() tanpa fx_cac",
   "fx|BOT: state tidak maju # jam (bot berhenti / data macet?)",
+  "fx|BOT: state tidak maju # jam kerja (bot berhenti / data macet?)",
   "fx|DATA: AUDUSD kurang candle di # hari bursa",
   "fx|DATA: EURUSD kurang candle di # hari bursa",
   "fx|DATA: GBPUSD kurang candle di # hari bursa",
@@ -78,6 +80,7 @@
   "xau|BLOCKER menunggu jawaban Anda: Ganti arah T# XAU (# sesi tanpa target naik# KEUANGAN atura",
   "xau|BLOCKER menunggu jawaban Anda: Jeda OCO bila live v# keluar dari rentang # sd (id B-XAU-OC",
   "xau|BLOCKER menunggu jawaban Anda: Riwayat Setra bergeser # jam sejak # Okt # — rutinitas rise",
+  "xau|BOT: state tidak maju # jam kerja (bot berhenti / data macet?)",
   "xau|DATA: Dukascopy XAU bolong # hari bursa: # Dec# # Dec# # Dec# # Dec# # Dec# # Dec",
   "xau|DATA: Setra XAU bolong # hari bursa (diisi Dukascopy oleh ##): # Nov",
   "xau|DATA: Setra XAU bolong # hari bursa (diisi Dukascopy oleh ##): # Nov# # Dec# # Dec",

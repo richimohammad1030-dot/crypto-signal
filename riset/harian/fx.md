@@ -1,7 +1,7 @@
-# Rutinitas harian FX · Thu 24 Dec 2026 23:47 WIB
+# Rutinitas harian FX · Fri 25 Dec 2026 23:46 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (11.9 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (14.8 mnt)
 ```
 Live sejak 20 Nov 2026 · 25 hari bursa selesai · trade live tercatat 13
 
@@ -30,12 +30,13 @@ Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingg
 - SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 12 trade · -0.85R · WR 33%
 ```
 
-### Bayangan kandidat M4 (uji maju sejak 23 Des) OK (0.6 mnt)
+### Bayangan kandidat M4 (uji maju sejak 23 Des) OK (0.4 mnt)
 ```
 Uji maju sejak 23 Des 2026 · data s.d. 24 Dec 2026 03:55 WIB · harga & spread akun Exness Cent
-M4 : 0 trade · +0.00% · WR 0% · DD 0.00% · runtun rugi 0 · terbuka 2
+M4 : 0 trade · +0.00% · WR 0% · DD 0.00% · runtun rugi 0 · terbuka 3
 LIVE: 0 trade · +0.00% (0,75%/trade, catatan bot)
-  - 24 Dec 03:55 WIB N7   BUY US500c @ 7385 SL 7238.3 · TERBUKA +0.08R x 0.38% = +0.03%
-  - 24 Dec 03:55 WIB N7   BUY USTECc @ 27879 SL 27097 · TERBUKA +0.06R x 0.38% = +0.02%
-TRIO (sejak 24 Des): 0 trade · +0.00% · WR 0% · PF 0.00 · DD 0.00% · terbuka 0 · syarat 30 trade & 8 minggu
+  - 24 Dec 03:55 WIB N7   BUY US500c @ 7385 SL 7238.3 · TERBUKA +0.33R x 0.38% = +0.12%
+  - 24 Dec 03:55 WIB N7   BUY USTECc @ 27879 SL 27097 · TERBUKA +0.15R x 0.38% = +0.06%
+  - 25 Dec 01:00 WIB K1   BUY USDJPYc @ 161.87 SL 161.5 · TERBUKA -0.00R x 0.36% = -0.00%
+TRIO (sejak 24 Des): 0 trade · +0.00% · WR 0% · PF 0.00 · DD 0.00% · terbuka 1 · syarat 30 trade & 8 minggu
 ```

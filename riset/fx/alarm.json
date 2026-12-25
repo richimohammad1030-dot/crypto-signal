@@ -1,11 +1,12 @@
 {
- "tanggal": "2026-12-24",
+ "tanggal": "2026-12-25",
  "alarm": [
-  "PENANTANG SIAP (6, P ≥ 0,90): F012 ACAK snr0.75/1.5 N3 er20 atas q0.85 w0 B3 mom20 atas q0.7 w0.5 mo → sesi berikutnya WAJIB walk-forward + bayangan"
+  "BOT: state tidak maju 24 jam kerja (bot berhenti / data macet?)",
+  "PENANTANG SIAP (6, P ≥ 0,90): F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026122305-27 → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
   "live: minggu lalu +0.00R · minggu ini -0.67R",
-  "saringan malam: 582 varian",
-  "sesi riset terakhir 2026-12-24"
+  "saringan malam: 585 varian",
+  "sesi riset terakhir 2026-12-25"
  ]
 }

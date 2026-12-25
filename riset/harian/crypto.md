@@ -1,61 +1,61 @@
-# Rutinitas harian CRYPTO · Thu 24 Dec 2026 23:47 WIB
+# Rutinitas harian CRYPTO · Fri 25 Dec 2026 23:46 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Unduh H1 + funding OK (1.1 mnt)
+### Unduh H1 + funding OK (1.9 mnt)
 ```
-BNB     candle  63366 (mulai 2019-10) · funding  7457
-BTC     candle  63366 (mulai 2019-10) · funding  7578
-ETH     candle  63366 (mulai 2019-10) · funding  7578
-SOL     candle  55816 (mulai 2020-08) · funding  6883
-TRX     candle  63366 (mulai 2019-10) · funding  7535
-XRP     candle  63366 (mulai 2019-10) · funding  7562
-HYPE    candle   2190 (mulai 2026-09) · funding  3296
-ZEC     candle  63366 (mulai 2019-10) · funding  7475
-DOGE    candle  63366 (mulai 2019-10) · funding  7004
-LINK    candle  63366 (mulai 2019-10) · funding  7529
-ADA     candle  63366 (mulai 2019-10) · funding  7522
-NEAR    candle  54281 (mulai 2020-10) · funding  6715
-XLM     candle  63366 (mulai 2019-10) · funding  7522
-BCH     candle  61968 (mulai 2019-11) · funding  7578
-LTC     candle  63366 (mulai 2019-10) · funding  7553
-UNI     candle  54931 (mulai 2020-09) · funding  6797
-AVAX    candle  54808 (mulai 2020-09) · funding  6781
-SUI     candle  31949 (mulai 2023-05) · funding  3922
-GRAM    candle   4209 (mulai 2026-07) · funding   910
-HBAR    candle  63366 (mulai 2019-10) · funding  6254
-TAO     candle  23693 (mulai 2024-04) · funding  5779
-SHIB    candle  49295 (mulai 2021-05) · funding  6091
-ENA     candle  23913 (mulai 2024-04) · funding  5833
-QNT     candle  47380 (mulai 2021-07) · funding  4508
-ONDO    candle  14931 (mulai 2025-04) · funding  6271
-PUMP    candle  11261 (mulai 2025-09) · funding  3458
-ASTER   candle  10661 (mulai 2025-10) · funding  2624
-DOT     candle  55631 (mulai 2020-08) · funding  6881
-WLD     candle  29984 (mulai 2023-07) · funding  3676
-WLFI    candle  11500 (mulai 2025-09) · funding  2786
-PEPE    candle  31895 (mulai 2023-05) · funding  3916
-SKY     candle  11121 (mulai 2025-09) · funding  2685
-ARB     candle  32929 (mulai 2023-03) · funding  4046
-ICP     candle  49281 (mulai 2021-05) · funding  4656
-MORPHO  candle  10730 (mulai 2025-10) · funding  4399
-ETC     candle  63366 (mulai 2019-10) · funding  7532
-JST     candle  55816 (mulai 2020-08) · funding  3488
-ALGO    candle  63366 (mulai 2019-10) · funding  7122
-POL     candle  19975 (mulai 2024-09) · funding  4849
-AAVE    candle  54259 (mulai 2020-10) · funding  6710
-JUP     candle  25393 (mulai 2024-01) · funding  6202
-RENDER  candle  21153 (mulai 2024-07) · funding  5144
-FIL     candle  54245 (mulai 2020-10) · funding  6710
-ATOM    candle  63366 (mulai 2019-10) · funding  7468
-INJ     candle  54114 (mulai 2020-10) · funding  4702
-AERO    candle   3841 (mulai 2026-07) · funding  4357
-ZRO     candle  22012 (mulai 2024-06) · funding  5359
-CAKE    candle  51214 (mulai 2021-02) · funding  6745
-NIGHT   candle   6914 (mulai 2026-03) · funding  2132
-APT     candle  36663 (mulai 2022-10) · funding  4513
+BNB     candle  63390 (mulai 2019-10) · funding  7457
+BTC     candle  63390 (mulai 2019-10) · funding  7578
+ETH     candle  63390 (mulai 2019-10) · funding  7578
+XRP     candle  63390 (mulai 2019-10) · funding  7562
+SOL     candle  55840 (mulai 2020-08) · funding  6883
+TRX     candle  63390 (mulai 2019-10) · funding  7535
+HYPE    candle   2214 (mulai 2026-09) · funding  3296
+ZEC     candle  63390 (mulai 2019-10) · funding  7475
+DOGE    candle  63390 (mulai 2019-10) · funding  7004
+LINK    candle  63390 (mulai 2019-10) · funding  7529
+ADA     candle  63390 (mulai 2019-10) · funding  7522
+NEAR    candle  54305 (mulai 2020-10) · funding  6715
+XLM     candle  63390 (mulai 2019-10) · funding  7522
+LTC     candle  63390 (mulai 2019-10) · funding  7553
+BCH     candle  61992 (mulai 2019-11) · funding  7578
+UNI     candle  54955 (mulai 2020-09) · funding  6797
+AVAX    candle  54832 (mulai 2020-09) · funding  6781
+SUI     candle  31973 (mulai 2023-05) · funding  3922
+GRAM    candle   4233 (mulai 2026-07) · funding   910
+HBAR    candle  63390 (mulai 2019-10) · funding  6254
+TAO     candle  23717 (mulai 2024-04) · funding  5779
+SHIB    candle  49319 (mulai 2021-05) · funding  6091
+ENA     candle  23937 (mulai 2024-04) · funding  5833
+AAVE    candle  54283 (mulai 2020-10) · funding  6710
+QNT     candle  47404 (mulai 2021-07) · funding  4508
+PUMP    candle  11285 (mulai 2025-09) · funding  3458
+ASTER   candle  10685 (mulai 2025-10) · funding  2624
+DOT     candle  55655 (mulai 2020-08) · funding  6881
+WLD     candle  30008 (mulai 2023-07) · funding  3676
+WLFI    candle  11524 (mulai 2025-09) · funding  2786
+ONDO    candle  14955 (mulai 2025-04) · funding  6271
+SKY     candle  11145 (mulai 2025-09) · funding  2685
+PEPE    candle  31919 (mulai 2023-05) · funding  3916
+ICP     candle  49305 (mulai 2021-05) · funding  4656
+ARB     candle  32953 (mulai 2023-03) · funding  4046
+MORPHO  candle  10754 (mulai 2025-10) · funding  4399
+JST     candle  55840 (mulai 2020-08) · funding  3488
+ETC     candle  63390 (mulai 2019-10) · funding  7532
+POL     candle  19999 (mulai 2024-09) · funding  4849
+ALGO    candle  63390 (mulai 2019-10) · funding  7122
+JUP     candle  25417 (mulai 2024-01) · funding  6202
+RENDER  candle  21177 (mulai 2024-07) · funding  5144
+ATOM    candle  63390 (mulai 2019-10) · funding  7468
+FIL     candle  54269 (mulai 2020-10) · funding  6710
+INJ     candle  54138 (mulai 2020-10) · funding  4702
+AERO    candle   3865 (mulai 2026-07) · funding  4357
+APT     candle  36687 (mulai 2022-10) · funding  4513
+NIGHT   candle   6938 (mulai 2026-03) · funding  2132
+CAKE    candle  51238 (mulai 2021-02) · funding  6745
+ZRO     candle  22036 (mulai 2024-06) · funding  5359
 ```
 
-### Penyebab SL 7 hari + kesehatan OK (5.4 mnt)
+### Penyebab SL 7 hari + kesehatan OK (5.0 mnt)
 ```
 lengkapi_celah: file 50 · ditambal 0 · candle ditambah 0
 KESEHATAN sejak Sat 24 Oct 00:00: live 64 trade +13.61R kotor · replay 65 trade +13.12R kotor (+12.17R bersih) · live tanpa pasangan/beda R: 7 (replay sejak 2019 = jalur slot berbeda, info saja; bukti kesetaraan = KESETARAAN LANGKAH)
@@ -76,20 +76,20 @@ Ringkasan: CELAH 1, LONJAKAN 1
 Kelompok 28 hari (arah, label, BTC): SL/trade live vs historis · P binomial (≥ k SL bila normal)
   SELL MEDIUM BTC searah 3/10 vs    7% · P 0.02  ← CELAH BERULANG: buka ide
   BUY LOW    BTC netral 1/2 vs    3% · P 0.06
-  SELL LOW    BTC searah 0/6 vs    6% · P 1.00
   BUY LOW    BTC lawan  0/4 vs    2% · P 1.00
   BUY MEDIUM BTC lawan  0/1 vs   23% · P 1.00
+  SELL LOW    BTC searah 0/5 vs    6% · P 1.00
   SELL HIGH   BTC searah 0/1 vs    8% · P 1.00
 Tindakan: NEWS = aman; LONJAKAN = catat; DATA & CELAH = analisa di laporan; CELAH berulang → ide baru di ide.md.
 ```
 
-### Kesetaraan langkah live = mesin OK (1.3 mnt)
+### Kesetaraan langkah live = mesin OK (1.2 mnt)
 ```
-KESETARAAN LANGKAH: 844 langkah live dicek sejak Thu 22 Oct 20:00 · trade tutup 64 · beda 0 · diketahui 1 (run ini: 14 langkah baru dari 44)
+KESETARAAN LANGKAH: 859 langkah live dicek sejak Thu 22 Oct 20:00 · trade tutup 64 · beda 0 · diketahui 1 (run ini: 15 langkah baru dari 46)
   DIKETAHUI 12 Des 15:00 PUMP: permintaan funding Hyperliquid gagal di run live -> dianggap 'tidak positif' -> order dibatalkan, slot ke SKY
 ```
 
-### Bayangan OK (5.8 mnt)
+### Bayangan OK (5.3 mnt)
 ```
 lengkapi_celah: file 50 · ditambal 0 · candle ditambah 0
 Sejak 24 Oct 2026 (data s.d. 24 Dec 2026), R per 1R risiko:
@@ -102,5 +102,5 @@ Sejak 24 Oct 2026 (data s.d. 24 Dec 2026), R per 1R risiko:
   LIVE (jurnal bot)    trade  64 · win  52% · kotor +13.61R
   KANDIDAT K1 T7 TP67%@0,4R sejak 2026-11-27: trade 23 · win  70% · bersih  -0.65R · juara pada periode sama: trade 23 · bersih  -0.72R
   KANDIDAT K2 revenge searah 72 W3 sejak 2026-12-01: trade 18 · win  61% · bersih  +1.29R · juara pada periode sama: trade 18 · bersih  +1.00R
-  KANDIDAT K4 K2 + kunci 0,15/0,1 di mesin (live-konsisten) sejak 2026-12-04: trade 20 · win  75% · bersih  +0.41R · juara pada periode sama: trade 13 · bersih  -1.38R
+  KANDIDAT K4 K2 + kunci 0,15/0,1 di mesin (live-konsisten) sejak 2026-12-04: trade 22 · win  77% · bersih  +0.51R · juara pada periode sama: trade 13 · bersih  -1.38R
 ```

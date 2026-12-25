@@ -1,35 +1,39 @@
-# Rutinitas harian XAU · Thu 24 Dec 2026 23:47 WIB
+# Rutinitas harian XAU · Fri 25 Dec 2026 23:46 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Unduh Dukascopy OK (10.1 mnt)
+### Unduh Dukascopy OK (10.6 mnt)
 ```
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/02h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/02h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/06h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/06h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/06h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/06h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/06h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/08h_ticks.bi5
-Dukascopy gagal: The read operation timed out .com/datafeed/XAUUSD/2026/11/24/08h_ticks.bi5
-Dukascopy gagal: <urlopen error timed out> .com/datafeed/XAUUSD/2026/11/24/10h_ticks.bi5
-Dukascopy gagal: <urlopen error [Errno 104] Connection reset by peer> .com/datafeed/XAUUSD/2026/11/24/11h_ticks.bi5
-Dukascopy gagal: <urlopen error [Errno 104] Connection reset by peer> .com/datafeed/XAUUSD/2026/11/24/13h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/13h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/15h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/15h_ticks.bi5
-XAU (Dukascopy) candle: 70860 mulai 2015-01-01 s.d. 2026-12-24 15:00 · semua hari lengkap
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
+Dukascopy gagal: <urlopen error [Errno 104] Connection reset by peer> .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
+Dukascopy gagal: <urlopen error timed out> .com/datafeed/XAUUSD/2026/11/25/00h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/03h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
+Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
+XAU (Dukascopy) candle: 70863 mulai 2015-01-01 s.d. 2026-12-24 18:00 · semua hari lengkap
 ```
 
 ### Susun data XAU OK
-Dukascopy 12209 candle sejak 1 Des 2024 (Setra tidak dipakai lagi)
+Dukascopy 12212 candle sejak 1 Des 2024 (Setra tidak dipakai lagi)
 
 ### Gabung 2004-skrg OK (0.0 mnt)
 ```
-139097 candle (lama 68237 + baru 70860)
+139100 candle (lama 68237 + baru 70863)
 ```
 
-### Replay kesetaraan (wajib IDENTIK) OK (0.1 mnt)
+### Replay kesetaraan (wajib IDENTIK) OK (0.0 mnt)
 ```
 xau.json: bot 569 trade vs riset 569 (KOMBO 66 MR 251 K6 107 SUS 68 OCO 0 REV 77) -> IDENTIK
 xau_panjang.json: bot 3252 trade vs riset 3252 (KOMBO 423 MR 1279 K6 702 SUS 471 OCO 0 REV 377) -> IDENTIK
@@ -38,16 +42,14 @@ KESIMPULAN: mesin bot = riset baseline
 
 ### Penyebab SL 7 hari OK (0.0 mnt)
 ```
-Trade 7 hari terakhir: 8 · SL: 4 · total -1.99R
-- Fri 18 Dec 07:00 OCO SELL entry 3687.05 SL Fri 18 Dec 08:00 -1.00R → DATA: replay: BUY KOMBO
-- Fri 18 Dec 09:00 REV BUY entry 3705.04 SL Fri 18 Dec 17:00 -1.00R → DATA: replay: tidak ada trade
+Trade 7 hari terakhir: 6 · SL: 2 · total +0.01R
 - Mon 21 Dec 07:00 OCO BUY entry 3676.40 SL Mon 21 Dec 09:00 -1.00R → DATA: replay: SELL MR
 - Thu 24 Dec 08:00 K6 SELL entry 3609.65 SL Thu 24 Dec 09:00 -1.00R → CELAH: K6 SELL searah tren H1, ATR rel 0.70, kena SL setelah 1 jam · historis K6 searah tren: SL 55% dari 1233 trade
-Ringkasan penyebab SL: DATA 3, CELAH 1
+Ringkasan penyebab SL: DATA 1, CELAH 1
 Tindakan: NEWS = aman; LONJAKAN = catat; DATA & CELAH = wajib dianalisa di laporan (pola berulang -> ide baru).
 ```
 
-### Bayangan (live vs menu) OK (1.0 mnt)
+### Bayangan (live vs menu) OK (0.5 mnt)
 ```
 Sejak 02 Nov 2026 (biaya 0,40 USD/trade):
   LIVE v2 (sejak 30 Nov 2026) trade  40 · win   42% · total  +5.64R

@@ -1,18 +1,18 @@
 🧾 <b>AUDIT KELAYAKAN AUTOMATION</b>
 
-🔴 <b>XAU (emas)</b>: BELUM · setelah celah A1, A3, B5 ditambal; uji maju paling cepat 02 Feb 2027
+🔴 <b>XAU (emas)</b>: BELUM · setelah celah A1, A3, B5, C8 ditambal; uji maju paling cepat 02 Feb 2027
 • A1 versi live gagal T1, T2, T5, T7, T9 → riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen
 • A3 belum ada hasil stres −0,03R teraudit untuk versi live → manajer: laporkan stres −0,03R versi live/milestone + audit independen
-• B4 uji maju baru 0.4/6 mgg, 4/30 trade (±10.3/mgg) → tunggu uji maju (perkiraan 02 Feb 2027)
+• B4 uji maju baru 0.5/6 mgg, 4/30 trade (±7.5/mgg) → tunggu uji maju (perkiraan 02 Feb 2027)
 • B5 baru 4 trade live sejak versi ini → tunggu ≥ 5 trade
-• D10 kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada (pemilik menunggu VPS untuk 4 bot + MT5) → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
+• C8 BOT: state tidak maju 19 jam kerja (bot berhenti / data macet?) → cek workflow bot / cron-job.org
 
-🔴 <b>FX major</b>: BELUM · setelah celah A1, A3, B5 ditambal
+🔴 <b>FX major</b>: BELUM · setelah celah A1, A3, B5, C8 ditambal
 • A1 versi live gagal T1, T2, T6, T7, T9 → riset manajer bot: tutup T1, T2, T6, T7, T9 lalu minta audit independen
 • A3 belum ada hasil stres −0,03R teraudit untuk versi live → manajer: laporkan stres −0,03R versi live/milestone + audit independen
-• B4 uji maju baru 0.2/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
+• B4 uji maju baru 0.4/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
 • B5 baru 0 trade live sejak versi ini → tunggu ≥ 5 trade
-• D10 kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
+• C8 BOT: state tidak maju 24 jam kerja (bot berhenti / data macet?) → cek workflow bot / cron-job.org
 
 🔴 <b>Crypto swing</b>: BELUM · setelah celah A1, A2, A3 ditambal
 • A1 versi live gagal T7, T9 → riset manajer bot: tutup T7, T9 lalu minta audit independen
@@ -22,7 +22,7 @@
 • D11 ukuran minimum broker vs saldo/risiko &amp; pengaman (batas rugi, STOP) belum diverifikasi → verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json
 
 🔴 <b>Crypto intraday</b>: BELUM · setelah celah B5 ditambal
-• B4 uji maju baru 0.5/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
+• B4 uji maju baru 0.7/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
 • B5 baru 0 trade live sejak versi ini → tunggu ≥ 5 trade
 • D10 kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada — project doc claude/eksekutor-binance.md → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
 • D11 ukuran minimum broker vs saldo/risiko &amp; pengaman (batas rugi, STOP) belum diverifikasi → verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json

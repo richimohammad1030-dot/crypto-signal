@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-25 00:29 WIB",
+ "tanggal": "2026-12-26 00:30 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,7 +23,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.4/6 mgg, 4/30 trade (±10.3/mgg)",
+     "bukti": "uji maju baru 0.5/6 mgg, 4/30 trade (±7.5/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 02 Feb 2027)"
     },
     "B5": {
@@ -42,9 +42,9 @@
      "tindakan": ""
     },
     "C8": {
-     "status": "ok",
-     "bukti": "bot jalan normal",
-     "tindakan": ""
+     "status": "gagal",
+     "bukti": "BOT: state tidak maju 19 jam kerja (bot berhenti / data macet?)",
+     "tindakan": "cek workflow bot / cron-job.org"
     },
     "C9": {
      "status": "ok",
@@ -67,10 +67,11 @@
     "A3",
     "B4",
     "B5",
+    "C8",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5 ditambal; uji maju paling cepat 02 Feb 2027"
+   "perkiraan": "setelah celah A1, A3, B5, C8 ditambal; uji maju paling cepat 02 Feb 2027"
   },
   "fx": {
    "nama": "FX major",
@@ -93,7 +94,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.2/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.4/6 mgg, 0/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
@@ -112,9 +113,9 @@
      "tindakan": ""
     },
     "C8": {
-     "status": "ok",
-     "bukti": "bot jalan normal",
-     "tindakan": ""
+     "status": "gagal",
+     "bukti": "BOT: state tidak maju 24 jam kerja (bot berhenti / data macet?)",
+     "tindakan": "cek workflow bot / cron-job.org"
     },
     "C9": {
      "status": "ok",
@@ -137,10 +138,11 @@
     "A3",
     "B4",
     "B5",
+    "C8",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5 ditambal"
+   "perkiraan": "setelah celah A1, A3, B5, C8 ditambal"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -163,7 +165,7 @@
     },
     "B4": {
      "status": "ok",
-     "bukti": "8.9 mgg, 64 trade sejak 24 Oct",
+     "bukti": "9.0 mgg, 64 trade sejak 24 Oct",
      "tindakan": ""
     },
     "B5": {
@@ -232,7 +234,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.5/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.7/6 mgg, 0/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
