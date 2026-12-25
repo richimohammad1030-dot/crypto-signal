@@ -125,31 +125,58 @@ def fetch_xau(now=None):
     """Candle H1 XAU/USD (harga Exness). Riwayat JENDELA_HARI: Dukascopy BID dari file repo riset/data -> cache gold_cache.json
     -> file M1 harian; jam setelah candle terakhir: file tick per jam Dukascopy. Jam yang masih hilang diisi Hyperliquid/Yahoo
     (terkalibrasi ke Dukascopy). Return (rows [[open_s, o, h, l, c]], info dict)."""
-    now = now or time.time()
-    rows, diisi, gagal = isi_lubang([], now=now)
-    ekor = fetch_dukascopy(rows[-1][0] if rows else now - 3 * 86400)
+    global _BATAS
+    now = now or time.time(); mulai = time.time()
+    try:                                       # batas waktu total: sisa jam diisi cadangan, run selalu selesai sebelum timeout workflow
+        _BATAS = mulai + UNDUH_MAKS_S * 0.4
+        rows, diisi, gagal = isi_lubang([], maks_s=UNDUH_MAKS_S * 0.4, now=now)
+        _BATAS = mulai + UNDUH_MAKS_S
+        ekor = fetch_dukascopy(rows[-1][0] if rows else now - 3 * 86400)
+    finally:
+        _BATAS = None
+    print(f"Unduh Dukascopy XAU {time.time() - mulai:.0f} dtk (batas {UNDUH_MAKS_S:.0f})", flush=True)
     ada = {r[0] for r in rows}
     rows = sorted(rows + [c for c in ekor if c[0] not in ada], key=lambda r: r[0])
-    pakai = {}
+    pakai = {}; ujung = max(ada) if ada else 0
     try:
         rows, pakai = isi_cadangan(rows, now)
     except Exception as e:
         print("Cadangan Hyperliquid/Yahoo gagal:", e)
+    # jam di ujung data yang tetap kosong setelah cadangan: potong di sana (tanpa lubang), run berikutnya melanjutkan
+    lubang = [k for k in jam_hilang(rows, now) if k > ujung]
+    if lubang: rows = [r for r in rows if r[0] < lubang[0]]
     rows = [[r[0]] + [round(v + EXNESS_OFF, 3) for v in r[1:5]] for r in rows if not _libur(r[0])]
     return rows, {"gagal_hari": gagal, "cadangan": pakai}
 
 
+# 26 Des 2026: sejak Setra dihapus, 5 run XAU (22-25 Des) terhenti di batas 10 menit workflow karena server Dukascopy lambat / HTTP 503.
+UNDUH_MAKS_S = float(os.environ.get("XAU_UNDUH_MAKS_S") or 240)   # batas total unduhan Dukascopy per run bot
+_BATAS = None                                                     # jam berhenti (hanya di run bot; riset = None = tanpa batas)
+
+
 def _duka_get(url, timeout=60, coba=6):
+    """Isi berkas; b"" = tidak ada (404); None = gagal atau batas waktu run habis."""
+    batas = _BATAS
     for k in range(coba):
+        sisa = batas - time.time() if batas else 1e9
+        if sisa <= 1: return None
+        t = min(timeout, 20, sisa) if batas else timeout
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout) as r:
-                return r.read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=t) as r:
+                if not batas: return r.read()
+                isi = b""                      # dibaca bertahap: kiriman yang menetes tidak boleh melewati batas waktu
+                while (x := r.read1(65536)):
+                    isi += x
+                    if time.time() > batas: return None
+                n = r.headers.get("Content-Length")
+                if n and len(isi) != int(n): raise OSError(f"terpotong {len(isi)}/{n}")
+                return isi
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return b""
-            print("Dukascopy HTTP", e.code, url[-45:]); time.sleep(2 * (k + 1))
+            print("Dukascopy HTTP", e.code, url[-45:], flush=True); time.sleep(max(0, min(2 * (k + 1), batas - time.time() if batas else 1e9)))
         except Exception as e:
-            print("Dukascopy gagal:", e, url[-45:]); time.sleep(2 * (k + 1))
+            print("Dukascopy gagal:", e, url[-45:], flush=True); time.sleep(max(0, min(2 * (k + 1), batas - time.time() if batas else 1e9)))
     return None
 
 
@@ -207,6 +234,7 @@ def isi_lubang(rows, maks_s=240, now=None):
         if d * 86400 >= potong and hitung.get(d, 0) >= ISI_MIN: continue
         isi = repo.get(d) or cache.get(str(d))
         if isi is None and time.gmtime(d * 86400).tm_wday == 5: continue             # Sabtu: pasar tutup
+        if isi is None and time.gmtime(d * 86400).tm_wday == 4 and libur.nama_utc("xau", d * 86400): continue   # Jumat libur: tidak ada berkas
         if isi is None:
             isi = _duka_hari_xau(d) if time.time() < batas else None
             if isi is None: gagal.append(d); continue
@@ -230,47 +258,59 @@ def _tepi_pekan(k):
     return w.hour in (16, 18)
 
 
+JAM_FILE = os.path.join(HERE, "gold_jam.json")   # {open_s: [o, h, l, c]} candle tick per jam yang sudah pasti (26 Des 2026)
+
+
+def _duka_jam_xau(k):
+    """Candle H1 (open k) dari file tick per jam Dukascopy. None = gagal, [] = kosong/belum terbit."""
+    import lzma, struct
+    g = time.gmtime(k)
+    b = _duka_get(f"https://datafeed.dukascopy.com/datafeed/XAUUSD/{g.tm_year}/{g.tm_mon - 1:02d}/{g.tm_mday:02d}/{g.tm_hour:02d}h_ticks.bi5")
+    if b is None: return None
+    raw = lzma.decompress(b) if b else b""
+    bid = [struct.unpack(">3i2f", raw[i * 20:(i + 1) * 20])[2] / 1000 for i in range(len(raw) // 20)]
+    return [k, bid[0], max(bid), min(bid), bid[-1]] if bid else []
+
+
 def fetch_dukascopy(after_ts):
     """Ujung data (jam setelah riwayat harian): candle H1 XAU/USD Dukascopy (harga BID) yang sudah close dan open > after_ts.
-    Hanya jam pasar buka yang diminta. Hari dengan > 8 jam dibutuhkan (dan sudah lewat) memakai file M1 harian, selain itu
-    file tick per jam. Berhenti di unduhan pertama yang gagal agar tidak ada candle yang terlewat (lubang)."""
-    import lzma, struct
-    now = time.time(); out = {}
-    today = dt.datetime.fromtimestamp(now, dt.timezone.utc).date()
-    need = [k for k in range(int(after_ts) // 3600 * 3600 + 3600, int(now) // 3600 * 3600, 3600) if k + 3600 <= now and _pasar_buka(k)]
-    per_hari = {}
-    for k in need:
-        per_hari.setdefault(dt.datetime.fromtimestamp(k, dt.timezone.utc).date(), []).append(k)
-    try:
-        for day in sorted(per_hari):
-            base = f"https://datafeed.dukascopy.com/datafeed/XAUUSD/{day.year}/{day.month - 1:02d}/{day.day:02d}"
-            d0 = dt.datetime(day.year, day.month, day.day, tzinfo=dt.timezone.utc).timestamp()
-            if day < today and len(per_hari[day]) > 8:
-                b = _duka_get(f"{base}/BID_candles_min_1.bi5")
-                if b is None:
-                    break
-                raw = lzma.decompress(b) if b else b""
-                for i in range(len(raw) // 24):
-                    t, o, c, l, h, v = struct.unpack(">5if", raw[i * 24:(i + 1) * 24])
-                    k = int(d0 + t) // 3600 * 3600
-                    if k not in out: out[k] = [k, o / 1000, h / 1000, l / 1000, c / 1000]
-                    else: x = out[k]; x[2] = max(x[2], h / 1000); x[3] = min(x[3], l / 1000); x[4] = c / 1000
-                continue
-            gagal = False
-            for k in per_hari[day]:
-                b = _duka_get(f"{base}/{(k - int(d0)) // 3600:02d}h_ticks.bi5")
-                if b is None and _tepi_pekan(k):
-                    continue                 # jam tepi akhir pekan (bisa kosong) gagal -> lewati, bukan lubang data
-                if b is None:
-                    gagal = True
-                    break
-                raw = lzma.decompress(b) if b else b""
-                bid = [struct.unpack(">3i2f", raw[i * 20:(i + 1) * 20])[2] / 1000 for i in range(len(raw) // 20)]
-                if bid: out[k] = [k, bid[0], max(bid), min(bid), bid[-1]]
-            if gagal:
-                break
-    except Exception as e:
-        print("Cadangan Dukascopy gagal:", e)
+    Hanya jam pasar buka (bukan libur) yang diminta. Hari lampau dengan > 8 jam dibutuhkan memakai file M1 harian; bila belum
+    terbit atau gagal, dan untuk hari berjalan, file tick per jam. Riset: berhenti di jam pertama yang gagal agar tidak ada lubang.
+    26 Des 2026: jam yang sudah terunduh disimpan di gold_jam.json (dulu tiap run mengunduh ulang seluruh hari) dan jam yang
+    kurang diunduh 4 sekaligus. Di run bot (_BATAS terisi) jam yang gagal dilewati: fetch_xau mengisinya dari cadangan, dan memotong
+    data di jam itu bila cadangan juga gagal."""
+    from concurrent.futures import ThreadPoolExecutor
+    now = time.time(); hari_ini = int(now // 86400); hidup = _BATAS is not None
+    try: simpan = {int(k): v for k, v in json.load(open(JAM_FILE)).items()} if hidup and os.path.exists(JAM_FILE) else {}
+    except Exception: simpan = {}
+    out = {}; per_hari = {}
+    for k in range(int(after_ts) // 3600 * 3600 + 3600, int(now) // 3600 * 3600, 3600):
+        if k + 3600 <= now and _pasar_buka(k) and not _libur(k): per_hari.setdefault(k // 86400, []).append(k)
+    jam = []
+    for d in sorted(per_hari):
+        kurang = [k for k in per_hari[d] if k not in simpan]
+        m1 = _duka_hari_xau(d) if d < hari_ini and len(kurang) > 8 else None
+        if m1: out.update({r[0]: r for r in m1})
+        else: jam += per_hari[d]
+    berhenti = []
+    def ambil(k):
+        if k in simpan: return [k, *simpan[k]]
+        if berhenti: return None
+        try: r = _duka_jam_xau(k)
+        except Exception as e: print("Dukascopy rusak:", e, wib(k)); r = None
+        if r is None and not hidup and not _tepi_pekan(k): berhenti.append(k)        # riset (tanpa batas waktu): jangan mencoba sisanya
+        return r
+    with ThreadPoolExecutor(4) as ex: hasil = dict(zip(jam, ex.map(ambil, jam)))
+    if hidup:
+        # hanya jam yang sudah close >= 1 jam: file tick jam terakhir bisa belum lengkap saat diunduh
+        simpan.update({k: r[1:] for k, r in hasil.items() if r and now - (k + 3600) >= 3600})
+        try: json.dump({str(k): simpan[k] for k in sorted(simpan) if k >= now - 5 * 86400}, open(JAM_FILE, "w"))
+        except Exception as e: print("Simpan jam XAU gagal:", e)
+    for k in jam:
+        r = hasil[k]
+        if r is None and not hidup and not _tepi_pekan(k):   # jam tepi akhir pekan (bisa kosong) gagal -> lewati, bukan lubang data
+            out = {t: x for t, x in out.items() if t < k}; break
+        if r: out[k] = r
     return [out[k] for k in sorted(out) if k > after_ts and k + 3600 <= now and not (out[k][1] == out[k][2] == out[k][3] == out[k][4])]
 
 

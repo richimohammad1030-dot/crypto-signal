@@ -28,7 +28,7 @@ class Impor(unittest.TestCase):
 
 class Berkas(unittest.TestCase):
     def test_catatan_json_utuh(self):
-        for f in ["state.json", "gold_state.json", "fx_state.json", "intraday_state.json", "baseline.json", "gold_v2.json", "fx_cache.json", "gold_cache.json"] \
+        for f in ["state.json", "gold_state.json", "fx_state.json", "intraday_state.json", "baseline.json", "gold_v2.json", "fx_cache.json", "gold_cache.json", "gold_jam.json"] \
                 + glob.glob("jurnal/*.json") + glob.glob("riset/*/status.json") + glob.glob("riset/*.json"):
             with self.subTest(f): json.load(open(f, encoding="utf-8"))
 
@@ -76,6 +76,99 @@ class Penjadwal(unittest.TestCase):
         self.assertIsNone(p.perlu_jaga(D(22, 23, 16), 150, [r(D(22, 23, 8), None, "in_progress"), r(D(22, 23, 7), "failure")]))
         self.assertIsNone(p.perlu_jaga(D(22, 23, 16), 150, [r(D(22, 23, x), "failure") for x in (10, 8, 7)]))
         self.assertTrue(p.perlu_jaga(D(22, 23, 45), 150, [r(D(22, 21, 7))]))
+
+    def test_run_kena_batas_waktu_dihitung_gagal(self):
+        p, r, D = self.p, self.r, self.D
+        self.assertTrue(p.perlu_jaga(D(25, 23, 16), 150, [r(D(25, 23, 5), "cancelled"), r(D(25, 22, 57))]))
+        self.assertIsNone(p.perlu_jaga(D(25, 23, 16), 150, [r(D(25, 23, 8)), r(D(25, 23, 5), "cancelled")]))
+        self.assertIsNone(p.perlu_jaga(D(25, 23, 16), 150, [r(D(25, 23, x), "cancelled") for x in (10, 8, 7)]))
+
+    def test_dashboard_segar(self):
+        p, r, D = self.p, self.r, self.D
+        self.assertTrue(p.perlu_segar(D(25, 10, 31), 28, [r(D(25, 10, 1))]))
+        self.assertIsNone(p.perlu_segar(D(25, 10, 16), 28, [r(D(25, 10, 1))]))
+        self.assertIsNone(p.perlu_segar(D(25, 10, 31), 28, [r(D(25, 10, 1), None, "in_progress")]))
+
+
+class UnduhXau(unittest.TestCase):
+    """Unduhan Dukascopy XAU (26 Des 2026): hasil benar, jam tersimpan tidak diunduh ulang, batas waktu ditaati, tanpa lubang."""
+    def setUp(self):
+        import calendar, lzma, struct, gold_bot as g
+        self.g = g; self.asli = (g._duka_get, g.JAM_FILE, g._BATAS, g.time)
+        self.dir = tempfile.TemporaryDirectory(); g.JAM_FILE = os.path.join(self.dir.name, "jam.json")
+        self.utc = lambda *a: calendar.timegm(a + (0, 0))
+        self.minta = []; self.rusak = set()
+        def isi(url, *a, **k):
+            y, b, d, f = url.split("/")[-4:]; self.minta.append(f"{d}/{f[:3]}")
+            if f"{d}/{f[:3]}" in self.rusak: return None
+            if f.startswith("BID"): return b""
+            h = int(f[:2]); n = 1000 * (3000 + int(d) + h)
+            return lzma.compress(b"".join(struct.pack(">3i2f", i, n + 100 + x, n + x, 1.0, 1.0) for i, x in enumerate((0, 500, -500, 200))))
+        g._duka_get = isi
+
+    def tearDown(self):
+        self.g._duka_get, self.g.JAM_FILE, self.g._BATAS, self.g.time = self.asli; self.dir.cleanup()
+
+    def jalan(self, now, sejak, hidup=True):
+        import types, time as T
+        self.g.time = types.SimpleNamespace(**{**vars(T), "time": lambda: now}); self.g._BATAS = now + 240 if hidup else None; self.minta.clear()
+        return self.g.fetch_dukascopy(sejak)
+
+    def test_jam_tersimpan_dan_nilai(self):
+        U = self.utc; sejak = U(2026, 12, 22, 23)
+        a = self.jalan(U(2026, 12, 23, 10) + 300, sejak); self.assertEqual([r[0] for r in a], [U(2026, 12, 23, h) for h in range(10)])
+        self.assertEqual(a[5][1:], [3028.0, 3028.5, 3027.5, 3028.2]); self.assertEqual(len(self.minta), 10)
+        b = self.jalan(U(2026, 12, 23, 12) + 300, sejak); self.assertEqual(b[:10], a); self.assertEqual(sorted(self.minta), ["23/09h", "23/10h", "23/11h"])
+
+    def test_riset_berhenti_di_kegagalan_pertama(self):
+        U = self.utc; self.rusak = {"23/04h"}
+        self.assertEqual(len(self.jalan(U(2026, 12, 23, 10) + 300, U(2026, 12, 22, 23), hidup=False)), 4); self.assertFalse(os.path.exists(self.g.JAM_FILE))
+
+    def test_bot_jam_gagal_diisi_cadangan_atau_dipotong(self):
+        import types, time as T
+        U = self.utc; g = self.g; now = U(2026, 12, 23, 10) + 300; self.rusak = {"23/04h"}
+        g.time = types.SimpleNamespace(**{**vars(T), "time": lambda: now})
+        dasar = [[k, 3000.0, 3001.0, 2999.0, 3000.5] for k in range(U(2026, 12, 1, 0), U(2026, 12, 23, 0), 3600) if g._pasar_buka(k)]
+        lama = g.isi_lubang, g.isi_cadangan
+        try:
+            g.isi_lubang = lambda *a, **k: (dasar, [], [])
+            g.isi_cadangan = lambda rows, now: (sorted(rows + [[U(2026, 12, 23, 4), 3027.0, 3028.0, 3026.0, 3027.5]]), {"uji": 1})
+            rows, info = g.fetch_xau(now); D = {r[0]: r for r in rows}
+            self.assertEqual(sum(k >= U(2026, 12, 23, 0) for k in D), 10); self.assertEqual(D[U(2026, 12, 23, 4)][4], round(3027.5 + g.EXNESS_OFF, 3))
+            self.assertEqual(D[U(2026, 12, 23, 9)][4], round(3032.2 + g.EXNESS_OFF, 3)); self.assertIsNone(g._BATAS)
+            g.isi_cadangan = lambda rows, now: (rows, {})
+            self.assertEqual(g.fetch_xau(now)[0][-1][0], U(2026, 12, 23, 3))
+            self.rusak = set(); self.minta.clear()
+            self.assertEqual(g.fetch_xau(now)[0][-1][0], U(2026, 12, 23, 9)); self.assertEqual(sorted(self.minta), ["23/04h", "23/09h"])
+        finally: g.isi_lubang, g.isi_cadangan = lama
+
+    def test_libur_tidak_diunduh(self):
+        U = self.utc; self.jalan(U(2026, 12, 25, 16) + 300, U(2026, 12, 24, 18)); self.assertFalse([m for m in self.minta if m.startswith("25/")])
+
+    def test_batas_waktu_ditaati(self):
+        import http.server, threading, time as T
+        g = self.g; g._duka_get, g.time = self.asli[0], self.asli[3]
+        class Lambat(http.server.BaseHTTPRequestHandler):
+            def do_GET(s):
+                if s.path == "/503": s.send_response(503); s.end_headers(); return
+                s.send_response(200); s.send_header("Content-Length", "1000"); s.end_headers()
+                try:
+                    for _ in range(1000): s.wfile.write(b"x"); s.wfile.flush(); T.sleep(0.2)
+                except OSError: pass
+            def log_message(s, *a): pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Lambat); srv.daemon_threads = True; threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            for jalur in ("503", "menetes"):
+                t = T.time(); g._BATAS = t + 3; self.assertIsNone(g._duka_get(f"http://127.0.0.1:{srv.server_port}/{jalur}")); self.assertLess(T.time() - t, 5)
+        finally: srv.shutdown(); srv.server_close()
+
+
+class Pengawas(unittest.TestCase):
+    def test_libur_bukan_bot_berhenti(self):
+        kode = "import sys,calendar as c; sys.argv=['x','.','/tmp/tidak-ada']; sys.path.insert(0,'riset'); import pengawas as p; u=lambda *a:c.timegm(a+(0,0)); " \
+               "assert p.candle_terakhir('xau',u(2026,12,25,17))==u(2026,12,24,15); assert p.candle_terakhir('fx',u(2027,1,1,17))==u(2026,12,31,15); " \
+               "assert p.candle_terakhir('xau',u(2026,12,28,17))==u(2026,12,28,15); assert not p.hari_bursa(u(2026,12,25,0)//86400,'fx')"
+        h = subprocess.run([sys.executable, "-c", kode], capture_output=True, text=True); self.assertEqual(h.returncode, 0, h.stderr)
 
 
 class Simpan(unittest.TestCase):

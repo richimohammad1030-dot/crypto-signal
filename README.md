@@ -23,7 +23,7 @@ GitHub Actions. Bot **hanya mengirim sinyal ke Telegram dan situs**; tidak ada y
 | | **Tim audit dan pengawasan** | | | |
 | 12 | Pengawas harian | data bolong, kinerja, bot berhenti, mesin menganggur | setelah agen 7 | `riset/pengawas.py` |
 | 13 | Auditor kelayakan otomasi | 11 butir per bot: layak otomatis atau belum | setelah agen 12 | `riset/auditor/auditor.py` (bahan: `riset/kelayakan.py`) |
-| 14 | Penjadwal dan penjaga | menyalakan agen malam tepat waktu, menyalakan ulang bot yang gagal | tiap 15 menit | `alat/penjadwal.py` |
+| 14 | Penjadwal dan penjaga | menyalakan agen malam dan dashboard tepat waktu, menyalakan ulang bot yang gagal atau kena batas waktu | tiap 15 menit | `alat/penjadwal.py` |
 | 15 | Pemeriksa kode | menguji tiap perubahan kode di kedua repo | tiap ada perubahan | `tes/` · `periksa.yml` |
 | | **Tim laporan** | | | |
 | 16 | Dashboard | data halaman Riset dan Ruang Owner | tiap 30 menit | `riset/dashboard/bangun.py` · `dashboard.yml` |
@@ -53,7 +53,7 @@ Perubahan ke bot live ─> hanya setelah pemilik setuju ─> uji kesetaraan ─>
 
 | Tempat | Isi |
 |---|---|
-| akar | kode bot live dan catatan jalannya (`*_state.json`, `*_cache.json`); jangan diubah tangan |
+| akar | kode bot live dan catatan jalannya (`*_state.json`, `*_cache.json`, `gold_jam.json`); jangan diubah tangan |
 | `alat/` | `simpan.sh` (simpan catatan tahan bentrok, dipakai semua agen) dan `penjadwal.py` |
 | `tes/` | uji otomatis: `python -m unittest discover -s tes` |
 | `forex_major/` | mesin FX (dipakai live dan riset) dan data H1/M5 |

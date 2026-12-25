@@ -5,6 +5,8 @@ diulang 2 jam kemudian.
 1. JADWAL  : menyalakan rutinitas malam, saringan, dan laporan bulanan tepat waktu; satu kali per slot (dilihat dari daftar run).
 2. PENJAGA : bot yang run terakhirnya GAGAL atau terlalu lama tidak jalan dinyalakan lagi (maks 2 percobaan per 3 jam).
              Aman diulang: semua bot melewati candle yang sudah diproses.
+             Run yang kena batas waktu dicatat GitHub sebagai "cancelled" -> ikut dihitung gagal (26 Des 2026).
+3. DASHBOARD: dibangun ulang bila run terakhir sudah >= 28 menit (jadwal bawaan GitHub terlambat 4-8 jam; 26 Des 2026).
 Pakai: python alat/penjadwal.py [--uji]      env GH_TOKEN, GITHUB_REPOSITORY"""
 import datetime as dt, json, os, sys, urllib.request
 WIB = dt.timezone(dt.timedelta(hours=7))
@@ -20,6 +22,10 @@ kerja = lambda t: t.weekday() < 5 and (t.hour, t.minute) >= (7, 0) and (t.hour, 
 BOT = {"signal.yml": (150, lambda t: True),
        "gold.yml": (150, lambda t: kerja(t) and t.hour >= 9),
        "fx.yml": (80, lambda t: kerja(t) and t.hour >= 8)}
+
+
+SEGAR = [("dashboard.yml", 28)]
+GAGAL = ("failure", "timed_out", "cancelled")      # run TERBARU yang cancelled = kena batas waktu (yang tergusur antrean selalu punya run lebih baru)
 
 
 def api(path, data=None):
@@ -60,11 +66,18 @@ def perlu_jaga(now, maks_menit, rr):
     """Alasan menyalakan ulang bot, atau None."""
     if not rr: return "belum pernah jalan"
     if any(r["status"] != "completed" for r in rr[:3]): return None                # masih ada yang berjalan / antre
-    dekat = [r for r in rr if now - r["t"] < dt.timedelta(hours=3) and r["hasil"] in ("failure", "timed_out")]
-    if rr[0]["hasil"] in ("failure", "timed_out"):
+    dekat = [r for r in rr if now - r["t"] < dt.timedelta(hours=3) and r["hasil"] in GAGAL]
+    if rr[0]["hasil"] in GAGAL:
         return "run terakhir gagal" if len(dekat) <= 2 else None
     umur = (now - rr[0]["t"]).total_seconds() / 60
     return f"tidak jalan {umur:.0f} menit" if umur > maks_menit else None
+
+
+def perlu_segar(now, menit, rr):
+    """Alasan membangun ulang dashboard, atau None (masih berjalan / masih baru)."""
+    if any(r["status"] != "completed" for r in rr[:3]): return None
+    umur = (now - rr[0]["t"]).total_seconds() / 60 if rr else 1e9
+    return f"data berumur {umur:.0f} menit" if umur >= menit else None
 
 
 def nyalakan(wf, sebab):
@@ -85,6 +98,11 @@ def main():
                 a = perlu_jaga(now, maks, ambil(wf))
                 if a: nyalakan(wf, a)
         except Exception as e: print("penjaga", wf, "dilewati:", e)
+    for wf, menit in SEGAR:
+        try:
+            a = perlu_segar(now, menit, ambil(wf))
+            if a: nyalakan(wf, a)
+        except Exception as e: print("segar", wf, "dilewati:", e)
     print("penjadwal selesai", now.strftime("%d %b %H:%M WIB"))
 
 
