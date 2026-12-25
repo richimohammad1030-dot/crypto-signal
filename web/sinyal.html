@@ -143,7 +143,7 @@ function buka(id) {
   }).catch(function () { $("grafik").innerHTML = '<div class="kosong">Chart gagal dimuat.</div>'; });
 }
 function gabungAnalisa(v, urut) {
-  var L = urut.map(function (u) { return (u.analisa || "").split("\n").filter(Boolean); });
+  var L = urut.map(function (u) { return analisaPublik(u.analisa).split("\n").filter(Boolean); });
   if (!v.grup) return L[0].length ? L[0] : ["Analisa belum tersedia untuk sinyal ini."];
   var out = [];
   L[0].forEach(function (l) { if (L[1].indexOf(l) >= 0) out.push(l); });

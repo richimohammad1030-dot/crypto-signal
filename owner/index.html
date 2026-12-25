@@ -252,12 +252,16 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
 @media(max-width:900px){.kerja{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.peta{gap:3px}.peta .kuartal .j,.peta .semester .j{white-space:normal;font-size:12px}.peta .bulan .k{font-size:10.5px}.peta .bulan{padding:9px 0 12px}.peta .kuartal,.peta .semester{padding:7px 7px 11px}.peta .kuartal .j{font-size:11.5px;hyphens:auto}.peta .kuartal .k{font-size:10px;white-space:nowrap}
   .atas .kiri-atas{gap:8px}.atas .kiri-atas>b{font-size:17px!important;white-space:nowrap}.navtab{gap:0}.navtab button{padding:6px 7px;font-size:12.5px}.gerb{grid-template-columns:1fr}.kerja{grid-template-columns:1fr}}
+/* tab Sinyal */
+.sn{border-top:1px solid var(--garis)}.sn summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 2px;cursor:pointer;list-style:none;font-size:13.5px}
+.sn summary::-webkit-details-marker{display:none}.sn b{font-size:14.5px}.sn .k{font:500 12px var(--f-angka);color:var(--redup)}.sn .kn{text-align:right}
+.sn ul{margin:0 0 14px;padding-left:20px;display:grid;gap:5px;font-size:14px;color:var(--tinta2)}.sn .lv{display:flex;flex-wrap:wrap;gap:6px 16px;font:600 12.5px var(--f-angka);margin:0 0 9px 2px}
 </style>
 </head>
 <body>
 <header class="atas"><div class="isi">
   <div class="kiri-atas"><b style="font:600 20px var(--f-tampil)">Ruang Owner</b>
-    <nav class="navtab" id="navtab" style="display:none"><button data-t="dash" class="aktif">Dashboard</button><button data-t="rencana">Rencana</button><button data-t="biaya">Biaya</button></nav></div>
+    <nav class="navtab" id="navtab" style="display:none"><button data-t="dash" class="aktif">Dashboard</button><button data-t="sinyal">Sinyal</button><button data-t="rencana">Rencana</button><button data-t="biaya">Biaya</button></nav></div>
   <div class="kanan-atas"><span class="segar" id="segar"></span>
     <button class="btn" id="keluar" style="display:none" onclick="keluar()">Keluar</button>
     <button class="tema" aria-label="Ganti tema" onclick="tema()">◐</button></div>
@@ -296,6 +300,11 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
         <section class="p"><div class="pk"><h2>Aktivitas terbaru</h2><span><button class="lnk" onclick="bukaJadwal()">jadwal</button> · <a class="lnk" href="dashboard.html" target="_blank" rel="noopener">lengkap ↗</a></span></div><div class="ls" id="aktivitas"></div></section>
       </div>
     </div>
+  </div>
+
+  <div class="dash" id="tab-sinyal" style="display:none">
+    <section class="p"><div class="pk"><h2>Sinyal & catatan analisa lengkap</h2><span class="kecil redup">Hanya di sini. Situs publik tidak menampilkan nama indikator.</span></div>
+      <div class="pilfase" id="snBot"></div><div class="pilfase" id="snSt" style="margin:8px 0 12px"></div><div id="snIsi"><div class="kosong2">Memuat…</div></div></section>
   </div>
 
   <div class="dash" id="tab-rencana" style="display:none">
@@ -344,7 +353,7 @@ function relatif(ms) { var m = Math.round((Date.now() - ms) / 60000); return m <
 function ribu(x) { return Math.round(x).toLocaleString("id-ID"); }
 function hariIni() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); }
 document.querySelectorAll("#navtab button").forEach(function (b) { b.onclick = function () {
-  ["dash", "rencana", "biaya"].forEach(function (x) { $("tab-" + x).style.display = x === b.dataset.t ? "grid" : "none"; });
+  ["dash", "sinyal", "rencana", "biaya"].forEach(function (x) { $("tab-" + x).style.display = x === b.dataset.t ? "grid" : "none"; });
   document.querySelectorAll("#navtab button").forEach(function (y) { y.classList.toggle("aktif", y === b); }); }; });
 
 /* --- login --- */
@@ -363,7 +372,32 @@ function mulai(s) {
     $("gerbang").style.display = "block"; $("isi").style.display = "none"; return;
   }
   $("gerbang").style.display = "none"; $("isi").style.display = "block"; $("navtab").style.display = "flex"; $("keluar").style.display = "inline-block";
-  muat();
+  muat(); sinyal();
+}
+
+/* --- sinyal + analisa lengkap (dengan nama indikator, khusus pemilik) --- */
+var SN = [], snBot = "semua", snSt = "jalan", SNB = {semua: "Semua", xau: "XAU", fx: "FX major", swing: "Crypto Swing", intraday: "Crypto Intraday"}, SNS = {jalan: "Berjalan", tunggu: "Menunggu", selesai: "Selesai"},
+    SNT = {aktif: "Berjalan", pending: "Menunggu", tp: "Profit", sl: "Loss", be: "Impas", terisi: "Terisi", kadaluarsa: "Kadaluarsa", batal: "Batal", selesai: "Selesai"};
+function snKel(s) { return s === "aktif" ? "jalan" : s === "pending" ? "tunggu" : "selesai"; }
+function snAngka(v) { return v == null ? "–" : (+v).toLocaleString("id-ID", {maximumSignificantDigits: 7}); }
+function sinyal() {
+  sb.from("bot_signals").select("id,bot,symbol,side,tf,entry,sl,tp,status,conviction,analisa,meta,created_at,updated_at,closed_at").order("updated_at", {ascending: false}).limit(300)
+    .then(function (r) { if (r.error) { $("snIsi").innerHTML = '<div class="kosong2">Data sinyal gagal dimuat. Muat ulang halaman.</div>'; return; } SN = r.data; snGambar(); });
+}
+function snTab(id, o, kini, n, f) {
+  $(id).innerHTML = Object.keys(o).map(function (k) { return '<button data-k="' + k + '"' + (k === kini ? ' class="aktif"' : "") + '>' + o[k] + (n ? " " + n(k) : "") + '</button>'; }).join("");
+  $(id).onclick = function (e) { var k = e.target.dataset.k; if (k) { f(k); snGambar(); } };
+}
+function snGambar() {
+  var B = SN.filter(function (s) { return snBot === "semua" || s.bot === snBot; });
+  snTab("snBot", SNB, snBot, null, function (k) { snBot = k; });
+  snTab("snSt", SNS, snSt, function (k) { return B.filter(function (s) { return snKel(s.status) === k; }).length; }, function (k) { snSt = k; });
+  $("snIsi").innerHTML = B.filter(function (s) { return snKel(s.status) === snSt; }).map(function (s, i) {
+    var R = s.meta && s.meta.R != null && snKel(s.status) === "selesai" ? s.meta.R : null;
+    return '<details class="sn"' + (i === 0 ? " open" : "") + '><summary><span><b>' + esc(s.symbol) + '</b> ' + esc(s.side) + '<br><span class="k">' + SNB[s.bot] + ' · ' + esc(s.tf) + '</span></span><span class="k">' + waktu(s.closed_at || s.created_at) + '</span><span class="kn">' +
+      (SNT[s.status] || esc(s.status)) + (R == null ? "" : '<br><b class="' + (R >= 0 ? "naik" : "turun") + '">' + (R > 0 ? "+" : "") + R.toFixed(2) + 'R</b>') + '</span></summary>' +
+      '<div class="lv"><span>Entry ' + snAngka(s.entry) + '</span><span class="turun">SL ' + snAngka(s.sl) + '</span><span class="naik">Target ' + (s.tp == null ? "tutup 23:00 WIB" : snAngka(s.tp)) + '</span></div>' +
+      '<ul>' + (s.analisa || "Belum ada catatan analisa.").split("\n").filter(Boolean).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + '</ul></details>'; }).join("") || '<div class="kosong2">Tidak ada sinyal di kelompok ini.</div>';
 }
 
 /* --- data --- */
