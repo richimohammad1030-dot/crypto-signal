@@ -110,5 +110,20 @@
   "R_kotor": 0.667,
   "alasan": "TP",
   "versi": "intraday-v3"
+ },
+ {
+  "waktu_tutup_wib": "2026-12-26 05:15",
+  "sym": "PUMPUSDT",
+  "modul": "B",
+  "d": 1,
+  "t0": 1798168500,
+  "t1": 1798236900,
+  "entry": 0.0031177313323125766,
+  "exit": 0.003186,
+  "R": 0.654,
+  "R_kotor": 0.667,
+  "alasan": "TP",
+  "versi": "intraday-v3-ms",
+  "bobot": 1.0
  }
 ]
