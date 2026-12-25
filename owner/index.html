@@ -303,7 +303,7 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
   </div>
 
   <div class="dash" id="tab-sinyal" style="display:none">
-    <section class="p"><div class="pk"><h2>Sinyal & catatan analisa lengkap</h2><span class="kecil redup">Hanya di sini. Situs publik tidak menampilkan nama indikator.</span></div>
+    <section class="p"><div class="pk"><h2>Sinyal & catatan analisa lengkap</h2><span class="kecil redup">Arsip permanen, hanya untuk Anda.</span></div>
       <div class="pilfase" id="snBot"></div><div class="pilfase" id="snSt" style="margin:8px 0 12px"></div><div id="snIsi"><div class="kosong2">Memuat…</div></div></section>
   </div>
 
@@ -375,13 +375,13 @@ function mulai(s) {
   muat(); sinyal();
 }
 
-/* --- sinyal + analisa lengkap (dengan nama indikator, khusus pemilik) --- */
+/* --- sinyal + analisa lengkap (dengan nama indikator, khusus pemilik). Sumber: tabel owner_analisa, tidak pernah dibersihkan --- */
 var SN = [], snBot = "semua", snSt = "jalan", SNB = {semua: "Semua", xau: "XAU", fx: "FX major", swing: "Crypto Swing", intraday: "Crypto Intraday"}, SNS = {jalan: "Berjalan", tunggu: "Menunggu", selesai: "Selesai"},
     SNT = {aktif: "Berjalan", pending: "Menunggu", tp: "Profit", sl: "Loss", be: "Impas", terisi: "Terisi", kadaluarsa: "Kadaluarsa", batal: "Batal", selesai: "Selesai"};
 function snKel(s) { return s === "aktif" ? "jalan" : s === "pending" ? "tunggu" : "selesai"; }
 function snAngka(v) { return v == null ? "–" : (+v).toLocaleString("id-ID", {maximumSignificantDigits: 7}); }
 function sinyal() {
-  sb.from("bot_signals").select("id,bot,symbol,side,tf,entry,sl,tp,status,conviction,analisa,meta,created_at,updated_at,closed_at").order("updated_at", {ascending: false}).limit(300)
+  sb.from("owner_analisa").select("id,bot,symbol,side,tf,entry,sl,tp,status,conviction,analisa,meta,created_at,updated_at,closed_at").order("updated_at", {ascending: false}).limit(500)
     .then(function (r) { if (r.error) { $("snIsi").innerHTML = '<div class="kosong2">Data sinyal gagal dimuat. Muat ulang halaman.</div>'; return; } SN = r.data; snGambar(); });
 }
 function snTab(id, o, kini, n, f) {

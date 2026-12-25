@@ -37,7 +37,7 @@ function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
 function svg(p, k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' + (k ? ' class="' + k + '"' : "") + '>' + p + '</svg>'; }
 
-// Publik tidak melihat nama indikator (Pemilik, 26 Des 2026). Catatan lengkapnya ada di Ruang Owner, tab Sinyal.
+// Publik tidak melihat nama indikator (Pemilik, 26 Des 2026). Sudah disaring di database (analisa_publik); ini lapis kedua. Catatan lengkap: Ruang Owner, tab Sinyal (tabel owner_analisa).
 function analisaPublik(t) { return String(t || "").replace(/ \([^()]*(?:EMA|ATR)\d*[^()]*\)/g, ""); }
 
 function tema() {
