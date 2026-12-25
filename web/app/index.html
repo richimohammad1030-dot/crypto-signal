@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>MyTradePro</title>
+<meta name="description" content="Aplikasi sinyal trading MyTradePro: emas, forex, dan crypto.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyTradePro">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<script>try{var t=JSON.parse(localStorage.getItem('mtp-mode'))}catch(e){}document.body.dataset.tema=t||(matchMedia('(prefers-color-scheme:dark)').matches?'gelap':'terang')</script>
+<div id="hp">
+<header id="atas"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>MyTradePro</b><em>Beta</em>
+<button class="ikon" id="tema" aria-label="Ganti tema terang atau gelap"></button>
+<button class="ikon" id="lonceng" aria-label="Buka notifikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0"/></svg><i></i></button></header>
+<main id="isi">
+
+<section class="hal on" id="beranda">
+<div id="hero"><h1 id="judul">Memuat sinyal…</h1>
+<div id="ujung"><span>Stop loss</span><span>Target</span></div><div id="lanes"><div class="tulang"></div><div class="tulang"></div><div class="tulang"></div></div><button class="lain" id="lain" hidden></button>
+<div id="putar"><button id="main" aria-label="Putar ulang pergerakan"></button><div style="flex:1"><div id="jam"><span>36 jam terakhir</span><span id="jamT"></span></div><input type="range" id="waktu" min="0" max="1000" value="1000" aria-label="Geser waktu"></div></div></div>
+<div class="badan">
+<div class="bid ajak" id="ajak" hidden><div style="display:block"><h2 id="ajJ"></h2><p class="k" id="ajI" style="margin-top:4px"></p></div><div><button class="utama" id="ajOk"></button><button class="tipis" id="ajNo">Nanti</button></div></div>
+<div class="bid" id="hitung"><div><h2 id="hj">Sinyal XAU berikutnya</h2><p class="k" id="hk"></p></div><div id="angka"></div></div>
+<div class="bid" id="denyut"><header><div><h2>Hasil sejak live</h2><span class="k" id="ket">30 transaksi, sentuh batangnya</span></div><span id="total"></span></header><div id="btg"></div></div>
+<h2 style="margin-top:6px">Insight</h2>
+<div id="wawas" tabindex="0" aria-label="Insight, geser ke samping">
+<article class="bid"><h2>Turun 50% butuh naik 100% untuk balik modal</h2><svg viewBox="0 0 280 84" aria-hidden="true"><g fill="var(--ink)"><rect x="0" y="4" width="78" height="80" rx="10"/><rect x="101" y="44" width="78" height="40" rx="10"/></g><rect x="202" y="4" width="78" height="80" rx="10" fill="var(--ink)"/><g fill="var(--bg)" font-size="17" font-weight="800" text-anchor="middle"><text x="39" y="70">$100</text><text x="140" y="70">$50</text><text x="241" y="70">$100</text></g></svg><small>Karena itu risiko per transaksi dijaga kecil.</small></article>
+<article class="bid"><h2>Kalah 5 kali beruntun itu wajar</h2><svg viewBox="0 0 280 84" aria-hidden="true"><g fill="var(--ink)"><circle cx="28" cy="44" r="22"/><circle cx="84" cy="44" r="22"/><circle cx="140" cy="44" r="22"/><circle cx="196" cy="44" r="22"/><circle cx="252" cy="44" r="22"/></g><path d="M21 37l14 14m0-14-14 14M77 37l14 14m0-14-14 14M133 37l14 14m0-14-14 14M189 37l14 14m0-14-14 14M245 37l14 14m0-14-14 14" stroke="var(--sur)" stroke-width="5" stroke-linecap="round"/></svg><small><span id="lima">Itu sebabnya risiko tiap transaksi dibatasi.</span></small></article>
+</div><p class="k" id="segarK"></p></div></section>
+
+<section class="hal kanan" id="sinyal"><div class="badan"><h1>Sinyal</h1><div class="cip" data-cip></div><div class="seg" id="segS" style="--n:3;--i:0"></div><div id="daftar" style="display:grid;gap:12px"></div></div></section>
+
+<section class="hal kanan" id="kinerja"><div class="badan"><h1>Kinerja</h1><div class="cip" data-cip></div><div id="ujiK"></div>
+<div><div id="kBesar"></div><p class="k" id="kKet"></p></div><svg id="kurva" role="img" aria-label="Kurva hasil kumulatif, geser untuk melihat tiap transaksi"></svg>
+<div class="bid" id="cincin"><svg viewBox="0 0 120 120" role="img" aria-label="Win rate"><circle cx="60" cy="60" r="50" stroke="var(--garis)"/><circle class="a" cx="60" cy="60" r="50" stroke="var(--ink)" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 60 60)"/><text id="wr" x="60" y="64" text-anchor="middle" font-size="27" font-weight="800" fill="var(--ink)"></text><text x="60" y="81" text-anchor="middle" font-size="12" fill="var(--ink2)">win rate</text></svg><dl id="kDl"></dl></div>
+<div class="bid" id="bln"><h2>Per bulan</h2><div id="blnI" style="display:grid;gap:12px"></div></div>
+<p class="k">1R = risiko satu transaksi. Hasil masa lalu tidak menjamin hasil berikutnya.</p></div></section>
+
+<section class="hal kanan" id="atur"><div class="badan"><h1>Pengaturan</h1>
+<div id="pilT"><button data-m="terang"><svg viewBox="0 0 150 86" aria-hidden="true"><rect width="150" height="86" fill="#fff"/><rect x="12" y="13" width="60" height="9" rx="4.5" fill="#161618"/><circle cx="132" cy="17" r="7" fill="#dcdcd8"/><path d="M12 48l22-9 20 7 26-15 24 8 34-14" fill="none" stroke="#161618" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="58" width="60" height="18" rx="7" fill="#ececea"/><rect x="78" y="58" width="60" height="18" rx="7" fill="#ececea"/></svg>Terang</button><button data-m="gelap"><svg viewBox="0 0 150 86" aria-hidden="true"><rect width="150" height="86" fill="#111113"/><rect x="12" y="13" width="60" height="9" rx="4.5" fill="#f3f3f1"/><circle cx="132" cy="17" r="7" fill="#37373c"/><path d="M12 48l22-9 20 7 26-15 24 8 34-14" fill="none" stroke="#f3f3f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="58" width="60" height="18" rx="7" fill="#2c2c31"/><rect x="78" y="58" width="60" height="18" rx="7" fill="#2c2c31"/></svg>Gelap</button></div>
+<div class="bid" style="background:var(--sur)"><h2 style="margin-bottom:6px">Notifikasi</h2><div id="sak"></div><div id="izin"><p class="k" id="izT"></p><button class="utama" id="izB"></button><button class="lain" id="izOff" hidden>Matikan notifikasi di HP ini</button></div></div>
+<div class="bid" id="pandu"><h2>Pasang di layar utama</h2><div class="seg" id="segH" style="--n:2;--i:0;background:var(--bg)"></div><div id="gmb"></div><p id="lgk" style="min-height:3em;font-weight:500"></p><button class="utama" id="pasang" hidden>Pasang sekarang</button><button class="utama" id="lanjut">Langkah berikutnya</button></div>
+<a class="tg" href="https://t.me/callmyxau">Telegram XAU dan Forex<small>@callmyxau</small></a><a class="tg" href="https://t.me/callcoinbybot">Telegram Crypto<small>@callcoinbybot</small></a>
+<p class="k">Sinyal bersifat informasi dan edukasi, bukan ajakan membeli atau menjual. Trading berisiko tinggi; keputusan tetap di tangan Anda.</p></div></section>
+</main>
+
+<nav id="nav" style="--i:0" aria-label="Menu"></nav>
+<div id="tirai"></div>
+<div id="lembar" role="dialog" aria-modal="true" aria-label="Rincian"><button id="pegang" aria-label="Tutup, atau tarik ke bawah"></button><div id="lIsi"></div></div>
+<button id="banner"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b id="bnJ"></b><small id="bnI"></small></span></button>
+</div>
+<script src="aplikasi.js"></script>
+</body>
+</html>
