@@ -1486,5 +1486,35 @@
   "P_semua": 0.923,
   "P_oos": 0.736,
   "siap": true
+ },
+ "F012 ACAK snr0.25/1.25 SUS+N3 er5 atas q0.85 w0 monPF pair 180h<1.1": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.82,
+  "P_oos": 0.514,
+  "siap": false
+ },
+ "F017 ACAK kunci-biaya b1.25 k0.5 p1.25 f0.5 rng5:w0.5 biaya:w0.5 mon:modul": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.844,
+  "P_oos": 0.83,
+  "siap": false
+ },
+ "F027 ACAK lintas F012x5 w0.33 + F026 jeda- #2026122518-31": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.751,
+  "P_oos": 0.669,
+  "siap": false
+ },
+ "F026 ACAK ansambel K5 #2026122518-37": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.709,
+  "P_oos": 0.637,
+  "siap": false
+ },
+ "F016 ACAK t7-keluar bNone k0.3 p1.25 f0.5 rng50 monPF0.5 jedaNone": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.763,
+  "P_oos": 0.863,
+  "siap": false
  }
 }

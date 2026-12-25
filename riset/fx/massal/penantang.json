@@ -4194,5 +4194,87 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.25 SUS+N3 er5 atas q0.85 w0 monPF pair 180h<1.1": {
+  "sejak": "2026-12-26",
+  "is_": 1.2850459419724753,
+  "oos": 0.402419234743774,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.25 k0.5 p1.25 f0.5 rng5:w0.5 biaya:w0.5 mon:modul": {
+  "sejak": "2026-12-26",
+  "is_": 1.0267107510954734,
+  "oos": 0.8523261516851826,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x5 w0.33 + F026 jeda- #2026122518-31": {
+  "sejak": "2026-12-26",
+  "is_": 0.8985422464896409,
+  "oos": 0.6552023032589982,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122518-37": {
+  "sejak": "2026-12-26",
+  "is_": 0.8955309024953815,
+  "oos": 0.678098185027592,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F016 ACAK t7-keluar bNone k0.3 p1.25 f0.5 rng50 monPF0.5 jedaNone": {
+  "sejak": "2026-12-26",
+  "is_": 0.8478457638027497,
+  "oos": 0.716045107780992,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122518-2": {
+  "sejak": "2026-12-26",
+  "is_": 0.8178437857791037,
+  "oos": 0.6649408569227871,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F016 ACAK t7-keluar bNone k0.2 p1.0 f0.5 rng50 monPF0.5 jedaNone": {
+  "sejak": "2026-12-26",
+  "is_": 0.7915250100161343,
+  "oos": 0.6453072700327059,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026122518-28": {
+  "sejak": "2026-12-26",
+  "is_": 0.7864589293939696,
+  "oos": 0.5481148349664873,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p1.5 f0.5 rng5:w0.5 biaya:- mon:modul": {
+  "sejak": "2026-12-26",
+  "is_": 0.766976920749514,
+  "oos": 0.679032397074496,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p1.0 f0.5 rng5:- biaya:- mon:pair": {
+  "sejak": "2026-12-26",
+  "is_": 0.6748961987826635,
+  "oos": 0.5958983732917094,
+  "minus": [],
+  "status": "penantang"
  }
 }

@@ -4219,5 +4219,89 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.8 w_rez0.5 mon_hari540 mon_amb1.1 mon_w0.25 mon_n15 oco_hari540 oco_amb1.5 oco_n20": {
+  "sejak": "2026-12-26",
+  "is_": 0.4522085264743036,
+  "oos": 1.496748929953779,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.5 k6_q0.9 w_rez0.5 mon_hari180 mon_amb1 mon_w0.25 mon_n15 oco_hari270 oco_amb1.3 oco_n20": {
+  "sejak": "2026-12-26",
+  "is_": 0.4399695434093395,
+  "oos": 1.6568576443436989,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl1.75 mr_q0.7 k6_q0.9 w_rez0 mon_hari540 mon_amb1.1 mon_w0.25 mon_n20 oco_hari180 oco_amb9e+09 oco_n20": {
+  "sejak": "2026-12-26",
+  "is_": 0.4258952242607981,
+  "oos": 1.5466337234094585,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun NNone bNone kNone mon(365, 1.0, 0.0) kombo1.25": {
+  "sejak": "2026-12-26",
+  "is_": 0.6193615716512284,
+  "oos": 1.5147234287834963,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N3 b0.75 k0.1 mon(180, 1.1, 0.25) kombo1.0": {
+  "sejak": "2026-12-26",
+  "is_": 0.5843604659179592,
+  "oos": 1.6370556049700076,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N4 b0.75 k0.3 mon(180, 0.8, 0.5) kombo1.25": {
+  "sejak": "2026-12-26",
+  "is_": 0.5767494747025766,
+  "oos": 1.9295867900575558,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 VCEw1.0 rezim(1, 1) kunci(3, 0.75, 0.2)": {
+  "sejak": "2026-12-26",
+  "is_": 0.4847903811655432,
+  "oos": 1.909611578064166,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 VCEw0.75 rezim(0, 0) kunci(3, 0.5, 0.2)": {
+  "sejak": "2026-12-26",
+  "is_": 0.4579917978723147,
+  "oos": 2.1899868392360955,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.75+VCEw0.75 rezim(1, 0) kunci(4, 0.75, 0.2)": {
+  "sejak": "2026-12-26",
+  "is_": 0.4577373383353333,
+  "oos": 1.9468035416742462,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.3 mon(120, 0.9, 0.5) kombo1.0": {
+  "sejak": "2026-12-26",
+  "is_": 0.44839863331070207,
+  "oos": 2.1103527098687973,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }
