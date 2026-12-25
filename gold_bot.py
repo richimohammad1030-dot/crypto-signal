@@ -137,11 +137,14 @@ def fetch_xau(now=None):
     print(f"Unduh Dukascopy XAU {time.time() - mulai:.0f} dtk (batas {UNDUH_MAKS_S:.0f})", flush=True)
     ada = {r[0] for r in rows}
     rows = sorted(rows + [c for c in ekor if c[0] not in ada], key=lambda r: r[0])
-    pakai = {}
+    pakai = {}; ujung = max(ada) if ada else 0
     try:
         rows, pakai = isi_cadangan(rows, now)
     except Exception as e:
         print("Cadangan Hyperliquid/Yahoo gagal:", e)
+    # jam di ujung data yang tetap kosong setelah cadangan: potong di sana (tanpa lubang), run berikutnya melanjutkan
+    lubang = [k for k in jam_hilang(rows, now) if k > ujung]
+    if lubang: rows = [r for r in rows if r[0] < lubang[0]]
     rows = [[r[0]] + [round(v + EXNESS_OFF, 3) for v in r[1:5]] for r in rows if not _libur(r[0])]
     return rows, {"gagal_hari": gagal, "cadangan": pakai}
 
@@ -272,9 +275,10 @@ def _duka_jam_xau(k):
 def fetch_dukascopy(after_ts):
     """Ujung data (jam setelah riwayat harian): candle H1 XAU/USD Dukascopy (harga BID) yang sudah close dan open > after_ts.
     Hanya jam pasar buka (bukan libur) yang diminta. Hari lampau dengan > 8 jam dibutuhkan memakai file M1 harian; bila belum
-    terbit atau gagal, dan untuk hari berjalan, file tick per jam. Berhenti di jam pertama yang gagal agar tidak ada lubang.
+    terbit atau gagal, dan untuk hari berjalan, file tick per jam. Riset: berhenti di jam pertama yang gagal agar tidak ada lubang.
     26 Des 2026: jam yang sudah terunduh disimpan di gold_jam.json (dulu tiap run mengunduh ulang seluruh hari) dan jam yang
-    kurang diunduh 4 sekaligus. Jam yang gagal tidak membuang jam lain: hasilnya tersimpan untuk run berikutnya."""
+    kurang diunduh 4 sekaligus. Di run bot (_BATAS terisi) jam yang gagal dilewati: fetch_xau mengisinya dari cadangan, dan memotong
+    data di jam itu bila cadangan juga gagal."""
     from concurrent.futures import ThreadPoolExecutor
     now = time.time(); hari_ini = int(now // 86400); hidup = _BATAS is not None
     try: simpan = {int(k): v for k, v in json.load(open(JAM_FILE)).items()} if hidup and os.path.exists(JAM_FILE) else {}
@@ -304,7 +308,7 @@ def fetch_dukascopy(after_ts):
         except Exception as e: print("Simpan jam XAU gagal:", e)
     for k in jam:
         r = hasil[k]
-        if r is None and not _tepi_pekan(k):            # jam tepi akhir pekan (bisa kosong) gagal -> lewati, bukan lubang data
+        if r is None and not hidup and not _tepi_pekan(k):   # jam tepi akhir pekan (bisa kosong) gagal -> lewati, bukan lubang data
             out = {t: x for t, x in out.items() if t < k}; break
         if r: out[k] = r
     return [out[k] for k in sorted(out) if k > after_ts and k + 3600 <= now and not (out[k][1] == out[k][2] == out[k][3] == out[k][4])]

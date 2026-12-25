@@ -120,10 +120,27 @@ class UnduhXau(unittest.TestCase):
         self.assertEqual(a[5][1:], [3028.0, 3028.5, 3027.5, 3028.2]); self.assertEqual(len(self.minta), 10)
         b = self.jalan(U(2026, 12, 23, 12) + 300, sejak); self.assertEqual(b[:10], a); self.assertEqual(sorted(self.minta), ["23/09h", "23/10h", "23/11h"])
 
-    def test_gagal_tanpa_lubang_lalu_pulih(self):
-        U = self.utc; sejak = U(2026, 12, 22, 23); self.rusak = {"23/04h"}
-        a = self.jalan(U(2026, 12, 23, 10) + 300, sejak); self.assertEqual(len(a), 4)
-        self.rusak = set(); b = self.jalan(U(2026, 12, 23, 10) + 900, sejak); self.assertEqual(len(b), 10); self.assertEqual(sorted(self.minta), ["23/04h", "23/09h"])
+    def test_riset_berhenti_di_kegagalan_pertama(self):
+        U = self.utc; self.rusak = {"23/04h"}
+        self.assertEqual(len(self.jalan(U(2026, 12, 23, 10) + 300, U(2026, 12, 22, 23), hidup=False)), 4); self.assertFalse(os.path.exists(self.g.JAM_FILE))
+
+    def test_bot_jam_gagal_diisi_cadangan_atau_dipotong(self):
+        import types, time as T
+        U = self.utc; g = self.g; now = U(2026, 12, 23, 10) + 300; self.rusak = {"23/04h"}
+        g.time = types.SimpleNamespace(**{**vars(T), "time": lambda: now})
+        dasar = [[k, 3000.0, 3001.0, 2999.0, 3000.5] for k in range(U(2026, 12, 1, 0), U(2026, 12, 23, 0), 3600) if g._pasar_buka(k)]
+        lama = g.isi_lubang, g.isi_cadangan
+        try:
+            g.isi_lubang = lambda *a, **k: (dasar, [], [])
+            g.isi_cadangan = lambda rows, now: (sorted(rows + [[U(2026, 12, 23, 4), 3027.0, 3028.0, 3026.0, 3027.5]]), {"uji": 1})
+            rows, info = g.fetch_xau(now); D = {r[0]: r for r in rows}
+            self.assertEqual(sum(k >= U(2026, 12, 23, 0) for k in D), 10); self.assertEqual(D[U(2026, 12, 23, 4)][4], round(3027.5 + g.EXNESS_OFF, 3))
+            self.assertEqual(D[U(2026, 12, 23, 9)][4], round(3032.2 + g.EXNESS_OFF, 3)); self.assertIsNone(g._BATAS)
+            g.isi_cadangan = lambda rows, now: (rows, {})
+            self.assertEqual(g.fetch_xau(now)[0][-1][0], U(2026, 12, 23, 3))
+            self.rusak = set(); self.minta.clear()
+            self.assertEqual(g.fetch_xau(now)[0][-1][0], U(2026, 12, 23, 9)); self.assertEqual(sorted(self.minta), ["23/04h", "23/09h"])
+        finally: g.isi_lubang, g.isi_cadangan = lama
 
     def test_libur_tidak_diunduh(self):
         U = self.utc; self.jalan(U(2026, 12, 25, 16) + 300, U(2026, 12, 24, 18)); self.assertFalse([m for m in self.minta if m.startswith("25/")])

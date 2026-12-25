@@ -22,4 +22,4 @@ jobs:
           python-version: "3.12"
       - run: pip install -q numpy
       - run: python -m unittest discover -s tes
-      - run: timeout 1500 python -u uji_unduh.py lama
+      - run: timeout 1500 python -u uji_unduh.py

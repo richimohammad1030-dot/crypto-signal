@@ -17,3 +17,5 @@ print('selisih terbesar tick vs berkas harian yang dipakai bot:',max(b),'USD dar
 if 'lama' in sys.argv:
     d,r,i=ambil(lama,U(2026,12,23,16)+300); s=[k for k in r if k in R[16]]
     print(f'LAMA jam 16:05: {d:.0f} dtk · cadangan {i["cadangan"]} · candle sama {sum(r[k]==R[16][k] for k in s)}/{len(s)} · jumlah {len(r)} vs {len(R[16])}',flush=True)
+import io, contextlib
+asl=[k for k in A if k in R[16] and R[16][k][1:]==A[k]]; print('candle identik dengan berkas harian:',len(asl),'dari 16')
