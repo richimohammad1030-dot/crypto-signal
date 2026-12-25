@@ -27,9 +27,13 @@ Permintaan pemilik (24 Des 2026): mesin FX baru dicari dulu dan ditargetkan kete
 | R12 | Posisi trader besar (COT) | cot_*.zip | Posisi spekulan ekstrem → arah mingguan |
 | R13 | Aset lain menuntun FX dalam hari | m5 SPXUSD, NSXUSD, WTIUSD, XAGUSD | Indeks → JPY/AUD, minyak → CAD, saat FX belum menyusul |
 | R14 | Instrumen lain di akun Cent | m5 SPXUSD, NSXUSD, XAGUSD, WTIUSD (HistData ±2010+; PILIH 2011–2016) | Efek jam/hari yang dikenal di indeks saham; hanya sebagai pelengkap mesin |
+| R16 | Lelang obligasi AS (tambahan 25 Des) | API fiscaldata.treasury.gov (auctions_query, terbuka, sejak 2006; akses sudah dicek) | Dealer harus menyerap obligasi baru: yield naik sebelum lelang dan turun sesudahnya [Lou, Yan & Zhang 2013]. Apakah USD/JPY ikut? Jadwal diumumkan berhari-hari sebelumnya. Belum pernah diuji di proyek |
+| R17 | Kurs tengah yuan harian (tambahan 25 Des) | chinamoney.com.cn CcprHisNew (akses dicek Jan 2016; kelengkapan sebelum itu BELUM dicek) | Kejutan kurs tengah bank sentral Tiongkok ±01:15 UTC -> AUD/NZD/JPY di sesi Asia. Bila data mulai terlalu telat untuk PILIH, tulis 'data tidak cukup', jangan pindah masa |
 | R15 | Gabungan | pelengkap yang lolos | TRIO + pelengkap, risiko rata, `trio.mesin_akhir()` |
 
 Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis di pra-daftar.
+
+Catatan data (25 Des): AUDJPY HistData 2012 hanya berisi 7-22 Okt; WTIUSD jarang sejak Des 2023; indeks & WTI mulai Nov 2010, XAG Mei 2009. Sebelum menulis pra-daftar, cek juga `riset/push_2026_12_22/PRADAFTAR*.md` (banyak ide indeks & arus dana sudah diuji di sana). Persiapan data ±22 menit.
 
 ## Status
 | Kode | Sesi | Hasil |
@@ -38,7 +42,9 @@ Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis d
 | R11 | 24 Des 13:23 | GAGAL gerbang jumlah: "ikut reaksi 24 jam" Sharpe +1,00, PF 2,04, 9/11 tahun, tetapi 14,5 keputusan/tahun (syarat 15). UJI tersegel |
 | R11B | 24 Des 19:23 | GAGAL gerbang 1: BoC+RBA+SNB sendiri Sharpe −0,11, PF 0,91, 4/10 tahun (99 keputusan). "Ikut reaksi" DITUTUP. RBNZ tidak dipakai (jadwal resmi tidak bisa dibaca). UJI tersegel |
 | R12 | 24 Des 19:23 | GAGAL di PILIH: 12 varian, terbaik B H2 Sharpe +0,20. Melawan posisi ekstrem rugi di 8 dari 8 varian; arah tidak boleh dibalik. UJI tersegel |
-| R13 | berikutnya | Belum ada pra-daftar |
+| R13 | 25 Des 13:23 | GAGAL di PILIH: 12 varian, terbaik perak -> AUD/NZD W120 Sharpe +0,03. Indeks -> JPY/AUD −0,11..−0,61; minyak -> CAD −0,70..−1,59. FX yang belum menyusul tidak menyusul. UJI tersegel |
+| R14 | 25 Des 13:23 | GAGAL di PILIH: 12 varian, semua minus. Candle pembuka −0,09, balik gap −0,46..−0,98, selisih USTEC-US500 −1,64..−4,61. UJI tersegel |
+| R16 | berikutnya | Belum ada pra-daftar |
 
 ## Penutup 31 Desember
 Sesi terakhir menulis putusan: **KETEMU** (nama mesin, tabel T1–T8, mulai uji maju 1 Jan) atau **BELUM KETEMU** (kandidat terbaik yang tetap diuji di Q1, kekurangannya, dan apa yang akan dicoba berikutnya). Aturan 31 Maret tetap berlaku: belum lolos → FX stop dan modal pindah ke bot yang lolos.

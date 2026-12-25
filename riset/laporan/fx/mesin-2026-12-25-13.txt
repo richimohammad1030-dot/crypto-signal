@@ -1,0 +1,36 @@
+🔬 CARI MESIN FX BARU · Jumat 25 Des, sesi 13:23
+
+Putusan: BELUM KETEMU. Dua keluarga diuji, dua-duanya gagal di masa pilih (s.d. 2016). Masa 2017-2026 tetap belum dibuka.
+
+1️⃣ R13 · Aset lain menuntun FX dalam hari yang sama: GAGAL
+• Idenya: saat indeks saham, minyak, atau perak bergerak tajam dan FX belum ikut, masuk FX searah lalu tahan 2-4 jam.
+• Indeks AS → yen dan AUD: Sharpe −0,11 s.d. −0,61
+• Minyak → CAD: −0,70 s.d. −1,59
+• Perak → AUD dan NZD: −0,30 s.d. +0,03 (syarat 0,70)
+• Artinya: kalau FX belum ikut dalam 1-2 jam, biasanya memang tidak akan ikut. Sebelum biaya untungnya paling tinggi 0,03R per trade, habis oleh spread.
+
+2️⃣ R14 · Efek jam bursa di US500 dan USTEC: GAGAL
+• Ikut arah candle pembuka bursa New York: −0,09 s.d. −1,23
+• Melawan gap pembukaan: −0,46 s.d. −0,98
+• Selisih USTEC lawan US500 yang melebar, tunggu menutup: −1,64 s.d. −4,61
+• Semua 12 varian minus. Candle pembuka 5 menit untung sebelum biaya (+0,18R), tetapi biayanya 0,19R. Rentang 15 dan 30 menit hampir nol sebelum biaya, jadi tidak bisa diandalkan.
+
+🔎 Catatan data
+• Data AUDJPY tahun 2012 ternyata bolong di sumbernya (hanya 7-22 Oktober). Tidak saya tambal. Dampaknya satu pasangan di satu tahun, jadi tidak mengubah putusan gagal mana pun.
+• Satu ide di R13 saya ganti sebelum menghitung, karena mirip uji 22 Des yang sudah gagal.
+
+📊 Rekap 24-25 Des (di luar babak awal R1-R9)
+• R10 selisih suku bunga: gagal
+• R11 dan R11B jadwal bank sentral: gagal
+• R12 posisi trader besar: gagal
+• R13 aset lain menuntun FX: gagal
+• R14 indeks saham AS: gagal
+
+📌 Sisa jatah masa UJI: 6 dari 6. Susunan TRIO + pelengkap: 2 dari 2.
+
+➡️ Sesi berikutnya (25 Des 19:23)
+Antrean lama sudah habis. Saya tambah dua keluarga dari sumber data yang belum pernah dipakai:
+• R16 lelang obligasi pemerintah AS: jadwalnya diumumkan sebelumnya, apakah USD dan yen bergerak teratur di sekitarnya. Datanya sudah dicek bisa diambil.
+• R17 kurs tengah yuan harian dari bank sentral Tiongkok → AUD, NZD, yen. Kelengkapan data lamanya belum dicek.
+
+Jujur soal peluang: semua keluarga yang diuji sejak 24 Des gagal, dan sebagian besar tidak dekat dengan syarat. Kemungkinan "belum ketemu" di 31 Des besar. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus dan rugi beruntun 11. Bot live tidak diubah.
