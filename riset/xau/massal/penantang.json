@@ -4135,5 +4135,89 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N3 b1.0 k0.05 mon(540, 0.8, 0.5) kombo1.5": {
+  "sejak": "2026-12-25",
+  "is_": 0.5923910930891132,
+  "oos": 2.026333353370001,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.6 w_rez0 mon_hari180 mon_amb0.9 mon_w0.25 mon_n15 oco_hari365 oco_amb9e+09 oco_n8": {
+  "sejak": "2026-12-25",
+  "is_": 0.3393109970599257,
+  "oos": 1.6915901536151017,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.9 w_rez0.5 mon_hari180 mon_amb0.9 mon_w0.25 mon_n20 oco_hari270 oco_amb1.2 oco_n20": {
+  "sejak": "2026-12-25",
+  "is_": 0.2883725092612263,
+  "oos": 1.6738025880454162,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.5 rezim(1, 1) kunci(3, 0.5, 0.2)": {
+  "sejak": "2026-12-25",
+  "is_": 0.5740079343984369,
+  "oos": 2.087406167730601,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl1.75 mr_q0.8 k6_q0.7 w_rez0.5 mon_hari270 mon_amb1.1 mon_w0 mon_n30 oco_hari365 oco_amb9e+09 oco_n12": {
+  "sejak": "2026-12-25",
+  "is_": 0.5362929438554329,
+  "oos": 2.0838871765865,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew1.0 rezim(0, 0) kunci(3, 0.5, 0.2)": {
+  "sejak": "2026-12-25",
+  "is_": 0.44496994251876365,
+  "oos": 2.146610799052953,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0 rezim(1, 0) kunci(4, 0.75, 0.2)": {
+  "sejak": "2026-12-25",
+  "is_": 0.41452492674504554,
+  "oos": 1.8366255765597608,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.5 mr_q0.6 k6_q0.9 w_rez0.75 mon_hari365 mon_amb0.9 mon_w0 mon_n15 oco_hari365 oco_amb1.1 oco_n12": {
+  "sejak": "2026-12-25",
+  "is_": 0.3910055097949578,
+  "oos": 1.6586800574980352,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0 rezim(0, 0) kunci(4, 0.75, 0.1)": {
+  "sejak": "2026-12-25",
+  "is_": 0.3701047075437257,
+  "oos": 1.7847827074581188,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+GAPw0.5 rezim(1, 0) kunci(4, 0.5, 0.1)": {
+  "sejak": "2026-12-25",
+  "is_": 0.2890823212237561,
+  "oos": 1.7976629726288669,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }

@@ -4110,5 +4110,89 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122505-13": {
+  "sejak": "2026-12-25",
+  "is_": 1.0219993199422448,
+  "oos": 0.7536559103635457,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.25 N3 rng5 bawah q0.3 w0 SUS mom20 bawah q0.15 w0.5 jeda8": {
+  "sejak": "2026-12-25",
+  "is_": 0.9938902932374087,
+  "oos": 0.4393211697477612,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122505-21": {
+  "sejak": "2026-12-25",
+  "is_": 0.9064092622778063,
+  "oos": 0.7014181970483583,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122505-12": {
+  "sejak": "2026-12-25",
+  "is_": 0.8892061612762089,
+  "oos": 0.6934554518671762,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.5 p1.5 f0.33 rng5:- biaya:- mon:modul": {
+  "sejak": "2026-12-25",
+  "is_": 0.6689975288859084,
+  "oos": 0.5042721017783275,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.25 SUS+N3 er5 atas q0.7 w0.5 monPF strat 180h<0.9": {
+  "sejak": "2026-12-25",
+  "is_": 1.2827635329742222,
+  "oos": 0.6079630577015521,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr1/1.25 N3 vol atas q0.9 w0.5 SUS+N3 er20 atas q0.85 w0 monPF pair 730h<1.0": {
+  "sejak": "2026-12-25",
+  "is_": 1.2011272194113845,
+  "oos": 0.541945046878422,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.75/1.25 N3 er20 atas q0.8 w0.5 N3 rng5 bawah q0.1 w0 monPF pair 365h<0.9 jeda8": {
+  "sejak": "2026-12-25",
+  "is_": 1.19140970970275,
+  "oos": 0.6403335145617123,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.5 SUS rng5 atas q0.85 w0.5 jeda5": {
+  "sejak": "2026-12-25",
+  "is_": 1.1062497124367634,
+  "oos": 0.8484857398408973,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 SUS+N3 er5 bawah q0.1 w0 N3 er20 bawah q0.2 w0": {
+  "sejak": "2026-12-25",
+  "is_": 1.0233912047990938,
+  "oos": 0.5409638170613315,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
  }
 }
