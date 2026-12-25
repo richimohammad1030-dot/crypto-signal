@@ -14,11 +14,12 @@ permissions:
 jobs:
   uji:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -q numpy
-      - run: python -m unittest discover -s tes -v
+      - run: python -m unittest discover -s tes
+      - run: timeout 1500 python -u uji_unduh.py lama

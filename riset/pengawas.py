@@ -14,6 +14,8 @@ Pemakaian: python riset/pengawas.py <repo> [data_dir]"""
 import datetime as dt, glob, gzip, html, json, os, re, sys, time
 import numpy as np
 REPO = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
+sys.path.insert(0, REPO)
+import libur                                       # 26 Des 2026: hari libur pasar bukan "data bolong" / "bot berhenti"
 DATA = sys.argv[2] if len(sys.argv) > 2 else "/tmp/data"
 WIB = dt.timezone(dt.timedelta(hours=7)); NOW = time.time()
 BOTS = ("xau", "fx", "crypto", "intraday")
@@ -27,7 +29,17 @@ def jl(p, d=None):
     except Exception: return d
 
 
-def hari_bursa(d): return time.gmtime(d * 86400).tm_wday < 5
+def hari_bursa(d, b): return time.gmtime(d * 86400).tm_wday < 5 and not libur.nama_utc(b, d * 86400)
+
+
+def min_candle(d): return 15 if time.gmtime(d * 86400)[1:3] == (12, 24) else 20      # 24 Des pasar tutup lebih awal
+
+
+def candle_terakhir(b, now):
+    """Open candle jam kerja terakhir yang seharusnya sudah diproses bot XAU/FX (Sen-Jum 00:00-15:00 UTC, bukan hari libur)."""
+    k = int(now) // 3600 * 3600 - 3600
+    while time.gmtime(k).tm_wday > 4 or time.gmtime(k).tm_hour > 15 or libur.nama_utc(b, k): k -= 3600
+    return k
 
 
 # ---------------- A. data ----------------
@@ -38,7 +50,7 @@ def cek_data():
         n = {}
         for x in k:
             if x[0] >= NOW - 22 * 86400: n[x[0] // 86400] = n.get(x[0] // 86400, 0) + 1
-        kurang = [d for d in range(int(NOW // 86400) - 21, int(NOW // 86400) - 1) if hari_bursa(d) and n.get(d, 0) < 20]
+        kurang = [d for d in range(int(NOW // 86400) - 21, int(NOW // 86400) - 1) if hari_bursa(d, "xau") and n.get(d, 0) < min_candle(d)]
         info["xau"].append(f"data Dukascopy XAU 21 hari: {len(kurang)} hari bursa < 20 candle")
         if kurang: alarm["xau"].append(f"DATA: Dukascopy XAU bolong {len(kurang)} hari bursa: "
                                        + ", ".join(time.strftime("%d %b", time.gmtime(d * 86400)) for d in kurang[-6:]))
@@ -54,7 +66,7 @@ def cek_data():
         # 18 Des 2026: hanya hari yang SEHARUSNYA sudah lengkap di data bot. Bot FX tidak jalan 23:39-07:39 WIB, jadi saat
         # pengawas jalan (07:02 WIB) candle 16:00-23:00 UTC kemarin memang belum diunduh -> dulu alarm palsu tiap pagi.
         akhir = (max(x[0] for x in rows) + 3600) // 86400
-        kurang = [d for d in range(int(NOW // 86400) - 10, min(int(NOW // 86400), akhir)) if hari_bursa(d) and n.get(d, 0) < 20]
+        kurang = [d for d in range(int(NOW // 86400) - 10, min(int(NOW // 86400), akhir)) if hari_bursa(d, "fx") and n.get(d, 0) < min_candle(d)]
         if kurang: alarm["fx"].append(f"DATA: {p} kurang candle di {len(kurang)} hari bursa ("
                                       + ", ".join(time.strftime("%d %b", time.gmtime(d * 86400)) for d in kurang[-4:]) + ")")
     # umur state (bot berhenti?)
@@ -69,8 +81,7 @@ def cek_data():
         else:
             # XAU & FX hanya jalan Senin-Jumat 07-23 WIB (candle open 00:00-15:00 UTC). Umur dihitung terhadap candle jam
             # kerja terakhir yang seharusnya sudah diproses (dulu: NOW - lt -> alarm palsu "tidak maju 8 jam" tiap pagi).
-            harap = int(NOW) // 3600 * 3600 - 3600
-            while time.gmtime(harap).tm_wday > 4 or time.gmtime(harap).tm_hour > 15: harap -= 3600
+            harap = candle_terakhir(b, NOW)
         if lt and harap - lt > batas:
             alarm[b].append(f"BOT: state tidak maju {(harap - lt) / 3600:.0f} jam kerja (bot berhenti / data macet?)")
 
@@ -132,7 +143,8 @@ def cek_sesi():
         tg = max(tgs)
         umur = (dt.date.today() - dt.date.fromisoformat(tg)).days
         info[b].append(f"sesi riset terakhir {tg}")
-        if umur > 5: alarm[b].append(f"SESI RISET TERLAMBAT: laporan terakhir {umur} hari lalu (jadwal 2x/minggu) → cek scheduled task")
+        jeda = b in ("crypto", "intraday") and dt.date.today() < dt.date(2027, 1, 6)      # sesi 2 bot ini dijeda pemilik s.d. 31 Des
+        if umur > 5 and not jeda: alarm[b].append(f"SESI RISET TERLAMBAT: laporan terakhir {umur} hari lalu (jadwal 2x/minggu) → cek scheduled task")
 
 
 def main():

@@ -18,7 +18,7 @@ concurrency:
 jobs:
   gold:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15     # unduhan dibatasi XAU_UNDUH_MAKS_S (240 dtk) di gold_bot.py
     steps:
       - uses: actions/checkout@v5
         with:
@@ -35,4 +35,4 @@ jobs:
           XAU_RISK_PCT: ${{ vars.XAU_RISK_PCT }}
         run: python gold_bot.py
       - name: Simpan state
-        run: bash alat/simpan.sh "xau state $(date -u +%Y-%m-%dT%H:%M)" gold_state.json jurnal gold_cache.json
+        run: bash alat/simpan.sh "xau state $(date -u +%Y-%m-%dT%H:%M)" gold_state.json jurnal gold_cache.json gold_jam.json
