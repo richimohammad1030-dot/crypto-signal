@@ -1234,12 +1234,12 @@
  },
  "web": {
   "ids": {},
-  "t": 1798147838
+  "t": 1798157200
  },
  "cad2_log": {
-  "Hyperliquid": 19
+  "Hyperliquid": 2
  },
  "cad_aktif": true,
- "cad2_warn": 1798147837,
+ "cad2_warn": 1798157200,
  "libur": "2026-12-25"
 }
