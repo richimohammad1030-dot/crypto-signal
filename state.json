@@ -40,17 +40,17 @@
   "BNB": {
    "pend": [
     1,
-    483.66,
-    452.74432644634476
+    472.3,
+    442.5567223978044
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 6.392,
-    "ext": 2.125,
-    "trend": 0.696,
-    "dist": 6.744,
-    "mom20": -5.286,
+    "slpct": 6.298,
+    "ext": 3.804,
+    "trend": 0.789,
+    "dist": 2.232,
+    "mom20": 7.789,
     "rank": 2,
     "btc": 1,
     "skor": 4
@@ -76,16 +76,16 @@
    "pend": [
     1,
     63.27,
-    58.03434463798257
+    57.966692190894946
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 8.275,
-    "ext": 1.708,
-    "trend": 0.605,
-    "dist": 5.302,
-    "mom20": -3.75,
+    "slpct": 8.382,
+    "ext": 3.708,
+    "trend": 0.667,
+    "dist": 3.092,
+    "mom20": 6.266,
     "rank": 4,
     "btc": 1,
     "skor": 3
@@ -223,16 +223,16 @@
    "pend": [
     1,
     44.41,
-    41.03182633914771
+    40.91979128676587
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 7.607,
-    "ext": 0.691,
-    "trend": 1.006,
-    "dist": 5.731,
-    "mom20": 10.326,
+    "slpct": 7.859,
+    "ext": 2.097,
+    "trend": 0.959,
+    "dist": 4.057,
+    "mom20": 26.641,
     "rank": 14,
     "btc": 1,
     "skor": 3
@@ -306,16 +306,16 @@
    "pend": [
     1,
     182.8,
-    166.71387839389556
+    167.52672534381642
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.8,
-    "ext": 0.673,
-    "trend": 1.126,
-    "dist": 8.206,
-    "mom20": 3.164,
+    "slpct": 8.355,
+    "ext": 1.9,
+    "trend": 1.158,
+    "dist": 7.385,
+    "mom20": 17.643,
     "rank": 20,
     "btc": 1,
     "skor": 1
@@ -341,19 +341,19 @@
    "pend": [
     1,
     0.139,
-    0.11834791834865331
+    0.11912509100260014
    ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 14.858,
-    "ext": 3.256,
-    "trend": 1.658,
-    "dist": 4.261,
-    "mom20": 34.031,
+    "slpct": 14.298,
+    "ext": 4.43,
+    "trend": 1.746,
+    "dist": 3.22,
+    "mom20": 53.756,
     "rank": 22,
     "btc": 1,
-    "skor": 0
+    "skor": -1
    }
   },
   "QNT": {
@@ -372,18 +372,22 @@
    }
   },
   "AAVE": {
-   "pend": null,
+   "pend": [
+    1,
+    100.02,
+    91.07600152291126
+   ],
    "pos": null,
-   "conv": "LOW",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.076,
-    "ext": 0.168,
-    "trend": 0.315,
-    "dist": 9.656,
-    "mom20": -6.506,
+    "slpct": 8.942,
+    "ext": 1.902,
+    "trend": 0.406,
+    "dist": 5.018,
+    "mom20": 22.245,
     "rank": 23,
-    "btc": -1,
-    "skor": -1
+    "btc": 1,
+    "skor": 1
    }
   },
   "ONDO": {
@@ -424,11 +428,7 @@
    }
   },
   "GRAM": {
-   "pend": [
-    -1,
-    0.626,
-    0.6902166121526409
-   ],
+   "pend": null,
    "pos": null,
    "conv": "LOW",
    "feat": {
@@ -729,17 +729,17 @@
   "INJ": {
    "pend": [
     1,
-    6.121,
-    5.477024197108558
+    5.596,
+    4.990184274615199
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.521,
-    "ext": 1.749,
-    "trend": 0.402,
-    "dist": 12.311,
-    "mom20": -15.402,
+    "slpct": 10.826,
+    "ext": 2.675,
+    "trend": 0.485,
+    "dist": 5.243,
+    "mom20": 1.722,
     "rank": 44,
     "btc": 1,
     "skor": 1
@@ -813,7 +813,7 @@
    }
   }
  },
- "last_ts": 1798149600,
+ "last_ts": 1798153200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -823,7 +823,8 @@
  "day_log": {
   "date": "2026-12-25",
   "new": [
-   "INJUSDT"
+   "INJUSDT",
+   "AAVEUSDT"
   ],
   "upd": {
    "BNBUSDT": [
@@ -833,11 +834,19 @@
    "SOLUSDT": [
     64.81,
     59.99282495755535
+   ],
+   "INJUSDT": [
+    6.121,
+    5.477024197108558
    ]
   },
   "cancel": [
    [
     "FILUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "GRAMUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1483,7 +1492,7 @@
    -0.557
   ]
  ],
- "digest_key": "2026-12-25-0",
+ "digest_key": "2026-12-25-1",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1525,12 +1534,6 @@
  "recap_month": "2026-11-01T00:00:00+07:00",
  "web": {
   "ids": {
-   "GRAM": {
-    "id": "swing-6206e6dffe1f",
-    "t": 1797926579,
-    "sym": "GRAMUSDT",
-    "d": -1
-   },
    "SOL": {
     "id": "swing-4ddf9cb39e8c",
     "t": 1797969855,
@@ -1584,15 +1587,23 @@
     "t": 1798142655,
     "sym": "INJUSDT",
     "d": 1
+   },
+   "AAVE": {
+    "id": "swing-4f7cfdb218c0",
+    "t": 1798157041,
+    "sym": "AAVEUSDT",
+    "d": 1
    }
   },
-  "t": 1798153987
+  "t": 1798157041
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.398,
   "n": 71,
-  "t": 1798153987
+  "t": 1798156994
  },
- "fund_gagal": []
+ "fund_gagal": [
+  "NIGHT"
+ ]
 }
