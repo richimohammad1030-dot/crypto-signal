@@ -1,0 +1,33 @@
+🔬 CARI MESIN FX BARU · Jumat 25 Des, sesi 19:23
+
+Putusan: BELUM KETEMU. Dua keluarga dari sumber data baru diuji, dua-duanya gagal di masa pilih (2006-2016). Masa 2017-2026 tetap belum dibuka.
+
+1️⃣ R16 · Lelang obligasi pemerintah AS → dolar: GAGAL
+• Idenya: bunga obligasi AS biasanya naik menjelang lelang lalu turun sesudahnya. Apakah dolar ikut? Diuji di USDJPY, USDCHF, EURUSD, ±62 hari lelang per tahun.
+• Beli dolar menjelang lelang: Sharpe −0,16 s.d. −0,95
+• Jual dolar sesudah lelang: −0,62 bila keluar di hari yang sama, +0,36 bila ditahan 24 jam (syarat 0,70)
+• Pola beberapa hari sebelum dan sesudah lelang: −0,12 s.d. 0,00
+• Ikut hasil lelang (permintaan kuat atau lemah): −0,39 s.d. +0,01
+• Artinya: versi terbaik (tahan 24 jam) untung di 8 dari 11 tahun, tetapi hanya +0,04R per trade dengan PF 1,13 (syarat 1,15), dan versi tetangganya minus. Itu belum cukup untuk membedakan pola asli dari kebetulan, jadi tidak dilanjutkan.
+
+2️⃣ R17 · Kurs tengah yuan harian → AUD dan NZD: GAGAL
+• Idenya: bila bank sentral Tiongkok menetapkan yuan lebih lemah dari dugaan, AUD dan NZD ikut melemah.
+• Ikut kejutan hari itu: −0,32 s.d. −0,80
+• Ikut kejutan 5 hari terakhir: −0,24 s.d. +0,06
+• Artinya: ikut kejutan hari itu rugi bahkan sebelum biaya. Versi 5 hari untung +0,04R sebelum biaya, lalu habis oleh biaya 0,03R.
+
+🔎 Catatan data
+• Data kurs tengah yuan 2006-2016 ternyata lengkap (±243 hari per tahun), jadi putusan gagal ini bukan karena data kurang.
+• Data AUDJPY 2012 bolong di sumbernya. Untuk tahun itu dipakai AUDUSD dan NZDUSD saja; aturannya ditulis sebelum angka keluar.
+
+📊 Rekap 24-25 Des (di luar babak awal R1-R9)
+Gagal semua: R10 selisih suku bunga, R11 dan R11B jadwal bank sentral, R12 posisi trader besar, R13 aset lain menuntun FX, R14 indeks saham AS, R16 lelang obligasi, R17 kurs tengah yuan.
+
+📌 Sisa jatah masa UJI: 6 dari 6. Susunan TRIO + pelengkap: 2 dari 2.
+
+➡️ Sesi berikutnya (26 Des 13:23)
+Dua keluarga baru masuk antrean:
+• R18 arus modal mingguan investor Jepang (Kementerian Keuangan Jepang) → pasangan yen. Datanya sudah dicek: mingguan sejak 2005.
+• R19 selisih AUD, NZD, CAD yang melebar lalu menutup lagi dalam 1-3 minggu.
+
+Jujur soal peluang: sudah 8 uji sejak 24 Des tanpa satu pun lolos. Yang paling dekat hanya R11, dan sinyalnya tidak terbukti saat dicoba di bank sentral lain (R11B). Kemungkinan "belum ketemu" di 31 Des tetap besar. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus dan rugi beruntun 11. Bot live tidak diubah.
