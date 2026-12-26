@@ -1,40 +1,34 @@
 {
- "diperbarui": "2026-12-26 00:30",
+ "diperbarui": "2026-12-27 00:15",
  "alarm": {
   "xau": [
-   "BOT: state tidak maju 19 jam kerja (bot berhenti / data macet?)",
    "KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
   ],
   "fx": [
-   "BOT: state tidak maju 24 jam kerja (bot berhenti / data macet?)",
-   "PENANTANG SIAP (6, P ≥ 0,90): F027 ACAK lintas F012x1 w0.5 + F026 jeda- #2026122305-27 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (5, P ≥ 0,90): F012 ACAK snr0.75/1.25 B3 rng5 atas q0.9 w0.5 N3 vol atas q0.9 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
-  "crypto": [
-   "SESI RISET TERLAMBAT: laporan terakhir 7 hari lalu (jadwal 2x/minggu) → cek scheduled task"
-  ],
-  "intraday": [
-   "SESI RISET TERLAMBAT: laporan terakhir 7 hari lalu (jadwal 2x/minggu) → cek scheduled task"
-  ]
+  "crypto": [],
+  "intraday": []
  },
  "info": {
   "xau": [
    "data Dukascopy XAU 21 hari: 0 hari bursa < 20 candle",
    "live: minggu lalu +1.59R · minggu ini +0.01R",
-   "saringan malam: 483 varian",
+   "saringan malam: 478 varian",
    "sesi riset terakhir 2026-12-22"
   ],
   "fx": [
    "live: minggu lalu +0.00R · minggu ini -0.67R",
-   "saringan malam: 585 varian",
-   "sesi riset terakhir 2026-12-25"
+   "saringan malam: 584 varian",
+   "sesi riset terakhir 2026-12-26"
   ],
   "crypto": [
-   "live: minggu lalu +1.84R · minggu ini -3.27R",
-   "saringan malam: 167 varian",
-   "sesi riset terakhir 2026-12-18"
+   "live: minggu lalu +1.84R · minggu ini -3.48R",
+   "saringan malam: 176 varian",
+   "sesi riset terakhir 2026-12-26"
   ],
   "intraday": [
-   "live: minggu lalu +0.00R · minggu ini +0.00R",
+   "live: minggu lalu +0.00R · minggu ini +0.27R",
    "saringan malam: 578 varian",
    "sesi riset terakhir 2026-12-18"
   ]
@@ -58,6 +52,7 @@
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK NFP w# atas ACAK lintas F#x# w# + F# jeda- ## → sesi ber",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK lintas F#x# w# + F# jeda# ### → sesi berikutnya WAJIB wa",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK lintas F#x# w# + F# jeda- ### → sesi berikutnya WAJIB wa",
+  "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# B# rng# atas q# w# N# vol atas q# w# monP → sesi ",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# B# mom# atas q# w# mo → sesi be",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# B# mom# atas q# w# monPF p → se",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# er# atas q# w# SUS rng# atas q# w# → sesi beri",

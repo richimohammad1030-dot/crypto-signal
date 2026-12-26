@@ -1,7 +1,7 @@
-# Rutinitas harian FX · Fri 25 Dec 2026 23:46 WIB
+# Rutinitas harian FX · Sat 26 Dec 2026 23:47 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (14.8 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (9.8 mnt)
 ```
 Live sejak 20 Nov 2026 · 25 hari bursa selesai · trade live tercatat 13
 

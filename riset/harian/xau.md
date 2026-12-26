@@ -1,28 +1,12 @@
-# Rutinitas harian XAU · Fri 25 Dec 2026 23:46 WIB
+# Rutinitas harian XAU · Sat 26 Dec 2026 23:47 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Unduh Dukascopy OK (10.6 mnt)
+### Unduh Dukascopy OK (0.7 mnt)
 ```
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/21h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
-Dukascopy gagal: <urlopen error [Errno 104] Connection reset by peer> .com/datafeed/XAUUSD/2026/11/24/23h_ticks.bi5
-Dukascopy gagal: <urlopen error timed out> .com/datafeed/XAUUSD/2026/11/25/00h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/03h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
-Dukascopy HTTP 503 .com/datafeed/XAUUSD/2026/11/25/12h_ticks.bi5
-XAU (Dukascopy) candle: 70863 mulai 2015-01-01 s.d. 2026-12-24 18:00 · semua hari lengkap
+Dukascopy HTTP 503 afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
+Dukascopy HTTP 503 afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
+Dukascopy HTTP 503 afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
+XAU (Dukascopy) candle: 70863 mulai 2015-01-01 s.d. 2026-12-24 18:00 · hari gagal 1
 ```
 
 ### Susun data XAU OK

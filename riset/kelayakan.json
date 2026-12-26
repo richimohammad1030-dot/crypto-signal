@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-26 00:30 WIB",
+ "diperbarui": "2026-12-27 00:15 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -18,7 +18,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 0.5,
+   "minggu": 0.7,
    "trade": 4,
    "R": 0.56,
    "pf": 1.56,
@@ -42,7 +42,7 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 0.4,
+   "minggu": 0.5,
    "trade": 0,
    "R": 0,
    "pf": null,
@@ -63,10 +63,10 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 9.0,
-   "trade": 64,
-   "R": 13.61,
-   "pf": 1.83,
+   "minggu": 9.1,
+   "trade": 65,
+   "R": 13.4,
+   "pf": 1.81,
    "tujuan": "eksekutor Binance",
    "mulai": "24 Oct 2026"
   },
@@ -76,15 +76,15 @@
    "syarat": {
     "milestone T1-T9": true,
     "uji maju >= 6 mgg & >= 30 trade": false,
-    "uji maju sehat (R >= 0, PF >= 1)": false,
+    "uji maju sehat (R >= 0, PF >= 1)": true,
     "replay IDENTIK": true
    },
    "gagal_T": [],
    "T10": false,
-   "minggu": 0.7,
-   "trade": 0,
-   "R": 0,
-   "pf": null,
+   "minggu": 0.8,
+   "trade": 3,
+   "R": 0.27,
+   "pf": 1.26,
    "tujuan": "eksekutor Binance",
    "mulai": "21 Dec 2026"
   }
