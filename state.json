@@ -811,7 +811,7 @@
    }
   }
  },
- "last_ts": 1798297200,
+ "last_ts": 1798300800,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -819,18 +819,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-12-14T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-26",
-  "new": [
-   "UNIUSDT",
-   "XRPUSDT"
-  ],
+  "date": "2026-12-27",
+  "new": [],
   "upd": {},
-  "cancel": [
-   [
-    "LTCUSDT",
-    "trend sudah tidak searah (EMA)"
-   ]
-  ]
+  "cancel": []
  },
  "hist": [
   [
@@ -1585,15 +1577,13 @@
     "d": 1
    }
   },
-  "t": 1798301042
+  "t": 1798307379
  },
  "monitor": {
   "faktor": 1.0,
-  "pf": 1.398,
-  "n": 71,
-  "t": 1798300993
+  "pf": 1.385,
+  "n": 72,
+  "t": 1798307379
  },
- "fund_gagal": [
-  "NIGHT"
- ]
+ "fund_gagal": []
 }
