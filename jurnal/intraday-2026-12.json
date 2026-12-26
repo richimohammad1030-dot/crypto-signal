@@ -125,5 +125,20 @@
   "alasan": "TP",
   "versi": "intraday-v3-ms",
   "bobot": 1.0
+ },
+ {
+  "waktu_tutup_wib": "2026-12-26 16:30",
+  "sym": "ZECUSDT",
+  "modul": "B",
+  "d": 1,
+  "t0": 1798257600,
+  "t1": 1798277400,
+  "entry": 795.8473184102738,
+  "exit": 811.3,
+  "R": 0.653,
+  "R_kotor": 0.667,
+  "alasan": "TP",
+  "versi": "intraday-v3-ms",
+  "bobot": 0.5
  }
 ]
