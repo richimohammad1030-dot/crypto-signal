@@ -32,6 +32,10 @@ Permintaan pemilik (24 Des 2026): mesin FX baru dicari dulu dan ditargetkan kete
 | R18 | Arus modal mingguan investor Jepang (tambahan 25 Des) | mof.go.jp week.csv (akses dicek: mingguan sejak Jan 2005, terbit Kamis 08:50 Tokyo) | Pembelian obligasi & saham luar negeri oleh investor Jepang berlangsung berminggu-minggu -> USDJPY/EURJPY/AUDJPY minggu berikutnya. Belum pernah diuji di proyek |
 | R19 | Nilai relatif mata uang komoditas (tambahan 25 Des) | m5 AUDNZD, AUDCAD, NZDCAD | Tiga mata uang dengan pendorong mirip; selisih yang melebar tanpa sebab umum menutup lagi dalam 1-3 minggu. Beda dari R1 (menit) dan R6 (satu hari). Cek dulu ide.md dan push 22 Des |
 | R20 | Ikut sisa gerak tanpa sebab umum (tambahan 26 Des) | m5 10 pasangan tanpa AUD/NZD/CAD; us_DGS2, de_2y, WTI, VIX | Lanjutan sah R19 di pasangan yang belum dilihat (pola R11 -> R11B). Aturan terkunci di PRADAFTAR_R20.md; skrip tinggal menyalin r19.py |
+| R21 | Pendanaan dolar jangka pendek (tambahan 26 Des) | FRED FINCPN (commercial paper keuangan, mingguan) | SELESAI, gagal (lihat Status) |
+| R22 | Selisih kinerja saham antarnegara (tambahan 26 Des; = ide F024 yang belum pernah diuji) | HistData GRXEUR, UKXGBP, JPXJPY, AUXAUD, SPXUSD (halaman GRXEUR & JPXJPY menjawab; kelengkapan BELUM dicek, kemungkinan mulai akhir 2010 -> PILIH 2011-2016) | Investor global menyeimbangkan lagi: saham satu negara naik lebih banyak -> mata uangnya dijual [Hau & Rey 2006], paling kuat jelang akhir bulan [Melvin & Prins 2015]. Beda dari #19 (arah dari FX, bukan saham) |
+| R23 | Kas pemerintah AS (tambahan 26 Des) | FRED WTREGEN & WALCL (mingguan, akses dicek) | Kas pemerintah naik = dolar tersedot dari bank -> USD kuat. Mirip R21; saldo sebelum 2008 kecil, jadi masa PILIH efektif pendek. Prioritas rendah |
+| R24 | Jatuh tempo opsi 10:00 New York (tambahan 26 Des) | m5 pasangan mayor | Harga tertahan dekat angka bulat sampai jam potong opsi, lalu lepas. Beda dari angka bulat di babak 1 (tanpa jam potong); cek dulu PRADAFTAR.md. Hati-hati biaya |
 | R15 | Gabungan | pelengkap yang lolos | TRIO + pelengkap, risiko rata, `trio.mesin_akhir()` |
 
 Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis di pra-daftar.
@@ -51,7 +55,9 @@ Catatan data (25 Des): AUDJPY HistData 2012 hanya berisi 7-22 Okt; WTIUSD jarang
 | R17 | 25 Des 19:23 | GAGAL di PILIH: data fix lengkap 2006-2016, 8 varian, terbaik kejutan 5 hari Sharpe +0,06; kejutan hari ini −0,32..−0,80. UJI tersegel |
 | R18 | 26 Des 13:23 | GAGAL gerbang Sharpe: 12 varian, terbaik A H2 (ikut arus keluar 4 minggu, tahan 2 minggu) Sharpe +0,60 (syarat 0,70), PF 1,32, 8/11 tahun; empat varian A rata +0,52..+0,60. Hasil PILIH paling merata sejauh ini, tetap gagal. UJI tersegel |
 | R19 | 26 Des 13:23 | GAGAL di PILIH (data efektif 2008-2016): 8 varian, semua minus −0,40..−1,35. Sisa gerak tanpa sebab umum berlanjut, tidak menutup. Arah tidak dibalik di data ini. UJI tersegel |
-| R20 | berikutnya (26 Des 19:23) | Pra-daftar SUDAH di-push (PRADAFTAR_R20.md), angka belum dihitung |
+| R20 | 26 Des 19:23 | GAGAL: varian utama Sharpe −0,62, PF 0,87, 4/11 tahun; ketiga tetangga juga minus. "Ikut sisa" DITUTUP, juga untuk AUDNZD/AUDCAD. UJI tersegel |
+| R21 | 26 Des 19:23 | GAGAL di PILIH: 8 varian, terbaik A ambang 0,5 Sharpe +0,41, PF 1,13, 6/11 tahun. Arah sesuai makalah tetapi terlalu lemah. UJI tersegel |
+| R22 | berikutnya (27 Des 13:23) | Pra-daftar BELUM ditulis; tulis & push dulu |
 
 ## Penutup 31 Desember
 Sesi terakhir menulis putusan: **KETEMU** (nama mesin, tabel T1–T8, mulai uji maju 1 Jan) atau **BELUM KETEMU** (kandidat terbaik yang tetap diuji di Q1, kekurangannya, dan apa yang akan dicoba berikutnya). Aturan 31 Maret tetap berlaku: belum lolos → FX stop dan modal pindah ke bot yang lolos.

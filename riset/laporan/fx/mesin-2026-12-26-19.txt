@@ -1,0 +1,29 @@
+🔬 CARI MESIN FX BARU · Sabtu 26 Des, sesi 19:23
+
+Putusan: BELUM KETEMU. Dua keluarga diuji di masa pilih (2006-2016), dua-duanya gagal. Masa 2017-2026 tetap belum dibuka.
+
+1️⃣ R20 · Ikut gerak yang tidak punya sebab umum: GAGAL JELAS
+• Idenya: siang tadi R19 menunjukkan gerak tanpa sebab umum (minyak, sentimen, suku bunga, dolar) di AUD, NZD, CAD cenderung berlanjut. R20 menguji apakah itu juga terjadi di 10 pasangan lain yang belum dilihat.
+• Versi utama: Sharpe −0,62 (syarat +0,70), PF 0,87, untung 4 dari 11 tahun, 233 trade per tahun
+• Tiga versi tetangga: −0,16 s.d. −0,50
+• Artinya: polanya tidak terulang. 8 dari 10 pasangan rugi, padahal biaya hanya 0,010R per trade. Jadi memang tidak ada arah yang bisa diikuti. Gagasan ini ditutup, termasuk untuk AUDNZD dan AUDCAD.
+• Pelajaran: kalau siang tadi arah R19 langsung dibalik di data yang sama, kita bisa mendapat angka bagus yang palsu. Menguji di pasangan lain dulu terbukti berguna.
+
+2️⃣ R21 · Pendanaan dolar jangka pendek bank AS → arah USD: GAGAL
+• Idenya: saat bank menambah utang pendek dalam dolar, dolar cenderung menguat pada minggu-minggu berikutnya (penelitian bank sentral New York). Datanya terbit tiap pekan. Diuji di 7 pasangan mayor.
+• 8 versi: Sharpe −0,03 s.d. +0,41 (syarat 0,70)
+• Versi terbaik: +0,036R per trade, PF 1,13 (syarat 1,15), untung 6 dari 11 tahun (syarat 7)
+• Artinya: arahnya sesuai penelitian di 7 dari 8 versi, tetapi terlalu lemah untuk ditradingkan sendiri.
+
+📊 Rekap 24-26 Des (di luar babak awal R1-R9)
+Dua belas uji, semuanya gagal. Yang paling dekat dengan syarat:
+• R11 ikut reaksi bank sentral: +1,00, tetapi jumlah kejadian kurang dan gagal saat diulang di bank lain
+• R18 arus modal Jepang: +0,60
+• R21 pendanaan dolar: +0,41
+
+📌 Sisa jatah masa UJI: 6 dari 6. Susunan TRIO + pelengkap: 2 dari 2.
+
+➡️ Sesi berikutnya (27 Des 13:23)
+R22: selisih kinerja saham antarnegara. Bila saham satu negara naik lebih banyak, investor global menjual sebagian mata uangnya untuk menyeimbangkan lagi, terutama jelang akhir bulan. Ide ini sudah dicatat 4 Des tetapi belum pernah diuji. Kelengkapan data saham luar AS belum dicek dan mungkin baru mulai akhir 2010.
+
+Jujur soal peluang: sesudah 12 uji gagal, kemungkinan "belum ketemu" di 31 Des besar. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.
