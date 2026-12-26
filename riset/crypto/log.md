@@ -496,3 +496,9 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - CM016 jalan (mesin K4 di Actions OK). K4 dasar daftar bot: IS PF 1,87 +49%/thn DD 9,1% runtun 9 · OOS PF 1,49 +32% DD 11,2% runtun 9, stres PF 1,24, 0 tahun minus.
 - #120 GAGAL (aturan 1 m120): DD turun (a0,5 m2: IS 6,9%, OOS 9,2%) tetapi OOS/IS %/thn 0,60 < 0,7. Bobot memotong OOS lebih banyak. Tidak dilanjutkan ke MTM PIT.
 - #119 CM015 (juara v2) jalan tetapi angka tidak tampil (hanya 20 teratas dilaporkan). Diganti CM017: #119 di mesin K4 + tulis rincian ke massal/cm017-TGL.md (runtun & DD normal/stres, R/thn IS vs OOS, per tahun).
+
+## 27 Des (sesi direktur, dini hari) — hasil CM017 (saringan 26 Des 18:31Z)
+- Mesin K4 daftar bot funding HL: 4.137 trade, 11,3/mgg, runtun 10 normal / 11 stres (r−0,03<0), DD 14,9R / 17,7R, IS 48,8 R/thn, OOS 40,0 (0,82), 0 tahun minus 2020+ normal & stres.
+- #119 GAGAL aturan 1: SELL w0 → 2022 −3R (stres −10R), runtun 7; SELL 0,25 → 2022 stres −3R. SELL dibuang sejak HL = info (OOS/IS 0,65).
+- #120 a0,5 m2 di basis R: DD stres 17,7 → 15,2R, OOS/IS 0,75 (basis R) vs 0,60 (basis %/thn saringan). Putusan tetap GAGAL (aturan pra-daftar memakai laporan saringan).
+- PERINGATAN T7: runtun stres K4 di daftar bot = 11 > 10 (klaim 'stres 10' dari PIT). Perlu dicek definisi stres runtun yang dipakai klaim PIT. #121 (CM018) membedah runtun ≥ 8.

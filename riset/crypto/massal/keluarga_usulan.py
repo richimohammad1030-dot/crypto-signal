@@ -294,7 +294,8 @@ def _k4_trades():
     finally:
         K4.lepas(); RV.lepas()
     _s = lambda v: int(v) // (1000 if v > 1e11 else 1)
-    _K4_TR = [dict(t0=_s(r.t_fill), t1=_s(r.t_exit), r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin)
+    _K4_TR = [dict(t0=_s(r.t_fill), t1=_s(r.t_exit), r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin,
+                   why=str(getattr(r, "why", "")), rev=bool(getattr(r, "rev", False)))
               for r in df.itertuples()]
     _K4_TR.sort(key=lambda x: x["t0"])
     return _K4_TR
@@ -367,3 +368,30 @@ def CM017_k4_sell_rinci(M):
     open(out, "w", encoding="utf-8").write("\n".join(baris) + "\n")
     for n, t in var[1:4]:
         yield n, t
+
+
+# ============================================================== #121 bedah runtun kalah K4 (diagnosa T7, 27 Des 2026) — TIDAK memilih apa pun
+# Menulis riset/crypto/massal/cm018-<TGL>.md: setiap runtun >= 8 kalah (definisi stres r − 0,03 < 0) di mesin K4 daftar bot:
+# tanggal, panjang, hari, #koin, porsi SELL, porsi revenge, sebab keluar. Dipakai merumuskan ide T7 berikutnya (ditulis di ide.md sebelum diuji).
+def CM018_bedah_runtun_k4(M):
+    import time as _t, collections as _co
+    tr = _k4_trades(); B = 0.03
+    rr, cur = [], []
+    for x in tr + [None]:
+        if x is not None and x["r"] - B < 0: cur.append(x); continue
+        if len(cur) >= 8: rr.append(cur)
+        cur = []
+    tgl = _t.strftime('%Y-%m-%d', _t.gmtime())
+    b = [f"# CM018 bedah runtun kalah K4 (stres, >= 8) · {tgl}", f"Total trade {len(tr)}; runtun >= 8: {len(rr)}.", "",
+         "| mulai | panjang | hari | koin unik | SELL | revenge | sebab keluar |", "|---|---|---|---|---|---|---|"]
+    for c in rr:
+        why = _co.Counter(x.get("why", "") for x in c).most_common(3)
+        b.append(f"| {_t.strftime('%Y-%m-%d', _t.gmtime(c[0]['t0']))} | {len(c)} | {(c[-1]['t1'] - c[0]['t0']) / 86400:.1f} | "
+                 f"{len({x['koin'] for x in c})} | {sum(x['strat'] == 'SELL' for x in c)} | {sum(bool(x.get('rev')) for x in c)} | "
+                 + ", ".join(f"{w}:{n}" for w, n in why) + " |")
+    semua = _co.Counter(x.get("why", "") for x in tr)
+    b += ["", "Sebab keluar semua trade: " + ", ".join(f"{w}:{n}" for w, n in semua.most_common(6)),
+          f"Porsi SELL semua: {sum(x['strat'] == 'SELL' for x in tr) / len(tr):.2f}; revenge: {sum(bool(x.get('rev')) for x in tr) / len(tr):.2f}"]
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cm018-{tgl}.md"), "w", encoding="utf-8").write("\n".join(b) + "\n")
+    return
+    yield

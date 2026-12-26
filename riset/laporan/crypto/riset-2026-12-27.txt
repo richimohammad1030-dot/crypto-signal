@@ -1,0 +1,40 @@
+<b>RISET CRYPTO</b>
+Minggu, 27 Des 2026 · sesi direktur (dini hari)
+────────────────────
+
+<b>HASIL MALAM (CM017, MESIN K4)</b>
+────────────────────
+<pre>K4 daftar bot, funding HL
+ 4.137 trade, 11,3/mgg
+ 0 thn minus normal&stres
+ runtun 10 / stres 11
+ DD 14,9R / stres 17,7R
+ OOS/IS R/thn 0,82</pre>
+
+<b>IDE</b>
+────────────────────
+<pre>#119 SELL: GAGAL
+ w0   -> 2022 -3R
+         (stres -10R)
+ w0,25-> 2022 stres -3R
+#120 risiko searah:
+ tetap GAGAL (pradaftar)
+ DD stres 17,7->15,2R</pre>
+
+<b>⚠️ T7</b>
+────────────────────
+<pre>Runtun stres 11 di
+ daftar bot (klaim PIT
+ "stres 10") -> T7 lebih
+ tipis. #121 bedah
+ runtun >= 8 (CM018)
+ malam ini, lalu ide T7</pre>
+
+<b>MILESTONE (K4 @0,54%)</b>
+────────────────────
+<pre>T1 V normal, X stres 2025 PIT
+T2 V T3 V T4 V T5 V
+T6 V 15,5% (tipis)
+T7 V 10 (stres tipis)
+T8 V  T9 X</pre>
+Target tidak berubah.
