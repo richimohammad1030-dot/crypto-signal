@@ -478,3 +478,10 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - 22 Des malam: signal_bot.py: funding gagal diambil != tidak positif. Order SELL lama bertahan maks 6 cek (FUND_GAGAL_MAKS). Uji: kasus PUMP 12 Des benar, K4 & v2 backtest identik, 155 langkah live beda 0.
 
 - 24 Des: risiko bot live crypto swing 1,0% → 0,8% (pemilik). Sebab T6: DD backtest 23,3% pada 1%. Strategi, order, dan sinyal tidak berubah; hanya ukuran posisi. Saringan massal ikut RISIKO 0,8.
+
+## 26 Des 2026 · sesi direktur (pagi) — PINDAH dari FX ke crypto swing (pilihan pemilik 26 Des 08:45 WIB)
+- Sesi 23-25 Des dilewati: menunggu pilihan pemilik (FX vs crypto). FX: pencarian dihentikan sesi 22 Des, M4 di bayangan.
+- Host data crypto (Binance data, Hyperliquid) diblok di sesi Duet → eksperimen mesin tidak bisa dijalankan di sini; jalur = saringan malam.
+- #119 dipradaftar (eksperimen/m119_pradaftar_2026-12-26.md), keluarga malam CM015: SELL dibuang / bobot 0,25 / dibuang sejak 12 Mei 2023.
+  Alasan: funding HL → SELL +0,012R/trade < biaya stres 0,03R → T1 stres 2025 gagal. PASCA-HOC (dipicu temuan 22 Des), bukan klaim.
+- Uji maju K4 (dashboard 23 Des): 20/40 trade, +0,41R (0,02R/trade < 0,042 syarat) vs live −0,82R periode sama. Tidak bisa dinilai 29 Des.

@@ -1,0 +1,52 @@
+<b>RISET CRYPTO</b>
+Sabtu, 26 Des 2026 · sesi direktur (pagi)
+────────────────────
+
+<b>🔀 PINDAH BOT</b>
+────────────────────
+<pre>FX -> crypto swing
+ (pilihan pemilik 26 Des)
+FX: pencarian dihentikan
+ sesi 22 Des, M4 bayangan
+Sesi 23-25 Des dilewati
+ (menunggu pilihan)</pre>
+
+<b>UJI MAJU K4 (T9)</b>
+────────────────────
+<pre>Dashboard 23 Des:
+ 20/40 trade, +0,41R
+ = 0,02R/trade
+ syarat >= 0,042R/trade
+live -0,82R periode sama
+40 trade tidak tercapai
+ 29 Des (±Jan-Feb)</pre>
+
+<b>IDE #119 (PRA-DAFTAR)</b>
+────────────────────
+<pre>SELL tanpa bukti funding
+ yang dilihat bot:
+ A long-only, B SELL 0,25,
+ C SELL dibuang sejak HL
+Alasan: funding HL ->
+ SELL +0,012R/trade
+ < biaya stres 0,03R
+ -> T1 stres 2025 gagal
+PASCA-HOC, bukan klaim
+Saringan malam CM015;
+ ke mesin K4 hanya bila
+ 0 thn minus normal+stres
+ & OOS >= 0,7x IS</pre>
+Data crypto (Binance/HL)
+diblok di sesi Duet, jadi
+uji lewat Actions.
+
+<b>MILESTONE (K4 @0,54%)</b>
+────────────────────
+<pre>T1 V normal, X stres 2025
+T2 V  T3 V 1,48
+T4 V 67%  T5 V 20,6%
+T6 V 15,5% MTM stres
+T7 V 10  T8 V 11,4
+T9 X PIT 32,4 / 44,1</pre>
+Target tidak berubah.
+Bot live tidak diubah.

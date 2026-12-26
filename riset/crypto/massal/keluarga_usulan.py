@@ -258,3 +258,16 @@ def CM014_ACAK_snr_keluar(M, n=40):
         nm = (f"CM014 ACAK snr-keluar {mode}{'' if mode == 'K3' else ' ' + jen} b{kw['b']} k{kw['k']} p{kw['p']:g} "
               f"d{kw['delta']} buf{kw['buf']} jeda{jd}")
         yield nm, S.lapis(M.base, jeda=jd, **kw)
+
+
+# ============================================================== #119 SELL tanpa bukti funding yang dilihat bot (26 Des 2026)
+# Pra-daftar: eksperimen/m119_pradaftar_2026-12-26.md (ditulis SEBELUM saringan). Dipicu temuan 22 Des (k4_funding_hl_pradaftar.md):
+# dengan funding Hyperliquid seperti bot, SELL sejak Mei 2023 = 1.011 trade +12,0R (±0,012R/trade < biaya stres 0,03R) -> PASCA-HOC,
+# bukan klaim milestone. Pasca-proses cukup setara: SELL hanya saat tren turun (BUY tidak mungkin di koin itu), satu posisi per koin.
+def CM015_sell_funding(M):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "massal"))
+    import crypto as _C
+    for w in (0.0, 0.25):
+        yield f"CM015 #119 SELL w{w} (BUY tetap)", _C.bobot(M.base, dict(BUY=1.0, SELL=w))
+    mulai = 1683849600   # 12 Mei 2023 (awal riwayat funding HL): SELL dipertahankan sebelum, dibuang sesudah
+    yield "CM015 #119 SELL dibuang sejak HL (12 Mei 2023)", [x for x in M.base if x["strat"] == "BUY" or x["t0"] < mulai]

@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 10,
-  "fokus": "22 Des: K4 diuji ulang dengan funding Hyperliquid seperti bot live: T1-T8 tetap lolos normal (+20,6%/thn), tetapi stres 2025 kini minus dan T9 makin jauh (32,4 vs 44,1). T9 lewat uji maju (15/40 trade, +3,23R).",
+  "fokus": "26 Des: pindah dari FX ke crypto (pilihan pemilik). K4 @0,54% funding HL: T1-T8 normal lolos, stres 2025 minus; T9 PIT 32,4 < 44,1. Uji maju 20/40 trade (+0,41R, belum cukup). #119 (SELL tanpa bukti funding HL) masuk saringan malam CM015, pasca-hoc.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -123,7 +123,7 @@
       "status": "selesai"
     }
   ],
-  "sesi_terakhir": "2026-12-22",
+  "sesi_terakhir": "2026-12-26",
   "_catatan": "Status crypto untuk dashboard. Diperbarui sesi riset crypto (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
   "mitigasi_sl": [
     {
