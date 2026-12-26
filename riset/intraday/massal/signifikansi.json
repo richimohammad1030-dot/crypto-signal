@@ -880,5 +880,17 @@
   "P_semua": 0.654,
   "P_oos": 0.319,
   "siap": false
+ },
+ "IM013 ACAK snr-keluar B dua n3 u30 b0.5 k0.05 p0.5 buf0.25 +I51": {
+  "tanggal": "2026-12-27",
+  "P_semua": 0.696,
+  "P_oos": 0.561,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar B swing n3 u60 b0.5 k0.1 p0.5 buf0.1 +I51": {
+  "tanggal": "2026-12-27",
+  "P_semua": 0.415,
+  "P_oos": 0.25,
+  "siap": false
  }
 }

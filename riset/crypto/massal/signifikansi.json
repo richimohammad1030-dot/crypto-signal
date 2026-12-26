@@ -700,5 +700,35 @@
   "P_semua": 0.561,
   "P_oos": 0.528,
   "siap": false
+ },
+ "CM017 #119 K4 SELL dibuang sejak HL": {
+  "tanggal": "2026-12-27",
+  "P_semua": 0.714,
+  "P_oos": 0.645,
+  "siap": false
+ },
+ "CM017 #119 K4 SELL w0.25": {
+  "tanggal": "2026-12-27",
+  "P_semua": 0.748,
+  "P_oos": 0.712,
+  "siap": false
+ },
+ "CM009 ACAK TP0.33@0.5R stag3h<-0.1 impas+0.1 kunci0.25@1.5": {
+  "tanggal": "2026-12-27",
+  "P_semua": 0.183,
+  "P_oos": 0.242,
+  "siap": false
+ },
+ "CM014 ACAK snr-keluar K3 b0.3 k0.2 p1 d0.25 buf0.25 jeda3": {
+  "tanggal": "2026-12-27",
+  "P_semua": 0.15,
+  "P_oos": 0.258,
+  "siap": false
+ },
+ "CM009 ACAK TP0.25@0.5R stag3h<-0.35 impas+0.1 kunci0.5@2": {
+  "tanggal": "2026-12-27",
+  "P_semua": 0.206,
+  "P_oos": 0.297,
+  "siap": false
  }
 }
