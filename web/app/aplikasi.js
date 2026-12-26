@@ -60,7 +60,8 @@ const muat = async (paksa) => {
 };
 const lilin = async (s) => { if (!s.c) { const [x] = await supa(`bot_signals?select=candles&id=eq.${encodeURIComponent(s.id)}`); s.c = (x && x.candles) || []; } return s.c; };
 const akhir = (s) => (s.c && s.c.length ? s.c[s.c.length - 1][4] : s.e), Tg = (s) => s.tp ?? s.e + s.d * 3 * Math.abs(s.e - s.sl);
-const pos = (s, p) => Math.max(-0.02, Math.min(1.02, (p - s.sl) / (Tg(s) - s.sl))), rn = (s, p) => (s.d * (p - s.e)) / Math.abs(s.e - s.sl);
+const pos = (s, p) => Math.max(-0.02, Math.min(1.02, (p - s.sl) / (Tg(s) - s.sl))), rn = (s, p) => (s.d * (p - s.e)) / r0(s);
+const sebagian = (s) => s.b === "swing" && s.tp != null, r0 = (s) => (sebagian(s) ? Math.abs(s.tp - s.e) : Math.abs(s.e - s.sl));   // Crypto Swing: target = +1R untuk 25% posisi, SL-nya bergeser
 
 /* ---------- beranda: lintasan ---------- */
 const IM = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>', IP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
@@ -166,14 +167,16 @@ const buka = async (id) => {
   let s = S.find((x) => x.id === id);
   if (!s) { try { const [x] = await supa(`bot_signals?select=${KOLOM},candles&id=eq.${encodeURIComponent(id)}`); if (x) s = bentuk(x); } catch (e) { /* jaringan */ } }
   if (!s) return banner("Sinyal tidak ditemukan", "Mungkin sudah lama selesai.");
-  const p = akhir(s), sls = !jalan(s), r = s.R ?? (s.c ? rn(s, p) : null), rr = s.tp == null ? null : Math.abs(s.tp - s.e) / Math.abs(s.e - s.sl), C = catatan(s), PS = pasangan(s);
+  const p = akhir(s), sls = !jalan(s), r = s.R ?? (s.c ? rn(s, p) : null), rr = s.tp == null ? null : (Math.abs(s.tp - s.e) / r0(s)) * (sebagian(s) ? 0.25 : 1), C = catatan(s), PS = pasangan(s);
   const lv = (t, v, b) => `<button data-salin="${v.toFixed(dg(s))}" style="--b:var(--${b})"><span>${t}</span><b>${hrg(s, v)}</b></button>`;
   const kv = { HIGH: "tinggi", MEDIUM: "sedang", LOW: "rendah" }[s.kv], ST = s.st === "pending" ? "Antre" : s.st === "kadaluarsa" ? "Batal" : r == null ? "–" : R(r);
   tampil(`<div style="display:flex;align-items:center;gap:14px"><span class="lencana" style="width:58px;height:58px;font-size:14px;line-height:1.15;text-align:center">${kata(s)}</span><div style="flex:1"><h2 style="font-size:24px">${esc(s.side)} ${esc(s.k)}</h2><small>${BOT[s.b][1]}${kv ? `, keyakinan ${kv}` : ""}<br>Rilis ${tgl(s.t)} WIB</small></div><div style="text-align:right;font-weight:800;font-size:26px;line-height:1.05" class="${s.st === "pending" || s.st === "kadaluarsa" || r == null ? "" : r > 0.05 ? "naik" : r < -0.05 ? "turun" : ""}">${ST}</div></div>
 ${ujiH(s.b)}${PS ? `<div class="catatan2"><b>Pasang kedua order.</b> Sinyal ini dua arah. Jika salah satu terisi, batalkan yang lain.</div>` : ""}${s.st === "kadaluarsa" ? '<div class="catatan2"><b>Order ini sudah kadaluarsa.</b> Hapus bila masih terpasang di akun Anda.</div>' : ""}
 <div><div id="ckT" style="display:flex;justify-content:space-between;font-weight:600;font-size:14px;min-height:22px"></div><svg id="ck" role="img" aria-label="Chart ${esc(s.k)}, geser untuk melihat harga"></svg></div><div class="seg" id="segC" style="--n:3"></div>
-<div class="lvl">${lv("Stop loss", s.sl, "rBidang")}${lv("Entry", s.e, "sur")}${s.tp != null ? lv("Target", s.tp, "uBidang") : '<button style="--b:var(--uBidang)" disabled><span>Target</span><b>23:00 WIB</b></button>'}</div><p class="k" id="slnK" style="text-align:center;margin-top:-6px">Sentuh angka untuk menyalin</p>
-${sls ? "" : `<div class="bid" id="kal"><h2>Kalau saya ikut sinyal ini</h2><label for="sal" style="display:flex;justify-content:space-between;margin-top:12px;font-weight:600">Saldo<span id="salT"></span></label><input type="range" id="sal" min="0" max="100" value="${+ambil("sal", 40)}"><div class="seg" id="segR" style="--n:3;background:var(--bg);margin-top:6px"></div><div class="dua"><div style="background:var(--rBidang)">Kena SL<b class="turun" id="kr"></b></div><div style="background:var(--uBidang)">${rr ? "Kena target" : "Setiap +1R"}<b class="naik" id="ku"></b></div></div><small style="display:block;margin-top:10px">Perkiraan, belum termasuk biaya dan slippage.</small></div>`}
+<div class="lvl">${lv("Stop loss", s.sl, "rBidang")}${lv("Entry", s.e, "sur")}${s.tp != null ? lv(sebagian(s) ? "Target 25%" : "Target", s.tp, "uBidang") : '<button style="--b:var(--uBidang)" disabled><span>Target</span><b>23:00 WIB</b></button>'}</div><p class="k" id="slnK" style="text-align:center;margin-top:-6px">Sentuh angka untuk menyalin</p>
+${sebagian(s) && !sls ? '<div class="catatan2">Target ini menutup <b>25% posisi</b>. Sisanya berjalan tanpa target, dan SL digeser lewat kabar di aplikasi.</div>' : ""}
+${sls ? "" : `<button class="utama" data-isi="${esc(s.id)}">Isi order di ${uji(s.b) ? "MT5" : "Binance"}</button>`}
+${sls ? "" : `<div class="bid" id="kal"><h2>Kalau saya ikut sinyal ini</h2><label for="sal" style="display:flex;justify-content:space-between;margin-top:12px;font-weight:600">Saldo<span id="salT"></span></label><input type="range" id="sal" min="0" max="100" value="${+ambil("sal", 40)}"><div class="seg" id="segR" style="--n:3;background:var(--bg);margin-top:6px"></div><div class="dua"><div style="background:var(--rBidang)">Kena SL<b class="turun" id="kr"></b></div><div style="background:var(--uBidang)">${sebagian(s) ? "Kena target (25%)" : rr ? "Kena target" : "Setiap +1R"}<b class="naik" id="ku"></b></div></div><small style="display:block;margin-top:10px">Perkiraan, belum termasuk biaya dan slippage.</small></div>`}
 ${C.length ? `<h2>Catatan analisa</h2><ul id="cat">${C.map((l) => `<li><svg viewBox="0 0 30 30" aria-hidden="true">${gbr(l)}</svg><span>${esc(l)}</span></li>`).join("")}</ul>` : ""}`);
   CU = s; rt = 1; seg("segC", ["24 candle", "60 candle", "Semua"], 1, (i) => { rt = i; chart(); });
   if (!sls) {
@@ -184,7 +187,7 @@ ${C.length ? `<h2>Catatan analisa</h2><ul id="cat">${C.map((l) => `<li><svg view
   try { await lilin(s); if (CU === s) chart(); } catch (e) { if (CU === s) $("ckT").textContent = "Chart gagal dimuat."; }
 };
 $("lIsi").onclick = (e) => {
-  const k = e.target.closest("[data-buka]"); if (k) return buka(k.dataset.buka); const b = e.target.closest("[data-salin]"); if (!b) return; const v = b.dataset.salin, g = () => { $("slnK").textContent = "Tidak bisa menyalin di sini: " + v; };
+  const k = e.target.closest("[data-buka]"); if (k) return buka(k.dataset.buka); const o = e.target.closest("[data-isi]"); if (o) return isiOrder(o.dataset.isi); const b = e.target.closest("[data-salin]"); if (!b) return; const v = b.dataset.salin, g = () => { $("slnK").textContent = "Tidak bisa menyalin di sini: " + v; };
   if (navigator.clipboard) navigator.clipboard.writeText(v).then(() => { $("slnK").textContent = v + " tersalin"; }, g); else g();
 };
 const chart = () => {
@@ -198,6 +201,53 @@ const chart = () => {
   const tx = (x) => { $("ckT").innerHTML = `<span>${tgl(x[0])}</span><span>${hrg(s, x[4])}</span>`; }, akh = () => { tx(c[c.length - 1]); $("bdk").style.display = "none"; }; akh();
   g.onpointermove = g.onpointerdown = (e) => { const i = Math.max(0, Math.min(c.length - 1, Math.floor(((e.clientX - g.getBoundingClientRect().left) / W) * c.length))), k = $("bdk"); k.style.display = ""; k.children[0].setAttribute("x1", X(i)); k.children[0].setAttribute("x2", X(i)); k.children[1].setAttribute("cx", X(i)); k.children[1].setAttribute("cy", Y(c[i][4])); tx(c[i]); };
   g.onpointerleave = akh;
+};
+
+/* ---------- isi order: salin angka berurutan sesuai formulir broker ---------- */
+// Kontrak MT5: XAU 100 oz per lot, forex 100.000 unit per lot; akun Cent 1/100-nya (dicocokkan dengan transaksi asli akun Exness Cent, 26 Des 2026).
+const RIBU = { PEPE: 1, SHIB: 1, BONK: 1, FLOKI: 1 }, turunkan = (v, d) => (Math.floor(v * 10 ** d + 1e-6) / 10 ** d).toFixed(d);
+const uang = (v) => "$" + n(v, v < 100 ? 2 : 0);
+const rencana = (s, saldo, persen, cent) => {
+  const mt = uji(s.b), jalanS = s.st === "aktif", p = jalanS ? akhir(s) : s.e, jarak = s.d * (p - s.sl), risiko = (saldo * persen) / 100, L = [], P = [], W = [];
+  const T = jalanS ? "Market" : /LIMIT/.test(s.side) ? "Limit" : "Stop", arah = s.d === 1 ? "Buy" : "Sell";
+  if (jarak <= 0 || (jalanS && s.tp != null && s.d * (p - s.tp) >= 0)) return { tolak: "Harga sudah melewati level sinyal ini. Tunggu sinyal berikutnya." };
+  if (jalanS) W.push(`Sinyal sudah berjalan sejak ${tgl(s.f)}. Anda masuk di harga pasar, jadi hasilnya bisa berbeda dari sinyal.`);
+  if (mt) {
+    const k = s.b === "xau" ? 100 : /USD$/.test(s.sym) ? 1e5 : /^USD/.test(s.sym) ? 1e5 / p : 0, perLot = (jarak * k) / (cent ? 100 : 1);
+    P.push(`Pilih ${s.sym}${cent ? " (akun Cent biasanya berakhiran c)" : ""}`, jalanS ? `Jenis order: Market, lalu tekan ${arah}` : `Jenis order: ${arah} ${T}`);
+    if (perLot) { const lot = +turunkan(risiko / perLot, 2); L.push(["Volume (lot)", Math.max(0.01, lot).toFixed(2)]); if (lot < 0.01) W.push(`Saldo terlalu kecil untuk risiko ${n(persen, persen % 1 ? 1 : 0)}%. Dengan lot terkecil 0,01, risikonya ${uang(perLot * 0.01)} atau ${n(perLot / saldo, 1)}% saldo.`); }
+    else W.push("Lot pair ini perlu dihitung manual.");
+    if (!jalanS) L.push(["Harga", s.e.toFixed(dg(s))]);
+    L.push(["Stop loss", s.sl.toFixed(dg(s))]); if (s.tp != null) L.push(["Take profit", s.tp.toFixed(dg(s))]);
+    P.push(s.tp == null ? "Tanpa take profit. Tutup posisi jam 23:00 WIB." : "Hapus order atau tutup posisi jam 23:00 WIB.");
+  } else {
+    const m = RIBU[s.k] ? 1000 : 1, h = (v) => (v * m).toFixed(Math.max(0, dg(s) - (m > 1 ? 3 : 0))), q = p * m, des = q >= 1000 ? 3 : q >= 20 ? 2 : q >= 1 ? 1 : 0, jml = +turunkan(risiko / (jarak * m), des);
+    P.push(`Futures, pilih ${m > 1 ? "1000" : ""}${s.sym}, mode Isolated`, `Jenis order: ${jalanS ? "Market" : T === "Stop" ? "Stop Market" : "Limit"}, ${s.d === 1 ? "Buy/Long" : "Sell/Short"}`, `Satuan jumlah: ${m > 1 ? "1000" : ""}${s.k}, bukan USDT`);
+    if (!jalanS) L.push([T === "Stop" ? "Harga pemicu (Stop)" : "Harga", h(s.e)]);
+    if (jml > 0) L.push([`Jumlah (${m > 1 ? "1000" : ""}${s.k})`, jml.toFixed(des)]); else W.push("Saldo terlalu kecil untuk risiko ini di koin tersebut.");
+    if (jml > 0 && jml * q < 5) W.push(`Nilai order hanya ${uang(jml * q)}. Binance menolak order yang terlalu kecil, dan batasnya berbeda tiap koin.`);
+    L.push(["Stop loss", h(s.sl)]);
+    if (sebagian(s)) { const a = +turunkan(jml * 0.25, des); L.push(["Harga target 25%", h(s.tp), 1]); if (a > 0) L.push(["Jumlah target 25%", a.toFixed(des), 1]); else if (jml > 0) W.push("Posisi terlalu kecil untuk dibagi 25%. Tutup sebagian secara manual bila target tersentuh."); }
+    else if (s.tp != null) L.push(["Take profit", h(s.tp)]);
+  }
+  return { L, P, W, risiko };
+};
+const isiOrder = (id) => {
+  const s = S.find((x) => x.id === id); if (!s || !jalan(s)) return banner("Sinyal sudah selesai", "Order ini tidak perlu dipasang lagi.");
+  const mt = uji(s.b), PS = pasangan(s), RS = [0.5, 1, 2]; let rs = ambil("rs", 1), cent = ambil("cent", 0), ke = 0, Z = null; CU = null;
+  tampil(`<div style="display:flex;align-items:center;gap:12px"><button class="ikon" data-buka="${esc(s.id)}" aria-label="Kembali ke rincian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="font-size:24px">${esc(s.side)} ${esc(s.k)}</h2></div>
+${ujiH(s.b)}<div class="bid" id="ioA"><label for="ioS">Saldo di ${mt ? "MT5" : "Binance"} (${mt ? "USD" : "USDT"})</label><input id="ioS" type="text" inputmode="decimal" autocomplete="off" value="${esc(ambil("saldo", 100))}"><div class="seg" id="ioR" style="--n:3;background:var(--bg)"></div>${mt ? '<div class="seg" id="ioC" style="--n:2;background:var(--bg)"></div><small>Akun Cent: tulis dalam dolar. 10.000 cent = 100.</small>' : ""}</div>
+<div id="ioP"></div><div id="ioL"></div><div id="ioW"></div><button class="utama" id="ioB"></button>
+${PS ? `<div class="catatan2"><b>Sinyal ini dua arah.</b> Pasang juga ${esc(PS.side)}. Jika salah satu terisi, batalkan yang lain.</div><button class="lain" data-isi="${esc(PS.id)}">Lanjut isi ${esc(PS.side)}</button>` : ""}<p class="k">Cocokkan lagi semua angka sebelum menekan ${s.d === 1 ? "Buy" : "Sell"}. Keputusan tetap di tangan Anda.</p>`);
+  const B = $("ioB"), gambar = () => {
+    $("ioP").innerHTML = Z.tolak ? "" : `<ol>${Z.P.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`; $("ioW").innerHTML = (Z.tolak ? [Z.tolak] : Z.W).map((x) => `<div class="catatan2">${esc(x)}</div>`).join("");
+    const L = Z.L || []; $("ioL").innerHTML = L.map((x, i) => (x[2] && !(L[i - 1] || [])[2] ? '<p class="k">Setelah order terisi, pasang target sebagai Reduce-Only:</p>' : "") + `<button class="brsO${i === ke ? " kini" : ""}${i < ke ? " beres" : ""}" data-i="${i}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b><i aria-hidden="true">${i < ke ? "✓" : ""}</i></button>`).join("");
+    B.hidden = !L.length; B.textContent = ke < L.length ? `Salin ${L[ke][0].replace(/ \(.*/, "").toLowerCase()} ${L[ke][1]}` : "Selesai. Ulangi dari awal";
+  };
+  const ulang = () => { const v = parseFloat($("ioS").value.replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); ke = 0; Z = v > 0 ? rencana(s, v, RS[rs], cent) : { tolak: "Isi saldo Anda dulu." }; if (v > 0) simpan("saldo", $("ioS").value); gambar(); };
+  const salin = (i) => { const v = Z.L[i][1], ok = () => { ke = i + 1; gambar(); if (navigator.vibrate) navigator.vibrate(25); }, no = () => banner("Tidak bisa menyalin", "Tekan lama angkanya, lalu salin."); if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, no); else no(); };
+  B.onclick = () => { if (ke < Z.L.length) salin(ke); else { ke = 0; gambar(); } }; $("ioL").onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) salin(+b.dataset.i); }; $("ioS").oninput = ulang;
+  seg("ioR", RS.map((x) => n(x, x % 1 ? 1 : 0) + "% risiko"), rs, (i) => { rs = i; simpan("rs", i); ulang(); }); if (mt) seg("ioC", ["Akun Standar", "Akun Cent"], cent, (i) => { cent = i; simpan("cent", i); ulang(); }); ulang();
 };
 
 /* ---------- kinerja ---------- */
