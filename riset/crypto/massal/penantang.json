@@ -1006,5 +1006,61 @@
   "oos": 1.9270447207525174,
   "minus": [],
   "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar B SW b0.3 k0.1 p1.5 d0.1 buf0.25 jeda3": {
+  "sejak": "2026-12-26",
+  "is_": 5.40077668700449,
+  "oos": 1.9517246014969967,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM016 K4 dasar (mesin, funding HL)": {
+  "sejak": "2026-12-26",
+  "is_": 5.163777237888498,
+  "oos": 2.7081723647920737,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM016 #120 K4 risiko searah a0.25 m4": {
+  "sejak": "2026-12-26",
+  "is_": 5.070140442009293,
+  "oos": 2.507896116876438,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM016 #120 K4 risiko searah a0.5 m4": {
+  "sejak": "2026-12-26",
+  "is_": 5.043578277039023,
+  "oos": 2.366149758526324,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM016 #120 K4 risiko searah a0.25 m2": {
+  "sejak": "2026-12-26",
+  "is_": 5.041885152738686,
+  "oos": 2.3670431319029315,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM016 #120 K4 risiko searah a0.5 m2": {
+  "sejak": "2026-12-26",
+  "is_": 5.010583714254074,
+  "oos": 2.19918026135023,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.25@0.5R stag3h<-0.1 impas+0.1 kunci0.5@2": {
+  "sejak": "2026-12-26",
+  "is_": 4.312515349802663,
+  "oos": 2.1845686625285965,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.33@0.75R stag3h<-0.35 impas+0.2 kunci-": {
+  "sejak": "2026-12-26",
+  "is_": 4.191364345421605,
+  "oos": 2.1188172469648934,
+  "minus": [],
+  "status": "penantang"
  }
 }

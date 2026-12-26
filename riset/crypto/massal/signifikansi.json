@@ -670,5 +670,35 @@
   "P_semua": 0.049,
   "P_oos": 0.267,
   "siap": false
+ },
+ "CM014 ACAK snr-keluar B SW b0.3 k0.1 p1.5 d0.1 buf0.25 jeda3": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.263,
+  "P_oos": 0.207,
+  "siap": false
+ },
+ "CM016 K4 dasar (mesin, funding HL)": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.626,
+  "P_oos": 0.578,
+  "siap": false
+ },
+ "CM016 #120 K4 risiko searah a0.25 m4": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.602,
+  "P_oos": 0.539,
+  "siap": false
+ },
+ "CM016 #120 K4 risiko searah a0.5 m4": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.577,
+  "P_oos": 0.523,
+  "siap": false
+ },
+ "CM016 #120 K4 risiko searah a0.25 m2": {
+  "tanggal": "2026-12-26",
+  "P_semua": 0.561,
+  "P_oos": 0.528,
+  "siap": false
  }
 }
