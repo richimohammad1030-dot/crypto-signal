@@ -270,7 +270,12 @@ $("sak").onclick = (e) => { const b = e.target.closest("button"); if (!b) return
 /* ajakan di Beranda: pasang dulu, lalu nyalakan notifikasi */
 let tawar = null; addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); tawar = e; $("pasang").hidden = false; ajak(); }); addEventListener("appinstalled", () => { tawar = null; $("pasang").hidden = true; ajak(); });
 const pasang = async () => { if (!tawar) { pergi("atur"); setTimeout(() => $("pandu").scrollIntoView({ behavior: diam ? "auto" : "smooth" }), 450); return; } const t = tawar; tawar = null; $("pasang").hidden = true; await t.prompt(); ajak(); };
+const RESMI = "https://mytradepro.pages.dev/app/", LAMA = location.hostname.startsWith("beta-aplikasi.");   // alamat uji sudah pindah
 const ajak = () => {
+  if (LAMA) {
+    $("ajak").hidden = false; $("ajNo").hidden = true; $("ajJ").textContent = "Aplikasi pindah alamat"; $("ajI").textContent = "Buka alamat resmi, pasang dari sana, lalu hapus ikon yang lama. Notifikasi di alamat ini akan dimatikan."; $("ajOk").textContent = "Buka alamat resmi";
+    $("ajOk").onclick = async () => { if (sub) await $("izOff").onclick(); location.href = RESMI; }; return;
+  }
   const p = !terpasang(), q = !sub && bisa() && Notification.permission !== "denied"; $("ajak").hidden = sub || Date.now() < ambil("nanti", 0) || !(p || q);
   $("ajJ").textContent = p ? "Pasang di layar utama" : "Nyalakan notifikasi"; $("ajI").textContent = p ? "Buka seperti aplikasi biasa, dan notifikasi sinyal bisa masuk." : "Supaya sinyal baru tidak terlewat."; $("ajOk").textContent = p ? "Pasang" : "Nyalakan";
   $("ajOk").onclick = p ? pasang : () => { pergi("atur"); nyalakan().catch(() => { izin(); $("izT").textContent = "Belum berhasil. Periksa internet Anda, lalu coba lagi."; }); };
