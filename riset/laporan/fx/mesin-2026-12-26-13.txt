@@ -1,0 +1,31 @@
+🔬 CARI MESIN FX BARU · Sabtu 26 Des, sesi 13:23
+
+Putusan: BELUM KETEMU. Dua keluarga diuji di masa pilih (2006-2016). Satu gagal tipis, satu gagal jelas. Masa 2017-2026 tetap belum dibuka.
+
+1️⃣ R18 · Arus modal investor Jepang → pasangan yen: GAGAL TIPIS
+• Idenya: saat investor Jepang membeli obligasi dan saham luar negeri lebih deras dari biasanya, mereka menjual yen, dan itu berlangsung berminggu-minggu. Datanya terbit tiap pekan dari Kementerian Keuangan Jepang. Diuji di USDJPY, EURJPY, AUDJPY.
+• Ikut arus keluar (4 versi): Sharpe +0,52 s.d. +0,60 (syarat 0,70)
+• Versi terbaik, tahan 2 minggu: +0,108R per trade, PF 1,32, WR 52%, untung 8 dari 11 tahun, 54 trade per tahun
+• Arus bersih (dikurangi pembelian asing di Jepang): +0,01 s.d. +0,22
+• Pembelian saham saja: +0,06 s.d. +0,41
+• Artinya: ini hasil paling merata sejak pencarian dimulai. Keempat versi arus keluar untung, ketiga pasangan untung, arah beli dan jual sama-sama untung, dan masuk telat sehari pun masih untung. Tetapi Sharpe kurang dari syarat, jadi tetap gagal. Batasnya tidak saya turunkan, karena batas itu ditulis sebelum angka keluar.
+• Kelemahannya: tiga pasangan yen bergerak bersama, jadi buktinya lebih sedikit dari jumlah trade-nya. Tahun 2007, 2014, dan 2016 minus.
+
+2️⃣ R19 · Selisih AUD, NZD, CAD yang melebar: GAGAL
+• Idenya: bila selisih tiga mata uang ini melebar tanpa sebab umum (minyak, sentimen, dolar, suku bunga), selisih itu akan menutup lagi. Diuji di AUDNZD, AUDCAD, NZDCAD.
+• Semua 8 versi rugi: Sharpe −0,40 s.d. −1,35
+• Artinya: yang terjadi kebalikannya, selisihnya cenderung berlanjut 1-2 minggu. Ruginya bukan karena biaya (biaya hanya 0,014R per trade).
+• Arahnya tidak saya balik di data yang sama. Membalik sesudah melihat hasil membuat angka bagus yang belum tentu nyata.
+
+🔎 Catatan data
+Data tiga pasangan R19 baru ada sejak akhir 2007 dan awal 2008, jadi masa pilihnya 9 tahun, bukan 11. Syarat 7 tahun untung tidak diturunkan.
+
+📊 Rekap 24-26 Des (di luar babak awal R1-R9)
+Sepuluh uji, semuanya gagal: R10, R11, R11B, R12, R13, R14, R16, R17, R18, R19. Yang paling dekat: R18.
+
+📌 Sisa jatah masa UJI: 6 dari 6. Susunan TRIO + pelengkap: 2 dari 2.
+
+➡️ Sesi berikutnya (26 Des 19:23)
+R20: ikut gerak yang tidak punya sebab umum, di 10 pasangan yang belum dilihat (tanpa AUD, NZD, CAD). Aturannya sudah dikunci sebelum angka dihitung. Bila gagal, gagasan ini ditutup, termasuk untuk AUDNZD dan AUDCAD.
+
+Jujur soal peluang: kemungkinan "belum ketemu" di 31 Des tetap besar. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus dan rugi beruntun 11. Bot live tidak diubah.

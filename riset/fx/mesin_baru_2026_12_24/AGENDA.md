@@ -31,6 +31,7 @@ Permintaan pemilik (24 Des 2026): mesin FX baru dicari dulu dan ditargetkan kete
 | R17 | Kurs tengah yuan harian (tambahan 25 Des) | chinamoney.com.cn CcprHisNew (akses dicek Jan 2016; kelengkapan sebelum itu BELUM dicek) | Kejutan kurs tengah bank sentral Tiongkok ±01:15 UTC -> AUD/NZD/JPY di sesi Asia. Bila data mulai terlalu telat untuk PILIH, tulis 'data tidak cukup', jangan pindah masa |
 | R18 | Arus modal mingguan investor Jepang (tambahan 25 Des) | mof.go.jp week.csv (akses dicek: mingguan sejak Jan 2005, terbit Kamis 08:50 Tokyo) | Pembelian obligasi & saham luar negeri oleh investor Jepang berlangsung berminggu-minggu -> USDJPY/EURJPY/AUDJPY minggu berikutnya. Belum pernah diuji di proyek |
 | R19 | Nilai relatif mata uang komoditas (tambahan 25 Des) | m5 AUDNZD, AUDCAD, NZDCAD | Tiga mata uang dengan pendorong mirip; selisih yang melebar tanpa sebab umum menutup lagi dalam 1-3 minggu. Beda dari R1 (menit) dan R6 (satu hari). Cek dulu ide.md dan push 22 Des |
+| R20 | Ikut sisa gerak tanpa sebab umum (tambahan 26 Des) | m5 10 pasangan tanpa AUD/NZD/CAD; us_DGS2, de_2y, WTI, VIX | Lanjutan sah R19 di pasangan yang belum dilihat (pola R11 -> R11B). Aturan terkunci di PRADAFTAR_R20.md; skrip tinggal menyalin r19.py |
 | R15 | Gabungan | pelengkap yang lolos | TRIO + pelengkap, risiko rata, `trio.mesin_akhir()` |
 
 Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis di pra-daftar.
@@ -48,8 +49,9 @@ Catatan data (25 Des): AUDJPY HistData 2012 hanya berisi 7-22 Okt; WTIUSD jarang
 | R14 | 25 Des 13:23 | GAGAL di PILIH: 12 varian, semua minus. Candle pembuka −0,09, balik gap −0,46..−0,98, selisih USTEC-US500 −1,64..−4,61. UJI tersegel |
 | R16 | 25 Des 19:23 | GAGAL di PILIH: 12 varian, terbaik B 24 jam (jual USD sesudah lelang) Sharpe +0,36, PF 1,13, 8/11 tahun; tetangga lain minus. UJI tersegel |
 | R17 | 25 Des 19:23 | GAGAL di PILIH: data fix lengkap 2006-2016, 8 varian, terbaik kejutan 5 hari Sharpe +0,06; kejutan hari ini −0,32..−0,80. UJI tersegel |
-| R18 | berikutnya (26 Des 13:23) | Belum ada pra-daftar |
-| R19 | sesudah R18 | Belum ada pra-daftar |
+| R18 | 26 Des 13:23 | GAGAL gerbang Sharpe: 12 varian, terbaik A H2 (ikut arus keluar 4 minggu, tahan 2 minggu) Sharpe +0,60 (syarat 0,70), PF 1,32, 8/11 tahun; empat varian A rata +0,52..+0,60. Hasil PILIH paling merata sejauh ini, tetap gagal. UJI tersegel |
+| R19 | 26 Des 13:23 | GAGAL di PILIH (data efektif 2008-2016): 8 varian, semua minus −0,40..−1,35. Sisa gerak tanpa sebab umum berlanjut, tidak menutup. Arah tidak dibalik di data ini. UJI tersegel |
+| R20 | berikutnya (26 Des 19:23) | Pra-daftar SUDAH di-push (PRADAFTAR_R20.md), angka belum dihitung |
 
 ## Penutup 31 Desember
 Sesi terakhir menulis putusan: **KETEMU** (nama mesin, tabel T1–T8, mulai uji maju 1 Jan) atau **BELUM KETEMU** (kandidat terbaik yang tetap diuji di Q1, kekurangannya, dan apa yang akan dicoba berikutnya). Aturan 31 Maret tetap berlaku: belum lolos → FX stop dan modal pindah ke bot yang lolos.
