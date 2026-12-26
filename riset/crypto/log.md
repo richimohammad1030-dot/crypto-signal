@@ -491,3 +491,8 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - #120 (T6) dipradaftar (eksperimen/m120_pradaftar_2026-12-26.md): keluarga malam CM016 memutar MESIN K4 (revenge K2 + kunci, funding HL) di Actions
   lalu bobot w = 1/(1+a·max(0,n−m)) menurut posisi searah terbuka saat isi. Setara mesin (ukuran saja). Juga menghasilkan 'K4 dasar' di saringan malam.
 - T7 (runtun tepat 10): grid b/k/frac/jeda sudah habis (#113/#114/#116/#118). Ide T7 baru belum ada; bobot #120 tidak mengubah runtun.
+
+## 26 Des c (sesi direktur, sore) — hasil saringan malam 26 Des 05:31Z
+- CM016 jalan (mesin K4 di Actions OK). K4 dasar daftar bot: IS PF 1,87 +49%/thn DD 9,1% runtun 9 · OOS PF 1,49 +32% DD 11,2% runtun 9, stres PF 1,24, 0 tahun minus.
+- #120 GAGAL (aturan 1 m120): DD turun (a0,5 m2: IS 6,9%, OOS 9,2%) tetapi OOS/IS %/thn 0,60 < 0,7. Bobot memotong OOS lebih banyak. Tidak dilanjutkan ke MTM PIT.
+- #119 CM015 (juara v2) jalan tetapi angka tidak tampil (hanya 20 teratas dilaporkan). Diganti CM017: #119 di mesin K4 + tulis rincian ke massal/cm017-TGL.md (runtun & DD normal/stres, R/thn IS vs OOS, per tahun).

@@ -73,3 +73,20 @@ Klaim T6 hanya dari
  ide T7 baru belum ada</pre>
 Belum ada angka baru.
 Target tidak berubah.
+
+════════════════════
+<b>SESI SORE (26 Des)</b>
+────────────────────
+<pre>Saringan malam 05:31Z:
+K4 dasar (daftar bot):
+ IS PF 1,87 DD 9,1%
+ OOS PF 1,49 DD 11,2%
+ runtun 9, 0 thn minus
+#120 GAGAL:
+ DD turun 16-24%
+ tapi OOS/IS 0,60 < 0,7
+#119 (CM015) tak tercatat
+ -> diulang di mesin K4
+ (CM017, rincian per
+ tahun normal & stres)</pre>
+Target tidak berubah.

@@ -315,3 +315,55 @@ def CM016_k4_risiko_searah(M):
     yield "CM016 K4 dasar (mesin, funding HL)", tr
     for a, m in itertools.product((0.25, 0.5), (2, 4)):
         yield f"CM016 #120 K4 risiko searah a{a} m{m}", _bobot_searah(tr, a, m)
+
+
+# ============================================================== #119 di MESIN K4 + rincian (26 Des 2026 sore)
+# CM015 (26 Des, di atas juara v2) tidak tampil di laporan malam (bukan 20 teratas, bukan penantang) -> angka tidak tercatat.
+# CM017 mengulang #119 di atas trade MESIN K4 (target sebenarnya) dan MENULIS rincian lengkap ke riset/crypto/massal/cm017-<TGL>.md
+# (ikut tersimpan oleh langkah 'Simpan hasil'). Aturan putusan tetap = eksperimen/m119_pradaftar_2026-12-26.md (tidak diubah).
+def _rinci(nama, tr, B=0.03):
+    import time as _t
+    th = {}
+    for x in tr:
+        y = _t.gmtime(x["t0"]).tm_year; a = th.setdefault(y, [0.0, 0.0, 0])
+        a[0] += x["r"]; a[1] += x["r"] - B * x.get("w", 1.0); a[2] += 1
+    def runtun(v):
+        m = c = 0
+        for z in v:
+            c = c + 1 if z < 0 else 0; m = max(m, c)
+        return m
+    def dd(v):
+        e = pk = m = 0.0
+        for z in v:
+            e += z; pk = max(pk, e); m = max(m, pk - e)
+        return m
+    rs = [x["r"] for x in tr]; rst = [x["r"] - B * x.get("w", 1.0) for x in tr]
+    isr = sum(a[0] for y, a in th.items() if y <= 2023) / max(1, len([y for y in th if y <= 2023]))
+    oos_y = [y for y in th if y >= 2024]; t_akhir = max(x["t1"] for x in tr); thn_oos = max(0.1, (t_akhir - 1704067200) / 31557600)
+    oosr = sum(th[y][0] for y in oos_y) / thn_oos
+    mgg = len(tr) / max(1, (max(x["t0"] for x in tr) - min(x["t0"] for x in tr)) / 604800)
+    per = " ".join(f"{y}:{a[0]:+.0f}/{a[1]:+.0f}" for y, a in sorted(th.items()))
+    return (f"| {nama} | {len(tr)} | {mgg:.1f} | {runtun(rs)} / {runtun(rst)} | {dd(rs):.1f} / {dd(rst):.1f} | {isr:.1f} | {oosr:.1f} | "
+            f"{oosr / isr if isr else 0:.2f} | {per} |")
+
+
+def CM017_k4_sell_rinci(M):
+    tr = _k4_trades(); hl = 1683849600
+    var = [("CM017 K4 dasar", tr),
+           ("CM017 #119 K4 SELL w0", [x for x in tr if x["strat"] == "BUY"]),
+           ("CM017 #119 K4 SELL w0.25", [dict(x, r=x["r"] * 0.25, w=0.25) if x["strat"] == "SELL" else x for x in tr]),
+           ("CM017 #119 K4 SELL dibuang sejak HL", [x for x in tr if x["strat"] == "BUY" or x["t0"] < hl]),
+           ("CM017 #120 K4 risiko searah a0.5 m2", _bobot_searah(tr, 0.5, 2))]
+    import time as _t
+    baris = [f"# CM017 rincian MESIN K4 (daftar bot, funding HL) · {_t.strftime('%Y-%m-%d', _t.gmtime())}",
+             "R dalam satuan R (bukan %). Stres = r − 0,03·w per trade. IS R/thn = rata-rata 2020-23; OOS R/thn = 2024+ per tahun berjalan.",
+             "Per tahun: R normal/stres. Pra-daftar #119: eksperimen/m119_pradaftar_2026-12-26.md.", "",
+             "| Varian | trade | /mgg | runtun (normal/stres) | DD R (normal/stres) | IS R/thn | OOS R/thn | OOS/IS | per tahun |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for n, t in var:
+        try: baris.append(_rinci(n, t))
+        except Exception as e: baris.append(f"| {n} | GAGAL {e} |")
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cm017-{_t.strftime('%Y-%m-%d', _t.gmtime())}.md")
+    open(out, "w", encoding="utf-8").write("\n".join(baris) + "\n")
+    for n, t in var[1:4]:
+        yield n, t
