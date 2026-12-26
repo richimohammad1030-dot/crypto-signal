@@ -249,10 +249,12 @@ const izin = () => {
   else { t.textContent = "Dapatkan kabar saat sinyal baru, order terisi, SL digeser, dan hasil akhir."; b.textContent = "Nyalakan notifikasi"; }
   ajak();
 };
-const nyalakan = async () => {
+let proses = null;                                                                      // satu pendaftaran dalam satu waktu, supaya HP tidak tercatat dua kali
+const nyalakan = () => (proses ||= nyalakan1().finally(() => { proses = null; }));
+const nyalakan1 = async () => {
   if (await Notification.requestPermission() !== "granted") { izin(); return; }
   reg = reg || (await navigator.serviceWorker.ready); const { publik } = await fetch(FN).then((r) => r.json());
-  sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(publik) });
+  sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(publik) });
   try { await daftarkan(); } catch (e) { await sub.unsubscribe(); sub = null; throw e; }
   izin(); banner("Notifikasi menyala", "Coba kirim notifikasi uji dari menu Atur.");
 };
