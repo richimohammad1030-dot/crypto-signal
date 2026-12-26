@@ -50,3 +50,26 @@ T7 V 10  T8 V 11,4
 T9 X PIT 32,4 / 44,1</pre>
 Target tidak berubah.
 Bot live tidak diubah.
+
+════════════════════
+<b>SESI SIANG (26 Des)</b>
+────────────────────
+<pre>T6 & T7 K4 lolos TIPIS:
+ DD MTM stres 15,5%
+ runtun tepat 10
+#120 (T6, ide lama #8):
+ risiko per trade turun
+ saat banyak posisi
+ searah terbuka
+ w=1/(1+a*max(0,n-m))
+ a 0,25/0,5 x m 2/4
+Diputar di MESIN K4
+ (saringan malam CM016)
+ + "K4 dasar" pembanding
+Klaim T6 hanya dari
+ MTM PIT C1&C2 + stres</pre>
+<pre>T7: grid kunci/jeda
+ habis (#113-#118);
+ ide T7 baru belum ada</pre>
+Belum ada angka baru.
+Target tidak berubah.

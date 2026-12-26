@@ -271,3 +271,47 @@ def CM015_sell_funding(M):
         yield f"CM015 #119 SELL w{w} (BUY tetap)", _C.bobot(M.base, dict(BUY=1.0, SELL=w))
     mulai = 1683849600   # 12 Mei 2023 (awal riwayat funding HL): SELL dipertahankan sebelum, dibuang sesudah
     yield "CM015 #119 SELL dibuang sejak HL (12 Mei 2023)", [x for x in M.base if x["strat"] == "BUY" or x["t0"] < mulai]
+
+
+# ============================================================== #120 T6: risiko per trade turun saat banyak posisi searah terbuka (26 Des 2026)
+# Ide lama #8 (antri sejak Okt, belum diuji). Pra-daftar eksperimen/m120_pradaftar_2026-12-26.md. Basis = MESIN K4 (K2 revenge + kunci
+# b0.15 k0.1 frac0.25 cek, tanpa jeda), funding HL dulu seperti bot. Bobot hanya mengubah ukuran (R x w), tidak mengubah trade mana
+# yang terjadi -> pasca-proses SETARA mesin. T7 (runtun) tidak berubah oleh bobot; dilaporkan sebagai pembanding.
+_K4_TR = None
+
+
+def _k4_trades():
+    global _K4_TR
+    if _K4_TR is not None: return _K4_TR
+    t0 = _siap(); sb = t0.rp.sb
+    eks = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "eksperimen"); sys.path.insert(0, eks)
+    import revenge as RV, k4 as K4
+    RV.pasang(sb, dict(rev=dict(arah="searah", lvl="72", k=8, W=3)))
+    K4.pasang(sb, dict(b=0.15, k=0.1, frac=0.25, lock_at="cek", jeda=None))
+    try:
+        ff = getattr(t0, "funding_hl_dulu", None)
+        df = t0.add_costs(t0.run_replay(fund_fn=ff)[0] if ff else t0.run_replay()[0])
+    finally:
+        K4.lepas(); RV.lepas()
+    _s = lambda v: int(v) // (1000 if v > 1e11 else 1)
+    _K4_TR = [dict(t0=_s(r.t_fill), t1=_s(r.t_exit), r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin)
+              for r in df.itertuples()]
+    _K4_TR.sort(key=lambda x: x["t0"])
+    return _K4_TR
+
+
+def _bobot_searah(tr, a, m):
+    """w = 1 / (1 + a * max(0, n - m)); n = posisi SEARAH yang masih terbuka saat trade ini terisi (diketahui saat isi = ex-ante)."""
+    out = []
+    for i, x in enumerate(tr):
+        n = sum(1 for y in tr[:i] if y["strat"] == x["strat"] and y["t1"] > x["t0"])
+        w = 1.0 / (1.0 + a * max(0, n - m))
+        out.append(dict(x, r=x["r"] * w, w=w))
+    return out
+
+
+def CM016_k4_risiko_searah(M):
+    tr = _k4_trades()
+    yield "CM016 K4 dasar (mesin, funding HL)", tr
+    for a, m in itertools.product((0.25, 0.5), (2, 4)):
+        yield f"CM016 #120 K4 risiko searah a{a} m{m}", _bobot_searah(tr, a, m)

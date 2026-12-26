@@ -485,3 +485,9 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - #119 dipradaftar (eksperimen/m119_pradaftar_2026-12-26.md), keluarga malam CM015: SELL dibuang / bobot 0,25 / dibuang sejak 12 Mei 2023.
   Alasan: funding HL → SELL +0,012R/trade < biaya stres 0,03R → T1 stres 2025 gagal. PASCA-HOC (dipicu temuan 22 Des), bukan klaim.
 - Uji maju K4 (dashboard 23 Des): 20/40 trade, +0,41R (0,02R/trade < 0,042 syarat) vs live −0,82R periode sama. Tidak bisa dinilai 29 Des.
+
+## 26 Des b (sesi direktur, siang)
+- Aturan baru pemilik 26 Des: riset tidak berhenti menunggu jawaban; hanya bot live/risiko/target menunggu izin.
+- #120 (T6) dipradaftar (eksperimen/m120_pradaftar_2026-12-26.md): keluarga malam CM016 memutar MESIN K4 (revenge K2 + kunci, funding HL) di Actions
+  lalu bobot w = 1/(1+a·max(0,n−m)) menurut posisi searah terbuka saat isi. Setara mesin (ukuran saja). Juga menghasilkan 'K4 dasar' di saringan malam.
+- T7 (runtun tepat 10): grid b/k/frac/jeda sudah habis (#113/#114/#116/#118). Ide T7 baru belum ada; bobot #120 tidak mengubah runtun.
