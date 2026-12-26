@@ -1,0 +1,25 @@
+<b>RISET INTRADAY</b>
+Minggu, 27 Des 2026 · sesi direktur (pagi)
+────────────────────
+
+<b>🔎 AUDIT KODE SZ1.5</b>
+────────────────────
+<pre>Riset (push 18 Des) vs
+ intraday_bot.py v3-ms
+Ambang 1,5 x MED  SAMA
+Ukuran 0,5x       SAMA
+cr modul A/B      SAMA
+cr revenge I-51   SAMA
+Syarat short      SAMA
+ (funding rata-rata)</pre>
+Tidak ada beda aturan dan
+tidak terlihat intip data.
+Replay tidak dijalankan:
+data diblok di sesi Duet.
+
+<b>MILESTONE (versi live)</b>
+────────────────────
+<pre>T1-T9 V (22 Des, juga
+ funding HL)</pre>
+Target tidak berubah.
+Bot live tidak diubah.
