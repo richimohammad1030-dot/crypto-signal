@@ -564,5 +564,30 @@
   "btc": 1,
   "skor": 0,
   "fund": 1.1124479166666667e-05
+ },
+ {
+  "waktu_tutup_wib": "2026-12-26 22:00",
+  "sym": "ETHUSDT",
+  "d": 1,
+  "t0": 1798124400,
+  "t1": 1798297200,
+  "entry": 1597.87,
+  "exit": 1575.46,
+  "R": -0.21,
+  "alasan": "cut-loss stagnan",
+  "label": "HIGH",
+  "mfe": 0.261,
+  "mae": -0.669,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 6.69,
+  "ext": 4.806,
+  "trend": 1.099,
+  "dist": 2.546,
+  "mom20": -0.216,
+  "rank": 1,
+  "btc": 1,
+  "skor": 3
  }
 ]
