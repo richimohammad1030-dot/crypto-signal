@@ -140,5 +140,20 @@
   "alasan": "TP",
   "versi": "intraday-v3-ms",
   "bobot": 0.5
+ },
+ {
+  "waktu_tutup_wib": "2026-12-26 23:15",
+  "sym": "PUMPUSDT",
+  "modul": "B",
+  "d": 1,
+  "t0": 1798254900,
+  "t1": 1798301700,
+  "entry": 0.0031291053265904947,
+  "exit": 0.003057263316476237,
+  "R": -1.039,
+  "R_kotor": -1.0,
+  "alasan": "SL",
+  "versi": "intraday-v3-ms",
+  "bobot": 0.5
  }
 ]
