@@ -1,0 +1,29 @@
+🔬 CARI MESIN FX BARU · Minggu 27 Des, sesi 13:23
+
+Putusan: BELUM KETEMU. Satu keluarga untuk pertama kalinya lolos masa pilih (2006-2016), lalu gagal di masa uji (2017-2026).
+
+1️⃣ R22 · Ikut negara yang sahamnya paling unggul: LOLOS PILIH, GAGAL UJI
+• Koreksi dulu: kemarin saya tulis ide saham antarnegara "belum pernah diuji". Itu salah. Push 22 Des sudah mengujinya. Versi "jual mata uang yang sahamnya unggul di akhir bulan" gagal, jadi tidak diulang.
+• Yang belum dicek adalah versi sebaliknya, ikut negara yang sahamnya unggul 12 bulan, di tahun 2006-2010 dan di pasangan CAD, CHF, NZD. Itu yang diuji sekarang.
+• Masa pilih, versi terbaik (EUR, GBP, JPY, AUD lawan USD): Sharpe +0,93, PF 1,21, untung 10 dari 11 tahun. Semua 9 versi untung. Semua syarat terpenuhi, jadi masa uji dibuka satu kali.
+• Masa uji: Sharpe +0,28 (syarat 0,50), PF 1,06 (syarat 1,10), untung 7 dari 10 tahun. Rugi di 2019, 2020 dan 2023.
+• Artinya: polanya nyata di masa lalu tetapi terus melemah: +1,28 (2006-10), +0,66 (2011-16), +0,28 (2017-26). Sekarang terlalu tipis, jadi tidak boleh digabung ke TRIO.
+
+2️⃣ R24 · Jatuh tempo opsi jam 10 pagi New York: GAGAL JELAS
+• Idenya: harga tertarik ke angka bulat menjelang jam itu, lalu lepas sesudahnya. Diuji di 7 pasangan mayor.
+• 6 versi, semuanya rugi: Sharpe −0,27 s.d. −3,14
+• Sebelum dipotong biaya pun hasilnya sekitar nol, jadi masalahnya bukan hanya spread.
+• Batas uji ini: data ukuran opsi harian tidak kita punya, jadi angka bulat hanya perkiraan letaknya.
+
+📊 Rekap 24-27 Des (di luar babak awal R1-R9)
+Empat belas uji, belum ada yang lolos sampai akhir. Yang paling dekat:
+• R11 ikut reaksi bank sentral: pilih +1,00, jumlah kejadian kurang, gagal saat diulang di bank lain
+• R22 ikut saham unggul: pilih +0,93, uji +0,28
+• R18 arus modal Jepang: pilih +0,60
+
+📌 Jatah masa UJI: terpakai 1, sisa 5 dari 6. Susunan TRIO + pelengkap: sisa 2 dari 2.
+
+➡️ Sesi berikutnya (27 Des 19:23)
+R25: harga komoditas (emas, tembaga, minyak, gas, gandum) sebagai penuntun mingguan untuk AUD, NZD, CAD lawan JPY, CHF, EUR. Cadangan: R26, kemiringan kurva suku bunga antarnegara.
+
+Jujur soal peluang: masih ada sesi sampai 31 Des, tetapi kemungkinan "belum ketemu" tetap besar. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.
