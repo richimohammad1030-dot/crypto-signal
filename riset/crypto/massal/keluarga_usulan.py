@@ -395,3 +395,54 @@ def CM018_bedah_runtun_k4(M):
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cm018-{tgl}.md"), "w", encoding="utf-8").write("\n".join(b) + "\n")
     return
     yield
+
+
+# ============================================================== #122 T7: batasi SELL bergerombol (27 Des 2026)
+# Pra-daftar ide.md #122 (= ide lama #12 'batas searah khusus SELL', antri sejak Okt) + jeda SELL setelah kalah SELL beruntun.
+# Diagnosa #121 (cm018-2026-12-27.md): 7 runtun stres >= 8 di K4 daftar bot, 5/7 didominasi SELL (porsi SELL 70-100% vs 42% semua),
+# 7-9 koin berbeda dalam 3-16 hari = squeeze searah. Runtun 11 (2023-02) ada di jendela resmi 2022+ -> T7 stres daftar bot GAGAL.
+# Pasca-proses (trade SELL dilewati) = pendekatan: slot yang bebas tidak diisi (konservatif). Bila lolos -> mesin K4 di sesi project.
+def _jalan_sell(tr, maks=None, k=None, jam=72):
+    out, buka, kalah, jeda_s = [], [], 0, -1
+    for x in tr:                                   # tr urut t0
+        t = x["t0"]
+        if x["strat"] == "SELL":
+            buka = [y for y in buka if y["t1"] > t]
+            selesai = [y for y in out if y["strat"] == "SELL" and y["t1"] <= t]
+            if k is not None:
+                kalah = 0
+                for y in sorted(selesai, key=lambda z: z["t1"])[::-1]:
+                    if y["r"] < 0: kalah += 1
+                    else: break
+                if kalah >= k:
+                    last = max(y["t1"] for y in selesai)
+                    if t < last + jam * 3600: continue
+            if maks is not None and len(buka) >= maks: continue
+            buka.append(x)
+        out.append(x)
+    return out
+
+
+def _runtun_dari(tr, mulai, B):
+    m = c = 0
+    for x in tr:
+        if x["t0"] < mulai: continue
+        c = c + 1 if x["r"] - B * x.get("w", 1.0) < 0 else 0; m = max(m, c)
+    return m
+
+
+def CM019_k4_sell_gerombol(M):
+    import time as _t
+    tr = _k4_trades(); t22 = 1640995200
+    var = [("CM019 K4 dasar", tr)]
+    for n in (3, 5): var.append((f"CM019 #122 K4 SELL maks {n} terbuka", _jalan_sell(tr, maks=n)))
+    for k in (2, 3): var.append((f"CM019 #122 K4 jeda SELL 72j setelah {k} SELL kalah", _jalan_sell(tr, k=k)))
+    tgl = _t.strftime('%Y-%m-%d', _t.gmtime())
+    b = [f"# CM019 #122 SELL bergerombol di MESIN K4 (daftar bot, HL) · {tgl}", "Runtun 2022+ = jendela resmi T7 (inti.nilai mulai 2022-01-01).", "",
+         "| Varian | trade | /mgg | runtun (normal/stres) | DD R (normal/stres) | IS R/thn | OOS R/thn | OOS/IS | per tahun |", "|---|---|---|---|---|---|---|---|---|"]
+    for n, t in var:
+        try: b.append(_rinci(n, t) + f" runtun 2022+ normal/stres {_runtun_dari(t, t22, 0)}/{_runtun_dari(t, t22, 0.03)} |")
+        except Exception as e: b.append(f"| {n} | GAGAL {e} |")
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cm019-{tgl}.md"), "w", encoding="utf-8").write("\n".join(b) + "\n")
+    for n, t in var[1:]:
+        yield n, t

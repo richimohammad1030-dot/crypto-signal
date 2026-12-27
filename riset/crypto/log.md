@@ -506,3 +506,8 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 ## 27 Des b (sesi direktur, pagi)
 - Uji maju K4 (riset/harian/crypto.md 26 Des 23:47 WIB): 22 trade +0,51R (0,023R/trade) vs juara 14 trade −1,62R. Penilaian 29 Des disiapkan; < 40 trade = terlalu dini.
 - Koreksi 27 Des: T7 resmi (k4_funding_hl_nilai.py → inti.nilai) dihitung mulai 2022-01-01; runtun stres 11 di CM017 dihitung 2019-26. Tanggal runtun dicek di cm018.
+
+## 27 Des c (sesi direktur, sore) — hasil CM018 (#121)
+- 7 runtun stres ≥ 8 di K4 daftar bot (2021-11 ×2, 2023-02 [11], 2024-03, 2025-06 [10], 2026-05, 2026-10). 5/7 SELL 70-100%; 7-9 koin per runtun.
+- KOREKSI ATAS KOREKSI pagi: runtun stres 11 ada di Feb 2023 → DALAM jendela resmi 2022+. T7 stres di daftar bot GAGAL (11 > 10); PIT 10 (klaim lama) tetap tipis.
+- #122 dipradaftar (ide.md): maks SELL terbuka 3/5, jeda SELL 72 jam setelah 2/3 SELL kalah → CM019 (tulis cm019-TGL.md dgn runtun 2022+).
