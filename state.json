@@ -815,22 +815,17 @@
    }
   }
  },
- "last_ts": 1798383600,
+ "last_ts": 1798387200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
  "gold_channel_id": -1004324140827,
  "gold_channel_title": "Market Call XAU",
- "recap_week": "2026-12-14T00:00:00+07:00",
+ "recap_week": "2026-12-21T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "new": [],
-  "upd": {
-   "INJUSDT": [
-    5.596,
-    5.153841966486679
-   ]
-  },
+  "upd": {},
   "cancel": []
  },
  "hist": [
@@ -1586,15 +1581,13 @@
     "d": 1
    }
   },
-  "t": 1798387425
+  "t": 1798391107
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.385,
   "n": 72,
-  "t": 1798387377
+  "t": 1798391107
  },
- "fund_gagal": [
-  "QNT"
- ]
+ "fund_gagal": []
 }
