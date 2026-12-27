@@ -1,0 +1,29 @@
+🔬 CARI MESIN FX BARU · Minggu 27 Des, sesi 19:23
+
+Putusan: BELUM KETEMU. Dua keluarga baru diuji di masa pilih (2006-2016), dua-duanya gagal. Masa uji tidak dibuka.
+
+1️⃣ R25 · Harga komoditas menuntun AUD, NZD, CAD: GAGAL
+• Idenya: bila tembaga, emas, minyak, gas, atau hasil bumi naik berminggu-minggu, mata uang negara pengekspornya ikut naik di minggu berikutnya.
+• 9 versi diuji. Terbaik: komoditas dunia naik 26 minggu, beli AUD/NZD/CAD lawan JPY, EUR, CHF. Sharpe +0,42 (syarat 0,70), PF 1,12 (syarat 1,15), untung 9 dari 11 tahun.
+• Versi utama (13 minggu, sesuai makalah) hasilnya nol: +0,01.
+• Artinya: komoditas dan mata uangnya memang bergerak bersama, tetapi di minggu yang sama. Saat kita masuk Senin berikutnya, geraknya sudah habis. Polanya sama dengan R10 (suku bunga 2 tahun).
+• Batas uji ini: untuk NZD dipakai gandum, jagung, kedelai, karena harga susu tidak kita punya. Bagian NZD jadi kurang tepat.
+
+2️⃣ R26 · Kemiringan kurva suku bunga: GAGAL JELAS
+• Idenya: beli mata uang negara yang bunga pendeknya tinggi dibanding bunga 10 tahunnya, jual yang sebaliknya.
+• 9 versi, semuanya rugi: Sharpe −0,10 s.d. −0,85. Tanpa tahun krisis 2008 pun tetap rugi.
+• Batas uji ini: data harian AUD dan NZD tidak lengkap, jadi dipakai data bulanan yang baru boleh dipakai sesudah terbit.
+• Arahnya tidak saya balik supaya terlihat untung. Itu aturan sejak awal.
+
+📊 Rekap 24-27 Des (di luar babak awal R1-R9)
+Enam belas uji, belum ada yang lolos sampai akhir. Yang paling dekat:
+• R11 ikut reaksi bank sentral: pilih +1,00, jumlah kejadian kurang, gagal saat diulang di bank lain
+• R22 ikut saham unggul: pilih +0,93, uji +0,28
+• R18 arus modal Jepang: pilih +0,60
+
+📌 Jatah masa UJI: terpakai 1, sisa 5 dari 6. Susunan TRIO + pelengkap: sisa 2 dari 2.
+
+➡️ Sesi berikutnya (28 Des 13:23)
+R27: beli mata uang yang kurs riilnya murah dibanding rata-rata 5 tahun, jual yang mahal. Cadangan R28: selisih VIX dengan gejolak saham yang sebenarnya, sebagai penuntun dolar. Keduanya belum pernah diuji di proyek ini.
+
+Jujur soal peluang: data makro yang bergerak pelan sudah berkali-kali gagal, jadi kemungkinan "belum ketemu" di 31 Des besar. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.
