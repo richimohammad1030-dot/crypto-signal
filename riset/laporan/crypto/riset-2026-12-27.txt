@@ -38,3 +38,16 @@ T6 V 15,5% (tipis)
 T7 V 10 (stres tipis)
 T8 V  T9 X</pre>
 Target tidak berubah.
+
+════════════════════
+<b>SESI PAGI (27 Des)</b>
+────────────────────
+<pre>Uji maju K4 (26 Des malam):
+ 22/40 trade, +0,51R
+ = 0,023R/trade (< 0,042)
+ juara 14 tr -1,62R
+Penilaian 29 Des disiapkan:
+ kemungkinan "terlalu dini"
+Koreksi T7: resmi dihitung
+ 2022+; runtun stres 11
+ tadi malam = 2019-26</pre>

@@ -502,3 +502,7 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - #119 GAGAL aturan 1: SELL w0 → 2022 −3R (stres −10R), runtun 7; SELL 0,25 → 2022 stres −3R. SELL dibuang sejak HL = info (OOS/IS 0,65).
 - #120 a0,5 m2 di basis R: DD stres 17,7 → 15,2R, OOS/IS 0,75 (basis R) vs 0,60 (basis %/thn saringan). Putusan tetap GAGAL (aturan pra-daftar memakai laporan saringan).
 - PERINGATAN T7: runtun stres K4 di daftar bot = 11 > 10 (klaim 'stres 10' dari PIT). Perlu dicek definisi stres runtun yang dipakai klaim PIT. #121 (CM018) membedah runtun ≥ 8.
+
+## 27 Des b (sesi direktur, pagi)
+- Uji maju K4 (riset/harian/crypto.md 26 Des 23:47 WIB): 22 trade +0,51R (0,023R/trade) vs juara 14 trade −1,62R. Penilaian 29 Des disiapkan; < 40 trade = terlalu dini.
+- Koreksi 27 Des: T7 resmi (k4_funding_hl_nilai.py → inti.nilai) dihitung mulai 2022-01-01; runtun stres 11 di CM017 dihitung 2019-26. Tanggal runtun dicek di cm018.
