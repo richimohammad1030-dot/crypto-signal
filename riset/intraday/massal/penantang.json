@@ -1223,5 +1223,12 @@
   "oos": 1.976244893385707,
   "minus": [],
   "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B swing n2 u30 bNone k0.2 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-27",
+  "is_": 5.0103422750957405,
+  "oos": 2.0667813391198795,
+  "minus": [],
+  "status": "penantang"
  }
 }

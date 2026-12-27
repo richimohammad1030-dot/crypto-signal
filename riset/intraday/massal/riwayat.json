@@ -655,5 +655,16 @@
    "pf": 1.3580377128605512,
    "rasio": 3.911100862426952
   }
+ },
+ {
+  "tanggal": "2026-12-27",
+  "n_varian": 565,
+  "n_penantang": 24,
+  "terbaik": {
+   "nama": "IM013 ACAK snr-keluar L dua n3 u30 b0.5 k0.05 p1.0 buf0.1 +I51",
+   "minus": 0,
+   "pf": 1.365028926074277,
+   "rasio": 4.133118585090741
+  }
  }
 ]
