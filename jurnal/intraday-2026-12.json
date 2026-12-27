@@ -170,5 +170,20 @@
   "alasan": "WAKTU",
   "versi": "intraday-v3-ms",
   "bobot": 0.5
+ },
+ {
+  "waktu_tutup_wib": "2026-12-27 17:15",
+  "sym": "TAOUSDT",
+  "modul": "B",
+  "d": 1,
+  "t0": 1798336800,
+  "t1": 1798366500,
+  "entry": 182.4512343480247,
+  "exit": 185.8,
+  "R": 0.652,
+  "R_kotor": 0.667,
+  "alasan": "TP",
+  "versi": "intraday-v3-ms",
+  "bobot": 0.5
  }
 ]
