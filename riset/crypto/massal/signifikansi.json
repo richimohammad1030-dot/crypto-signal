@@ -790,5 +790,35 @@
   "P_semua": 0.406,
   "P_oos": 0.491,
   "siap": false
+ },
+ "CM019 #122 K4 SELL maks 5 terbuka": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.68,
+  "P_oos": 0.604,
+  "siap": false
+ },
+ "CM019 #122 K4 jeda SELL 72j setelah 3 SELL kalah": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.688,
+  "P_oos": 0.59,
+  "siap": false
+ },
+ "CM019 #122 K4 jeda SELL 72j setelah 2 SELL kalah": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.631,
+  "P_oos": 0.544,
+  "siap": false
+ },
+ "CM009 ACAK TP0.25@0.5R stag3h<-0.35 impas+0 kunci1@3": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.228,
+  "P_oos": 0.351,
+  "siap": false
+ },
+ "CM019 #122 K4 SELL maks 3 terbuka": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.656,
+  "P_oos": 0.729,
+  "siap": false
  }
 }

@@ -1230,5 +1230,61 @@
   "oos": 1.990175925508668,
   "minus": [],
   "status": "penantang"
+ },
+ "CM019 #122 K4 SELL maks 5 terbuka": {
+  "sejak": "2026-12-28",
+  "is_": 5.600283892100628,
+  "oos": 2.5252609223022753,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM019 #122 K4 jeda SELL 72j setelah 3 SELL kalah": {
+  "sejak": "2026-12-28",
+  "is_": 5.146336396199695,
+  "oos": 2.5346402813603075,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM019 #122 K4 jeda SELL 72j setelah 2 SELL kalah": {
+  "sejak": "2026-12-28",
+  "is_": 4.888336813206806,
+  "oos": 2.648654118888396,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.25@0.5R stag3h<-0.35 impas+0 kunci1@3": {
+  "sejak": "2026-12-28",
+  "is_": 4.011672143909373,
+  "oos": 2.645743005223869,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM019 #122 K4 SELL maks 3 terbuka": {
+  "sejak": "2026-12-28",
+  "is_": 3.9287911286406256,
+  "oos": 3.2057443253393374,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar K3 b0.5 k0.2 p1.5 d0.1 buf0.25 jeda3": {
+  "sejak": "2026-12-28",
+  "is_": 3.8322967928165883,
+  "oos": 1.8819803431909554,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar b0.4 k0.2 p1.0 f0.33 jeda3": {
+  "sejak": "2026-12-28",
+  "is_": 3.575162562540323,
+  "oos": 1.9990398078885543,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar A PW b0.3 k0.1 p1 d0.0 buf0.25 jeda4": {
+  "sejak": "2026-12-28",
+  "is_": 3.5069087065642552,
+  "oos": 1.878611685531965,
+  "minus": [],
+  "status": "penantang"
  }
 }
