@@ -1,0 +1,32 @@
+<b>RISET CRYPTO</b>
+Senin, 28 Des 2026 · sesi direktur (dini hari)
+────────────────────
+
+<b>#122 BATAS/JEDA SELL (T7)</b>
+────────────────────
+<pre>K4 dasar 2022+: runtun
+ 10 / stres 11
+Maks 3 SELL terbuka:
+ runtun stres 8 V
+ OOS/IS 0,91
+ tapi 2022 stres -1R X
+Maks 5: runtun stres 10 X
+Jeda SELL 72j: 11 X
+-> GAGAL (pradaftar)</pre>
+
+<b>#123 (PRA-DAFTAR)</b>
+────────────────────
+<pre>Batas SELL N dipilih WF
+ bergulir per tahun uji
+ (latih 2020..Y-1,
+ N 3/4/5/6/tanpa)
+Saringan malam CM020
+Pasca-hoc parsial</pre>
+
+<b>MILESTONE (K4 @0,54%)</b>
+────────────────────
+<pre>T1 V normal, X stres 2025 PIT
+T6 V tipis
+T7 V PIT 10, X stres daftar bot 11
+T9 X, uji maju 22/40</pre>
+Target tidak berubah.

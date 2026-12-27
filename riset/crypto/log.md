@@ -511,3 +511,7 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - 7 runtun stres ≥ 8 di K4 daftar bot (2021-11 ×2, 2023-02 [11], 2024-03, 2025-06 [10], 2026-05, 2026-10). 5/7 SELL 70-100%; 7-9 koin per runtun.
 - KOREKSI ATAS KOREKSI pagi: runtun stres 11 ada di Feb 2023 → DALAM jendela resmi 2022+. T7 stres di daftar bot GAGAL (11 > 10); PIT 10 (klaim lama) tetap tipis.
 - #122 dipradaftar (ide.md): maks SELL terbuka 3/5, jeda SELL 72 jam setelah 2/3 SELL kalah → CM019 (tulis cm019-TGL.md dgn runtun 2022+).
+
+## 28 Des (sesi direktur, dini hari) — hasil CM019 (#122)
+- K4 dasar 2022+: runtun 10/11. Maks 3 SELL: 6/8, OOS/IS 0,91, DD stres 17,1R, tetapi 2022 +12R normal / −1R stres → GAGAL (tahun minus). Maks 5: 8/10 → GAGAL (aturan ≤ 9). Jeda SELL 72j (k 2/3): 10-11/11, DD naik → GAGAL.
+- #123: N dipilih WF bergulir (CM020). Pasca-hoc parsial, ditulis jujur.

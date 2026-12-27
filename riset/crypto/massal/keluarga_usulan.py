@@ -446,3 +446,37 @@ def CM019_k4_sell_gerombol(M):
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cm019-{tgl}.md"), "w", encoding="utf-8").write("\n".join(b) + "\n")
     for n, t in var[1:]:
         yield n, t
+
+
+# ============================================================== #123 WF bergulir untuk batas SELL terbuka (28 Des 2026)
+# #122 gagal pra-daftar: maks 3 -> runtun stres 2022+ 8 tetapi 2022 stres -1R; maks 5 -> runtun 10. Memilih N lain dari hasil itu
+# = pasca-hoc, jadi N dipilih WF: tiap tahun uji Y (2022..2026) dipilih dari {3,4,5,6,tanpa} pada latih 2020..Y-1:
+# (1) 0 tahun minus stres di latih, (2) runtun stres latih terkecil, (3) R/thn latih terbesar. Hasil dijahit per tahun uji.
+def CM020_k4_sell_wf(M):
+    import time as _t
+    tr = _k4_trades(); B = 0.03; yr = lambda t: _t.gmtime(t).tm_year
+    cand = {n: _jalan_sell(tr, maks=n) for n in (3, 4, 5, 6, None)}
+    def stat(t, y0, y1):
+        th = {}
+        for x in t:
+            y = yr(x["t0"])
+            if y0 <= y <= y1: th[y] = th.get(y, 0.0) + x["r"] - B
+        m = c = 0
+        for x in t:
+            if y0 <= yr(x["t0"]) <= y1:
+                c = c + 1 if x["r"] - B < 0 else 0; m = max(m, c)
+        return sum(1 for v in th.values() if v < 0), m, sum(th.values()) / max(1, len(th))
+    pilih, jahit = {}, []
+    for Y in range(2022, 2027):
+        n = min(cand, key=lambda k: (stat(cand[k], 2020, Y - 1)[0], stat(cand[k], 2020, Y - 1)[1], -stat(cand[k], 2020, Y - 1)[2]))
+        pilih[Y] = n; jahit += [x for x in cand[n] if yr(x["t0"]) == Y]
+    tgl = _t.strftime('%Y-%m-%d', _t.gmtime())
+    b = [f"# CM020 #123 WF batas SELL terbuka di MESIN K4 (daftar bot, HL) · {tgl}", "N dipilih per tahun uji dari latih 2020..Y-1 (aturan di keluarga_usulan.py).",
+         "Pilihan: " + ", ".join(f"{y}:{n}" for y, n in pilih.items()), "",
+         "| Varian | trade | /mgg | runtun (normal/stres) | DD R (normal/stres) | IS R/thn | OOS R/thn | OOS/IS | per tahun |", "|---|---|---|---|---|---|---|---|---|"]
+    for nm, t in (("CM020 #123 WF jahit 2022-26", jahit), ("CM020 K4 dasar 2022-26", [x for x in tr if yr(x["t0"]) >= 2022])):
+        try: b.append(_rinci(nm, t) + f" runtun 2022+ normal/stres {_runtun_dari(t, 1640995200, 0)}/{_runtun_dari(t, 1640995200, B)} |")
+        except Exception as e: b.append(f"| {nm} | GAGAL {e} |")
+    b.append("Catatan: IS R/thn di tabel ini kosong/kecil karena hanya 2022+ (2022-23 dihitung sebagai IS oleh _rinci). Nilai = per tahun & runtun.")
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cm020-{tgl}.md"), "w", encoding="utf-8").write("\n".join(b) + "\n")
+    yield "CM020 #123 WF batas SELL jahit 2022-26", jahit
