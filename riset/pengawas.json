@@ -1,11 +1,9 @@
 {
- "diperbarui": "2026-12-27 00:15",
+ "diperbarui": "2026-12-28 00:13",
  "alarm": {
-  "xau": [
-   "KINERJA: REV rugi 2 minggu berturut-turut (-0.97R, -0.50R) → WAJIB AKSI (audit, kecilkan/ganti, aturan H)"
-  ],
+  "xau": [],
   "fx": [
-   "PENANTANG SIAP (5, P ≥ 0,90): F012 ACAK snr0.75/1.25 B3 rng5 atas q0.9 w0.5 N3 vol atas q0.9 w0 monP → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (9, P ≥ 0,90): F012 ACAK snr0.5/1.5 SUS+N3 er5 bawah q0.1 w0 N3 er20 bawah q0.2 w0 → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
   "crypto": [],
   "intraday": []
@@ -13,24 +11,24 @@
  "info": {
   "xau": [
    "data Dukascopy XAU 21 hari: 0 hari bursa < 20 candle",
-   "live: minggu lalu +1.59R · minggu ini +0.01R",
-   "saringan malam: 478 varian",
+   "live: minggu lalu +0.01R · minggu ini +0.00R",
+   "saringan malam: 486 varian",
    "sesi riset terakhir 2026-12-22"
   ],
   "fx": [
-   "live: minggu lalu +0.00R · minggu ini -0.67R",
-   "saringan malam: 584 varian",
-   "sesi riset terakhir 2026-12-26"
+   "live: minggu lalu -0.67R · minggu ini +0.00R",
+   "saringan malam: 585 varian",
+   "sesi riset terakhir 2026-12-27"
   ],
   "crypto": [
-   "live: minggu lalu +1.84R · minggu ini -3.48R",
-   "saringan malam: 176 varian",
-   "sesi riset terakhir 2026-12-26"
+   "live: minggu lalu -3.48R · minggu ini +0.00R",
+   "saringan malam: 167 varian",
+   "sesi riset terakhir 2026-12-27"
   ],
   "intraday": [
-   "live: minggu lalu +0.00R · minggu ini +0.27R",
-   "saringan malam: 578 varian",
-   "sesi riset terakhir 2026-12-18"
+   "live: minggu lalu -0.09R · minggu ini +0.00R",
+   "saringan malam: 577 varian",
+   "sesi riset terakhir 2026-12-27"
   ]
  },
  "dikirim": [
@@ -60,6 +58,7 @@
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# N# rng# bawah q# w# B# rng# atas q# w# monP → ses",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# SUS er# bawah q# w# monPF pair #h<# → sesi beriku",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# SUS+N# er# atas q# w# N# rng# bawah q# w# → sesi ",
+  "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# SUS+N# er# bawah q# w# N# er# bawah q# w# → sesi ",
   "fx|PENANTANG SIAP (# P ≥ #): F# ACAK snr#/# SUS+N# vol atas q# w# SUS er# atas q# w#  → sesi ",
   "fx|SESI RISET TERLAMBAT: laporan terakhir # hari lalu (jadwal #x/minggu) → cek scheduled task",
   "intraday|BLOCKER menunggu jawaban Anda: Intraday tetap live tanpa revenge/susulan sementara riset b",

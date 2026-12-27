@@ -1,12 +1,9 @@
-# Rutinitas harian XAU · Sat 26 Dec 2026 23:47 WIB
+# Rutinitas harian XAU · Sun 27 Dec 2026 23:46 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Unduh Dukascopy OK (0.7 mnt)
+### Unduh Dukascopy OK (0.5 mnt)
 ```
-Dukascopy HTTP 503 afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
-Dukascopy HTTP 503 afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
-Dukascopy HTTP 503 afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
-XAU (Dukascopy) candle: 70863 mulai 2015-01-01 s.d. 2026-12-24 18:00 · hari gagal 1
+XAU (Dukascopy) candle: 70863 mulai 2015-01-01 s.d. 2026-12-24 18:00 · semua hari lengkap
 ```
 
 ### Susun data XAU OK

@@ -1,16 +1,16 @@
 🧾 <b>AUDIT KELAYAKAN AUTOMATION</b>
 
-🔴 <b>XAU (emas)</b>: BELUM · setelah celah A1, A3, B5 ditambal; uji maju paling cepat 02 Feb 2027
+🔴 <b>XAU (emas)</b>: BELUM · setelah celah A1, A3, B5 ditambal; uji maju paling cepat 03 Feb 2027
 • A1 versi live gagal T1, T2, T5, T7, T9 → riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen
 • A3 belum ada hasil stres −0,03R teraudit untuk versi live → manajer: laporkan stres −0,03R versi live/milestone + audit independen
-• B4 uji maju baru 0.7/6 mgg, 4/30 trade (±5.9/mgg) → tunggu uji maju (perkiraan 02 Feb 2027)
+• B4 uji maju baru 0.8/6 mgg, 4/30 trade (±4.9/mgg) → tunggu uji maju (perkiraan 03 Feb 2027)
 • B5 baru 4 trade live sejak versi ini → tunggu ≥ 5 trade
 • D10 kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada (pemilik menunggu VPS untuk 4 bot + MT5) → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
 
 🔴 <b>FX major</b>: BELUM · setelah celah A1, A3, B5 ditambal
 • A1 versi live gagal T1, T2, T6, T7, T9 → riset manajer bot: tutup T1, T2, T6, T7, T9 lalu minta audit independen
 • A3 belum ada hasil stres −0,03R teraudit untuk versi live → manajer: laporkan stres −0,03R versi live/milestone + audit independen
-• B4 uji maju baru 0.5/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
+• B4 uji maju baru 0.7/6 mgg, 0/30 trade (±0.0/mgg) → tunggu uji maju (laju trade belum terukur)
 • B5 baru 0 trade live sejak versi ini → tunggu ≥ 5 trade
 • D10 kode eksekusi (MT5 EA Exness) belum ada di repo; belum diuji akun demo/mode cek; VPS Windows belum ada → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
 
@@ -21,8 +21,7 @@
 • D10 kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada (GitHub Actions diblokir Binance; Oracle ditolak) — project doc claude/eksekutor-binance.md → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
 • D11 ukuran minimum broker vs saldo/risiko &amp; pengaman (batas rugi, STOP) belum diverifikasi → verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json
 
-🔴 <b>Crypto intraday</b>: BELUM · setelah celah B5 ditambal; uji maju paling cepat 14 Feb 2027
-• B4 uji maju baru 0.8/6 mgg, 3/30 trade (±3.8/mgg) → tunggu uji maju (perkiraan 14 Feb 2027)
-• B5 baru 3 trade live sejak versi ini → tunggu ≥ 5 trade
+🔴 <b>Crypto intraday</b>: BELUM · paling cepat 01 Feb 2027 (uji maju) + infrastruktur
+• B4 uji maju baru 0.9/6 mgg, 5/30 trade (±5.3/mgg) → tunggu uji maju (perkiraan 01 Feb 2027)
 • D10 kode eksekusi (eksekutor Binance) belum ada di repo; VPS belum ada — project doc claude/eksekutor-binance.md → siapkan bagian yang kurang, lalu perbarui riset/auditor/infrastruktur.json
 • D11 ukuran minimum broker vs saldo/risiko &amp; pengaman (batas rugi, STOP) belum diverifikasi → verifikasi dengan saldo akun (±$12 Binance) dan isi infrastruktur.json

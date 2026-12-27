@@ -1,14 +1,14 @@
-# Rutinitas harian FX · Sat 26 Dec 2026 23:47 WIB
+# Rutinitas harian FX · Sun 27 Dec 2026 23:46 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (9.8 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (7.7 mnt)
 ```
 Live sejak 20 Nov 2026 · 25 hari bursa selesai · trade live tercatat 13
 
 ## 1. Replay kesetaraan (wajib IDENTIK)
 live 13 trade · replay 13 trade -> IDENTIK (di luar 2 selisih yang sudah dijelaskan)
-  DIKETAHUI NZDUSD 27 Nov: mesin lama membiarkan posisi tanpa SL setelah SL pindah ke entry (R -3,3; seharusnya -1,1); diperbaiki 22 Des
   DIKETAHUI NZDUSD 22 Dec: harga tutup 23:00 beda 0.9 pip (candle terakhir dari sumber cadangan)
+  DIKETAHUI NZDUSD 27 Nov: mesin lama membiarkan posisi tanpa SL setelah SL pindah ke entry (R -3,3; seharusnya -1,1); diperbaiki 22 Des
 
 ## 2. Penyebab SL 7 hari terakhir
 - Tue 22 Dec 20:00 WIB NZDUSD BUY [SUSULAN] MFE +0.21R · 2 jam ke SL · Breakout palsu (SL <= 2 jam, MFE < 0,3R)
