@@ -639,5 +639,30 @@
   "rank": 5,
   "btc": 1,
   "skor": 3
+ },
+ {
+  "waktu_tutup_wib": "2026-12-28 12:00",
+  "sym": "HYPEUSDT",
+  "d": 1,
+  "t0": 1798099200,
+  "t1": 1798434000,
+  "entry": 69.85,
+  "exit": 68.54,
+  "R": -0.228,
+  "alasan": "kena SL",
+  "label": "HIGH",
+  "mfe": 0.2,
+  "mae": -0.299,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 8.239,
+  "ext": 4.982,
+  "trend": 1.435,
+  "dist": 0.987,
+  "mom20": 7.947,
+  "rank": 6,
+  "btc": 1,
+  "skor": 2
  }
 ]
