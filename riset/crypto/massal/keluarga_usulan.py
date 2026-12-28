@@ -480,3 +480,66 @@ def CM020_k4_sell_wf(M):
     b.append("Catatan: IS R/thn di tabel ini kosong/kecil karena hanya 2022+ (2022-23 dihitung sebagai IS oleh _rinci). Nilai = per tahun & runtun.")
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cm020-{tgl}.md"), "w", encoding="utf-8").write("\n".join(b) + "\n")
     yield "CM020 #123 WF batas SELL jahit 2022-26", jahit
+
+
+# ============================================================== #124 batas SELL terbuka DI DALAM MESIN K4 + WF (28 Des 2026 sore)
+# #123 (pasca-proses) lolos saringan: jahitan WF 2022-26 runtun stres 10, 0 tahun minus normal & stres, 9,9 trade/mgg.
+# Pasca-proses tidak mengisi slot yang bebas -> diulang DI MESIN: order SELL baru tidak dipasang / order SELL pending dibatalkan
+# bila posisi SELL terbuka >= N (seperti batas 10 slot bot). Revenge SELL ikut aturan mesin revenge (tidak dibatasi; dicatat).
+# Aturan WF & lolos = #123 (ide.md), tidak diubah. Hasil -> massal/cm021-TGL.md.
+def _k4_trades_cap(n):
+    t0 = _siap(); sb = t0.rp.sb
+    eks = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "eksperimen"); sys.path.insert(0, eks)
+    import revenge as RV, k4 as K4
+    RV.pasang(sb, dict(rev=dict(arah="searah", lvl="72", k=8, W=3)))
+    if hasattr(RV, "REVSET"): RV.REVSET.clear()
+    K4.pasang(sb, dict(b=0.15, k=0.1, frac=0.25, lock_at="cek", jeda=None))
+    FE, CK = sb.Engine.step_fill_exit, sb.Engine.step_check
+    def nsell(self): return sum(1 for c in self.s["coins"].values() if c.get("pos") is not None and c["pos"][0] == -1)
+    def fe(self, coin, i, D):
+        cs = self.s["coins"].get(coin) or {}
+        if cs.get("pos") is None and cs.get("pend") and cs["pend"][0] == -1 and nsell(self) >= n: cs["pend"] = None
+        return FE(self, coin, i, D)
+    def ck(self, coin, i, D, allow):
+        r = CK(self, coin, i, D, allow); cs = self.s["coins"].get(coin) or {}
+        if cs.get("pos") is None and cs.get("pend") and cs["pend"][0] == -1 and nsell(self) >= n: cs["pend"] = None
+        return r
+    if n is not None: sb.Engine.step_fill_exit, sb.Engine.step_check = fe, ck
+    try:
+        ff = getattr(t0, "funding_hl_dulu", None)
+        df = t0.add_costs(t0.run_replay(fund_fn=ff)[0] if ff else t0.run_replay()[0])
+    finally:
+        sb.Engine.step_fill_exit, sb.Engine.step_check = FE, CK
+        K4.lepas(); RV.lepas()
+    _s = lambda v: int(v) // (1000 if v > 1e11 else 1)
+    return sorted([dict(t0=_s(r.t_fill), t1=_s(r.t_exit), r=float(r.R_REAL), w=1.0, strat="BUY" if r.d == 1 else "SELL", koin=r.coin)
+                   for r in df.itertuples()], key=lambda x: x["t0"])
+
+
+def CM021_k4_sell_mesin_wf(M):
+    import time as _t
+    B = 0.03; yr = lambda t: _t.gmtime(t).tm_year
+    cand = {None: _k4_trades()}
+    for n in (3, 4, 5, 6):
+        try: cand[n] = _k4_trades_cap(n)
+        except Exception as e: print("CM021 gagal N", n, e)
+    def stat(t, y0, y1):
+        th, m, c = {}, 0, 0
+        for x in t:
+            y = yr(x["t0"])
+            if y0 <= y <= y1:
+                th[y] = th.get(y, 0.0) + x["r"] - B; c = c + 1 if x["r"] - B < 0 else 0; m = max(m, c)
+        return sum(1 for v in th.values() if v < 0), m, -sum(th.values()) / max(1, len(th))
+    pilih, jahit = {}, []
+    for Y in range(2022, 2027):
+        k = min(cand, key=lambda q: stat(cand[q], 2020, Y - 1)); pilih[Y] = k
+        jahit += [x for x in cand[k] if yr(x["t0"]) == Y]
+    tgl = _t.strftime('%Y-%m-%d', _t.gmtime())
+    b = [f"# CM021 #124 batas SELL DI MESIN K4 + WF (daftar bot, HL) · {tgl}", "Pilihan N per tahun uji: " + ", ".join(f"{y}:{n}" for y, n in pilih.items()), "",
+         "| Varian | trade | /mgg | runtun (normal/stres) | DD R (normal/stres) | IS R/thn | OOS R/thn | OOS/IS | per tahun |", "|---|---|---|---|---|---|---|---|---|"]
+    rows = [("CM021 #124 WF jahit 2022-26", jahit)] + [(f"CM021 mesin N{n} 2022-26", [x for x in t if yr(x["t0"]) >= 2022]) for n, t in cand.items()]
+    for nm, t in rows:
+        try: b.append(_rinci(nm, t) + f" runtun 2022+ normal/stres {_runtun_dari(t, 1640995200, 0)}/{_runtun_dari(t, 1640995200, B)} |")
+        except Exception as e: b.append(f"| {nm} | GAGAL {e} |")
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cm021-{tgl}.md"), "w", encoding="utf-8").write("\n".join(b) + "\n")
+    yield "CM021 #124 WF batas SELL mesin jahit 2022-26", jahit

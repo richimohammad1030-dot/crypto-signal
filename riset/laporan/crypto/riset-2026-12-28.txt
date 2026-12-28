@@ -30,3 +30,21 @@ T6 V tipis
 T7 V PIT 10, X stres daftar bot 11
 T9 X, uji maju 22/40</pre>
 Target tidak berubah.
+
+════════════════════
+<b>SESI SORE (28 Des)</b>
+────────────────────
+<pre>#123 batas SELL terbuka
+ N dipilih WF (4/5):
+ runtun 8 / stres 10 V
+  (K4 dasar 10/11)
+ 0 thn minus normal&stres
+ DD stres 16,8R (K4 17,7)
+ 9,9 trade/mgg
+ OOS 35,6 vs 39,8 R/thn
+-> LOLOS saringan
+BUKAN klaim: pasca-proses,
+ daftar bot saja
+#124 versi DI MESIN + WF
+ -> saringan malam CM021
+PIT + DD MTM: sesi project</pre>

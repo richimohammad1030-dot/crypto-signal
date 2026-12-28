@@ -515,3 +515,8 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 ## 28 Des (sesi direktur, dini hari) — hasil CM019 (#122)
 - K4 dasar 2022+: runtun 10/11. Maks 3 SELL: 6/8, OOS/IS 0,91, DD stres 17,1R, tetapi 2022 +12R normal / −1R stres → GAGAL (tahun minus). Maks 5: 8/10 → GAGAL (aturan ≤ 9). Jeda SELL 72j (k 2/3): 10-11/11, DD naik → GAGAL.
 - #123: N dipilih WF bergulir (CM020). Pasca-hoc parsial, ditulis jujur.
+
+## 28 Des b (sesi direktur, sore) — hasil CM020 (#123)
+- WF memilih N=4 (2022, 2024-26) dan 5 (2023). Jahitan 2022-26: runtun 8/10 stres, 0 tahun minus normal & stres, 9,9/mgg, DD stres 16,8R. K4 dasar 10/11.
+- LOLOS aturan saringan #123. Batas: pasca-proses (slot bebas tidak diisi), hanya daftar bot, runtun stres tepat 10. #124 = batas DI MESIN + WF (CM021).
+- Bila #124 lolos: validasi PIT 2022-26 @0,54% C1/C2 + DD MTM butuh sesi project (data PIT tak ada di saringan malam). Usulan live butuh izin pemilik.
