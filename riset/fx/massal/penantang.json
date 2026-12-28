@@ -4649,5 +4649,81 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026122805-29": {
+  "sejak": "2026-12-28",
+  "is_": 0.9009240488467143,
+  "oos": 0.7552311915212775,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122805-28": {
+  "sejak": "2026-12-28",
+  "is_": 0.8726001415422653,
+  "oos": 0.7538132254536414,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026122805-36": {
+  "sejak": "2026-12-28",
+  "is_": 0.847188624614691,
+  "oos": 0.7033870565415917,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F018 ACAK saklar O1 biaya>0.12 w0.0 vol<None w0.5 N3+SUS": {
+  "sejak": "2026-12-28",
+  "is_": 0.841623737874134,
+  "oos": 0.4274119383475328,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026122805-18": {
+  "sejak": "2026-12-28",
+  "is_": 0.8081871168601864,
+  "oos": 0.7921229575958301,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F016 ACAK t7-keluar b1.25 k0.05 p1.0 f0.5 rng51 monPFNone jedaNone": {
+  "sejak": "2026-12-28",
+  "is_": 0.7201414573338935,
+  "oos": 0.9618294874651508,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122805-30": {
+  "sejak": "2026-12-28",
+  "is_": 0.718902611866831,
+  "oos": 0.5762001657928826,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F019 ACAK pair+EURJPY+GBPJPY+EURGBP+AUDJPY K1 sus:- rng51 monPF0.5": {
+  "sejak": "2026-12-28",
+  "is_": 0.6391367598694103,
+  "oos": 0.4572779576918085,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b0.75 k0.3 p1.5 f0.5 rng5:- biaya:w0.5 mon:-": {
+  "sejak": "2026-12-28",
+  "is_": 0.636890738131262,
+  "oos": 0.5301333308732068,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.25 N3 er20 bawah q0.2 w0 B3 rng5 atas q0.7 w0 monPF strat 180h<1.0": {
+  "sejak": "2026-12-28",
+  "is_": 1.3834331152804122,
+  "oos": 0.6504209124523368,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
  }
 }

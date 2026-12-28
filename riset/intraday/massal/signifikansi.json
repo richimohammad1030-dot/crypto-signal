@@ -934,5 +934,29 @@
   "P_semua": 0.799,
   "P_oos": 0.49,
   "siap": false
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp2 h4": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.705,
+  "P_oos": 0.465,
+  "siap": false
+ },
+ "IM010 ACAK revenge lanjut A sl1.5 tp1 h4": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.647,
+  "P_oos": 0.503,
+  "siap": false
+ },
+ "IM014 ACAK snr-rezim hari pad0 AB lawan0.5 searah1.5 +I51": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.784,
+  "P_oos": 0.814,
+  "siap": false
+ },
+ "IM010 ACAK revenge lanjut A sl1.5 tp3 h4": {
+  "tanggal": "2026-12-28",
+  "P_semua": 0.607,
+  "P_oos": 0.498,
+  "siap": false
  }
 }

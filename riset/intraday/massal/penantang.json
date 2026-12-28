@@ -1272,5 +1272,33 @@
   "oos": 2.531624115959585,
   "minus": [],
   "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl2 tp2 h4": {
+  "sejak": "2026-12-28",
+  "is_": 4.971647769790955,
+  "oos": 2.1744568684351813,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl1.5 tp1 h4": {
+  "sejak": "2026-12-28",
+  "is_": 4.871032944050342,
+  "oos": 2.1680367832399825,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0 AB lawan0.5 searah1.5 +I51": {
+  "sejak": "2026-12-28",
+  "is_": 4.870667616654337,
+  "oos": 2.524533913307776,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl1.5 tp3 h4": {
+  "sejak": "2026-12-28",
+  "is_": 4.870166003120655,
+  "oos": 2.1972400267074983,
+  "minus": [],
+  "status": "penantang"
  }
 }
