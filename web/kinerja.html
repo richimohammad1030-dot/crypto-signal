@@ -3,159 +3,66 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kinerja · MyTradePro</title>
-<meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="description" content="Rekam jejak lengkap keempat sistem: kurva hasil, per bulan, per instrumen, dan seluruh transaksi.">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
-<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='gelap'}})()</script>
-<link rel="stylesheet" href="style.css">
-<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
-<script src="app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='terang'}})()</script>
+<link rel="stylesheet" href="situs.css">
+<script src="situs.js"></script>
 </head>
 <body data-hal="kinerja">
-<main class="hal">
-<div class="kepala-hal"><div class="alis">Laporan audit historis</div><h1>Rekam jejak kinerja</h1>
-<p>Hasil seluruh sinyal sejak setiap sistem berjalan live, dinyatakan dalam satuan R (1R = besar risiko per transaksi). Angka dihitung otomatis dari catatan transaksi setiap sistem, tanpa intervensi manual, dan dapat diakses tanpa akun.</p></div>
-
-<div class="toolbar" id="toolbar">
-  <div class="dd" id="dd-sis"><button class="dd-btn" onclick="buka_dd('dd-sis', event)"><span class="alis">Sistem</span><b id="lbl-sis">Semua</b><i>▾</i></button>
-    <div class="dd-menu" id="m-sis"></div></div>
-  <div class="dd" id="dd-masa"><button class="dd-btn" onclick="buka_dd('dd-masa', event)"><span class="alis">Periode</span><b id="lbl-masa">Semua waktu</b><i>▾</i></button>
-    <div class="dd-menu" id="m-masa"></div></div>
-  <button class="reset" id="reset" onclick="resetFilter()">Reset</button>
+<main>
+<h1>Kinerja sejak live</h1>
+<p class="k" style="font-size:15px;margin-top:10px;max-width:72ch" id="ket">Semua transaksi yang selesai, termasuk yang rugi. 1R sama dengan risiko satu transaksi.</p>
+<div class="saring"><div id="bot"></div><div id="masa"></div></div>
+<p class="galat" id="galat" hidden>Data belum bisa dimuat. Muat ulang halaman, atau lihat sinyal terbaru di Telegram.</p>
+<dl class="papan angka e" id="angka" style="margin-top:18px"></dl>
+<section class="bag"><header><div><h2>Kurva hasil</h2><p id="contoh"></p></div><div id="rsk"></div></header><div class="papan kv" id="kurva"></div></section>
+<section class="bag"><header><div><h2>Per bulan</h2></div></header><div class="papan gulir"><table class="tb" id="bulan"></table></div></section>
+<div class="bag dua">
+  <section><header class="kep"><div><h2>Per instrumen</h2></div><button class="btn" id="semuaI" hidden></button></header><div class="papan"><table class="tb" id="ins"></table></div></section>
+  <section><header class="kep"><div><h2>Seberapa sering untung dan rugi</h2></div></header><div class="papan" id="sebar"></div><h3 style="margin:24px 0 10px">Beli dan jual</h3><div class="papan"><table class="tb" id="arh"></table></div></section>
 </div>
-<div class="galat" id="galat">Data belum dapat dimuat. Silakan muat ulang halaman.</div>
-
-<section class="papan sel" id="ringkas" style="margin-top:16px"></section>
-<section class="papan" id="banding-wadah" style="margin-top:20px"><div class="papan-kepala"><h2>Per sistem</h2><span class="alis">Satuan R-multiple</span></div><div class="sel" id="banding"></div></section>
-<section class="papan" style="margin-top:20px"><div class="papan-kepala"><h2>Kurva ekuitas</h2><span class="alis" id="n"></span></div><div class="kurva" id="kurva"></div></section>
-
-<div class="kisi" style="margin-top:20px;gap:20px;grid-template-columns:minmax(0,1fr)" id="dua">
-<section class="papan"><div class="papan-kepala"><h2>Per bulan</h2></div><div id="bulan"></div></section>
-<section class="papan"><div class="papan-kepala"><h2>Transaksi</h2>
-  <div style="display:flex;align-items:center;gap:10px"><span class="alis" id="trade-n"></span>
-  <div class="dd" id="dd-trx"><button class="ikon-filter" onclick="buka_dd('dd-trx', event)" aria-label="Filter transaksi" title="Filter transaksi">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="titik-aktif"></span></button>
-    <div class="dd-menu kanan" id="m-trx">
-      <label class="cari" style="margin:4px 4px 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
-        <input id="cari" type="search" placeholder="Cari instrumen" oninput="tHal=1;gambarTrade()" aria-label="Cari instrumen"></label>
-      <div class="alis" style="padding:6px 10px 2px">Sistem</div>
-      <div id="m-tsis"></div>
-      <div class="alis" style="padding:8px 10px 2px;border-top:1px solid var(--garis);margin-top:4px">Hasil</div>
-      <div id="m-hasil"></div>
-      <div class="menu-kaki"><button class="tautan" onclick="resetTrx()">Reset filter transaksi</button></div>
-    </div></div></div></div>
-  <div id="trade"></div>
-  <div id="lebih" style="padding:12px 18px;border-top:1px solid var(--garis);display:none"><button class="tautan" onclick="tHal++;gambarTrade()">Tampilkan lebih banyak →</button></div>
-</section>
-</div>
+<section class="bag"><header><div><h2>Semua transaksi</h2><p id="trxN"></p></div><button class="btn" id="csv">Unduh CSV</button></header>
+  <div class="papan"><div class="pn"><div id="hsl"></div><input class="cari" id="cari" type="search" placeholder="Cari instrumen" aria-label="Cari instrumen" style="max-width:230px"></div><table class="tb lip" id="trx"></table><p class="kosong" id="lagi" hidden><button class="btn">Tampilkan 25 lagi</button></p></div></section>
 </main>
 <script>
-var q = new URLSearchParams(location.search), chart = null, TR = [];
-var SIS = {}; URUT.forEach(function (b) { SIS[b] = !BOT[q.get("bot")] || q.get("bot") === b; });
-var MASA = "semua", HASIL = {profit: true, loss: true}, TSIS = {}, tHal = 1, TPER = 15;
-URUT.forEach(function (b) { TSIS[b] = true; });
-var OPS_MASA = [["7", "7 hari terakhir"], ["30", "30 hari terakhir"], ["90", "90 hari terakhir"], ["semua", "Semua waktu"]];
-
-/* ---- dropdown filter ---- */
-function buka_dd(id, e) {
-  e.stopPropagation();
-  document.querySelectorAll(".dd").forEach(function (d) { if (d.id !== id) d.classList.remove("buka"); });
-  $(id).classList.toggle("buka");
-}
-document.addEventListener("click", function (e) { if (!e.target.closest(".dd-menu")) document.querySelectorAll(".dd").forEach(function (d) { d.classList.remove("buka"); }); });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll(".dd").forEach(function (d) { d.classList.remove("buka"); }); });
-function cek(nama, nilai, label, on, extra) {
-  return '<label class="opsi"><input type="checkbox" ' + (on ? "checked" : "") + ' onchange="' + nama + '(\'' + nilai + '\', this.checked)">' + (extra || "") + '<span>' + label + '</span></label>';
-}
-function menu() {
-  $("m-sis").innerHTML = URUT.map(function (b) { return cek("setSis", b, BOT[b].nama, SIS[b], '<span class="tanda bot-' + b + '"></span>'); }).join("") +
-    '<div class="menu-kaki"><button class="tautan" onclick="semuaSis(true)">Pilih semua</button><button class="tautan" onclick="semuaSis(false)">Kosongkan</button></div>';
-  $("m-masa").innerHTML = OPS_MASA.map(function (o) {
-    return '<label class="opsi"><input type="radio" name="masa" ' + (MASA === o[0] ? "checked" : "") + ' onchange="setMasa(\'' + o[0] + '\')"><span>' + o[1] + '</span></label>';
-  }).join("");
-  $("m-hasil").innerHTML = cek("setHasil", "profit", "Profit", HASIL.profit) + cek("setHasil", "loss", "Loss / impas", HASIL.loss);
-  $("m-tsis").innerHTML = URUT.filter(function (b) { return SIS[b]; }).map(function (b) {
-    return cek("setTsis", b, BOT[b].nama, TSIS[b], '<span class="tanda bot-' + b + '"></span>');
-  }).join("") || '<div class="kecil redup" style="padding:6px 10px">Pilih sistem di filter atas.</div>';
-  var n = URUT.filter(function (b) { return SIS[b]; });
-  $("lbl-sis").textContent = n.length === 4 ? "Semua" : n.length === 0 ? "Tidak ada" : n.length === 1 ? BOT[n[0]].nama : n.length + " sistem";
-  $("lbl-masa").textContent = OPS_MASA.filter(function (o) { return o[0] === MASA; })[0][1].replace(" terakhir", "");
-  $("reset").style.visibility = n.length < 4 || MASA !== "semua" ? "visible" : "hidden";
-  $("dd-sis").classList.toggle("terisi", n.length < 4); $("dd-masa").classList.toggle("terisi", MASA !== "semua");
-  $("dd-trx").classList.toggle("terisi", !(HASIL.profit && HASIL.loss) || !!($("cari").value || "").trim() ||
-    URUT.some(function (b) { return SIS[b] && !TSIS[b]; }));
-}
-function setSis(b, v) { SIS[b] = v; tHal = 1; gambar(); }
-function semuaSis(v) { URUT.forEach(function (b) { SIS[b] = v; }); tHal = 1; gambar(); }
-function setMasa(v) { MASA = v; tHal = 1; gambar(); }
-function setHasil(k, v) { HASIL[k] = v; tHal = 1; menu(); gambarTrade(); }
-function resetFilter() { semuaSis(true); MASA = "semua"; gambar(); }
-function setTsis(b, v) { TSIS[b] = v; tHal = 1; menu(); gambarTrade(); }
-function resetTrx() { URUT.forEach(function (b) { TSIS[b] = true; }); HASIL = {profit: true, loss: true}; $("cari").value = ""; tHal = 1; gambarTrade(); }
-
-/* ---- data ---- */
-function terpilih() {
-  var batas = MASA === "semua" ? 0 : Date.now() / 1000 - (+MASA) * 86400;
-  return TR.filter(function (x) { return SIS[x.bot] && x.t1 >= batas; });
-}
-function kotak(j, v, k, sub) { return '<div><div class="alis">' + j + '</div><div class="besar" style="margin-top:8px"><b class="' + (k || "") + '">' + v + '</b></div>' + (sub ? '<div class="kecil redup" style="margin-top:4px">' + sub + '</div>' : "") + '</div>'; }
-function gambar() {
-  menu();
-  var t = terpilih(), s = statistik(t);
-  $("ringkas").innerHTML = kotak("Hasil total", fR(s.tot, 1), s.tot >= 0 ? "naik" : "turun", s.n + " transaksi") +
-    kotak("Win rate", fPct(s.wr), "", "rata-rata " + fR(s.rata) + " / trade") + kotak("Profit factor", fPF(s.pf)) +
-    kotak("Drawdown maks", s.dd ? "-" + s.dd.toFixed(1) + "R" : "0R", "turun", "beruntun kalah terpanjang " + s.runtun);
-  var dipilih = URUT.filter(function (b) { return SIS[b]; });
-  $("banding-wadah").style.display = dipilih.length > 1 ? "" : "none";
-  $("banding").style.setProperty("--n", dipilih.length || 1);
-  $("banding").innerHTML = dipilih.map(function (b) {
-    var x = statistik(t.filter(function (y) { return y.bot === b; }));
-    return '<div class="bot-' + b + '"><div class="mono kecil" style="font-weight:700;display:flex;gap:8px;align-items:center"><span class="tanda"></span>' + BOT[b].nama + '</div>' +
-      '<div class="besar" style="margin-top:8px"><b class="' + (x.tot >= 0 ? "naik" : "turun") + '">' + fR(x.tot, 1) + '</b></div>' +
-      '<div class="mono kecil redup" style="margin-top:4px">WR ' + fPct(x.wr) + ' · PF ' + fPF(x.pf) + ' · ' + x.n + ' trade</div></div>';
-  }).join("");
-  $("n").textContent = s.n + " transaksi";
-  if (chart) { chart.remove(); chart = null; }
-  $("kurva").innerHTML = "";
-  if (window.LightweightCharts && t.length) {
-    chart = LightweightCharts.createChart($("kurva"), {autoSize: true, layout: {background: {type: "solid", color: "transparent"}, textColor: warna("--redup"), fontFamily: "IBM Plex Mono, monospace", fontSize: 11},
-      grid: {vertLines: {visible: false}, horzLines: {color: warna("--garis") + "55"}}, rightPriceScale: {borderVisible: false}, timeScale: {borderVisible: false}});
-    var ser = chart.addAreaSeries({lineColor: warna("--naik"), topColor: warna("--naik") + "38", bottomColor: warna("--naik") + "00", lineWidth: 2,
-      priceFormat: {type: "custom", formatter: function (v) { return fR(v, 1); }}});
-    var tot = 0, last = 0, d = [];
-    t.forEach(function (x) { tot += x.R; var tm = Math.max(x.t1, last + 1); last = tm; d.push({time: tm, value: +tot.toFixed(3)}); });
-    ser.setData(d); chart.timeScale().fitContent();
-  } else $("kurva").innerHTML = '<div class="kosong">Tidak ada transaksi pada filter ini.</div>';
-  // per bulan (baris ringkas dengan bar hasil)
-  var B = {};
-  t.forEach(function (x) { var k = new Date(x.t1 * 1000 + 7 * 3600e3).toISOString().slice(0, 7); (B[k] = B[k] || []).push(x); });
-  var ks = Object.keys(B).sort().reverse(), maks = Math.max.apply(null, ks.map(function (k) { return Math.abs(statistik(B[k]).tot); }).concat([1]));
-  $("bulan").innerHTML = ks.length ? ks.map(function (k) {
-    var x = statistik(B[k]), nm = new Date(k + "-01T00:00:00").toLocaleDateString("id-ID", {month: "long", year: "numeric"});
-    return '<div class="baris-b"><div><b>' + nm + '</b><div class="kecil redup mono">' + x.n + ' trade · WR ' + fPct(x.wr) + ' · PF ' + fPF(x.pf) + '</div></div>' +
-      '<div class="bar-b"><i class="' + (x.tot >= 0 ? "pos" : "neg") + '" style="width:' + Math.max(3, Math.abs(x.tot) / maks * 100) + '%"></i></div>' +
-      '<b class="mono ' + (x.tot >= 0 ? "naik" : "turun") + '">' + fR(x.tot, 1) + '</b></div>';
-  }).join("") : '<div class="kosong">Belum ada data.</div>';
-  gambarTrade();
-}
-function simbol(x) { return x.bot === "xau" ? "XAUUSD" : (x.bot === "swing" || x.bot === "intraday") && !/USDT$/.test(x.sym) ? x.sym + "USDT" : x.sym; }
-function gambarTrade() {
-  var kata = ($("cari").value || "").trim().toUpperCase();
-  var t = terpilih().filter(function (x) { return TSIS[x.bot] && (x.R > 0 ? HASIL.profit : HASIL.loss) && (!kata || simbol(x).indexOf(kata) >= 0); }).slice().reverse();
-  var s = statistik(t.slice().reverse());
-  $("trade-n").textContent = t.length + " transaksi · " + fR(s.tot, 1);
-  var tampil = t.slice(0, tHal * TPER);
-  $("trade").innerHTML = tampil.length ? tampil.map(function (x) {
-    return '<div class="baris-t bot-' + x.bot + '"><span class="tanda"></span><div><b>' + esc(simbol(x)) + '</b><div class="kecil redup">' + BOT[x.bot].nama + ' · ' + waktu(x.t1) + '</div></div>' +
-      '<span class="hasil ' + (x.R > 0 ? "pos" : "neg") + '">' + fR(x.R) + '</span></div>';
-  }).join("") : '<div class="kosong">Tidak ada transaksi yang cocok dengan filter.</div>';
-  $("lebih").style.display = t.length > tampil.length ? "" : "none";
-  menu();
-}
-Promise.all(URUT.map(function (b) { return riwayat(b).then(function (t) { t.forEach(function (x) { x.bot = b; }); return t; }).catch(function () { $("galat").style.display = "block"; return []; }); }))
-  .then(function (a) { TR = [].concat.apply([], a).sort(function (x, y) { return x.t1 - y.t1; }); gambar(); });
-menu();
-document.addEventListener("tema", gambar);
+"use strict";
+const q = new URLSearchParams(location.search); let H = [], bot = BOT[q.get("bot")] ? q.get("bot") : "semua", masa = "semua", hs = "semua", cr = "", N = 15, luas = false, rk = 1;
+const L0 = () => H.filter((h) => (bot === "semua" || h.b === bot) && (masa === "semua" || h.t1 > Date.now() / 1e3 - masa * 86400));
+const harga = (h, v) => { const d = dgs(h.b, h.sym, v); return isFinite(v) ? n(+v.toFixed(d), d) : "–"; };
+const gambar = () => {
+  const L = L0(), s = stat(L), k = (t, v, c) => `<div><dt>${t}</dt><dd><b>${v}</b><small>${c}</small></dd></div>`, r1 = (v) => (v == null ? "–" : RH(v, 2));
+  $("angka").innerHTML = k("Hasil", s.n ? RH(s.tot) : "–", `${s.n} transaksi`) + k("Win rate", wrT(s), `${s.w} untung dari ${s.n}`) + k("Profit factor", pfT(s), "total untung dibagi total rugi") + k("Rata-rata per transaksi", r1(s.rt), "untung dan rugi digabung") + k("Rata-rata saat untung", r1(s.aw), "per transaksi untung") + k("Rata-rata saat rugi", r1(s.al), "per transaksi rugi") + k("Penurunan terdalam", s.dd ? `<span class="turun">−${n(s.dd, 1)}R</span>` : "–", `${s.cm} rugi beruntun terpanjang`) + k("Lama posisi", s.lm ? lama(s.lm) : "–", "nilai tengah");
+  kurva($("kurva"), L, 290); let c = 1000; L.forEach((h) => (c *= 1 + (h.R * rk) / 100)); $("contoh").innerHTML = L.length ? `Contoh: saldo 1.000 dengan risiko ${n(rk, rk % 1 ? 1 : 0)}% per transaksi menjadi <b class="${wr(c - 1000)}">${n(c)}</b>, bila semua sinyal diikuti dan belum dipotong biaya.` : "";
+  const bl = (h) => wib(h.t1, { year: "numeric", month: "2-digit" }).split("/").reverse().join("-"), M = [...new Set(L.map(bl))].sort().reverse(), kol = bot === "semua" ? URUT : [bot], mx = Math.max(1, ...M.flatMap((m) => kol.map((b) => Math.abs(sm(L.filter((h) => bl(h) === m && h.b === b).map((h) => h.R))))));
+  const sel = (Q) => { if (!Q.length) return '<td class="kanan k">–</td>'; const v = sm(Q.map((h) => h.R)); return `<td class="kanan" style="background:color-mix(in srgb,var(--${v >= 0 ? "uB" : "rB"}) ${Math.round(Math.min(1, Math.abs(v) / mx) * 85 + 10)}%,transparent)"><b class="h ${wr(v)}">${R(v)}</b><small>${Q.length} transaksi, ${wrT(stat(Q))}</small></td>`; };
+  $("bulan").innerHTML = `<thead><tr><th>Bulan</th>${kol.map((b) => `<th class="kanan">${BOT[b]}</th>`).join("")}${kol.length > 1 ? '<th class="kanan">Gabungan</th>' : ""}</tr></thead><tbody>${M.map((m) => { const Q = L.filter((h) => bl(h) === m); return `<tr><td><b class="h">${wib(Q[0].t1, { month: "long", year: "numeric" })}</b></td>${kol.map((b) => sel(Q.filter((h) => h.b === b))).join("")}${kol.length > 1 ? sel(Q) : ""}</tr>`; }).join("")}</tbody>`;
+  const I = Object.values(L.reduce((o, h) => { const x = (o[h.k] = o[h.k] || { k: h.k, L: [] }); x.L.push(h); return o; }, {})).map((x) => ({ ...x, s: stat(x.L) })).sort((a, b) => b.s.tot - a.s.tot), mi = Math.max(1, ...I.map((x) => Math.abs(x.s.tot))), T = luas || I.length <= 10 ? I : [...I.slice(0, 5), ...I.slice(-5)];
+  $("semuaI").hidden = I.length <= 10; $("semuaI").textContent = luas ? "5 terbaik dan terlemah" : `Semua ${I.length} instrumen`;
+  $("ins").innerHTML = `<tbody>${T.map((x) => { const v = x.s.tot, w = (Math.abs(v) / mi) * 50; return `<tr><td><b class="h">${esc(x.k)}</b></td><td class="kanan k pas">${x.s.n} transaksi</td><td style="width:30%"><div class="bt"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:var(--${v >= 0 ? "untung" : "rugi"})"></i></div></td><td class="kanan h">${RH(v)}</td></tr>`; }).join("")}</tbody>`;
+  const E = [["Rugi penuh", "kena stop loss awal", (r) => r <= -0.95, "rugi"], ["Rugi sebagian", "ditutup sebelum rugi penuh", (r) => r > -0.95 && r < 0, "rugi"], ["Untung kecil", "di bawah besar risikonya", (r) => r > 0 && r < 1, "untung"], ["Untung besar", "sama atau lebih dari risikonya", (r) => r >= 1, "untung"]].map(([t, k, f, w]) => { const Q = L.filter((h) => f(h.R)); return { t, k, w, c: Q.length, v: Q.length ? sm(Q.map((h) => h.R)) / Q.length : 0 }; });
+  const rg = E[0].c + E[1].c, un = E[2].c + E[3].c, im = L.length - rg - un, me = Math.max(1, ...E.map((x) => x.c)), ps = (c) => Math.round((c / L.length) * 100), rp = (v) => `${v > 0 ? "+" : "−"}Rp${n(Math.round((Math.abs(v) * 100000) / 1000) * 1000)}`;
+  $("sebar").innerHTML = L.length ? `<div class="srg"><p class="ctr">Dari 100 transaksi, sekitar <b class="naik">${ps(un)} untung</b> dan <b class="turun">${ps(rg)} rugi</b>${ps(im) ? `, ${ps(im)} impas` : ""}.</p><div class="bagi" role="img" aria-label="${ps(un)}% untung, ${ps(im)}% impas, ${ps(rg)}% rugi"><i style="flex:${un};background:var(--untung)">${ps(un)}%</i>${im ? `<i style="flex:${im};background:var(--ink3)"></i>` : ""}<i style="flex:${rg};background:var(--rugi)">${ps(rg)}%</i></div><div class="ket"><span class="naik">Untung</span><span class="turun">Rugi</span></div>${[3, 2, 1, 0].map((i) => E[i]).map((x) => `<div class="brs"><b>${x.t}</b><b>${x.c} kali</b><small>${x.k}</small><small class="${x.w === "untung" ? "naik" : "turun"}">${x.c ? `rata-rata ${rp(x.v)}` : "–"}</small><u><i style="width:${(x.c / me) * 100}%;background:var(--${x.w})"></i></u></div>`).join("")}<p class="k" style="border-top:1px solid var(--garis);padding-top:12px">Contoh rupiah memakai risiko Rp100.000 per transaksi.</p></div>` : '<p class="kosong">Belum ada transaksi.</p>';
+  $("arh").innerHTML = `<thead><tr><th>Arah</th><th class="kanan">Transaksi</th><th class="kanan">Win rate</th><th class="kanan">Profit factor</th><th class="kanan">Hasil</th></tr></thead><tbody>${[[1, "Beli"], [-1, "Jual"]].map(([d, t]) => { const x = stat(L.filter((h) => h.d === d)); return `<tr><td><b class="h">${t}</b></td><td class="kanan">${x.n}</td><td class="kanan">${wrT(x)}</td><td class="kanan">${pfT(x)}</td><td class="kanan h">${x.n ? RH(x.tot) : "–"}</td></tr>`; }).join("")}</tbody>`;
+  daftar();
+};
+const saring = () => L0().filter((h) => (hs === "semua" || (hs === "u" ? h.R > 0 : h.R <= 0)) && h.k.toLowerCase().replace("/", "").includes(cr)).reverse();
+const daftar = () => {
+  const L = saring(); $("trxN").innerHTML = L.length ? `${L.length} transaksi, total ${RH(sm(L.map((h) => h.R)))}` : "";
+  $("trx").innerHTML = L.length ? `<thead><tr><th>Selesai</th><th>Instrumen</th><th>Arah</th><th class="kanan">Masuk</th><th class="kanan">Keluar</th><th class="kanan">Lama</th><th class="kanan">Hasil</th></tr></thead><tbody>${L.slice(0, N).map((h) => `<tr><td class="sbn">${tgl(h.t1)}</td><td><b class="h">${esc(h.k)}</b><small>${BOT[h.b]}</small><small class="hp">${tgl(h.t1)}, ${arah(h.d).toLowerCase()}, ${lama(h.t1 - h.t0)}</small></td><td class="sbn">${arah(h.d)}</td><td class="kanan sbn">${harga(h, h.e)}</td><td class="kanan sbn">${harga(h, h.x)}</td><td class="kanan sbn">${lama(h.t1 - h.t0)}</td><td class="kanan h">${RH(h.R, 2)}</td></tr>`).join("")}</tbody>` : '<tbody><tr><td class="kosong">Tidak ada transaksi yang cocok.</td></tr></tbody>';
+  $("lagi").hidden = L.length <= N;
+};
+document.addEventListener("DOMContentLoaded", () => {
+  const ub = (f) => (k) => { f(k); N = 25; gambar(); };
+  seg($("bot"), [["semua", "Semua"], ...Object.entries(BOT)], bot, ub((k) => { bot = k; })); seg($("masa"), [["7", "7 hari"], ["30", "30 hari"], ["90", "90 hari"], ["semua", "Sejak live"]], masa, ub((k) => { masa = k; }));
+  seg($("rsk"), [["0.5", "Risiko 0,5%"], ["1", "1%"], ["2", "2%"]], "1", (k) => { rk = +k; gambar(); }); seg($("hsl"), [["semua", "Semua"], ["u", "Untung"], ["r", "Rugi"]], hs, (k) => { hs = k; N = 25; daftar(); });
+  $("cari").oninput = (e) => { cr = e.target.value.trim().toLowerCase().replace("/", ""); N = 25; daftar(); }; $("lagi").onclick = () => { N += 25; daftar(); }; $("semuaI").onclick = () => { luas = !luas; gambar(); };
+  $("csv").onclick = () => { const w = (t) => new Date(t * 1e3 + 252e5).toISOString().slice(0, 16).replace("T", " "), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([["masuk_wib,selesai_wib,sistem,instrumen,arah,harga_masuk,harga_keluar,hasil_R", ...saring().map((h) => [w(h.t0), w(h.t1), BOT[h.b], h.k, h.d > 0 ? "beli" : "jual", h.e, h.x, h.R].join(","))].join("\n")], { type: "text/csv" })); a.download = "mytradepro-transaksi.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+  ulang(() => hasil().then((x) => { if (x.length === H.length) return; H = x; segar(H[H.length - 1].t1, "Transaksi terakhir"); $("ket").textContent = `Semua ${H.length} transaksi yang selesai sejak ${hr(H[0].t1)} ${wib(H[0].t1, { year: "numeric" })}, termasuk yang rugi. 1R sama dengan risiko satu transaksi. Hasil Crypto Swing dan XAU belum dipotong biaya broker.`; gambar(); }).catch(gagal));
+  let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; if (H.length) kurva($("kurva"), L0(), 290); } });
+});
 </script>
 </body>
 </html>

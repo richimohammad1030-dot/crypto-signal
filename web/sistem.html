@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sistem · MyTradePro</title>
+<meta name="description" content="Cara kerja empat sistem sinyal: jadwal, lama posisi, risiko, dan hasil live masing-masing.">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='terang'}})()</script>
+<link rel="stylesheet" href="situs.css">
+<script src="situs.js"></script>
+</head>
+<body data-hal="sistem">
+<main>
+<h1>Empat sistem, empat ritme</h1>
+<p class="k" style="font-size:15px;margin-top:10px;max-width:72ch">Pilih yang cocok dengan waktu dan pasar Anda. Semua sinyal dirilis otomatis dengan aturan yang sama setiap hari.</p>
+<p class="galat" id="galat" hidden>Hasil live belum bisa dimuat. Muat ulang halaman.</p>
+<div id="sis" style="margin-top:28px"></div>
+<div class="bag dua">
+  <section><h2 style="margin-bottom:14px">Cara mengikuti</h2><ol class="lgk">
+    <li><b>Gabung channel Telegram.</b> Emas dan forex di @callmyxau, kripto di @callcoinbybot.</li>
+    <li><b>Buka sinyalnya di sini.</b> Halaman <a href="sinyal.html">Sinyal</a> menghitung ukuran posisi dari saldo dan risiko Anda.</li>
+    <li><b>Pasang entry, stop loss, dan target sekaligus.</b> Jangan memasang posisi tanpa stop loss.</li>
+    <li><b>Ikuti kabar berikutnya.</b> Order bisa dibatalkan, dan stop loss Crypto Swing digeser selama posisi berjalan.</li></ol></section>
+  <section><h2 style="margin-bottom:14px">Yang sering ditanyakan</h2>
+    <details class="tny"><summary>Apa itu R?</summary><p>R adalah besar risiko satu transaksi. Kalau Anda siap rugi $10 di satu sinyal, 1R = $10. Hasil +2R berarti untung $20, dan −1R berarti rugi $10.</p></details>
+    <details class="tny"><summary>Kenapa order bisa batal tanpa untung atau rugi?</summary><p>Order menunggu harga tertentu. Bila harga tidak sampai ke sana sampai batas waktunya, order dihapus dan tidak dihitung sebagai transaksi.</p></details>
+    <details class="tny"><summary>Kenapa ada bulan yang rugi?</summary><p>Setiap sistem punya masa rugi. Hasilnya tetap ditampilkan apa adanya di halaman Kinerja supaya Anda bisa menilai sebelum ikut.</p></details>
+    <details class="tny"><summary>Apa arti “Masa uji”?</summary><p>Sistem emas dan forex masih mengumpulkan bukti di pasar yang berjalan. Pantau dulu, atau gunakan risiko kecil.</p></details>
+    <details class="tny"><summary>Harga di broker saya sedikit berbeda, apakah masalah?</summary><p>Selisih kecil itu wajar karena tiap broker punya spread sendiri. Kalau harga sudah jauh melewati entry, tunggu sinyal berikutnya.</p></details></section>
+</div>
+</main>
+<script>
+"use strict";
+const t27 = Date.now() >= 1798736400e3, t27x = Date.now() >= 1799020800e3;
+const FK = {
+  xau: ["Sinyal emas harian. Semua posisi ditutup di hari yang sama.", [["Pasar", "Emas (XAU/USD)"], ["Jadwal sinyal", "Senin sampai Jumat pukul 07:00 WIB, dengan sinyal lanjutan bila syaratnya terpenuhi"], ["Penutupan", "Paling lambat 23:00 WIB"], ["Jumlah", "Paling banyak 2 posisi per hari"], ["Risiko per transaksi", t27x ? "0,1% sampai 1% dari saldo, menyesuaikan kualitas sinyal" : "0,5% dari saldo"]]],
+  fx: ["Sinyal tujuh pasangan mata uang utama, dikirim saat harga sudah dekat ke entry.", [["Pasar", "EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD"], ["Jadwal sinyal", "Selasa sampai Jumat, dipantau tiap 15 menit pukul 07:00 sampai 21:00 WIB"], ["Penutupan", "Paling lambat 23:00 WIB"], ["Jumlah", "Paling banyak 4 posisi per hari"], ["Risiko per transaksi", "0,75% dari saldo"]]],
+  swing: ["Mengikuti pergerakan kripto besar selama beberapa hari.", [["Pasar", "Kripto berkapitalisasi besar (futures USDT)"], ["Jadwal sinyal", "Setiap hari, dicek tiap 4 jam"], ["Penutupan", "25% posisi di target, sisanya mengikuti stop loss yang digeser"], ["Jumlah", "Paling banyak 10 posisi dan order"], ["Risiko per transaksi", t27 ? "0,54% dari saldo" : "0,8% dari saldo"]]],
+  intraday: ["Transaksi kripto jangka pendek dengan target dan batas waktu yang jelas.", [["Pasar", "Kripto likuid (futures USDT)"], ["Jadwal sinyal", "Setiap hari, dicek tiap 15 menit. Sinyal utama pukul 07:00 WIB"], ["Penutupan", "Di target, stop loss, atau batas waktu, paling lama 24 jam"], ["Jumlah", "Paling banyak 3 posisi bersamaan"], ["Risiko per transaksi", "Sampai 1% dari saldo"]]] };
+document.addEventListener("DOMContentLoaded", () => {
+  $("sis").innerHTML = URUT.map((b) => `<section class="sis" id="${b}"><div><h2>${BOT[b]}${lbl(b)}</h2><p style="color:var(--ink2);margin-top:6px">${FK[b][0]}</p><dl class="fk" style="margin-top:12px">${FK[b][1].map(([a, c]) => `<div><dt>${a}</dt><dd>${c}</dd></div>`).join("")}</dl><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><a class="btn utama" href="sinyal.html?bot=${b}">Lihat sinyal</a><a class="btn" href="kinerja.html?bot=${b}">Rekam jejak</a><a class="btn" href="${TG[b]}" target="_blank" rel="noopener">Telegram</a></p></div><div><div class="papan" id="h-${b}"><p class="kosong">Memuat hasil live…</p></div></div></section>`).join("");
+  if (location.hash) { const e = document.querySelector(location.hash); if (e) e.scrollIntoView(); }
+  let H = []; const g = () => URUT.forEach((b) => { const L = H.filter((h) => h.b === b), s = stat(L), mg = L.length > 1 ? L.length / Math.max(1, (Date.now() / 1e3 - L[0].t0) / 604800) : 0, k = (t, v) => `<div><dt>${t}</dt><dd><b>${v}</b></dd></div>`; $("h-" + b).innerHTML = `<div class="kv"></div><dl class="angka rapat">${k("Win rate", wrT(s))}${k("Profit factor", pfT(s))}${k("Per minggu", n(mg, 1))}${k("Lama posisi", s.lm ? lama(s.lm) : "–")}</dl>`; kurva($("h-" + b).firstChild, L, 220); });
+  ulang(() => hasil().then((x) => { if (x.length === H.length) return; H = x; segar(H[H.length - 1].t1, "Transaksi terakhir"); g(); }).catch(gagal)); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; if (H.length) g(); } });
+});
+</script>
+</body>
+</html>
