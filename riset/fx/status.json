@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 1,
-  "fokus": "28 Des 13:23: BELUM KETEMU. R30 arus tick GAGAL (12 varian, semua minus). R31 ikut reaksi rilis data AS GAGAL (12 varian, semua minus). UJI terpakai 1 dari 6. Berikutnya R32 volume kontrak berjangka mata uang. TRIO tetap uji maju.",
+  "fokus": "28 Des 19:23: BELUM KETEMU. R32 volume berjangka mata uang GAGAL (12 varian, semua minus). R33 hari libur pusat keuangan GAGAL (8 varian, terbaik +0,12). UJI terpakai 1 dari 6. Berikutnya R35 ikut gerak besar bervolume tinggi di pasangan silang. TRIO tetap uji maju.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,

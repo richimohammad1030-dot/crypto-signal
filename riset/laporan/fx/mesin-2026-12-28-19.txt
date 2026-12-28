@@ -1,0 +1,29 @@
+🔬 CARI MESIN FX BARU · Senin 28 Des, sesi 19:23
+
+Putusan: BELUM KETEMU. Dua keluarga baru diuji di masa pilih (2006-2016), dua-duanya gagal. Masa uji tidak dibuka.
+
+1️⃣ R32 · Volume kontrak berjangka mata uang (bursa Chicago): GAGAL JELAS
+• Idenya: volume memberi tahu apakah gerak kemarin membawa informasi. Menurut satu makalah FX (2022), gerak dengan volume rendah lebih sering berbalik esok harinya. Menurut makalah saham (1993), justru yang bervolume tinggi.
+• Caranya: lawan gerak kemarin, masuk 07:00 WIB, tutup 23:00 WIB. 7 pasangan mayor, datanya lengkap.
+• 12 versi, semuanya rugi: Sharpe −0,12 s.d. −1,15 (syarat +0,70). Versi utama −0,55, untung 4 dari 11 tahun.
+• Volume rendah: pembalikannya paling besar +0,009R per trade, biayanya 0,015R. Habis dimakan biaya.
+• Volume tinggi: gerak besar malah berlanjut, bukan berbalik.
+
+2️⃣ R33 · Hari libur satu negara: GAGAL
+• Idenya: saat bank di satu negara libur, pasar sepi, harga terdorong tanpa berita, lalu kembali.
+• Pasarnya memang lebih sepi, tetapi harganya tidak kembali jelas lebih kuat daripada hari biasa. Satu versi sedikit lebih baik, terlalu lemah untuk dipakai.
+• 8 versi: terbaik Sharpe +0,12, versi utama −0,13.
+• Kekurangan rancangan saya: harinya hanya ±33 per tahun, padahal syaratnya 40. Seharusnya dihitung sebelum mulai. Hasilnya tetap gagal tanpa syarat itu.
+
+📊 Rekap 24-28 Des (di luar babak awal R1-R9)
+Dua puluh satu uji, belum ada yang lolos sampai akhir. Yang paling dekat masih sama:
+• R11 ikut reaksi bank sentral: pilih +1,00, jumlah kejadian kurang, gagal saat diulang di bank lain
+• R22 ikut saham unggul: pilih +0,93, uji +0,28
+• R18 arus modal Jepang: pilih +0,60
+
+📌 Jatah masa UJI: terpakai 1, sisa 5 dari 6. Susunan TRIO + pelengkap: sisa 2 dari 2.
+
+➡️ Sesi berikutnya (29 Des 13:23)
+R35: ikut gerak besar bervolume tinggi. Arah ini baru terlihat dari kegagalan R32, jadi membaliknya di data yang sama tidak sah. Aturannya dikunci dulu, lalu diperiksa di pasangan silang tanpa dolar. Dua percobaan dengan pola serupa sebelumnya (R11B dan R20) gagal, jadi harapannya rendah. Cadangan: R34, rilis data Inggris, Kanada, Australia.
+
+Jujur soal peluang: sisa enam sesi sampai 31 Des, dan "belum ketemu" tetap hasil yang paling mungkin. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.
