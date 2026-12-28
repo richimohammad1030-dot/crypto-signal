@@ -589,5 +589,30 @@
   "rank": 1,
   "btc": 1,
   "skor": 3
+ },
+ {
+  "waktu_tutup_wib": "2026-12-28 06:00",
+  "sym": "BNBUSDT",
+  "d": 1,
+  "t0": 1798189200,
+  "t1": 1798412400,
+  "entry": 472.3,
+  "exit": 464.3,
+  "R": -0.301,
+  "alasan": "cut-loss stagnan",
+  "label": "HIGH",
+  "mfe": 0.139,
+  "mae": -0.516,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 5.624,
+  "ext": 5.094,
+  "trend": 1.095,
+  "dist": 1.295,
+  "mom20": 5.524,
+  "rank": 2,
+  "btc": 1,
+  "skor": 3
  }
 ]
