@@ -1,11 +1,7 @@
 {
  "coins": {
   "BTC": {
-   "pend": [
-    1,
-    51100.24,
-    47974.05155618454
-   ],
+   "pend": null,
    "pos": null,
    "conv": "HIGH",
    "feat": {
@@ -83,18 +79,18 @@
    "pend": [
     1,
     0.2877,
-    0.28429781872994525
+    0.28381409570871424
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 1.183,
-    "ext": 4.589,
-    "trend": 3.824,
-    "dist": 3.762,
-    "mom20": 7.556,
+    "slpct": 1.351,
+    "ext": 1.842,
+    "trend": 3.202,
+    "dist": 5.353,
+    "mom20": 6.979,
     "rank": 5,
-    "btc": 1,
+    "btc": 0,
     "skor": 3
    }
   },
@@ -102,19 +98,19 @@
    "pend": [
     1,
     845.0,
-    749.737733740704
+    748.4161602813475
    ],
    "pos": null,
-   "conv": "HIGH",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.274,
-    "ext": 3.7,
-    "trend": 2.638,
-    "dist": 4.023,
-    "mom20": 3.615,
+    "slpct": 11.43,
+    "ext": 1.792,
+    "trend": 2.491,
+    "dist": 5.732,
+    "mom20": 1.454,
     "rank": 7,
-    "btc": 1,
-    "skor": 2
+    "btc": 0,
+    "skor": 1
    }
   },
   "DOGE": {
@@ -166,35 +162,40 @@
    "pend": [
     -1,
     2.031,
-    2.2765826623845795
+    2.302180508651759
    ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 12.092,
-    "ext": 2.252,
-    "trend": 0.873,
-    "dist": 5.017,
-    "mom20": 25.12,
+    "slpct": 13.352,
+    "ext": 4.61,
+    "trend": 0.869,
+    "dist": 1.829,
+    "mom20": 28.785,
     "rank": 11,
-    "btc": -1,
-    "skor": 0,
+    "btc": 0,
+    "skor": -1,
     "fund": 1.25e-05
    }
   },
   "XLM": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.11,
+    0.11752554301509031
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 6.071,
-    "ext": 1.644,
-    "trend": 0.951,
-    "dist": 7.551,
-    "mom20": -4.637,
+    "slpct": 6.841,
+    "ext": 5.513,
+    "trend": 0.628,
+    "dist": 0.85,
+    "mom20": 9.551,
     "rank": 12,
-    "btc": -1,
-    "skor": 1
+    "btc": 0,
+    "skor": 1,
+    "fund": 6.057443055555556e-06
    }
   },
   "BCH": {
@@ -249,19 +250,23 @@
    }
   },
   "AVAX": {
-   "pend": null,
+   "pend": [
+    -1,
+    5.417,
+    5.8235993511419295
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.797,
-    "ext": 5.174,
-    "trend": 0.874,
-    "dist": 1.49,
-    "mom20": 25.723,
+    "slpct": 7.506,
+    "ext": 5.283,
+    "trend": 0.55,
+    "dist": 2.44,
+    "mom20": 2.533,
     "rank": 16,
-    "btc": 1,
+    "btc": 0,
     "skor": 0,
-    "fund": 3.908055555555557e-07
+    "fund": 1.3053347222222225e-06
    }
   },
   "SUI": {
@@ -364,11 +369,7 @@
    }
   },
   "AAVE": {
-   "pend": [
-    1,
-    100.02,
-    92.44486857439277
-   ],
+   "pend": null,
    "pos": null,
    "conv": "HIGH",
    "feat": {
@@ -433,35 +434,39 @@
    "pend": [
     1,
     0.003501,
-    0.002968473913080828
+    0.0029136481266009355
    ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 15.211,
-    "ext": 4.768,
-    "trend": 2.194,
-    "dist": 3.56,
-    "mom20": 39.726,
+    "slpct": 16.777,
+    "ext": 1.452,
+    "trend": 1.924,
+    "dist": 6.007,
+    "mom20": 30.213,
     "rank": 26,
-    "btc": 1,
+    "btc": 0,
     "skor": -1
    }
   },
   "ASTER": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.3687,
+    0.39329233850353285
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.014,
-    "ext": 0.505,
-    "trend": 1.044,
-    "dist": 18.049,
-    "mom20": 23.018,
+    "slpct": 6.67,
+    "ext": 2.89,
+    "trend": 0.034,
+    "dist": 6.929,
+    "mom20": 0.358,
     "rank": 27,
-    "btc": 1,
+    "btc": 0,
     "skor": 1,
-    "fund": 1.25e-05
+    "fund": 4.848826388888889e-06
    }
   },
   "DOT": {
@@ -731,11 +736,7 @@
    }
   },
   "AERO": {
-   "pend": [
-    1,
-    0.4324,
-    0.389299688927951
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -750,19 +751,23 @@
    }
   },
   "ZRO": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.54,
+    0.634855655881448
+   ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 17.543,
-    "ext": 5.813,
-    "trend": 3.019,
-    "dist": 3.435,
-    "mom20": 40.021,
+    "slpct": 17.566,
+    "ext": 7.272,
+    "trend": 1.281,
+    "dist": 0.506,
+    "mom20": 17.147,
     "rank": 46,
-    "btc": 1,
-    "skor": -2,
-    "fund": 6.5246027397260276e-06
+    "btc": 0,
+    "skor": -3,
+    "fund": 1.2663445833333334e-05
    }
   },
   "CAKE": {
@@ -801,7 +806,7 @@
    }
   }
  },
- "last_ts": 1798437600,
+ "last_ts": 1798441200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -816,7 +821,11 @@
    "AEROUSDT",
    "BTCUSDT",
    "TRXUSDT",
-   "PUMPUSDT"
+   "PUMPUSDT",
+   "XLMUSDT",
+   "AVAXUSDT",
+   "ASTERUSDT",
+   "ZROUSDT"
   ],
   "upd": {},
   "cancel": [
@@ -834,6 +843,18 @@
    ],
    [
     "ENAUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "BTCUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "AAVEUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "AEROUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1515,7 +1536,7 @@
    -0.228
   ]
  ],
- "digest_key": "2026-12-28-1",
+ "digest_key": "2026-12-28-2",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1563,12 +1584,6 @@
     "sym": "TAOUSDT",
     "d": 1
    },
-   "AAVE": {
-    "id": "swing-4f7cfdb218c0",
-    "t": 1798157041,
-    "sym": "AAVEUSDT",
-    "d": 1
-   },
    "UNI": {
     "id": "swing-62684e21b1d0",
     "t": 1798228977,
@@ -1587,18 +1602,6 @@
     "sym": "NEARUSDT",
     "d": -1
    },
-   "AERO": {
-    "id": "swing-209a69432de6",
-    "t": 1798416241,
-    "sym": "AEROUSDT",
-    "d": 1
-   },
-   "BTC": {
-    "id": "swing-4867b4b6f7f4",
-    "t": 1798430628,
-    "sym": "BTCUSDT",
-    "d": 1
-   },
    "TRX": {
     "id": "swing-f0d9d97325ea",
     "t": 1798430628,
@@ -1610,15 +1613,41 @@
     "t": 1798430628,
     "sym": "PUMPUSDT",
     "d": 1
+   },
+   "XLM": {
+    "id": "swing-4aac87d0c9b4",
+    "t": 1798445044,
+    "sym": "XLMUSDT",
+    "d": -1
+   },
+   "AVAX": {
+    "id": "swing-df86698a6ff2",
+    "t": 1798445044,
+    "sym": "AVAXUSDT",
+    "d": -1
+   },
+   "ASTER": {
+    "id": "swing-0d571621207a",
+    "t": 1798445044,
+    "sym": "ASTERUSDT",
+    "d": -1
+   },
+   "ZRO": {
+    "id": "swing-be9df2f6fa88",
+    "t": 1798445044,
+    "sym": "ZROUSDT",
+    "d": -1
    }
   },
-  "t": 1798442365
+  "t": 1798445044
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.354,
   "n": 75,
-  "t": 1798442365
+  "t": 1798444994
  },
- "fund_gagal": []
+ "fund_gagal": [
+  "QNT"
+ ]
 }
