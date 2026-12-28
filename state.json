@@ -1,19 +1,22 @@
 {
  "coins": {
   "BTC": {
-   "pend": null,
+   "pend": [
+    1,
+    51100.24,
+    47974.05155618454
+   ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 7.833,
-    "ext": 1.46,
-    "trend": 0.872,
-    "dist": 11.532,
-    "mom20": 24.013,
+    "slpct": 6.118,
+    "ext": 0.962,
+    "trend": 1.941,
+    "dist": 6.406,
+    "mom20": 3.264,
     "rank": 0,
     "btc": 1,
-    "skor": 4,
-    "fund": 7.880298611111111e-06
+    "skor": 4
    }
   },
   "ETH": {
@@ -62,11 +65,7 @@
    }
   },
   "SOL": {
-   "pend": [
-    1,
-    63.27,
-    59.0569397341291
-   ],
+   "pend": null,
    "pos": null,
    "conv": "HIGH",
    "feat": {
@@ -81,21 +80,19 @@
    }
   },
   "TRX": {
-   "pend": null,
-   "pos": [
+   "pend": [
     1,
-    0.2853,
-    0.2856,
-    1798081200,
-    0.00782374887330689
+    0.2877,
+    0.28429781872994525
    ],
+   "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 2.742,
-    "ext": 4.387,
-    "trend": 1.162,
-    "dist": 0.716,
-    "mom20": 0.565,
+    "slpct": 1.183,
+    "ext": 4.589,
+    "trend": 3.824,
+    "dist": 3.762,
+    "mom20": 7.556,
     "rank": 5,
     "btc": 1,
     "skor": 3
@@ -105,16 +102,16 @@
    "pend": [
     1,
     845.0,
-    749.2061825350262
+    749.737733740704
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 11.337,
-    "ext": 3.693,
-    "trend": 2.706,
-    "dist": 4.117,
-    "mom20": 7.441,
+    "slpct": 11.274,
+    "ext": 3.7,
+    "trend": 2.638,
+    "dist": 4.023,
+    "mom20": 3.615,
     "rank": 7,
     "btc": 1,
     "skor": 2
@@ -169,16 +166,16 @@
    "pend": [
     -1,
     2.031,
-    2.26019868205476
+    2.2765826623845795
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.285,
-    "ext": 2.049,
-    "trend": 0.92,
-    "dist": 5.829,
-    "mom20": 24.983,
+    "slpct": 12.092,
+    "ext": 2.252,
+    "trend": 0.873,
+    "dist": 5.017,
+    "mom20": 25.12,
     "rank": 11,
     "btc": -1,
     "skor": 0,
@@ -337,11 +334,7 @@
    }
   },
   "ENA": {
-   "pend": [
-    1,
-    0.139,
-    0.12279389459691137
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -374,19 +367,19 @@
    "pend": [
     1,
     100.02,
-    92.11799065697532
+    92.44486857439277
    ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "HIGH",
    "feat": {
-    "slpct": 7.9,
+    "slpct": 7.574,
     "ext": 0.663,
-    "trend": 0.79,
-    "dist": 5.771,
-    "mom20": 10.926,
+    "trend": 0.778,
+    "dist": 6.03,
+    "mom20": 9.676,
     "rank": 23,
     "btc": 1,
-    "skor": 1
+    "skor": 2
    }
   },
   "ONDO": {
@@ -443,19 +436,22 @@
    }
   },
   "PUMP": {
-   "pend": null,
+   "pend": [
+    1,
+    0.003501,
+    0.002968473913080828
+   ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 12.398,
-    "ext": 2.319,
-    "trend": 1.205,
-    "dist": 12.494,
-    "mom20": -1.728,
+    "slpct": 15.211,
+    "ext": 4.768,
+    "trend": 2.194,
+    "dist": 3.56,
+    "mom20": 39.726,
     "rank": 26,
     "btc": 1,
-    "skor": 1,
-    "fund": 1.2167477777777777e-05
+    "skor": -1
    }
   },
   "ASTER": {
@@ -744,16 +740,16 @@
    "pend": [
     1,
     0.4324,
-    0.3870895154180935
+    0.389299688927951
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 10.479,
-    "ext": 1.719,
-    "trend": 1.826,
-    "dist": 4.855,
-    "mom20": 30.782,
+    "slpct": 9.968,
+    "ext": 0.987,
+    "trend": 1.811,
+    "dist": 5.884,
+    "mom20": 29.133,
     "rank": 45,
     "btc": 1,
     "skor": 1
@@ -811,7 +807,7 @@
    }
   }
  },
- "last_ts": 1798419600,
+ "last_ts": 1798426800,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -823,7 +819,10 @@
   "new": [
    "ZECUSDT",
    "NEARUSDT",
-   "AEROUSDT"
+   "AEROUSDT",
+   "BTCUSDT",
+   "TRXUSDT",
+   "PUMPUSDT"
   ],
   "upd": {},
   "cancel": [
@@ -833,6 +832,14 @@
    ],
    [
     "INJUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "SOLUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ENAUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1494,6 +1501,15 @@
    472.3,
    464.3,
    -0.301
+  ],
+  [
+   "TRX",
+   1,
+   1798081200,
+   1798426800,
+   0.2853,
+   0.2856,
+   0.038
   ]
  ],
  "digest_key": "2026-12-28-1",
@@ -1538,28 +1554,10 @@
  "recap_month": "2026-11-01T00:00:00+07:00",
  "web": {
   "ids": {
-   "SOL": {
-    "id": "swing-4ddf9cb39e8c",
-    "t": 1797984190,
-    "sym": "SOLUSDT",
-    "d": 1
-   },
-   "TRX": {
-    "id": "swing-f5010f19661a",
-    "t": 1797984187,
-    "sym": "TRXUSDT",
-    "d": 1
-   },
    "HYPE": {
     "id": "swing-f893f34523d6",
     "t": 1797984187,
     "sym": "HYPEUSDT",
-    "d": 1
-   },
-   "ENA": {
-    "id": "swing-c15652c5d906",
-    "t": 1797998595,
-    "sym": "ENAUSDT",
     "d": 1
    },
    "TAO": {
@@ -1597,15 +1595,35 @@
     "t": 1798416241,
     "sym": "AEROUSDT",
     "d": 1
+   },
+   "BTC": {
+    "id": "swing-4867b4b6f7f4",
+    "t": 1798430628,
+    "sym": "BTCUSDT",
+    "d": 1
+   },
+   "TRX": {
+    "id": "swing-f0d9d97325ea",
+    "t": 1798430628,
+    "sym": "TRXUSDT",
+    "d": 1
+   },
+   "PUMP": {
+    "id": "swing-978c8d987d55",
+    "t": 1798430628,
+    "sym": "PUMPUSDT",
+    "d": 1
    }
   },
-  "t": 1798423392
+  "t": 1798430628
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.366,
   "n": 73,
-  "t": 1798423392
+  "t": 1798430580
  },
- "fund_gagal": []
+ "fund_gagal": [
+  "QNT"
+ ]
 }
