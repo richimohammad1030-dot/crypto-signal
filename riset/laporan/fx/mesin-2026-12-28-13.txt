@@ -1,0 +1,29 @@
+🔬 CARI MESIN FX BARU · Senin 28 Des, sesi 13:23
+
+Putusan: BELUM KETEMU. Dua keluarga baru diuji di masa pilih (2006-2016), dua-duanya gagal. Masa uji tidak dibuka.
+
+1️⃣ R30 · Arus tick: GAGAL JELAS
+• Idenya: hitung berapa kali kuotasi naik dibanding turun, dan seberapa ramai. Kalau pembeli lebih aktif, harga mungkin lanjut naik beberapa jam.
+• Data: arsip tick Exness baru mulai sekitar 2016, jadi dipakai tick HistData sejak 2006. 7 pasangan mayor, 924 berkas bulanan, lengkap.
+• 12 versi, semuanya rugi: Sharpe −0,19 s.d. −0,80 (syarat +0,70).
+• Artinya: sebelum biaya pun hasilnya nol. Arah tick tidak memberi tahu apa-apa tentang harga beberapa jam kemudian, diikuti maupun dibalik.
+
+2️⃣ R31 · Ikut reaksi rilis data AS (19:30/20:30 WIB): GAGAL JELAS
+• Idenya: sesudah data tenaga kerja, inflasi, ritel, PDB, dan 4 rilis lain, tunggu 15-30 menit, ikut arahnya, tutup 23:00 WIB.
+• 12 versi, semuanya rugi: Sharpe −0,13 s.d. −1,55. Versi utama tidak pernah untung dalam 11 tahun.
+• Artinya: pengaruh rilis habis dalam 15-30 menit. Yang masuk belakangan membeli di harga mahal, dan harga malah condong kembali sedikit.
+• Kenapa tidak dibalik saja? Kelebihannya ±0,06R per trade, biayanya ±0,04R. Terlalu tipis, dan arah itu baru terlihat sesudah melihat data ini, jadi bukan bukti yang sah.
+• Batas uji ini: pelebaran spread sesudah berita diperkirakan +0,5 pip, bukan diukur.
+
+📊 Rekap 24-28 Des (di luar babak awal R1-R9)
+Sembilan belas uji, belum ada yang lolos sampai akhir. Yang paling dekat masih sama:
+• R11 ikut reaksi bank sentral: pilih +1,00, jumlah kejadian kurang, gagal saat diulang di bank lain
+• R22 ikut saham unggul: pilih +0,93, uji +0,28
+• R18 arus modal Jepang: pilih +0,60
+
+📌 Jatah masa UJI: terpakai 1, sisa 5 dari 6. Susunan TRIO + pelengkap: sisa 2 dari 2.
+
+➡️ Sesi berikutnya (28 Des 19:23)
+R32: volume kontrak berjangka mata uang di bursa Chicago. Gerak dengan volume besar sering berbalik esok harinya. Volume bursa asli ini belum pernah kita pakai. Data euro 2006-2016 sudah dicek ada, enam mata uang lain belum dicek. Cadangan R33: hari saat London, New York, atau Tokyo libur.
+
+Jujur soal peluang: sinyal dalam hari maupun mingguan sama-sama terus gagal, jadi "belum ketemu" di 31 Des kemungkinan besar terjadi. Sesuai keputusanmu, pencarian tetap lanjut sesudah itu. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.

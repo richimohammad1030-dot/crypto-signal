@@ -41,7 +41,11 @@ Permintaan pemilik (24 Des 2026): mesin FX baru dicari dulu dan ditargetkan kete
 | R27 | Kurs riil murah/mahal (tambahan 27 Des malam) | FRED RBxxBIS (BIS, kurs riil bulanan, 8 mata uang sejak 1994; akses dicek) | Mata uang yang kurs riilnya jauh di bawah rata-rata 5 tahunnya kembali pelan [Asness, Moskowitz & Pedersen 2013; Menkhoff dkk 2017 "Currency Value"]. Belum pernah diuji di proyek (grep: PPP, REER, kurs riil kosong). Awas: angka BIS bisa direvisi dan terbit ±pertengahan bulan berikutnya |
 | R28 | Premi risiko varian AS (tambahan 27 Des malam) | us_VIXCLS + m5 SPXUSD / Yahoo ^GSPC | VIX kuadrat dikurangi varians nyata = imbalan takut; bila tinggi, USD melemah terhadap mata uang lain 1-4 minggu berikutnya [Londono & Zhou 2017, JFE]. Beda dari F6 (tingkat VIX): cek dulu PRADAFTAR push 22 Des |
 | R29 | SELESAI, gagal. Gabungan delapan sinyal lambat, trade harian 07:00-23:00 WIB (28 Des, chat project) | hasil r10 r12 r17 r18 r21 r22 r25 r26 | Lihat Status |
-| R30 | DAHULUKAN. Arus tick akun Cent (tambahan 28 Des) | tick Exness Cent `ticks.ex2archive.com` (alat unduh: lihat bekal/ dan `riset/fx/bayangan_m4.py`; tahun mulai BELUM dicek) | Jumlah tick naik lawan turun dan kepadatan tick per jam = wakil arus order [Evans & Lyons 2002]; apakah arahnya berlanjut beberapa jam? Sumber data yang belum pernah dipakai sebagai sinyal. Masuk dan keluar di hari yang sama. Bila data mulai sesudah 2016, bagi masa data itu sendiri 60/40 dan tulis di pra-daftar |
+| R30 | SELESAI, gagal. Arus tick (tambahan 28 Des) | tick HistData sejak 2006 (`unduh_tick.py`, ±10 menit untuk 11 tahun); arsip Exness baru mulai sekitar 2016 | Lihat Status |
+| R31 | SELESAI, gagal. Ikut reaksi rilis data AS 08:30 New York (28 Des) | tanggal rilis ALFRED (`release/downloaddates?rid=..&ff=txt`, curl tanpa -A) | Lihat Status |
+| R32 | DAHULUKAN. Volume kontrak berjangka mata uang (tambahan 28 Des) | Yahoo 6E=F (akses dicek: volume harian terisi 2006-2016); 6B 6J 6A 6C 6S 6N BELUM dicek | Gerak harian dengan volume besar = pedagang butuh likuiditas, cenderung berbalik; volume kecil = tidak [Campbell, Grossman & Wang 1993]. Volume bursa asli, belum pernah dipakai di proyek. Trade keesokan harinya 07:00-23:00 WIB. Awas: volume dipakai setelah bursa tutup, dan loncat saat ganti kontrak |
+| R33 | Hari libur satu pusat keuangan (tambahan 28 Des) | kalender libur AS, Inggris, Jepang (jpholiday + aturan tanggal; BELUM dicek) | Saat London, New York, atau Tokyo libur, pasar tipis dan harga mudah terdorong tanpa berita; geraknya kembali. Beda dari N7 push 22 Des (indeks saham sebelum libur AS). Awas jumlah: ±35 hari/tahun, dekat batas 40 |
+| R34 | Rilis data Inggris, Kanada, Australia (tambahan 28 Des) | tanggal rilis ONS/StatCan/ABS (akses BELUM dicek) | Lanjutan sah R31 di jadwal yang belum dilihat: sesudah rilis data AS harga justru condong kembali, tetapi sebelum biaya hanya ±0,05R lawan biaya ±0,04R. Harapan rendah; hanya bila antrean lain habis |
 | R15 | Gabungan | pelengkap yang lolos | TRIO + pelengkap, risiko rata, `trio.mesin_akhir()` |
 
 Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis di pra-daftar.
@@ -68,7 +72,9 @@ Catatan data (25 Des): AUDJPY HistData 2012 hanya berisi 7-22 Okt; WTIUSD jarang
 | R25 | 27 Des 19:23 | GAGAL di PILIH: 9 varian, terbaik "komoditas dunia 26 minggu" -> AUD/NZD/CAD lawan JPY/EUR/CHF Sharpe +0,42, PF 1,12, 9/11 tahun; varian utama 13 minggu +0,01. Komoditas dan kurs bergerak di minggu yang sama, sisanya habis (mirip R10). UJI tersegel |
 | R26 | 27 Des 19:23 | GAGAL di PILIH: 9 varian (10 thn − 3 bln, data OECD bulanan karena yield harian AUD/NZD tidak ada), semua minus −0,10..−0,85. UJI tersegel |
 | R29 | 28 Des (chat project) | GAGAL di PILIH: 4 varian, utama Sharpe −0,07, PF 0,99, 4/11 tahun; tahan 24 jam −0,41. Delapan sinyal makro digabung tetap tidak menutup biaya. UJI tersegel |
-| R27 | berikutnya (28 Des 13:23) | Pra-daftar BELUM ditulis; tulis & push dulu |
+| R30 | 28 Des 13:23 | GAGAL di PILIH: 12 varian, semua minus −0,19..−0,80 (utama −0,80); sebelum biaya ±0. Arah kuotasi tick tidak menuntun harga, diikuti maupun dibalik. UJI tersegel |
+| R31 | 28 Des 13:23 | GAGAL di PILIH: 12 varian, semua minus −0,13..−1,55 (utama −1,40, 0/11 tahun). Reaksi rilis data AS tidak berlanjut. UJI tersegel |
+| R32 | berikutnya (28 Des 19:23) | Pra-daftar BELUM ditulis; tulis & push dulu. R27, R28, R23 = cadangan (prioritas rendah) |
 
 ## Sesudah 31 Desember (pemilik, 28 Des 2026: cari terus sampai ketemu yang paling bagus)
 1. Pencarian tidak punya batas tanggal. Sejak 1 Januari dikerjakan sesi Riset Bot FX (Rab & Min dini hari), satu keluarga per sesi. Sesi tambahan harian menunggu izin pemilik.
