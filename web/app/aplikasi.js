@@ -12,7 +12,7 @@ const uji = (b) => b === "xau" || b === "fx";
 const n = (v, d) => v.toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
 const R = (v, d = 1) => { const x = +v.toFixed(d); return (x > 0 ? "+" : x < 0 ? "−" : "") + n(Math.abs(x), d) + "R"; };
 const dg = (s) => { const v = Math.abs(s.e); return s.b === "fx" ? (s.sym.endsWith("JPY") ? 3 : 5) : v >= 20 ? 2 : v >= 2 ? 3 : v >= 0.05 ? 4 : v >= 0.0001 ? 6 : 8; };
-const hrg = (s, v) => n(v, dg(s));
+const hrg = (s, v) => n(+v.toFixed(dg(s)), dg(s));
 const wib = (t, o) => new Date(t * 1000).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", ...o });
 const tgl = (t) => wib(t, { day: "numeric", month: "short" }) + " " + wib(t, { hour: "2-digit", minute: "2-digit" }).replace(".", ":");
 const simpan = (k, v) => { try { localStorage.setItem("mtp-" + k, JSON.stringify(v)); } catch (e) { /* penyimpanan mati */ } };
@@ -44,6 +44,7 @@ const jalan = (s) => s.st === "aktif" || s.st === "pending";
 const bentuk = (x) => {
   const s = { id: x.id, b: x.bot, sym: x.symbol || "", k: nama(x.symbol || ""), side: x.side || "", st: x.status, tf: x.tf, e: +x.entry, sl: +x.sl, tp: x.tp == null ? null : +x.tp, kv: x.conviction, an: x.analisa || "",
     t: det(x.created_at), u: det(x.updated_at), z: det(x.closed_at), R: x.meta && x.meta.R != null ? +x.meta.R : null, d: (x.meta && x.meta.arah) || (/^SELL/.test(x.side || "") ? -1 : 1), c: x.candles && x.candles.length ? x.candles : null };
+  const m = x.meta || {}; Object.assign(s, { s0: +(m.sl0 ?? s.sl), w: +(m.w ?? 1) || 1, batal: m.batal ?? null, lewat: m.lewat ?? null, akh: m.berlaku ?? null, bagi: !!m.sebagian });   // aturan pasang, sama dengan pesan Telegram
   if (jalan(s)) s.R = null;                                                             // R di sinyal berjalan = sisa transaksi sebelumnya
   if (s.st === "aktif") { const i = s.c ? s.c.findIndex((c) => c[0] >= s.t - 900 && c[3] <= s.e && c[2] >= s.e) : -1; s.f = i >= 0 ? s.c[i][0] : s.t; }
   return s;
@@ -53,15 +54,15 @@ const muat = async (paksa) => {
   if (baru === cap && !paksa) return false;
   const [A1, A2, A3, ...hs] = await Promise.all([supa(`bot_signals?select=${KOLOM},candles&status=in.(aktif,pending)&limit=60`), supa(`bot_signals?select=${KOLOM}&status=in.(tp,sl,be,kadaluarsa)&order=closed_at.desc&limit=80`), supa("bot_signals?select=bot,symbol,updated_at&status=eq.terisi&order=updated_at.desc&limit=30"),
     ...Object.entries(RIWAYAT).map(([b, [f, ti, ri]]) => fetch(`${RAW}${f}?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then((r) => r.json()).then((s) => (s.hist || []).map((h) => [h[ti], b, nama(h[0] === "XAU" ? "XAUUSD" : h[0]), +h[ri]])).catch(() => null))]);
-  TERISI = A3; const X = A1.concat(A2).map(bentuk).filter((s) => isFinite(s.e) && isFinite(s.sl) && s.e !== s.sl);
+  TERISI = A3; const X = A1.concat(A2).map(bentuk).filter((s) => isFinite(s.e) && isFinite(s.sl) && s.e !== s.s0);
   S = X.filter((s) => s.st !== "kadaluarsa").sort((a, b) => (a.st === b.st ? 0 : a.st === "aktif" ? -1 : b.st === "aktif" ? 1 : a.st === "pending" ? -1 : b.st === "pending" ? 1 : 0) || (b.z || b.t) - (a.z || a.t));
   if (hs.every(Boolean)) H = hs.flat().filter((h) => h[0] && isFinite(h[3])).sort((a, b) => a[0] - b[0]);
   kabar(X); cap = baru; return true;
 };
 const lilin = async (s) => { if (!s.c) { const [x] = await supa(`bot_signals?select=candles&id=eq.${encodeURIComponent(s.id)}`); s.c = (x && x.candles) || []; } return s.c; };
-const akhir = (s) => (s.c && s.c.length ? s.c[s.c.length - 1][4] : s.e), Tg = (s) => s.tp ?? s.e + s.d * 3 * Math.abs(s.e - s.sl);
-const pos = (s, p) => Math.max(-0.02, Math.min(1.02, (p - s.sl) / (Tg(s) - s.sl))), rn = (s, p) => (s.d * (p - s.e)) / r0(s);
-const sebagian = (s) => s.b === "swing" && s.tp != null, r0 = (s) => (sebagian(s) ? Math.abs(s.tp - s.e) : Math.abs(s.e - s.sl));   // Crypto Swing: target = +1R untuk 25% posisi, SL-nya bergeser
+const akhir = (s) => (s.c && s.c.length ? s.c[s.c.length - 1][4] : s.e), Tg = (s) => s.tp ?? s.e + s.d * 3 * Math.abs(s.e - s.s0);
+const pos = (s, p) => Math.max(-0.02, Math.min(1.02, (p - (s.b === "fx" ? s.s0 : s.sl)) / (Tg(s) - (s.b === "fx" ? s.s0 : s.sl)))), rn = (s, p) => (s.d * (p - s.e)) / r0(s);
+const sebagian = (s) => s.b === "swing" && s.tp != null, r0 = (s) => (sebagian(s) ? Math.abs(s.tp - s.e) : Math.abs(s.e - s.s0));   // Crypto Swing: target = +1R untuk 25% posisi, SL-nya bergeser
 
 /* ---------- beranda: lintasan ---------- */
 const IM = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>', IP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
@@ -197,6 +198,14 @@ const GB = {
 };
 const gbr = (l) => GB[/^Tren: naik/.test(l) ? "naik" : /^Tren: turun/.test(l) ? "turun" : /^Tren/.test(l) ? "datar" : /^Volatilitas/.test(l) ? "gerak" : /^Harga/.test(l) ? "harga" : /^Jarak/.test(l) ? "sl" : /^Rasio/.test(l) ? "rasio" : "jam"];
 const catatan = (s) => s.an.replace(/ \([^()]*(?:EMA|SMA|ATR|RSI|MACD|ADX|VWAP)\d*[^()]*\)/g, "").split("\n").filter(Boolean).map((l) => (/pukul/.test(l) ? l : l.replace(/(\d)\.(\d)/g, "$1,$2")));
+const tutupnya = (s) => (uji(s.b) ? "ditutup jam 23:00 WIB" : s.akh && s.st === "aktif" ? `ditutup lewat kabar bot, paling lambat ${tgl(s.akh)} WIB` : "ditutup lewat kabar bot");
+const syarat = (s) => {                                                                 // [judul, isi]: kapan order dipasang, dibatalkan, dan kedaluwarsa; isinya sama dengan Telegram
+  if (s.st !== "pending") return []; const L = [], h = (v) => hrg(s, v), arah = s.d === 1 ? "Buy" : "Sell";
+  if (s.batal != null) L.push(["Batalkan bila", `harga menyentuh ${h(s.batal)} sebelum order terisi. Angka itu batas batal, bukan order.`]);
+  if (s.lewat != null) L.push(["Harga lewat entry", `boleh ${arah} Market selama harga belum melewati ${h(s.lewat)}.`]);
+  L.push(["Berlaku", s.akh ? `sampai ${tgl(s.akh)} WIB. Hapus bila belum terisi.` : "sampai ada kabar batal di aplikasi."]);
+  if (s.w < 1) L.push(["Risiko", `${Math.round(s.w * 100)}% dari biasa. Hitungan ukuran di bawah sudah menyesuaikan.`]); return L;
+};
 const pasangan = (s) => s.st === "pending" && S.find((x) => x.id !== s.id && x.b === s.b && x.sym === s.sym && x.st === "pending" && x.d === -s.d && Math.abs(x.t - s.t) < 1800);
 const buka = async (id) => {
   let s = S.find((x) => x.id === id);
@@ -207,9 +216,10 @@ const buka = async (id) => {
   const kv = { HIGH: "tinggi", MEDIUM: "sedang", LOW: "rendah" }[s.kv], ST = s.st === "pending" ? "Antre" : s.st === "kadaluarsa" ? "Batal" : r == null ? "–" : R(r);
   tampil(`<div style="display:flex;align-items:center;gap:14px"><span class="lencana" style="width:58px;height:58px;font-size:14px;line-height:1.15;text-align:center">${kata(s)}</span><div style="flex:1"><h2 style="font-size:24px">${esc(s.side)} ${esc(s.k)}</h2><small>${BOT[s.b][1]}${kv ? `, keyakinan ${kv}` : ""}<br>Rilis ${tgl(s.t)} WIB</small></div><div style="text-align:right;font-weight:800;font-size:26px;line-height:1.05" class="${s.st === "pending" || s.st === "kadaluarsa" || r == null ? "" : r > 0.05 ? "naik" : r < -0.05 ? "turun" : ""}">${ST}</div></div>
 ${ujiH(s.b)}${PS ? `<div class="catatan2"><b>Pasang kedua order.</b> Sinyal ini dua arah. Jika salah satu terisi, batalkan yang lain.</div>` : ""}${s.st === "kadaluarsa" ? '<div class="catatan2"><b>Order ini sudah kadaluarsa.</b> Hapus bila masih terpasang di akun Anda.</div>' : ""}
+${s.st === "pending" ? `<div class="bid syr"><h2>${PS ? "Cara memasang" : `Pasang satu order: ${esc(s.side)}`}</h2><dl>${syarat(s).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>` : ""}
 <div><div id="ckT" style="display:flex;justify-content:space-between;font-weight:600;font-size:14px;min-height:22px"></div><svg id="ck" role="img" aria-label="Chart ${esc(s.k)}, geser untuk melihat harga"></svg></div><p class="cerita">${cerita(s)}</p><div class="seg" id="segC" style="--n:3"></div>
-<div class="lvl">${lv("Stop loss", s.sl, "rBidang")}${lv("Entry", s.e, "sur")}${s.tp != null ? lv(sebagian(s) ? "Target 25%" : "Target", s.tp, "uBidang") : '<button style="--b:var(--uBidang)" disabled><span>Target</span><b>23:00 WIB</b></button>'}</div><p class="k" id="slnK" style="text-align:center;margin-top:-6px">Sentuh angka untuk menyalin</p>
-${sebagian(s) && !sls ? '<div class="catatan2">Target ini menutup <b>25% posisi</b>. Sisanya berjalan tanpa target, dan SL digeser lewat kabar di aplikasi.</div>' : ""}
+<div class="lvl">${lv("Stop loss", s.sl, "rBidang")}${lv("Entry", s.e, "sur")}${s.tp != null ? lv(sebagian(s) ? "Target 25%" : "Target", s.tp, "uBidang") : `<button style="--b:var(--uBidang)" disabled><span>Target</span><b>${uji(s.b) ? "23:00 WIB" : "Lewat kabar"}</b></button>`}</div><p class="k" id="slnK" style="text-align:center;margin-top:-6px">Sentuh angka untuk menyalin</p>
+${s.bagi && !sls ? '<div class="catatan2"><b>Target 25% sudah tercapai.</b> Sisa 75% berjalan tanpa target, dan SL digeser lewat kabar di aplikasi.</div>' : sebagian(s) && !sls ? '<div class="catatan2">Target ini menutup <b>25% posisi</b>. Sisanya berjalan tanpa target, dan SL digeser lewat kabar di aplikasi.</div>' : ""}
 ${sls ? "" : `<div class="bid" id="kal"></div>${bolehIsi(s) ? `<button class="utama" data-isi="${esc(s.id)}">Isi order di ${uji(s.b) ? "MT5" : "Binance"}</button>` : '<div class="catatan2"><b>Order sudah terisi.</b> Tunggu sinyal berikutnya. Kalau posisinya sudah ada di akun Anda, cocokkan SL dan target di atas.</div>'}`}
 ${C.length ? `<h2>Catatan analisa</h2><ul id="cat">${C.map((l) => `<li><svg viewBox="0 0 30 30" aria-hidden="true">${gbr(l)}</svg><span>${esc(l)}</span></li>`).join("")}</ul>` : ""}`);
   CU = s; rt = 1; seg("segC", ["24 candle", "60 candle", "Semua"], 1, (i) => { rt = i; chart(); });
@@ -223,7 +233,7 @@ $("lIsi").onclick = (e) => {
 /* Chart: kotak rencana dimulai dari waktu rilis. Label harga di sisi kanan supaya tidak menimpa candle. Candle netral; hijau dan merah hanya untuk target dan stop loss. */
 const pct = (a, b) => n(Math.abs(b / a - 1) * 100, Math.abs(b / a - 1) < 0.01 ? 2 : 1) + "%";
 const cerita = (s) => {
-  const p = akhir(s), naik = s.d === 1 ? "naik" : "turun", balik = s.d === 1 ? "turun" : "naik", tg = s.tp == null ? "Posisi ditutup jam 23:00 WIB." : `${sebagian(s) ? "Target 25% posisi" : "Target"} tercapai bila harga ${naik} ke <b class="naik">${hrg(s, s.tp)}</b>.`, sl = `${s.d * (s.sl - s.e) >= 0 ? `Stop loss sudah mengunci untung di <b class="naik">${hrg(s, s.sl)}</b>.` : `Rugi dibatasi di <b class="turun">${hrg(s, s.sl)}</b>.`}`;
+  const p = akhir(s), naik = s.d === 1 ? "naik" : "turun", balik = s.d === 1 ? "turun" : "naik", tg = s.tp == null ? `Tanpa target, posisi ${tutupnya(s)}.` : s.bagi ? "Target 25% sudah tercapai, sisanya berjalan dengan SL." : `${sebagian(s) ? "Target 25% posisi" : "Target"} tercapai bila harga ${naik} ke <b class="naik">${hrg(s, s.tp)}</b>.`, sl = `${s.d * (s.sl - s.e) >= 0 ? `${s.sl === s.e ? "Stop loss sudah di harga entry" : "Stop loss sudah mengunci untung di"} <b class="naik">${hrg(s, s.sl)}</b>.` : `Rugi dibatasi di <b class="turun">${hrg(s, s.sl)}</b>.`}`;
   if (s.st === "pending") return `Menunggu harga <b>${p > s.e ? "turun" : "naik"} ${pct(p, s.e)}</b> ke entry <b>${hrg(s, s.e)}</b>. ${tg} ${sl}`;
   if (s.st === "aktif") return `Sudah masuk di <b>${hrg(s, s.e)}</b>, sekarang ${rn(s, p) >= 0 ? naik : balik} ${pct(s.e, p)}. ${tg} ${sl}`;
   return s.R == null ? "Sinyal ini sudah tidak berlaku." : `Sinyal selesai dengan hasil <b class="${s.R > 0.05 ? "naik" : s.R < -0.05 ? "turun" : ""}">${R(s.R)}</b>.`;
@@ -278,10 +288,10 @@ const baca = (t) => { const v = parseFloat(String(t).replace(/\s/g, "").replace(
 const duit = (v, u, tanda = true) => { const a = Math.abs(v), t = tanda ? (v > 0 ? "+" : v < 0 ? "−" : "") : "", x = n(a, a >= 1000 ? 0 : a >= 100 ? 1 : 2); return u === "USD" ? t + "$" + x : `${t}${x} ${u}`; };
 const duitH = (v, u) => duit(v, u).replace(/ (USC|USDT)$/, " <em>$1</em>");
 const usd = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + n(Math.abs(v) / 100, 2);
-const saldoK = (M) => "saldo" + M.uang, takar = (s) => {
-  const M = model(s), sal = baca(ambil(saldoK(M), "")), rs = ambil("rs", 1), satu = M.k * r0(s) * (s.st === "aktif" && bolehIsi(s) ? Math.abs(M.p - s.sl) / Math.abs(s.e - s.sl) : 1), idl = sal && satu ? (sal * RSK[rs]) / 100 / satu : 0, q0 = Math.max(M.min, lantai(idl, M.kel)), q = LOT[s.id] || +q0.toFixed(des(M.kel));
+const pr = (v) => String(+v.toFixed(2)).replace(".", ","), saldoK = (M) => "saldo" + M.uang, takar = (s) => {
+  const M = model(s), sal = baca(ambil(saldoK(M), "")), rs = ambil("rs", 1), ri = RSK[rs] * Math.min(1, s.w), satu = M.k * r0(s) * (s.st === "aktif" && bolehIsi(s) ? Math.abs(M.p - s.sl) / (Math.abs(s.e - s.sl) || 1) : 1), idl = sal && satu ? (sal * ri) / 100 / satu : 0, q0 = Math.max(M.min, lantai(idl, M.kel)), q = LOT[s.id] || +q0.toFixed(des(M.kel));
   const sl = q * M.k * s.d * (s.sl - M.p), tp = s.tp == null ? null : q * M.k * s.d * (s.tp - M.p) * (sebagian(s) ? 0.25 : 1), W = [];
-  if (!M.k) W.push("Lot pair ini perlu dihitung manual."); else if (sal) { const x = (-sl / sal) * 100; if (!LOT[s.id] && idl < M.min * 0.999) W.push(`Saldo ini terlalu kecil untuk risiko ${n(RSK[rs], RSK[rs] % 1 ? 1 : 0)}%. Ukuran terkecil yang diterima ${M.mt ? "MT5" : "Binance"}, ${n(M.min, des(M.kel))} ${M.nama}, berisiko ${n(x, 1)}% saldo.`); else if (x > RSK[rs] * 1.15) W.push(`Risikonya ${n(x, 1)}% saldo, lebih besar dari pilihan Anda ${n(RSK[rs], RSK[rs] % 1 ? 1 : 0)}%.`); }
+  if (!M.k) W.push("Lot pair ini perlu dihitung manual."); else if (sal) { const x = (-sl / sal) * 100; if (!LOT[s.id] && idl < M.min * 0.999) W.push(`Saldo ini terlalu kecil untuk risiko ${pr(ri)}%. Ukuran terkecil yang diterima ${M.mt ? "MT5" : "Binance"}, ${n(M.min, des(M.kel))} ${M.nama}, berisiko ${n(x, 1)}% saldo.`); else if (x > ri * 1.15) W.push(`Risikonya ${n(x, 1)}% saldo, lebih besar dari ${s.w < 1 ? "anjuran sinyal ini" : "pilihan Anda"} ${pr(ri)}%.`); }
   return { M, sal, rs, q, teks: q.toFixed(des(M.kel)), sl, tp, satuR: q * M.k * r0(s), W };
 };
 const kalkulator = (s) => {
@@ -309,10 +319,11 @@ const rencana = (s) => {
   if (jalanS) W.unshift("Sinyal ini dirilis di harga pasar. Harga masuk Anda bisa sedikit berbeda.");
   if (M.mt) {
     P.push(`Pilih ${s.sym}${M.cent ? " (akun Cent biasanya berakhiran c)" : ""}`, jalanS ? `Jenis order: Market, lalu tekan ${arah}` : `Jenis order: ${arah} ${J}`); L.push(["Volume (lot)", T.teks]); if (!jalanS) L.push(["Harga", s.e.toFixed(dg(s))]);
-    L.push(["Stop loss", s.sl.toFixed(dg(s))]); if (s.tp != null) L.push(["Take profit", s.tp.toFixed(dg(s))]); P.push(s.tp == null ? "Tanpa take profit. Tutup posisi jam 23:00 WIB." : "Hapus order atau tutup posisi jam 23:00 WIB.");
+    L.push(["Stop loss", s.sl.toFixed(dg(s))]); if (s.tp != null) L.push(["Take profit", s.tp.toFixed(dg(s))]); P.push(s.tp == null ? "Tanpa take profit. Tutup posisi jam 23:00 WIB." : "Hapus order atau tutup posisi jam 23:00 WIB."); if (s.batal != null && !jalanS) P.push(`Batalkan order bila harga menyentuh ${hrg(s, s.batal)} sebelum terisi`);
   } else {
     const h = (v) => (v * M.m).toFixed(Math.max(0, dg(s) - (M.m > 1 ? 3 : 0)));
     P.push(`Futures, pilih ${M.m > 1 ? "1000" : ""}${s.sym}, mode Isolated`, `Jenis order: ${jalanS ? "Market" : J === "Stop" ? "Stop Market" : "Limit"}, ${s.d === 1 ? "Buy/Long" : "Sell/Short"}`, `Satuan jumlah: ${M.nama}, bukan USDT`);
+    if (s.akh && !jalanS) P.push(`Hapus order bila belum terisi sampai ${tgl(s.akh)} WIB`);
     if (!jalanS) L.push([J === "Stop" ? "Harga pemicu (Stop)" : "Harga", h(s.e)]); L.push([`Jumlah (${M.nama})`, T.teks], ["Stop loss", h(s.sl)]);
     if (sebagian(s)) { const a = lantai(T.q * 0.25, M.kel); L.push(["Harga target 25%", h(s.tp), 1]); if (a > 0) L.push(["Jumlah target 25%", a.toFixed(des(M.kel)), 1]); else W.push("Posisi terlalu kecil untuk dibagi 25%. Tutup sebagian secara manual bila target tersentuh."); } else if (s.tp != null) L.push(["Take profit", h(s.tp)]);
   }

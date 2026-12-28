@@ -366,7 +366,7 @@ def run():
     elif selesai and any(r["trades"].values()):
         send(f"TUTUP|{d}", T.info("TUTUP HARIAN", d * 86400 + 16 * 3600, ["🔚 Semua order & posisi FX MAJOR hari ini ditutup"]))
     rekap(w, selesai, hist)
-    try: web.sync(state, "fx", web.items_fx(r, Pm, F.NAMA, conv, last, d, selesai), hist=hist, ri=6)
+    try: web.sync(state, "fx", web.items_fx(r, Pm, F.NAMA, conv, last, d, selesai, sinyal, F.LEWAT, be_aktif), hist=hist, ri=6)
     except Exception as e: print("web gagal:", e)
     state["sent"] = sent_l[-3000:]; state["last"] = last
     state["live_start"] = state.get("live_start") or int(time.time())

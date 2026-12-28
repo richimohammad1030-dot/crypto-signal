@@ -111,3 +111,5 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .ringk{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:12px;text-align:left;background:var(--sur);border-radius:18px;padding:12px 14px;font-size:14px}.ringk b{display:block;font-size:16px;font-weight:800}.ringk small{text-decoration:underline;text-underline-offset:3px}
 #kal .dua b{white-space:nowrap}#kal .dua em{font-style:normal;font-size:13px;font-weight:600}#kal .dua div{padding:11px 12px}
 #hp,#isi{overflow:clip}
+
+.syr{padding:0}.syr h2{font-size:19px;margin:0 0 10px}.syr dl{margin:0;display:grid;gap:10px}.syr dl div{display:grid;grid-template-columns:104px 1fr;gap:12px;font-size:15px;line-height:1.4}.syr dt{color:var(--ink2)}.syr dd{margin:0;font-weight:600}

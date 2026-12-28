@@ -1540,9 +1540,9 @@
   "ids": {
    "SOL": {
     "id": "swing-4ddf9cb39e8c",
-    "t": 1797969855,
+    "t": 1797984190,
     "sym": "SOLUSDT",
-    "d": -1
+    "d": 1
    },
    "TRX": {
     "id": "swing-f5010f19661a",

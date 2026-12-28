@@ -546,7 +546,7 @@ def main():
     eng.run(data, since)
     state["fund_gagal"] = sorted({c for (c, _), v in fcache.items() if v is None})      # dipakai riset/crypto/kesetaraan_langkah.py
     import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
-    web.sync(state, "swing", web.items_swing(state, data), hist=state.get("hist"), ri=6, sym_hist=lambda s: s[:-4])
+    web.sync(state, "swing", web.items_swing(state, data), hist=state.get("hist"), ri=6, sym_hist=lambda s: s[:-4], ulang=True)
     json.dump(state, open(STATE_FILE, "w"), indent=1)
     head = f"📊 <b>Sinyal Crypto Futures</b> · candle s.d. {wib(newest + 3600)}\nPosisi terbuka: {eng.open_count()} · order pending: {sum(1 for c in state['coins'].values() if c.get('pend'))} (maks {MAX_SLOTS})"
     # Sinyal publik -> channel (jika bot sudah admin channel), jika belum -> chat pribadi pemilik

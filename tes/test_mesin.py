@@ -186,5 +186,61 @@ class Simpan(unittest.TestCase):
             self.assertEqual(sh("git show main:s.json main:lain", T + "/p.git").stdout.split(), ["3", "b"])
 
 
+class AplikasiSamaDenganTelegram(unittest.TestCase):
+    """Data ke aplikasi/situs harus berisi order yang sama dengan pesan Telegram (28 Des 2026)."""
+    BAR = [[1798300000 + i * 3600, 100 + i % 5, 103 + i % 5, 98 + i % 5, 101 + i % 5] for i in range(260)]
+
+    def setUp(self):
+        import web
+        self.web, self.kirim, self.asli = web, [], web.push
+        web.push = lambda rows: self.kirim.append(rows) or len(rows)
+
+    def tearDown(self): self.web.push = self.asli
+
+    def pend(self, main): return {"pend": {"buy": [110, 105, 130], "sell": [100, 105, 80], "t": 1798412400, "main": main, "w": 1.0, "strat": "K6"}}
+
+    def test_xau_satu_arah_hanya_satu_order(self):
+        import gold_templates as G
+        for main, sisi, batal in ((-1, "SELL STOP", 110), (1, "BUY STOP", 100)):
+            st = self.pend(main); it = list(self.web.items_xau(st, self.BAR).values())
+            self.assertEqual([(x["side"], x["meta"]["batal"]) for x in it], [(sisi, batal)])
+            ev = {"order": {"pend": st["pend"], "t": 1798412400}, "expire": False, "late": None}
+            self.assertIn(f"ORDER HARI INI · {sisi}", G.signal_bubble(ev, 1798416000, 1.0))
+        self.assertEqual(it[0]["meta"]["berlaku"], int(dt.datetime(2026, 12, 28, 23, tzinfo=WIB).timestamp()))
+
+    def test_xau_dua_arah_tetap_dua_order(self):
+        self.assertEqual(sorted(x["side"] for x in self.web.items_xau(self.pend(None), self.BAR).values()), ["BUY STOP", "SELL STOP"])
+
+    def test_fx_sl_digeser_ke_entry_seperti_di_telegram(self):
+        import types
+        import fx_bot
+        t0 = 1798329600; h = dict(t=[t0 + 3600 * i for i in range(5)], o=[1.07] * 5, h=[1.066] * 5, l=[1.0655] * 4 + [1.064], c=[1.065] * 5); P = types.SimpleNamespace(h1=h)
+        r = dict(kirim=True, orders={"N3": {"EURUSD": [dict(side=-1, kind="stop", price=1.066, sl=1.068, tp=1.06)]}}, trades={"N3": []}); S = [dict(pair="EURUSD", side=-1, price=1.066, a=0.005)]
+        f = lambda n: list(self.web.items_fx(r, {"EURUSD": P}, {}, {}, h["t"][n], 20814, False, S, 0.1, fx_bot.be_aktif).values())
+        self.assertAlmostEqual(f(4)[0]["meta"]["lewat"], 1.0655)
+        r["trades"]["N3"] = [dict(pair="EURUSD", side=-1, entry=1.066, sl=1.068, tp=1.06, why="close", t=t0)]
+        self.assertEqual([(x["side"], x["sl"]) for x in f(3)], [("SELL", 1.068)]); self.assertEqual([(x["side"], x["sl"]) for x in f(4)], [("SELL", 1.066)])
+
+    def swing(self, st, pend=None, pos=None, hist=()):
+        T, O, H, L, C = zip(*self.BAR); st["coins"] = {"ZEC": {"pend": pend, "pos": pos}}
+        self.web.sync(st, "swing", self.web.items_swing(st, {"ZEC": dict(T=T, O=O, H=H, L=L, C=C)}), hist=list(hist), sym_hist=lambda s: s[:-4], ulang=True)
+        return self.kirim[-1]
+
+    def test_swing_order_baru_dapat_id_dan_waktu_sendiri(self):
+        import time
+        st, asli, jam = {}, time.time, [1798000000]
+        time.time = lambda: jam[0]
+        try:
+            a = self.swing(st, pend=[1, 100, 90])[0]["id"]
+            self.assertEqual(self.swing(st, pend=[1, 101, 91])[0]["id"], a)                     # update harga: sinyal yang sama
+            self.assertEqual(self.swing(st, pos=[1, 101, 91, 1798003600, 10])[0]["id"], a)      # terisi: sinyal yang sama
+            jam[0] += 90000; x = self.swing(st, pend=[1, 120, 110], hist=[["ZEC", 1, 1798003600, 1798080000, 101, 91, -1.0]])
+            self.assertEqual((x[0]["id"], x[0]["status"], x[0]["meta"]["R"]), (a, "sl", -1.0)); self.assertNotEqual(x[1]["id"], a)
+            jam[0] += 90000; y = self.swing(st, pend=[-1, 80, 90])
+            self.assertEqual((y[0]["id"], y[0]["status"], y[1]["side"]), (x[1]["id"], "kadaluarsa", "SELL STOP")); self.assertNotEqual(y[1]["id"], y[0]["id"])
+            self.assertEqual(len(self.swing(st, pend=[-1, 80, 90])), 1)
+        finally: time.time = asli
+
+
 if __name__ == "__main__":
     unittest.main()

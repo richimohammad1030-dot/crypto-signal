@@ -1,5 +1,5 @@
 // Service worker aplikasi MyTradePro: menerima notifikasi dan menyimpan tampilan supaya tetap terbuka saat sinyal internet hilang.
-const SIMPAN = "mtp-app-2", ISI = ["./", "gaya.css", "aplikasi.js", "insight.js", "manifest.webmanifest", "ikon-192.png", "lambang.png"];
+const SIMPAN = "mtp-app-3", ISI = ["./", "gaya.css", "aplikasi.js", "insight.js", "manifest.webmanifest", "ikon-192.png", "lambang.png"];
 
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(SIMPAN).then((c) => c.addAll(ISI))); });
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("mtp-app-") && x !== SIMPAN).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
