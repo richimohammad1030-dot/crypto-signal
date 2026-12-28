@@ -94,22 +94,57 @@ const beranda = () => {
   $("denyut").hidden = !H.length; $("total").className = jml > 0 ? "naik" : "turun"; hitung($("total"), jml, (v) => R(v)); $("ket").textContent = `${L.length} transaksi, sentuh batangnya`;
   $("btg").innerHTML = L.map((h, i) => { const t = Math.max(5, (Math.abs(h[3]) / mx) * 48), a = h[3] > 0; return `<button aria-label="${esc(h[2])} ${R(h[3])}" data-i="${i}"><i style="height:${t}%;${a ? "bottom" : "top"}:50%;--o:${a ? "bottom" : "top"};--w:var(--${a ? "untung" : "rugi"});animation-delay:${i * 22}ms"></i></button>`; }).join("");
   $("btg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; A($("btg").children).forEach((x) => x.classList.toggle("on", x === b)); const h = L[b.dataset.i]; $("ket").textContent = `${h[2]}, ${tgl(h[0])}: ${R(h[3], 2)}`; };
-  if (H.length) { const w = H.filter((h) => h[3] > 0).length / H.length; $("lima").textContent = `Pada win rate ${Math.round(w * 100)}%, peluangnya sekitar ${n((1 - w) ** 5 * 100, 0)}% di setiap 5 transaksi.`; }
+  insight();
 };
 $("lanes").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) buka(b.dataset.s); };
 $("lain").onclick = () => { st = 0; seg("segS", STT, 0, pilST); pergi("sinyal"); };
 
-/* ---------- hitung mundur XAU: hari kerja 07:00 WIB, kalender libur sama dengan libur.py ---------- */
+/* ---------- insight harian: satu ringkasan dari hasil bot + satu pelajaran dari bank (insight.js), ganti tiap 00:00 WIB ---------- */
+const hariW = (t) => Math.floor((t + 25200) / 86400), kiniD = () => Date.now() / 1000;
+const gbrIn = (g) => {
+  const [t, v, L] = g, W = 280, Q = 96;
+  if (t === "b") { const m = Math.max(...v.map(Math.abs), 0.001), w = W / v.length, neg = v.some((x) => x < 0), h = neg ? 34 : 66, y0 = neg ? 40 : 72; return `<svg viewBox="0 0 ${W} ${Q}" aria-hidden="true">${v.map((x, i) => { const t2 = Math.max(4, (Math.abs(x) / m) * h), b = Math.min(w - 10, 84), k = neg || g[3] ? (x < 0 ? "rugi" : "untung") : "ink"; return `<rect class="nk" style="--n:${i};transform-origin:0 ${y0}px" x="${(i * w + (w - b) / 2).toFixed(1)}" y="${(x < 0 ? y0 : y0 - t2).toFixed(1)}" width="${b.toFixed(1)}" height="${t2.toFixed(1)}" rx="${Math.min(8, b / 4).toFixed(1)}" fill="var(--${k})"/><text x="${(i * w + w / 2).toFixed(1)}" y="${Q - 6}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink2)">${esc((L || [])[i] || "")}</text>`; }).join("")}</svg>`; }
+  if (t === "t") { const N = L, d = Math.min(46, W / N - 8), x0 = (W - N * (d + 8) + 8) / 2; return `<svg viewBox="0 0 ${W} ${Q}" aria-hidden="true">${Array.from({ length: N }, (_, i) => `<circle class="nk" style="--n:${i};transform-origin:${(x0 + i * (d + 8) + d / 2).toFixed(1)}px 46px" cx="${(x0 + i * (d + 8) + d / 2).toFixed(1)}" cy="46" r="${(d / 2 - 1.5).toFixed(1)}" fill="${i < v ? "var(--ink)" : "none"}" stroke="var(--${i < v ? "ink" : "mati"})" stroke-width="2.5"/>`).join("")}</svg>`; }
+  if (t === "g") { const a = Math.min(...v), b = Math.max(...v), p = v.map((x, i) => [8 + (i / (v.length - 1)) * (W - 24), 12 + ((b - x) / (b - a || 1)) * (Q - 26)].map((q) => q.toFixed(1)).join(" ")); return `<svg viewBox="0 0 ${W} ${Q}" aria-hidden="true"><path class="garisH" pathLength="1" d="M${p.join("L")}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${p[p.length - 1].split(" ")[0]}" cy="${p[p.length - 1].split(" ")[1]}" r="6" fill="var(--sur)" stroke="var(--ink)" stroke-width="3.5"/></svg>`; }
+  return `<svg viewBox="0 0 ${W} ${Q}" aria-hidden="true"><rect x="0" y="36" width="${W}" height="24" rx="12" fill="var(--garis)"/><rect class="nx" x="0" y="36" width="${Math.max(24, (W * v) / 100)}" height="24" rx="12" fill="var(--ink)"/><text x="${W}" y="26" text-anchor="end" font-size="22" font-weight="800" fill="var(--ink)">${v}%</text></svg>`;
+};
+const ringkas = (d) => {                                                                // d = nomor hari WIB; memakai transaksi yang selesai sebelum hari itu
+  const P = H.filter((h) => hariW(h[0]) < d), k = P.filter((h) => hariW(h[0]) === d - 1); if (P.length < 10) return null;
+  if (k.length) { const t = sm(k.map((h) => h[3])), b = k.reduce((a, h) => (h[3] > a[3] ? h : a)), w = k.reduce((a, h) => (h[3] < a[3] ? h : a)); return [`Kemarin ${k.length} transaksi selesai, hasil ${R(t)}`, k.length === 1 ? `${BOT[k[0][1]][1]} di ${k[0][2]}.` : `Terbaik ${b[2]} ${R(b[3])}, terlemah ${w[2]} ${R(w[3])}.`, ["b", k.slice(-7).map((h) => h[3]), k.slice(-7).map((h) => h[2].split("/")[0]), 1]]; }
+  const m = d % 3, L7 = P.filter((h) => hariW(h[0]) >= d - 7);
+  if (m === 0 && L7.length) { const B = Object.keys(BOT).map((b) => sm(L7.filter((h) => h[1] === b).map((h) => h[3]))); return [`Tujuh hari terakhir: ${R(sm(B))}`, `Dari ${L7.length} transaksi yang selesai. Kemarin tidak ada yang selesai.`, ["b", B, Object.values(BOT).map((x) => x[0]), 1]]; }
+  if (m === 1) { let c = 1; const u = (h) => h[3] > 0; while (c < P.length && u(P[P.length - 1 - c]) === u(P[P.length - 1])) c++; return [`${c} transaksi terakhir ${u(P[P.length - 1]) ? "untung" : "rugi"}`, "Runtun pendek seperti ini belum menunjukkan perubahan sistem. Lihat hasil per bulan di menu Kinerja.", ["b", P.slice(-7).map((h) => h[3]), P.slice(-7).map((h) => h[2].split("/")[0]), 1]]; }
+  const a = P.slice(-20).filter((h) => h[3] > 0).length * 5, z = Math.round((P.filter((h) => h[3] > 0).length / P.length) * 100);
+  return [`Win rate 20 transaksi terakhir ${a}%`, `Rata-rata sejak live ${z}%. Selisih sampai sekitar 20 angka masih wajar untuk jumlah sekecil ini.`, ["b", [a, z], ["20 terakhir", "Sejak live"]]];
+};
+let inHari = 0;
+const insight = () => {
+  const d = hariW(kiniD()), x = d * 1000 + H.length; if (x === inHari) return; inHari = x; const M = 20815, ke = (q) => INSIGHT[(((q - M) % INSIGHT.length) + INSIGHT.length) % INSIGHT.length], rk = ringkas(d);   // 20815 = 28 Des 2026
+  const K2 = [...(rk ? [["Hasil bot", rk]] : []), ["Insight hari ini", ke(d)], ...[1, 2, 3, 4].map((q) => [q === 1 ? "Kemarin" : wib((d - q) * 86400, { weekday: "long", day: "numeric", month: "short" }), ke(d - q)])];
+  $("wawas").innerHTML = K2.map(([t, v]) => `<article class="bid"><div><p class="k">${esc(t)}</p><h2>${esc(v[0])}</h2></div>${gbrIn(v[2])}<small>${esc(v[1])}</small></article>`).join(""); $("wawas").scrollLeft = 0;
+};
+
+/* ---------- jadwal keempat bot (WIB), sama dengan jadwal di kode bot: XAU hari kerja 07:00; Forex Sel-Jum 07:00-21:00 tiap 15 menit;
+   Swing tiap 4 jam (03, 07, 11, ...); Intraday tiap 15 menit dengan sinyal utama 07:00. Libur sama dengan libur.py ---------- */
 const paskah = (y) => { const f = Math.floor, a = y % 19, b = f(y / 100), c = y % 100, d = f(b / 4), e = b % 4, g = f((b - f((b + 8) / 25) + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = f(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = f((a + 11 * h + 22 * l) / 451), q = h + l - 7 * m + 114; return Date.UTC(y, f(q / 31) - 1, (q % 31) + 1); };
-const liburXau = (t) => { const x = new Date(t), g = x.getUTCDay(), m = x.getUTCMonth() + 1, d = x.getUTCDate(); return g === 0 || g === 6 || (m === 12 && d === 25) || (m === 1 && d === 1) || t === paskah(x.getUTCFullYear()) - 2 * 864e5 || (m === 12 && d === 24 && g === 5) || (m === 12 && d === 26 && g === 1) || (m === 1 && d === 2 && g === 1); };
-const berikut = () => { let t = Math.floor(Date.now() / 864e5) * 864e5 + 864e5; while (liburXau(t)) t += 864e5; return t; };      // 00:00 UTC = 07:00 WIB
-let tuju = 0; $("angka").innerHTML = ["hari", "jam", "menit", "detik"].map((l) => `<div><b></b>${l}</div>`).join(""); const an = A($("angka").querySelectorAll("b"));
+const liburB = (b, t) => { const x = new Date(t), g = x.getUTCDay(), m = x.getUTCMonth() + 1, d = x.getUTCDate(); if (g === 0 || g === 6 || (m === 12 && d === 25) || (m === 1 && d === 1)) return true; return b === "fx" ? g === 1 : t === paskah(x.getUTCFullYear()) - 2 * 864e5 || (m === 12 && d === 24 && g === 5) || (m === 12 && d === 26 && g === 1) || (m === 1 && d === 2 && g === 1); };   // t = 00:00 UTC = 07:00 WIB
+const HR = 864e5, Q15 = 9e5, bukaL = (b, t) => { while (liburB(b, t)) t += HR; return t; };
+const jadwal = (b, k) => {                                                              // [awal jeda, waktu tuju, keterangan]
+  const d = Math.floor(k / HR) * HR, hari = (t) => { const q = Math.round((t - d) / HR); return q === 1 ? (k - d < 612e5 ? "Besok" : "Hari ini") : wib(t / 1e3, { weekday: "long" }); };
+  if (b === "xau") { const t = bukaL("xau", d + HR); let a = t - HR; while (liburB("xau", a)) a -= HR; return [a, t, `${hari(t)} 07:00 WIB`]; }
+  if (b === "fx") { if (!liburB("fx", d) && k - d < 504e5) { const t = (Math.floor(k / Q15) + 1) * Q15; return [t - Q15, t, "Harga dicek tiap 15 menit sampai 21:00"]; } const t = bukaL("fx", d + HR); let a = t - HR; while (liburB("fx", a)) a -= HR; return [a + 504e5, t, `Dipantau lagi ${hari(t).replace(/^[BH]/, (x) => x.toLowerCase())} 07:00 WIB`]; }
+  if (b === "swing") { const H4 = 144e5, o = 36e5 * 0, t = (Math.floor((k - o) / H4) + 1) * H4 + o; return [t - H4, t, `Dicek tiap 4 jam, berikutnya ${wib(t / 1e3, { hour: "2-digit", minute: "2-digit" }).replace(".", ":")}`]; }
+  const t = (Math.floor(k / Q15) + 1) * Q15; return [t - Q15, t, "Dicek tiap 15 menit, sinyal utama 07:00"];
+};
+$("jdw").innerHTML = Object.keys(BOT).map((b) => `<button data-b="${b}"><span class="n"><b>${BOT[b][1]}</b><small></small></span><span class="w"><b></b><small></small></span><i><u></u></i></button>`).join("");
+const JD = A($("jdw").children).map((e) => ({ b: e.dataset.b, k: e.querySelector(".n small"), w: e.querySelector(".w b"), s: e.querySelector(".w small"), u: e.querySelector("u") }));
 const detak = () => {
-  if (Date.now() >= tuju) { tuju = berikut(); $("hk").textContent = wib(tuju / 1e3, { weekday: "long", day: "numeric", month: "long" }) + ", 07:00 WIB. Crypto berjalan setiap hari."; }
-  const d = Math.floor((tuju - Date.now()) / 1e3);
-  [Math.floor(d / 86400), Math.floor(d / 3600) % 24, Math.floor(d / 60) % 60, d % 60].forEach((v, i) => { const t = String(v).padStart(2, "0"); if (an[i].textContent !== t) { an[i].textContent = t; an[i].classList.remove("ganti"); void an[i].offsetWidth; an[i].classList.add("ganti"); } });
+  const k = Date.now(), dd = (v) => String(v).padStart(2, "0");
+  JD.forEach((x) => { const [a, t, q] = jadwal(x.b, k), d = Math.max(0, Math.floor((t - k) / 1e3)), h = Math.floor(d / 3600), L = S.filter((s) => s.b === x.b), m = L.filter((s) => s.st === "pending").length, l = L.filter((s) => s.st === "aktif").length;
+    x.w.textContent = h >= 48 ? `${Math.floor(h / 24)} hari ${h % 24} jam` : `${h ? dd(h) + ":" : ""}${dd(Math.floor(d / 60) % 60)}:${dd(d % 60)}`; if (x.k.textContent !== q) x.k.textContent = q; const c = !siap ? "" : m || l ? [m && `${m} menunggu`, l && `${l} berjalan`].filter(Boolean).join(", ") : "belum ada sinyal"; if (x.s.textContent !== c) x.s.textContent = c; x.u.style.transform = `scaleX(${Math.min(1, Math.max(0, (k - a) / (t - a)))})`; });
 };
 detak(); setInterval(() => { if (!document.hidden) detak(); }, 1000);
+$("jdw").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; bot = b.dataset.b; const L = S.filter((s) => s.b === bot); st = L.some((s) => s.st === "aktif") ? 0 : L.some((s) => s.st === "pending") ? 1 : 2; cip(); seg("segS", STT, st, pilST); pergi("sinyal"); };
 
 /* ---------- navigasi ---------- */
 const NAV = [["beranda", "Beranda", '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>'], ["sinyal", "Sinyal", '<path d="M3 16l5-6 4 3 5-8 4 5M3 21h18"/>'], ["kinerja", "Kinerja", '<path d="M5 20v-8M12 20V4M19 20v-5"/>'], ["atur", "Atur", '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>']];
@@ -167,7 +202,7 @@ const buka = async (id) => {
   let s = S.find((x) => x.id === id);
   if (!s) { try { const [x] = await supa(`bot_signals?select=${KOLOM},candles&id=eq.${encodeURIComponent(id)}`); if (x) s = bentuk(x); } catch (e) { /* jaringan */ } }
   if (!s) return banner("Sinyal tidak ditemukan", "Mungkin sudah lama selesai.");
-  const p = akhir(s), sls = !jalan(s), r = s.R ?? (s.c ? rn(s, p) : null), rr = s.tp == null ? null : (Math.abs(s.tp - s.e) / r0(s)) * (sebagian(s) ? 0.25 : 1), C = catatan(s), PS = pasangan(s);
+  const p = akhir(s), sls = !jalan(s), r = s.R ?? (s.c ? rn(s, p) : null), C = catatan(s), PS = pasangan(s);
   const lv = (t, v, b) => `<button data-salin="${v.toFixed(dg(s))}" style="--b:var(--${b})"><span>${t}</span><b>${hrg(s, v)}</b></button>`;
   const kv = { HIGH: "tinggi", MEDIUM: "sedang", LOW: "rendah" }[s.kv], ST = s.st === "pending" ? "Antre" : s.st === "kadaluarsa" ? "Batal" : r == null ? "–" : R(r);
   tampil(`<div style="display:flex;align-items:center;gap:14px"><span class="lencana" style="width:58px;height:58px;font-size:14px;line-height:1.15;text-align:center">${kata(s)}</span><div style="flex:1"><h2 style="font-size:24px">${esc(s.side)} ${esc(s.k)}</h2><small>${BOT[s.b][1]}${kv ? `, keyakinan ${kv}` : ""}<br>Rilis ${tgl(s.t)} WIB</small></div><div style="text-align:right;font-weight:800;font-size:26px;line-height:1.05" class="${s.st === "pending" || s.st === "kadaluarsa" || r == null ? "" : r > 0.05 ? "naik" : r < -0.05 ? "turun" : ""}">${ST}</div></div>
@@ -175,15 +210,10 @@ ${ujiH(s.b)}${PS ? `<div class="catatan2"><b>Pasang kedua order.</b> Sinyal ini 
 <div><div id="ckT" style="display:flex;justify-content:space-between;font-weight:600;font-size:14px;min-height:22px"></div><svg id="ck" role="img" aria-label="Chart ${esc(s.k)}, geser untuk melihat harga"></svg></div><p class="cerita">${cerita(s)}</p><div class="seg" id="segC" style="--n:3"></div>
 <div class="lvl">${lv("Stop loss", s.sl, "rBidang")}${lv("Entry", s.e, "sur")}${s.tp != null ? lv(sebagian(s) ? "Target 25%" : "Target", s.tp, "uBidang") : '<button style="--b:var(--uBidang)" disabled><span>Target</span><b>23:00 WIB</b></button>'}</div><p class="k" id="slnK" style="text-align:center;margin-top:-6px">Sentuh angka untuk menyalin</p>
 ${sebagian(s) && !sls ? '<div class="catatan2">Target ini menutup <b>25% posisi</b>. Sisanya berjalan tanpa target, dan SL digeser lewat kabar di aplikasi.</div>' : ""}
-${sls ? "" : bolehIsi(s) ? `<button class="utama" data-isi="${esc(s.id)}">Isi order di ${uji(s.b) ? "MT5" : "Binance"}</button>` : '<div class="catatan2"><b>Order sudah terisi.</b> Tunggu sinyal berikutnya. Kalau posisinya sudah ada di akun Anda, cocokkan SL dan target di atas.</div>'}
-${!bolehIsi(s) ? "" : `<div class="bid" id="kal"><h2>Kalau saya ikut sinyal ini</h2><label for="sal" style="display:flex;justify-content:space-between;margin-top:12px;font-weight:600">Saldo<span id="salT"></span></label><input type="range" id="sal" min="0" max="100" value="${+ambil("sal", 40)}"><div class="seg" id="segR" style="--n:3;background:var(--bg);margin-top:6px"></div><div class="dua"><div style="background:var(--rBidang)">Kena SL<b class="turun" id="kr"></b></div><div style="background:var(--uBidang)">${sebagian(s) ? "Kena target (25%)" : rr ? "Kena target" : "Setiap +1R"}<b class="naik" id="ku"></b></div></div><small style="display:block;margin-top:10px">Perkiraan, belum termasuk biaya dan slippage.</small></div>`}
+${sls ? "" : `<div class="bid" id="kal"></div>${bolehIsi(s) ? `<button class="utama" data-isi="${esc(s.id)}">Isi order di ${uji(s.b) ? "MT5" : "Binance"}</button>` : '<div class="catatan2"><b>Order sudah terisi.</b> Tunggu sinyal berikutnya. Kalau posisinya sudah ada di akun Anda, cocokkan SL dan target di atas.</div>'}`}
 ${C.length ? `<h2>Catatan analisa</h2><ul id="cat">${C.map((l) => `<li><svg viewBox="0 0 30 30" aria-hidden="true">${gbr(l)}</svg><span>${esc(l)}</span></li>`).join("")}</ul>` : ""}`);
   CU = s; rt = 1; seg("segC", ["24 candle", "60 candle", "Semua"], 1, (i) => { rt = i; chart(); });
-  if (bolehIsi(s)) {
-    let rs = ambil("rs", 1); const RS = [0.5, 1, 2], f = (y) => "$" + n(y, y < 100 ? 2 : 0);
-    const kal = () => { const v = +$("sal").value, m = Math.round(10 ** (1 + (v / 100) * 3) / 10) * 10, x = (m * RS[rs]) / 100; $("salT").textContent = "$" + n(m, 0); $("sal").style.setProperty("--p", v + "%"); $("kr").textContent = "−" + f(x); $("ku").textContent = "+" + f(x * (rr || 1)); simpan("sal", v); };
-    seg("segR", RS.map((x) => n(x, x % 1 ? 1 : 0) + "% risiko"), rs, (i) => { rs = i; simpan("rs", i); kal(); }); $("sal").oninput = kal; kal();
-  }
+  if (!sls) kalkulator(s);
   try { await lilin(s); if (CU === s) chart(); } catch (e) { if (CU === s) $("ckT").textContent = "Chart gagal dimuat."; }
 };
 $("lIsi").onclick = (e) => {
@@ -193,7 +223,7 @@ $("lIsi").onclick = (e) => {
 /* Chart: kotak rencana dimulai dari waktu rilis. Label harga di sisi kanan supaya tidak menimpa candle. Candle netral; hijau dan merah hanya untuk target dan stop loss. */
 const pct = (a, b) => n(Math.abs(b / a - 1) * 100, Math.abs(b / a - 1) < 0.01 ? 2 : 1) + "%";
 const cerita = (s) => {
-  const p = akhir(s), naik = s.d === 1 ? "naik" : "turun", balik = s.d === 1 ? "turun" : "naik", tg = s.tp == null ? "Posisi ditutup jam 23:00 WIB." : `${sebagian(s) ? "Target 25% posisi" : "Target"} tercapai bila harga ${naik} ke <b class="naik">${hrg(s, s.tp)}</b>.`, sl = `Rugi dibatasi di <b class="turun">${hrg(s, s.sl)}</b>.`;
+  const p = akhir(s), naik = s.d === 1 ? "naik" : "turun", balik = s.d === 1 ? "turun" : "naik", tg = s.tp == null ? "Posisi ditutup jam 23:00 WIB." : `${sebagian(s) ? "Target 25% posisi" : "Target"} tercapai bila harga ${naik} ke <b class="naik">${hrg(s, s.tp)}</b>.`, sl = `${s.d * (s.sl - s.e) >= 0 ? `Stop loss sudah mengunci untung di <b class="naik">${hrg(s, s.sl)}</b>.` : `Rugi dibatasi di <b class="turun">${hrg(s, s.sl)}</b>.`}`;
   if (s.st === "pending") return `Menunggu harga <b>${p > s.e ? "turun" : "naik"} ${pct(p, s.e)}</b> ke entry <b>${hrg(s, s.e)}</b>. ${tg} ${sl}`;
   if (s.st === "aktif") return `Sudah masuk di <b>${hrg(s, s.e)}</b>, sekarang ${rn(s, p) >= 0 ? naik : balik} ${pct(s.e, p)}. ${tg} ${sl}`;
   return s.R == null ? "Sinyal ini sudah tidak berlaku." : `Sinyal selesai dengan hasil <b class="${s.R > 0.05 ? "naik" : s.R < -0.05 ? "turun" : ""}">${R(s.R)}</b>.`;
@@ -227,51 +257,82 @@ const chart = () => {
 /* Hanya order yang masih menunggu yang boleh diisi. Pengecualian: sinyal XAU/Forex yang memang dirilis di harga pasar, 15 menit pertama. */
 const bolehIsi = (s) => s.st === "pending" || (s.st === "aktif" && uji(s.b) && Date.now() / 1000 - s.t < 900 && !TERISI.some((x) => x.bot === s.b && x.symbol === s.sym && Math.abs(det(x.updated_at) - s.t) < 600));
 
+/* ---------- kalkulator lot: semua angka dalam mata uang akun (USC, USD, USDT) ----------
+   MT5: XAU 100 oz per lot, forex 100.000 unit per lot; akun Cent 1/100-nya, saldo dalam USC, sehingga nilai per lot-nya sama angkanya.
+   Dicocokkan dengan transaksi asli akun Exness Cent (28 Des 2026): XAU 0,01 lot, jarak SL $20 = 20 USC. */
+const RIBU = { PEPE: 1, SHIB: 1, BONK: 1, FLOKI: 1 }, RSK = [0.5, 1, 2], LOT = {};
+const KEL = { BTC: 0.001, ETH: 0.001, BNB: 0.01, SOL: 0.01, HYPE: 0.01, ZEC: 0.001, LTC: 0.001, BCH: 0.001, TAO: 0.001, LINK: 0.01, ETC: 0.01, QNT: 0.1, AAVE: 0.1, INJ: 0.1, XRP: 0.1, RENDER: 0.1, SUI: 0.1, FIL: 0.1, DOT: 0.1 };   // kelipatan jumlah cadangan
+const MINO = { BTC: 100, ETH: 20, BCH: 20, LTC: 20, ETC: 20, LINK: 20 };                       // nilai order minimal cadangan (USDT), selain itu 5
+let ATUR = ambil("aturan", null);                                                       // {t, r: {SIMBOL: [kelipatan, nilai order minimal]}} dari data publik Binance, disimpan sehari
+const aturan = async () => {
+  if (ATUR && Date.now() - ATUR.t < 864e5) return; if (Date.now() < ambil("aturanNanti", 0)) return; simpan("aturanNanti", Date.now() + 36e5);
+  try { const j = await fetch("https://fapi.binance.com/fapi/v1/exchangeInfo", { signal: AbortSignal.timeout(12000) }).then((r) => r.json()), o = {}; j.symbols.forEach((x) => { if (x.quoteAsset === "USDT" && x.contractType === "PERPETUAL") { const f = (t) => x.filters.find((y) => y.filterType === t) || {}; o[x.symbol] = [+f("LOT_SIZE").stepSize, +(f("MIN_NOTIONAL").notional || 5)]; } }); if (Object.keys(o).length > 50) { ATUR = { t: Date.now(), r: o }; simpan("aturan", ATUR); } } catch (e) { /* Binance tidak terjangkau: pakai tabel cadangan */ }
+};
+const des = (k) => Math.max(0, Math.round(-Math.log10(k))), lantai = (v, k) => Math.floor(v / k + 1e-6) * k;
+const model = (s) => {
+  const p = s.st === "aktif" && bolehIsi(s) ? akhir(s) : s.e;                           // harga masuk yang dipakai menghitung
+  if (uji(s.b)) { const c = !!ambil("cent", 1), k = s.b === "xau" ? 100 : /USD$/.test(s.sym) ? 1e5 : /^USD/.test(s.sym) ? 1e5 / p : 0; return { p, k, mt: 1, cent: c, uang: c ? "USC" : "USD", nama: "lot", kel: 0.01, min: 0.01, m: 1 }; }
+  const m = RIBU[s.k] ? 1000 : 1, sy = (m > 1 ? "1000" : "") + s.sym, h = p * m, a = ATUR && ATUR.r[sy], kl = a ? a[0] : KEL[s.k] || (h >= 100 ? 0.001 : h >= 20 ? 0.01 : 1), nt = a ? a[1] : MINO[s.k] || 5; return { p, k: m, uang: "USDT", nama: (m > 1 ? "1000" : "") + s.k, kel: kl, min: Math.ceil(nt / h / kl - 1e-9) * kl, notional: nt, m };
+};
+const baca = (t) => { const v = parseFloat(String(t).replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return v > 0 && isFinite(v) ? v : 0; };
+const duit = (v, u, tanda = true) => { const a = Math.abs(v), t = tanda ? (v > 0 ? "+" : v < 0 ? "−" : "") : "", x = n(a, a >= 1000 ? 0 : a >= 100 ? 1 : 2); return u === "USD" ? t + "$" + x : `${t}${x} ${u}`; };
+const duitH = (v, u) => duit(v, u).replace(/ (USC|USDT)$/, " <em>$1</em>");
+const usd = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + n(Math.abs(v) / 100, 2);
+const saldoK = (M) => "saldo" + M.uang, takar = (s) => {
+  const M = model(s), sal = baca(ambil(saldoK(M), "")), rs = ambil("rs", 1), satu = M.k * r0(s) * (s.st === "aktif" && bolehIsi(s) ? Math.abs(M.p - s.sl) / Math.abs(s.e - s.sl) : 1), idl = sal && satu ? (sal * RSK[rs]) / 100 / satu : 0, q0 = Math.max(M.min, lantai(idl, M.kel)), q = LOT[s.id] || +q0.toFixed(des(M.kel));
+  const sl = q * M.k * s.d * (s.sl - M.p), tp = s.tp == null ? null : q * M.k * s.d * (s.tp - M.p) * (sebagian(s) ? 0.25 : 1), W = [];
+  if (!M.k) W.push("Lot pair ini perlu dihitung manual."); else if (sal) { const x = (-sl / sal) * 100; if (!LOT[s.id] && idl < M.min * 0.999) W.push(`Saldo ini terlalu kecil untuk risiko ${n(RSK[rs], RSK[rs] % 1 ? 1 : 0)}%. Ukuran terkecil yang diterima ${M.mt ? "MT5" : "Binance"}, ${n(M.min, des(M.kel))} ${M.nama}, berisiko ${n(x, 1)}% saldo.`); else if (x > RSK[rs] * 1.15) W.push(`Risikonya ${n(x, 1)}% saldo, lebih besar dari pilihan Anda ${n(RSK[rs], RSK[rs] % 1 ? 1 : 0)}%.`); }
+  return { M, sal, rs, q, teks: q.toFixed(des(M.kel)), sl, tp, satuR: q * M.k * r0(s), W };
+};
+const kalkulator = (s) => {
+  const K = $("kal"), isi = bolehIsi(s); if (!K) return; const M0 = model(s); if (!M0.mt) { const t = ATUR; aturan().then(() => { if (ATUR !== t && $("kal") === K) gambar(); }); }
+  K.innerHTML = `<h2>${isi ? "Hitung ukuran dan risikonya" : "Proyeksi posisi Anda"}</h2>${M0.mt ? '<div class="seg" id="klA" style="--n:2;background:var(--bg)"></div>' : ""}<label for="klS" id="klL"></label><input id="klS" type="text" inputmode="decimal" autocomplete="off"><div class="seg" id="klR" style="--n:3;background:var(--bg)"></div>
+<div class="tak"><button id="klK" aria-label="Kurangi ukuran">−</button><div><b id="klQ"></b><small id="klN"></small></div><button id="klT" aria-label="Tambah ukuran">+</button></div><div class="dua"><div style="background:var(--rBidang)"><span id="klJ"></span><b id="klX"></b><small id="klXk"></small></div><div style="background:var(--uBidang)"><span id="klI"></span><b class="naik" id="klY"></b><small id="klYk"></small></div></div><div id="klW"></div><small>Perkiraan, belum termasuk spread, biaya, dan slippage.</small>`;
+  const siapS = () => { const M = model(s); $("klL").textContent = `Saldo akun (${M.uang})`; $("klS").value = ambil(saldoK(M), ""); $("klS").placeholder = M.uang === "USC" ? "Contoh 1.000 USC" : "Contoh 100"; };
+  const gambar = () => {
+    const T = takar(s), { M } = T, ps = (v) => (T.sal ? `${n(Math.abs(v / T.sal) * 100, 1)}% saldo` : ""), dua = (v) => [M.cent ? usd(v) : "", ps(v)].filter(Boolean).join(", ");
+    $("klQ").textContent = `${n(T.q, des(M.kel))} ${M.nama}`; $("klN").textContent = T.sal ? (M.mt ? "" : `senilai ${duit(T.q * M.p * M.m, "USDT", false)}`) : "Isi saldo supaya ukurannya dihitung otomatis";
+    $("klJ").textContent = T.sl > 0 ? "Kena SL (untung terkunci)" : "Kena stop loss"; $("klX").innerHTML = duitH(T.sl, M.uang); $("klX").className = T.sl > 0 ? "naik" : "turun"; $("klXk").textContent = dua(T.sl);
+    const y = T.tp == null ? T.satuR : T.tp; $("klI").textContent = T.tp == null ? "Setiap +1R" : sebagian(s) ? "Kena target (25%)" : "Kena target"; $("klY").innerHTML = duitH(y, M.uang); $("klYk").textContent = dua(y);
+    $("klW").innerHTML = T.W.map((x) => `<div class="catatan2">${esc(x)}</div>`).join("");
+  };
+  const geser = (a) => { const { q, M } = takar(s), l = Math.max(M.kel, 10 ** (Math.floor(Math.log10(q) + 1e-9) - 1)), z = Math.max(M.min, Math.round((q + a * l) / M.kel) * M.kel); LOT[s.id] = +z.toFixed(des(M.kel)); gambar(); };
+  $("klK").onclick = () => geser(-1); $("klT").onclick = () => geser(1); $("klS").oninput = () => { simpan(saldoK(model(s)), $("klS").value); delete LOT[s.id]; gambar(); };
+  seg("klR", RSK.map((x) => n(x, x % 1 ? 1 : 0) + "% risiko"), ambil("rs", 1), (i) => { simpan("rs", i); delete LOT[s.id]; gambar(); });
+  if (M0.mt) seg("klA", ["Akun Standar", "Akun Cent"], +!!ambil("cent", 1), (i) => { simpan("cent", i); delete LOT[s.id]; siapS(); gambar(); }); siapS(); gambar();
+};
+
 /* ---------- isi order: salin angka berurutan sesuai formulir broker ---------- */
-// Kontrak MT5: XAU 100 oz per lot, forex 100.000 unit per lot; akun Cent 1/100-nya (dicocokkan dengan transaksi asli akun Exness Cent, 26 Des 2026).
-const RIBU = { PEPE: 1, SHIB: 1, BONK: 1, FLOKI: 1 }, turunkan = (v, d) => (Math.floor(v * 10 ** d + 1e-6) / 10 ** d).toFixed(d);
-const uang = (v) => "$" + n(v, v < 100 ? 2 : 0);
-const rencana = (s, saldo, persen, cent) => {
-  const mt = uji(s.b), jalanS = s.st === "aktif", p = jalanS ? akhir(s) : s.e, jarak = s.d * (p - s.sl), risiko = (saldo * persen) / 100, L = [], P = [], W = [];
-  const T = jalanS ? "Market" : /LIMIT/.test(s.side) ? "Limit" : "Stop", arah = s.d === 1 ? "Buy" : "Sell";
-  if (jarak <= 0 || (jalanS && s.tp != null && s.d * (p - s.tp) >= 0)) return { tolak: "Harga sudah melewati level sinyal ini. Tunggu sinyal berikutnya." };
-  if (jalanS) W.push(`Sinyal sudah berjalan sejak ${tgl(s.f)}. Anda masuk di harga pasar, jadi hasilnya bisa berbeda dari sinyal.`);
-  if (mt) {
-    const k = s.b === "xau" ? 100 : /USD$/.test(s.sym) ? 1e5 : /^USD/.test(s.sym) ? 1e5 / p : 0, perLot = (jarak * k) / (cent ? 100 : 1);
-    P.push(`Pilih ${s.sym}${cent ? " (akun Cent biasanya berakhiran c)" : ""}`, jalanS ? `Jenis order: Market, lalu tekan ${arah}` : `Jenis order: ${arah} ${T}`);
-    if (perLot) { const lot = +turunkan(risiko / perLot, 2); L.push(["Volume (lot)", Math.max(0.01, lot).toFixed(2)]); if (lot < 0.01) W.push(`Saldo terlalu kecil untuk risiko ${n(persen, persen % 1 ? 1 : 0)}%. Dengan lot terkecil 0,01, risikonya ${uang(perLot * 0.01)} atau ${n(perLot / saldo, 1)}% saldo.`); }
-    else W.push("Lot pair ini perlu dihitung manual.");
-    if (!jalanS) L.push(["Harga", s.e.toFixed(dg(s))]);
-    L.push(["Stop loss", s.sl.toFixed(dg(s))]); if (s.tp != null) L.push(["Take profit", s.tp.toFixed(dg(s))]);
-    P.push(s.tp == null ? "Tanpa take profit. Tutup posisi jam 23:00 WIB." : "Hapus order atau tutup posisi jam 23:00 WIB.");
+const rencana = (s) => {
+  const T = takar(s), { M } = T, jalanS = s.st === "aktif", J = jalanS ? "Market" : /LIMIT/.test(s.side) ? "Limit" : "Stop", arah = s.d === 1 ? "Buy" : "Sell", L = [], P = [], W = [...T.W];
+  if (s.d * (M.p - s.sl) <= 0 || (jalanS && s.tp != null && s.d * (M.p - s.tp) >= 0)) return { tolak: "Harga sudah melewati level sinyal ini. Tunggu sinyal berikutnya." };
+  if (jalanS) W.unshift("Sinyal ini dirilis di harga pasar. Harga masuk Anda bisa sedikit berbeda.");
+  if (M.mt) {
+    P.push(`Pilih ${s.sym}${M.cent ? " (akun Cent biasanya berakhiran c)" : ""}`, jalanS ? `Jenis order: Market, lalu tekan ${arah}` : `Jenis order: ${arah} ${J}`); L.push(["Volume (lot)", T.teks]); if (!jalanS) L.push(["Harga", s.e.toFixed(dg(s))]);
+    L.push(["Stop loss", s.sl.toFixed(dg(s))]); if (s.tp != null) L.push(["Take profit", s.tp.toFixed(dg(s))]); P.push(s.tp == null ? "Tanpa take profit. Tutup posisi jam 23:00 WIB." : "Hapus order atau tutup posisi jam 23:00 WIB.");
   } else {
-    const m = RIBU[s.k] ? 1000 : 1, h = (v) => (v * m).toFixed(Math.max(0, dg(s) - (m > 1 ? 3 : 0))), q = p * m, des = q >= 1000 ? 3 : q >= 20 ? 2 : q >= 1 ? 1 : 0, jml = +turunkan(risiko / (jarak * m), des);
-    P.push(`Futures, pilih ${m > 1 ? "1000" : ""}${s.sym}, mode Isolated`, `Jenis order: ${jalanS ? "Market" : T === "Stop" ? "Stop Market" : "Limit"}, ${s.d === 1 ? "Buy/Long" : "Sell/Short"}`, `Satuan jumlah: ${m > 1 ? "1000" : ""}${s.k}, bukan USDT`);
-    if (!jalanS) L.push([T === "Stop" ? "Harga pemicu (Stop)" : "Harga", h(s.e)]);
-    if (jml > 0) L.push([`Jumlah (${m > 1 ? "1000" : ""}${s.k})`, jml.toFixed(des)]); else W.push("Saldo terlalu kecil untuk risiko ini di koin tersebut.");
-    if (jml > 0 && jml * q < 5) W.push(`Nilai order hanya ${uang(jml * q)}. Binance menolak order yang terlalu kecil, dan batasnya berbeda tiap koin.`);
-    L.push(["Stop loss", h(s.sl)]);
-    if (sebagian(s)) { const a = +turunkan(jml * 0.25, des); L.push(["Harga target 25%", h(s.tp), 1]); if (a > 0) L.push(["Jumlah target 25%", a.toFixed(des), 1]); else if (jml > 0) W.push("Posisi terlalu kecil untuk dibagi 25%. Tutup sebagian secara manual bila target tersentuh."); }
-    else if (s.tp != null) L.push(["Take profit", h(s.tp)]);
+    const h = (v) => (v * M.m).toFixed(Math.max(0, dg(s) - (M.m > 1 ? 3 : 0)));
+    P.push(`Futures, pilih ${M.m > 1 ? "1000" : ""}${s.sym}, mode Isolated`, `Jenis order: ${jalanS ? "Market" : J === "Stop" ? "Stop Market" : "Limit"}, ${s.d === 1 ? "Buy/Long" : "Sell/Short"}`, `Satuan jumlah: ${M.nama}, bukan USDT`);
+    if (!jalanS) L.push([J === "Stop" ? "Harga pemicu (Stop)" : "Harga", h(s.e)]); L.push([`Jumlah (${M.nama})`, T.teks], ["Stop loss", h(s.sl)]);
+    if (sebagian(s)) { const a = lantai(T.q * 0.25, M.kel); L.push(["Harga target 25%", h(s.tp), 1]); if (a > 0) L.push(["Jumlah target 25%", a.toFixed(des(M.kel)), 1]); else W.push("Posisi terlalu kecil untuk dibagi 25%. Tutup sebagian secara manual bila target tersentuh."); } else if (s.tp != null) L.push(["Take profit", h(s.tp)]);
   }
-  return { L, P, W, risiko };
+  return { L, P, W, T };
 };
 const isiOrder = (id) => {
   const s = S.find((x) => x.id === id); if (!s || !bolehIsi(s)) return banner("Order sudah tidak berlaku", "Tunggu sinyal berikutnya.");
-  const mt = uji(s.b), PS = pasangan(s), RS = [0.5, 1, 2]; let rs = ambil("rs", 1), cent = ambil("cent", 0), ke = 0, Z = null; CU = null;
+  const Z = rencana(s), PS = pasangan(s); let ke = 0; CU = null; const { T } = Z, y = T && (T.tp == null ? T.satuR : T.tp);
   tampil(`<div style="display:flex;align-items:center;gap:12px"><button class="ikon" data-buka="${esc(s.id)}" aria-label="Kembali ke rincian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="font-size:24px">${esc(s.side)} ${esc(s.k)}</h2></div>
-${ujiH(s.b)}<div class="bid" id="ioA"><label for="ioS">Saldo di ${mt ? "MT5" : "Binance"} (${mt ? "USD" : "USDT"})</label><input id="ioS" type="text" inputmode="decimal" autocomplete="off" value="${esc(ambil("saldo", 100))}"><div class="seg" id="ioR" style="--n:3;background:var(--bg)"></div>${mt ? '<div class="seg" id="ioC" style="--n:2;background:var(--bg)"></div><small>Akun Cent: tulis dalam dolar. 10.000 cent = 100.</small>' : ""}</div>
+${T ? `<button class="ringk" data-buka="${esc(s.id)}"><span><b>${n(T.q, des(T.M.kel))} ${esc(T.M.nama)}</b><small>Ubah</small></span><span>Kena SL <b class="${T.sl > 0 ? "naik" : "turun"}">${duit(T.sl, T.M.uang)}</b></span><span>${T.tp == null ? "Setiap +1R" : sebagian(s) ? "Target 25%" : "Target"} <b class="naik">${duit(y, T.M.uang)}</b></span></button>` : ""}
 <div id="ioP"></div><div id="ioL"></div><div id="ioW"></div><button class="utama" id="ioB"></button>
 ${PS ? `<div class="catatan2"><b>Sinyal ini dua arah.</b> Pasang juga ${esc(PS.side)}. Jika salah satu terisi, batalkan yang lain.</div><button class="lain" data-isi="${esc(PS.id)}">Lanjut isi ${esc(PS.side)}</button>` : ""}<p class="k">Cocokkan lagi semua angka sebelum menekan ${s.d === 1 ? "Buy" : "Sell"}. Keputusan tetap di tangan Anda.</p>`);
+  if (PS && LOT[s.id]) LOT[PS.id] = LOT[s.id];
   const B = $("ioB"), gambar = () => {
     $("ioP").innerHTML = Z.tolak ? "" : `<ol>${Z.P.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`; $("ioW").innerHTML = (Z.tolak ? [Z.tolak] : Z.W).map((x) => `<div class="catatan2">${esc(x)}</div>`).join("");
     const L = Z.L || []; $("ioL").innerHTML = L.map((x, i) => (x[2] && !(L[i - 1] || [])[2] ? '<p class="k">Setelah order terisi, pasang target sebagai Reduce-Only:</p>' : "") + `<button class="brsO${i === ke ? " kini" : ""}${i < ke ? " beres" : ""}" data-i="${i}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b><i aria-hidden="true">${i < ke ? "✓" : ""}</i></button>`).join("");
     B.hidden = !L.length; B.textContent = ke < L.length ? `Salin ${L[ke][0].replace(/ \(.*/, "").toLowerCase()} ${L[ke][1]}` : "Selesai. Ulangi dari awal";
   };
-  const ulang = () => { const v = parseFloat($("ioS").value.replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); ke = 0; Z = v > 0 ? rencana(s, v, RS[rs], cent) : { tolak: "Isi saldo Anda dulu." }; if (v > 0) simpan("saldo", $("ioS").value); gambar(); };
   const salin = (i) => { const v = Z.L[i][1], ok = () => { ke = i + 1; gambar(); if (navigator.vibrate) navigator.vibrate(25); }, no = () => banner("Tidak bisa menyalin", "Tekan lama angkanya, lalu salin."); if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, no); else no(); };
-  B.onclick = () => { if (ke < Z.L.length) salin(ke); else { ke = 0; gambar(); } }; $("ioL").onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) salin(+b.dataset.i); }; $("ioS").oninput = ulang;
-  seg("ioR", RS.map((x) => n(x, x % 1 ? 1 : 0) + "% risiko"), rs, (i) => { rs = i; simpan("rs", i); ulang(); }); if (mt) seg("ioC", ["Akun Standar", "Akun Cent"], cent, (i) => { cent = i; simpan("cent", i); ulang(); }); ulang();
+  B.onclick = () => { if (ke < Z.L.length) salin(ke); else { ke = 0; gambar(); } }; $("ioL").onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) salin(+b.dataset.i); }; gambar();
 };
 
 /* ---------- kinerja ---------- */
@@ -383,5 +444,5 @@ const segar = async (paksa) => {
 };
 pergi("beranda"); izin(); if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
 segar().then(() => { const q = new URLSearchParams(location.search).get("s"); if (q) { history.replaceState(null, "", location.pathname); buka(q); } });
-setInterval(() => { if (!document.hidden) segar(); }, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden) { segar(); if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); } });
+setInterval(() => { if (!document.hidden) { segar(); if (siap) insight(); } }, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden) { segar(); if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); } });
 let lw = 0; const ro = new ResizeObserver(() => { const x = $("hp").clientWidth; if (x === lw) return; lw = x; if (CU) chart(); if (hal === "kinerja") kin(); }); ro.observe($("hp"));
