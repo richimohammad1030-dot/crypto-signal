@@ -664,5 +664,30 @@
   "rank": 6,
   "btc": 1,
   "skor": 2
+ },
+ {
+  "waktu_tutup_wib": "2026-12-29 02:00",
+  "sym": "TAOUSDT",
+  "d": 1,
+  "t0": 1798311600,
+  "t1": 1798484400,
+  "entry": 182.8,
+  "exit": 174.3,
+  "R": -0.431,
+  "alasan": "cut-loss stagnan",
+  "label": "MEDIUM",
+  "mfe": 0.405,
+  "mae": -0.507,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 10.799,
+  "ext": 4.517,
+  "trend": 1.089,
+  "dist": 1.743,
+  "mom20": 13.912,
+  "rank": 20,
+  "btc": 1,
+  "skor": 0
  }
 ]
