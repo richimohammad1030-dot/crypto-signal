@@ -185,5 +185,50 @@
   "alasan": "TP",
   "versi": "intraday-v3-ms",
   "bobot": 0.5
+ },
+ {
+  "waktu_tutup_wib": "2026-12-28 13:00",
+  "sym": "PUMPUSDT",
+  "modul": "B",
+  "d": 1,
+  "t0": 1798421400,
+  "t1": 1798437600,
+  "entry": 0.0032803311764508995,
+  "exit": 0.0031758279411272486,
+  "R": -1.028,
+  "R_kotor": -1.0,
+  "alasan": "SL",
+  "versi": "intraday-v3-ms",
+  "bobot": 1.0
+ },
+ {
+  "waktu_tutup_wib": "2026-12-28 14:15",
+  "sym": "UNIUSDT",
+  "modul": "B",
+  "d": 1,
+  "t0": 1798425900,
+  "t1": 1798442100,
+  "entry": 4.491902046422512,
+  "exit": 4.398755116056279,
+  "R": -1.043,
+  "R_kotor": -1.0,
+  "alasan": "SL",
+  "versi": "intraday-v3-ms",
+  "bobot": 0.5
+ },
+ {
+  "waktu_tutup_wib": "2026-12-28 14:15",
+  "sym": "TAOUSDT",
+  "modul": "B",
+  "d": 1,
+  "t0": 1798431300,
+  "t1": 1798442100,
+  "entry": 179.16821608146637,
+  "exit": 174.92054020366595,
+  "R": -1.038,
+  "R_kotor": -1.0,
+  "alasan": "SL",
+  "versi": "intraday-v3-ms",
+  "bobot": 0.5
  }
 ]
