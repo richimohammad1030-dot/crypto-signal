@@ -456,10 +456,10 @@
   {
    "id": "R27",
    "bot": "semua",
-   "judul": "Kunci target dan rencana 2027 (revisi 2)",
-   "sejak": "2026-12-24",
+   "judul": "Kunci target dan rencana 2027 (revisi 3)",
+   "sejak": "2026-12-28",
    "status": "menunggu",
-   "detail": "Revisi setelah arahan Anda 24 Des, di tab Rencana:\n• Semua bot lolos atau berhenti pada 31 Maret\n• Automation mulai April\n• Rata-rata per bulan ≥ 2% (Q2), ≥ 3,5% (Q3), ≥ 5% (Q4)\n• 0 kuartal rugi, maksimal 3 bulan rugi dari 9\n• Drawdown gabungan ≤ 30%, semua berhenti di 25%\n\nSetujui = target dikunci dan dipakai semua sesi riset mulai 1 Januari."
+   "detail": "Target sama dengan revisi 2. Yang berubah hanya jadwal kuartal 1 (tab Rencana):\n• Mesin FX baru paling lambat 27 Januari\n• Cadangan emas dikerjakan sejak 4 Januari\n• Kode eksekusi siap uji di Januari\n\nTarget:\n• Semua bot lolos atau berhenti pada 31 Maret\n• Automation mulai April\n• Rata-rata per bulan ≥ 2% (Q2), ≥ 3,5% (Q3), ≥ 5% (Q4)\n• 0 kuartal rugi, maksimal 3 bulan rugi dari 9\n• Drawdown gabungan ≤ 30%, semua berhenti di 25%\n\nSetujui = target dikunci dan dipakai semua sesi riset mulai 1 Januari."
   }
  ],
  "jadwal": [

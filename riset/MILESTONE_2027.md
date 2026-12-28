@@ -1,6 +1,6 @@
 # MILESTONE 2027
 
-Status: **draf** · diperbarui 2026-12-24. Berkas ini DIBUAT OTOMATIS dari `rencana_2027.json` (`python riset/rencana.py --md`); jangan diubah tangan.
+Status: **draf** · diperbarui 2026-12-28. Berkas ini DIBUAT OTOMATIS dari `rencana_2027.json` (`python riset/rencana.py --md`); jangan diubah tangan.
 
 Target T1-T9 di `MILESTONE_2026.md` tetap berlaku apa adanya. Sesi riset cukup menjalankan `python riset/rencana.py <bot>`.
 
@@ -11,7 +11,7 @@ Target:
 - Semua: Keempat bot lolos T1–T9 paling lambat 31 Maret; yang belum lolos dihentikan (Peluang: intraday tinggi, Swing sedang, XAU sedang, FX rendah)
 - Semua: Automation mulai April, semua bot yang lolos otomatis paling lambat 30 Juni
 - Semua: Kualitas model naik tiap kuartal: 2,4 → 2,5 → 2,7 → 2,9 → 3,1 (Diukur otomatis tiap hari dengan cara yang sama)
-- Semua: Pertumbuhan rata-rata per bulan: Q2 ≥ 2%, Q3 ≥ 3,5%, Q4 ≥ 5% (Simulasi 4 bot dengan rem: 6,4% per bulan bila live sebaik backtest, 2,1% bila hanya separuhnya)
+- Semua: Pertumbuhan rata-rata per bulan: Q2 ≥ 2%, Q3 ≥ 3,5%, Q4 ≥ 5% (Simulasi 28 Des dengan rem, median setahun: 4 bot 6,8% per bulan bila live sebaik backtest, 2,3% bila separuhnya. Bila hanya Swing dan Intraday yang lolos: 4,1% dan 1,4%)
 - Semua: Tidak ada kuartal rugi, dan bulan rugi maksimal 3 dari 9 (Apr–Des) (Simulasi: 3–5 bulan rugi per tahun. Nol bulan rugi peluangnya di bawah 2%)
 - Semua: Drawdown gabungan tidak pernah melewati 30% (Batas Anda. Rem: risiko separuh di 15%, semua berhenti di 25%. Di simulasi rem ini menurunkan peluang lewat 30% dari 8–33% menjadi 0%)
 
@@ -57,22 +57,23 @@ Keputusan pemilik: 31 Des: target, modal, dan rencana produk 2028.
 Bila gagal: Bila Q3 tidak mencapai 2% per bulan, Q4 tidak menaikkan risiko. Yang dikejar kualitas model lebih dulu.
 
 ## Q1 · Semua lolos, tanpa toleransi
-2027-01-01 s.d. 2027-03-31. Tiap bot punya jalur utama dan cadangan. Keduanya berjalan sejak Januari.
+2027-01-01 s.d. 2027-03-31. Tiap bot punya jalur utama dan cadangan. Cadangan yang mulai setelah batas akhirnya tidak sempat lolos sebelum 31 Maret.
 
 Target:
 - Intraday: Lulus uji maju: ≥ 30 trade dan ≥ 6 minggu (Sudah 9/9. Perkiraan pertengahan Februari)
-- Swing: K4 lulus (≥ 40 trade), terpasang di live, 9/9 (20/40 trade per 23 Des. T9 ditutup lewat uji maju)
-- XAU: XAU-T8 lulus dan T7 lolos di dua sumber data (T7 di sumber kedua masih gagal: runtun 12, batas 10)
-- FX: Mesin baru lolos T1–T8 paling lambat 31 Januari, uji maju selesai 31 Maret (Peluang rendah. Kandidat terkuat TRIO untung di 20 dari 21 tahun, tetapi 2023 minus 12,5% sehingga T1 masih gagal)
+- Swing: K4 lulus (≥ 40 trade), terpasang di live, 9/9 (22/40 trade per 28 Des, sekitar +0,02R per trade (syarat ≥ 0,042R). T9 ditutup lewat uji maju)
+- XAU: Versi XAU yang lolos T7 di dua sumber data lulus uji maju (XAU-T8 runtun 12 di sumber kedua (batas 10), dan uji maju tidak mengubah hasil itu. Jalur utama kini versi dengan runtun lebih pendek; XAU-T8 tetap diuji sebagai pembanding)
+- FX: Mesin baru lolos T1–T8 paling lambat 27 Januari, uji maju selesai 31 Maret (Peluang rendah: 25 mesin baru diuji 24–27 Des, 0 lolos. TRIO untung di 20 dari 21 tahun, tetapi 2023 minus 12,5% sehingga T1 gagal)
 - Semua: Eksekusi otomatis lulus uji demo 4 minggu
 - Semua: Kualitas model ≥ 2,5
 
 Cara:
-- FX: 3 mesin baru yang tidak saling mirip diuji bersamaan di data yang belum dipakai (Januari)
-- XAU: Cadangan: versi dengan kunci runtun lebih ketat, masuk uji bayangan (mulai pertengahan Januari)
-- Swing: Cadangan: penantang kedua setelah K4, masuk uji bayangan (mulai pertengahan Januari)
+- FX: 3 mesin baru yang tidak saling mirip diuji bersamaan di data yang belum dipakai (paling lambat 27 Januari (aman: 12 Januari))
+- XAU: Jalur utama: versi dengan runtun rugi lebih pendek, masuk uji bayangan (dikerjakan sejak 4 Januari, masuk bayangan paling lambat 22 Januari (batas akhir 9 Februari))
+- Swing: Cadangan: penantang kedua setelah K4, masuk uji bayangan (masuk bayangan paling lambat 28 Januari (batas akhir 14 Februari))
 - Semua: Token tambahan diajukan Jumat bila ada pekerjaan yang jelas menaikkan peluang (tiap Jumat sebelum 17:00)
 - Semua: Audit independen untuk tiap klaim lolos (sebelum dipasang)
+- Intraday: Cadangan: penantang versi live, masuk uji bayangan (paling lambat 26 Januari (batas akhir 10 Februari))
 
 Keputusan pemilik: 31 Mar: bot yang belum lolos dihentikan, modalnya pindah ke bot yang lolos (keputusan Anda 24 Des).
 Bila gagal: Tanpa FX, simulasi portofolio turun hanya dari 7,2% ke 6,2% per bulan dengan drawdown lebih kecil. Jadi berhentinya FX tidak menggagalkan target tahunan.
@@ -132,14 +133,15 @@ Keputusan pemilik: Target 2028, tambahan modal, dan bot mana yang siap dijual.
 Bila gagal: Bila 5% belum tercapai, target 2028 ditentukan dari hasil live, bukan dari simulasi.
 
 ## Bulan 01 · Putusan Swing, mesin baru FX
-2027-01-01 s.d. 2027-01-31. Bulan paling menentukan. FX harus punya mesin baru bulan ini supaya sempat diuji sampai Maret.
+2027-01-01 s.d. 2027-01-31. Bulan paling menentukan. Semua cadangan harus masuk uji bulan ini supaya sempat selesai sebelum 31 Maret.
 
 Target:
-- Swing: K4 mencapai 40 trade dan diputuskan (Perkiraan pertengahan Januari)
-- FX: ≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju (24 Des: 9 mesin baru diuji, 0 lolos. TRIO (3 edge lama paling teruji) masuk uji maju)
+- Swing: K4 mencapai 40 trade dan diputuskan (22/40 per 28 Des. Perkiraan pertengahan sampai akhir Januari)
+- FX: ≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju paling lambat 27 Januari (24–27 Des: 25 mesin baru diuji, 0 lolos. TRIO dan M4 sudah di uji maju, tetapi keduanya gagal T1)
 - XAU: Penyebab runtun 12 di sumber kedua ditemukan, versi cadangan masuk bayangan
 - Intraday: ≥ 12 trade uji maju, selisih live vs mesin 0
 - Semua: Keempat bot punya versi cadangan yang sedang diuji
+- Semua: Kode eksekusi Binance dan MT5 tersimpan dan lulus uji tanpa mengirim order (Eksekutor Binance tercatat selesai 29 Nov, tetapi berkasnya tidak ada di repo. EA MT5 untuk emas dan forex belum dibuat)
 
 Cara:
 - FX: Cari pelengkap TRIO yang tidak bergerak bersama TRIO, dari sumber data baru; aturan ditulis dulu, data uji dibuka satu kali (24–31 Des 2026, sisanya minggu ke-1 sampai 3)
@@ -147,7 +149,7 @@ Cara:
 - Semua: Uji stres biaya dan audit independen untuk versi yang lulus (minggu ke-3)
 - Semua: Laporan bulan: target tercapai atau gagal, dan sebabnya (31 Jan)
 
-Keputusan pemilik: Pasang K4 bila lulus. Bila FX belum punya mesin baru, hentikan FX lebih awal.
+Keputusan pemilik: Pasang K4 bila lulus. Bila FX belum punya mesin baru pada 27 Januari, hentikan FX lebih awal.
 
 ## Bulan 02 · Putusan intraday dan XAU, uji eksekusi
 2027-02-01 s.d. 2027-02-28. Dua uji maju selesai, dan eksekusi otomatis mulai diuji di akun demo.

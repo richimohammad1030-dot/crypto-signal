@@ -1,8 +1,8 @@
 {
- "_catatan": "Rencana 2027 revisi 2 (tahun, semester, kuartal, bulan). Dibaca Ruang Owner tab Rencana dan riset/rencana.py. tipe target: kerja = dalam kendali, WAJIB tercapai; hasil = tergantung data/pasar, bila meleset cadangan dijalankan. Sesi riset bot TIDAK mengubah berkas ini: catat kemajuan lewat `python riset/rencana.py <bot> --isi <id> <status> \"hasil\"` (masuk status.json bot). Target bot 'semua', hasil evaluasi, dan proses[] diisi dari chat project / sesi direktur.",
+ "_catatan": "Rencana 2027 revisi 3 (tahun, semester, kuartal, bulan). Dibaca Ruang Owner tab Rencana dan riset/rencana.py. tipe target: kerja = dalam kendali, WAJIB tercapai; hasil = tergantung data/pasar, bila meleset cadangan dijalankan. Sesi riset bot TIDAK mengubah berkas ini: catat kemajuan lewat `python riset/rencana.py <bot> --isi <id> <status> \"hasil\"` (masuk status.json bot). Target bot 'semua', hasil evaluasi, dan proses[] diisi dari chat project / sesi direktur.",
  "judul": "Rencana 2027",
  "status": "draf",
- "diperbarui": "2026-12-24",
+ "diperbarui": "2026-12-28",
  "periode": [
   {
    "id": "2027",
@@ -43,7 +43,7 @@
      "bot": "semua",
      "teks": "Pertumbuhan rata-rata per bulan: Q2 ≥ 2%, Q3 ≥ 3,5%, Q4 ≥ 5%",
      "status": "belum",
-     "catatan": "Simulasi 4 bot dengan rem: 6,4% per bulan bila live sebaik backtest, 2,1% bila hanya separuhnya",
+     "catatan": "Simulasi 28 Des dengan rem, median setahun: 4 bot 6,8% per bulan bila live sebaik backtest, 2,3% bila separuhnya. Bila hanya Swing dan Intraday yang lolos: 4,1% dan 1,4%",
      "tipe": "hasil"
     },
     {
@@ -223,7 +223,7 @@
    "mulai": "2027-01-01",
    "selesai": "2027-03-31",
    "judul": "Semua lolos, tanpa toleransi",
-   "sasaran": "Tiap bot punya jalur utama dan cadangan. Keduanya berjalan sejak Januari.",
+   "sasaran": "Tiap bot punya jalur utama dan cadangan. Cadangan yang mulai setelah batas akhirnya tidak sempat lolos sebelum 31 Maret.",
    "target": [
     {
      "id": "Q1-T1",
@@ -238,23 +238,23 @@
      "bot": "crypto",
      "teks": "K4 lulus (≥ 40 trade), terpasang di live, 9/9",
      "status": "belum",
-     "catatan": "20/40 trade per 23 Des. T9 ditutup lewat uji maju",
+     "catatan": "22/40 trade per 28 Des, sekitar +0,02R per trade (syarat ≥ 0,042R). T9 ditutup lewat uji maju",
      "tipe": "hasil"
     },
     {
      "id": "Q1-T3",
      "bot": "xau",
-     "teks": "XAU-T8 lulus dan T7 lolos di dua sumber data",
+     "teks": "Versi XAU yang lolos T7 di dua sumber data lulus uji maju",
      "status": "belum",
-     "catatan": "T7 di sumber kedua masih gagal: runtun 12, batas 10",
+     "catatan": "XAU-T8 runtun 12 di sumber kedua (batas 10), dan uji maju tidak mengubah hasil itu. Jalur utama kini versi dengan runtun lebih pendek; XAU-T8 tetap diuji sebagai pembanding",
      "tipe": "hasil"
     },
     {
      "id": "Q1-T4",
      "bot": "fx",
-     "teks": "Mesin baru lolos T1–T8 paling lambat 31 Januari, uji maju selesai 31 Maret",
+     "teks": "Mesin baru lolos T1–T8 paling lambat 27 Januari, uji maju selesai 31 Maret",
      "status": "belum",
-     "catatan": "Peluang rendah. Kandidat terkuat TRIO untung di 20 dari 21 tahun, tetapi 2023 minus 12,5% sehingga T1 masih gagal",
+     "catatan": "Peluang rendah: 25 mesin baru diuji 24–27 Des, 0 lolos. TRIO untung di 20 dari 21 tahun, tetapi 2023 minus 12,5% sehingga T1 gagal",
      "tipe": "hasil"
     },
     {
@@ -278,21 +278,21 @@
      "id": "Q1-C1",
      "bot": "fx",
      "teks": "3 mesin baru yang tidak saling mirip diuji bersamaan di data yang belum dipakai",
-     "kapan": "Januari",
+     "kapan": "paling lambat 27 Januari (aman: 12 Januari)",
      "status": "belum"
     },
     {
      "id": "Q1-C2",
      "bot": "xau",
-     "teks": "Cadangan: versi dengan kunci runtun lebih ketat, masuk uji bayangan",
-     "kapan": "mulai pertengahan Januari",
+     "teks": "Jalur utama: versi dengan runtun rugi lebih pendek, masuk uji bayangan",
+     "kapan": "dikerjakan sejak 4 Januari, masuk bayangan paling lambat 22 Januari (batas akhir 9 Februari)",
      "status": "belum"
     },
     {
      "id": "Q1-C3",
      "bot": "crypto",
      "teks": "Cadangan: penantang kedua setelah K4, masuk uji bayangan",
-     "kapan": "mulai pertengahan Januari",
+     "kapan": "masuk bayangan paling lambat 28 Januari (batas akhir 14 Februari)",
      "status": "belum"
     },
     {
@@ -307,6 +307,13 @@
      "bot": "semua",
      "teks": "Audit independen untuk tiap klaim lolos",
      "kapan": "sebelum dipasang",
+     "status": "belum"
+    },
+    {
+     "id": "Q1-C6",
+     "bot": "intraday",
+     "teks": "Cadangan: penantang versi live, masuk uji bayangan",
+     "kapan": "paling lambat 26 Januari (batas akhir 10 Februari)",
      "status": "belum"
     }
    ],
@@ -543,22 +550,22 @@
    "mulai": "2027-01-01",
    "selesai": "2027-01-31",
    "judul": "Putusan Swing, mesin baru FX",
-   "sasaran": "Bulan paling menentukan. FX harus punya mesin baru bulan ini supaya sempat diuji sampai Maret.",
+   "sasaran": "Bulan paling menentukan. Semua cadangan harus masuk uji bulan ini supaya sempat selesai sebelum 31 Maret.",
    "target": [
     {
      "id": "01-T1",
      "bot": "crypto",
      "teks": "K4 mencapai 40 trade dan diputuskan",
      "status": "belum",
-     "catatan": "Perkiraan pertengahan Januari",
+     "catatan": "22/40 per 28 Des. Perkiraan pertengahan sampai akhir Januari",
      "tipe": "kerja"
     },
     {
      "id": "01-T2",
      "bot": "fx",
-     "teks": "≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju",
+     "teks": "≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai dan masuk uji maju paling lambat 27 Januari",
      "status": "belum",
-     "catatan": "24 Des: 9 mesin baru diuji, 0 lolos. TRIO (3 edge lama paling teruji) masuk uji maju",
+     "catatan": "24–27 Des: 25 mesin baru diuji, 0 lolos. TRIO dan M4 sudah di uji maju, tetapi keduanya gagal T1",
      "tipe": "hasil"
     },
     {
@@ -580,6 +587,14 @@
      "bot": "semua",
      "teks": "Keempat bot punya versi cadangan yang sedang diuji",
      "status": "belum",
+     "tipe": "kerja"
+    },
+    {
+     "id": "01-T6",
+     "bot": "semua",
+     "teks": "Kode eksekusi Binance dan MT5 tersimpan dan lulus uji tanpa mengirim order",
+     "status": "belum",
+     "catatan": "Eksekutor Binance tercatat selesai 29 Nov, tetapi berkasnya tidak ada di repo. EA MT5 untuk emas dan forex belum dibuat",
      "tipe": "kerja"
     }
    ],
@@ -613,7 +628,7 @@
      "status": "belum"
     }
    ],
-   "gerbang": "Pasang K4 bila lulus. Bila FX belum punya mesin baru, hentikan FX lebih awal.",
+   "gerbang": "Pasang K4 bila lulus. Bila FX belum punya mesin baru pada 27 Januari, hentikan FX lebih awal.",
    "cadangan": "",
    "hasil": ""
   },
@@ -1294,6 +1309,16 @@
    "tanggal": "2026-12-24",
    "judul": "Pencarian mesin FX dimulai lebih awal",
    "isi": "9 mesin baru di 28 pasangan, data 2005–2026: tidak ada yang lolos. Yang terdekat, mesin belajar, bagus di data pilih lalu rugi di data uji. Kandidat terkuat adalah TRIO, dan uji majunya dimulai hari ini."
+  },
+  {
+   "tanggal": "2026-12-28",
+   "judul": "Revisi 3: tanggal mulai cadangan dihitung mundur",
+   "isi": "Dari 31 Maret dihitung mundur dengan laju trade sekarang dan satu minggu audit: FX 27 Januari, emas 9 Februari, Intraday 10 Februari, Swing 14 Februari. Target tahunan tidak berubah."
+  },
+  {
+   "tanggal": "2026-12-28",
+   "judul": "Laporan akhir 2026 disusun",
+   "isi": "1 dari 4 bot lolos T1–T9 (Intraday). Gabungan live kuartal 4 +7,8% sebelum biaya, tetapi satu hari (23 November) menyumbang +15,4%. Penilaian resmi 6 indikator tetap 31 Desember."
   }
  ]
 }
