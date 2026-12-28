@@ -53,13 +53,15 @@ def _hasil(R, why=""):
 
 
 def new_events():
-    return {"order": None, "expire": False, "fill": [], "exit": [], "skip": [], "late": None}
+    return {"order": None, "order2": None, "expire": False, "fill": [], "exit": [], "skip": [], "late": None, "geser": []}
 
 
 def make_notifier(ev):
     def notify(kind, **k):
         if kind == "order":
-            ev["order"] = k
+            ev["order2" if k["pend"].get("mode") == "ID" else "order"] = k
+        elif kind == "geser":
+            ev["geser"].append(k)
         elif kind == "expire":
             ev["expire"] = True
         elif kind == "fill":
@@ -76,6 +78,10 @@ def make_notifier(ev):
 def _risiko(risk_pct, p, per_order=False):
     """v2: risiko saran = risiko dasar x bobot (MR/K6 saat tren efisien, atau strategi yang sedang lemah -> 0,5x)."""
     w = p.get("w", 1.0) if p else 1.0
+    if p and p.get("w8") is not None:                 # XAU-T8 (2027): ukuran berubah tiap sinyal
+        rp = round(risk_pct * w, 2)
+        return (f"⚖️ Risiko sinyal ini <b>{rp:g}% modal</b> · ukuran menyesuaikan kinerja terakhir "
+                f"({'di atas' if w > 1.02 else 'di bawah' if w < 0.98 else 'sama dengan'} biasa, {risk_pct:g}%)")
     rp = round(risk_pct * w, 3)
     teks = f"⚖️ Risiko saran {rp:g}% modal" + (" per order" if per_order else "")
     if w < 1:
@@ -132,6 +138,22 @@ def signal_bubble(ev, t, risk_pct, live_px=None, now=None):
             "  TP    : tidak ada, tutup 23:00",
         ]))
         L += [BAR,
+              f"👉 Masuk <b>{arah}</b> di harga pasar, pasang SL <b>{fmt(p['dist'])} USD</b> dari harga entry Anda",
+              "⏰ Ditutup paling lambat <b>23:00 WIB</b>",
+              _risiko(risk_pct, p)]
+    elif ev["order"] and ev["order"]["pend"].get("mode") == "ID":
+        p = ev["order"]["pend"]; d = p["d"]; arah = "BUY" if d == 1 else "SELL"; jam = _jam(p["t"] + 3600)
+        L.append(f"➕ <b>SINYAL TAMBAHAN · {arah} SEKARANG</b>")
+        L.append(_pre([
+            f"Harga {jam[:5]}     : {fmt(p['px'])}",
+            "",
+            f"{arah} MARKET",
+            f"  Entry : ±{fmt(p['px'])} (harga saat ini)",
+            f"  SL    : {fmt(p['px'] - d * p['dist'])}  ({'-' if d == 1 else '+'}{fmt(p['dist'])} dari entry)",
+            "  TP    : tidak ada, tutup 23:00",
+        ]))
+        L += [BAR,
+              "ℹ️ Ini posisi <b>terpisah</b> dari sinyal pagi. Posisi atau order pagi tetap berjalan (maks 2 posisi sehari).",
               f"👉 Masuk <b>{arah}</b> di harga pasar, pasang SL <b>{fmt(p['dist'])} USD</b> dari harga entry Anda",
               "⏰ Ditutup paling lambat <b>23:00 WIB</b>",
               _risiko(risk_pct, p)]
@@ -263,8 +285,8 @@ def news_bubble(news, pos, pend, px, now):
     return "\n".join(L)
 
 
-def update_bubble(ev, pos, px, t):
-    if not (ev["fill"] or ev["exit"] or ev.get("skip") or pos):
+def update_bubble(ev, pos, px, t, pos2=None):
+    if not (ev["fill"] or ev["exit"] or ev.get("skip") or ev.get("geser") or pos or pos2):
         return None
     L = [f"📊 <b>UPDATE {SYM}</b>", f"🕐 {_wib(t)}", BAR]
     first = True
@@ -284,8 +306,8 @@ def update_bubble(ev, pos, px, t):
         sep()
         arah = "BUY" if k["d"] == 1 else "SELL"
         lawan = "SELL STOP" if k["d"] == 1 else "BUY STOP"
-        mr = k.get("strat") in ("MR", "SUS", "KOMBO", "REV")
-        L.append(f"✅ <b>TERISI · {arah}</b>" + {"SUS": " (lanjutan)", "REV": " (lanjutan)"}.get(k.get("strat"), ""))
+        mr = k.get("strat") in ("MR", "SUS", "KOMBO", "REV", "ID")
+        L.append(f"✅ <b>TERISI · {arah}</b>" + {"SUS": " (lanjutan)", "REV": " (lanjutan)", "ID": " (tambahan)"}.get(k.get("strat"), ""))
         L.append(_pre([f"Entry : {fmt(k['entry'])}  ({_jam(k['t'])})",
                        f"SL    : {fmt(k['sl'])}",
                        f"TP    : {fmt(k['tp']) if k.get('tp') is not None else '- (tutup 23:00)'}"]))
@@ -294,6 +316,13 @@ def update_bubble(ev, pos, px, t):
                      + (" & TP" if k.get("tp") is not None else "") + " di akun Anda terpasang.")
         else:
             L.append(f"👉 Hapus alert batas batal. Pastikan tidak ada order XAU lain yang aktif (mis. {lawan}).")
+    for k in ev.get("geser", []):
+        sep()
+        arah = "BUY" if k["d"] == 1 else "SELL"
+        L.append(f"🔒 <b>GESER SL · {arah}</b>")
+        L.append(_pre([f"Entry : {fmt(k['entry'])}", f"SL    : {fmt(k['old'])} → {fmt(k['sl'])}"]))
+        L.append("👉 Harga sudah melewati SL baru. <b>Tutup posisi sekarang</b> di harga pasar." if k.get("lewat") else
+                 "👉 Pindahkan SL ke angka baru untuk mengunci untung kecil.")
     for k in ev["exit"]:
         sep()
         arah = "BUY" if k["d"] == 1 else "SELL"
@@ -305,7 +334,7 @@ def update_bubble(ev, pos, px, t):
                        f"Lama   : {_durasi(k['t0'], k['t'])}"]))
         if "23:00" in k["why"]:
             L.append("👉 Jika masih terbuka di akun Anda, <b>tutup sekarang</b>.")
-    if pos:
+    for pos in [x for x in (pos, pos2) if x]:
         sep()
         d, e = pos["d"], pos["e"]
         R = (px - e) * d / pos["r0"] if pos["r0"] else 0.0

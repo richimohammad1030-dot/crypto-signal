@@ -66,6 +66,7 @@ sys.path.insert(0, HERE)
 from signal_bot import tg_send, http_json, atr, upcoming_news          # pakai fungsi yang sama dengan bot crypto
 import commands
 import libur
+import versi_2027 as versi
 
 
 def ema(x, n):
@@ -736,7 +737,7 @@ def main():
     def notify(kind, **k):
         if kind == "order":   # faktor saat order dipasang (dipakai riset)
             p = k["pend"]
-            if p.get("mode") in ("MR", "SUS", "KOMBO", "REV"):
+            if p.get("mode") in ("MR", "SUS", "KOMBO", "REV", "ID"):
                 state["feat"] = dict(strat=p["mode"], rsi=p["rsi"], atr=round(p["a"], 3),
                                      hari=dt.datetime.fromtimestamp(p["t"], commands.WIB).strftime("%a"))
             else:
@@ -754,7 +755,11 @@ def main():
             except Exception as e:
                 print("Jurnal gagal ditulis:", e)
         base_notify(kind, **k)
-    eng = GoldV2(state, notify, now=time.time())
+    if versi.xau_t8(now_):                  # Januari 2027 (pemilik 28 Des 2026): lapisan XAU-T8 di atas mesin yang sama (gold_t8.py)
+        import gold_t8
+        eng = gold_t8.GoldT8(state, notify, now=time.time(), mulai=versi.MULAI)
+    else:
+        eng = GoldV2(state, notify, now=time.time())
     px = eng.run(rows, since)
     import web     # potret sinyal ke web proyek (tidak pernah menggagalkan bot)
     try: web.sync(state, "xau", web.items_xau(state, rows), hist=state.get("hist"), ri=6, sym_hist=lambda s: "XAU")
@@ -776,7 +781,9 @@ def main():
         state["news_sent"] = (sent + [f"{n[0]}|{n[1]}" for n in news])[-50:]
     ev["cadangan"] = bool(state.get("cad_aktif"))
     bub = [gt.signal_bubble(ev, t_last, risk_pct, live_px=px if state.get("pend") else None, now=time.time()),
-           gt.update_bubble(ev, state.get("pos"), px, t_last) if state.get("last_ts", 0) > since or ev["fill"] or ev["exit"] or ev["skip"] else None]
+           gt.update_bubble(ev, state.get("pos"), px, t_last, state.get("pos2")) if state.get("last_ts", 0) > since or ev["fill"] or ev["exit"] or ev["skip"] or ev["geser"] else None]
+    if ev["order2"]:                        # sinyal tambahan 15:00 (T8), bisa bersamaan dengan sinyal lanjutan
+        bub.insert(1, gt.signal_bubble(dict(ev, order=ev["order2"], expire=False, late=None), t_last, risk_pct, now=time.time()))
     if ev["skip"]:
         bub.reverse()            # "hari ini dilewati" tampil sebelum sinyal susulan di run yang sama
     for b in bub:

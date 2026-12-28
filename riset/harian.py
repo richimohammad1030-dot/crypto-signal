@@ -78,6 +78,8 @@ def xau():
     else:
         r, ok = jalan("Bayangan (live vs menu)", ["riset/xau/bayangan.py", ".", f"{DATA}/xau.json", f"{DATA}/xau_panjang.json"]); bag.append(r)
         if not ok: peringatan.append("XAU: bayangan gagal")
+        r, ok = jalan("Bibit XAU-T8 (ukuran sinyal besok)", ["riset/xau/t8_bibit.py", ".", DATA]); bag.append(r)
+        if not ok: peringatan.append("XAU: bibit T8 gagal, bot memakai catatannya sendiri")
     return bag
 
 

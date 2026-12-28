@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 5,
-  "fokus": "22 Des KOREKSI: XAU-T8 lolos T1-T8 di Dukascopy (+12,7%/thn, DD 11,3, runtun 9) tetapi di sumber kedua yang datanya sudah diperbaiki GAGAL T7 (runtun 12). Klaim dua sumber dicabut. Setelan 2026 & 2027 sudah dipilih ulang dgn data bersih (4 dari 5 tetap); uji maju dihitung sejak 23 Des.",
+  "fokus": "28 Des: XAU-T8 satu sinyal disiapkan live mulai 4 Jan 2027 (perintah pemilik). T7 di sumber kedua kini lolos (runtun 7). Uji maju dihitung ulang sejak 4 Jan.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -549,22 +549,22 @@
     }
   ],
   "versi_milestone": {
-    "nama": "XAU-T8 (risiko maks 1,0%, bayangan sejak 23 Des)",
-    "diukur": "2026-12-22",
+    "nama": "XAU-T8 satu sinyal (live mulai 4 Jan 2027)",
+    "diukur": "2026-12-28",
     "resmi": true,
-    "bukti": "riset/push_2026_12_22/LAPORAN_T1T8.md",
-    "angka": "2015-26: Dukascopy 7/7 +12,7%/thn, DD 11,3%, runtun 9, 0 tahun minus. Sumber kedua (HistData, data 2023 diperbaiki) +11,5%, DD 11,1%, runtun 12 -> T7 GAGAL. Stres T5 gagal (9,6%). Spread emas asli akun Exness Nov 2026 0,23 USD (asumsi riset 0,40).",
+    "bukti": "riset/PEMASANGAN_2027.md · gold_t8.py · tes/test_versi_2027.py",
+    "angka": "2015-26, mesin live gold_t8.py (tanpa tren menginap, set 2027): Dukascopy +14,9%/thn, PF 1,28, WR 48%, DD 11,9%, runtun 7, 0 tahun minus. Sumber kedua (HistData 2010-26; Feb-Jul 2023 memakai Dukascopy karena cacat) +13,3%/thn, PF 1,25, DD 11,7%, runtun 7, 0 tahun minus. Stres -0,05R: GAGAL T1, T5, T7. Setelan dipilih dari 8 tahun terakhir, jadi angka 2018-26 optimistis.",
     "lolos": {
       "T1": true,
       "T3": true,
       "T4": true,
       "T5": true,
       "T6": true,
-      "T7": false,
+      "T7": true,
       "T8": true,
       "T9": false
     },
-    "status": "T7 ditandai GAGAL karena sumber data kedua (runtun 12 > 10). T9 menunggu uji maju."
+    "status": "T1-T8 lolos di dua sumber data pada biaya normal. T7 di sumber kedua (runtun 12) tertutup setelah modul tren menginap dilepas. T9 lewat uji maju live mulai 4 Jan 2027."
   },
   "t2_live": false
 }

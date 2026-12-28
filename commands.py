@@ -3,6 +3,7 @@ Perintah Telegram untuk menyinkronkan bot dengan posisi Anda yang sebenarnya.
 Bot hanya membaca pesan dari TELEGRAM_CHAT_ID Anda sendiri.
 """
 import json, os, time, urllib.request, urllib.parse, datetime as dt
+import versi_2027 as versi
 
 PANDUAN_UMUM = """<b>📘 Panduan umum strategi</b>
 
@@ -168,6 +169,12 @@ Contoh: modal 1.000 USD, risiko 0,5% = 5 USD; jarak SL 50 USD → 5 ÷ 5.000 = 0
 
 <b>⚠️ Risiko</b>
 Hasil riset 2005-2026 (risiko 0,5%, versi 11 Nov 2026): win rate ±46%, profit factor ±1,16, untung 16 dari 22 tahun, drawdown terburuk ±24%. Edge tipis: biaya, spread & slippage bisa memperburuk hasil. Gunakan broker resmi (terdaftar Bappebti/OJK). Bukan saran investasi."""
+
+if versi.swing_k4(time.time()):                # 1 Jan 2027: risiko swing 0,54% per trade
+    PANDUAN_UMUM = PANDUAN_UMUM.replace("risiko 0,8% → rugi maksimal per trade 8 USDT", "risiko 0,54% → rugi maksimal per trade 5,4 USDT").replace(
+        "(±8% pada risiko 0,8%)", "(±5,4% pada risiko 0,54%)").replace("Default 0,8%", "Default 0,54%")
+    PANDUAN_ANGGOTA = PANDUAN_ANGGOTA.replace("risiko 0,8% = 8 USDT; entry 100, SL 95 → 8 ÷ 5 = 1,6 koin. TP 25% = 0,4 koin di 105.",
+        "risiko 0,54% = 5,4 USDT; entry 100, SL 95 → 5,4 ÷ 5 = 1,08 koin. TP 25% = 0,27 koin di 105.").replace("Risiko standar 0,8% per trade", "Risiko standar 0,54% per trade")
 
 BANTUAN = """<b>🤖 Perintah bot</b>
 /status — posisi terbuka, order pending, hasil bulan ini
@@ -386,7 +393,7 @@ def handle(state, text, last_price, fmt, exit_label, wib):
     if cmd in ("/rekap", "/rekap_channel"):
         kind = "bulan" if len(parts) > 1 and parts[1].lower().startswith("bul") else "minggu"
         prev = len(parts) > 2 and parts[2].lower() in ("lalu", "kemarin", "sebelumnya")
-        txt = build_recap(state, kind, prev, float(os.environ.get("RISK_PCT") or "0.8"), fmt=fmt)
+        txt = build_recap(state, kind, prev, (versi.RISIKO_SWING_K4 if versi.swing_k4(time.time()) else float(os.environ.get("RISK_PCT") or "0.8")), fmt=fmt)
         if cmd == "/rekap_channel":
             if not state.get("channel_id"):
                 return "Belum ada channel."

@@ -12,12 +12,13 @@ Aturan (sama dengan versi terbaik hasil backtest 2020-2026):
 - Setiap cek: SL digeser ke low 72 candle (long) / high 72 candle (short), hanya ke arah untung.
 - Cut-loss stagnan: setiap cek, posisi yang sudah >= 2 hari dan R berjalan < -0,2R ditutup di harga close.
 - Maksimal 10 slot (posisi terbuka + order pending). Prioritas sesuai peringkat market cap.
-- Risiko default 0,8% modal per trade (variable RISK_PCT; pemilik 24 Des 2026, sebelumnya 1%).
+- Risiko default 0,8% modal per trade (variable RISK_PCT; pemilik 24 Des 2026, sebelumnya 1%). Mulai 1 Jan 2027: 0,54% (mesin K4, swing_k4.py).
 Versi 24 Okt 2026 (riset 23 Okt): cut-loss stagnan + TP 25% di 1R, replay penuh 2019-2026.
 
 Bot ini hanya membaca data publik dan mengirim pesan. Bot TIDAK punya akses ke akun exchange.
 """
 import json, os, sys, time, urllib.request, urllib.parse, datetime as dt
+import versi_2027 as versi
 
 # 50 koin teratas CoinMarketCap (tanpa stablecoin/token emas) yang aktif di Binance, urut market cap
 COINS = "BTC ETH BNB XRP SOL TRX HYPE ZEC DOGE LINK ADA NEAR XLM BCH LTC UNI AVAX SUI GRAM HBAR TAO SHIB ENA AAVE QNT ONDO PUMP ASTER DOT WLD WLFI SKY PEPE ICP ARB MORPHO ETC JST ALGO POL JUP RENDER ATOM FIL INJ AERO ZRO CAKE APT NIGHT".split()
@@ -412,7 +413,7 @@ def make_notifier(ev, risk_pct, modal, priv=None):
         elif kind == "fill":
             ev["fill"].append((sym, k["d"], k["entry"], k["sl"], k.get("conv")))
         elif kind == "trail":
-            ev["trail"].append((sym, k["d"], k["entry"], k["old"], k["sl"], k["r0"], k.get("conv")))
+            ev["trail"].append((sym, k["d"], k["entry"], k["old"], k["sl"], k["r0"], k.get("conv"), bool(k.get("lewat"))))
         elif kind == "exit":
             ev["exit"].append((sym, k["d"], k["entry"], k["exit"], k["R"], k["t0"], k["t"], k.get("conv"),
                                k.get("why", ""), k.get("part", 0.0)))
@@ -441,7 +442,9 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-    risk_pct = float(os.environ.get("RISK_PCT") or DEFAULT_RISK_PCT)
+    k4 = versi.swing_k4(time.time())
+    risk_lama = float(os.environ.get("RISK_PCT") or DEFAULT_RISK_PCT)
+    risk_pct = versi.RISIKO_SWING_K4 if k4 else risk_lama
     modal = float(os.environ.get("MODAL_USDT") or 0)
     if os.path.exists(STATE_FILE):
         state = json.load(open(STATE_FILE))
@@ -534,11 +537,15 @@ def main():
                                              exit=k["exit"], R=round(k["R"], 3), alasan=k.get("why"), label=cs.get("conv"),
                                              mfe=mfe, mae=mae, tp_sebagian=k.get("part") or 0,
                                              R_tp_sebagian=(round(k["partR"], 3) if k.get("partR") is not None else None),
-                                             versi="v2-stagnan-tp25", **(cs.get("feat") or {})))
+                                             versi="k4" if k["t0"] >= versi.MULAI and k4 else "v2-stagnan-tp25", **(cs.get("feat") or {})))
             except Exception as e:
                 print("Jurnal gagal ditulis:", e)
         base_notify(kind, coin, **k)
-    eng = Engine(state, funding, notify)
+    if k4:                              # 1 Jan 2027 (pemilik 28 Des 2026): mesin K4; posisi lama selesai dengan aturan lama
+        import swing_k4
+        eng = swing_k4.EngineK4(state, funding, notify, versi.MULAI)
+    else:
+        eng = Engine(state, funding, notify)
     if first_run:
         # Run pertama: bentuk order awal di candle cek terakhir agar langsung ada daftar order
         last_check = max(t for t in data["BTC"]["T"] if (t // 3600) % 24 in CHECK_HOURS_UTC)
@@ -619,12 +626,12 @@ def main():
     now_wib = dt.datetime.now(commands.WIB)
     wk_start, _ = commands.period_bounds("minggu", now_wib, previous=True)
     if now_wib.weekday() == 0 and state.get("recap_week") != wk_start.isoformat():
-        tg_send("🔵 <b>SWING</b>\n" + commands.build_recap(state, "minggu", True, risk_pct, now_wib, fmt), chat=target)
+        tg_send("🔵 <b>SWING</b>\n" + commands.build_recap(state, "minggu", True, risk_lama if wk_start.timestamp() < versi.MULAI else risk_pct, now_wib, fmt), chat=target)
         state["recap_week"] = wk_start.isoformat()
         send_health(state, wk_start, wk_start + dt.timedelta(days=7), "Minggu")
     mo_start, _ = commands.period_bounds("bulan", now_wib, previous=True)
     if now_wib.day == 1 and state.get("recap_month") != mo_start.isoformat():
-        tg_send("🔵 <b>SWING</b>\n" + commands.build_recap(state, "bulan", True, risk_pct, now_wib, fmt), chat=target)
+        tg_send("🔵 <b>SWING</b>\n" + commands.build_recap(state, "bulan", True, risk_lama if mo_start.timestamp() < versi.MULAI else risk_pct, now_wib, fmt), chat=target)
         state["recap_month"] = mo_start.isoformat()
         send_health(state, mo_start, commands.period_bounds("bulan", now_wib)[0], "Bulan")
     json.dump(state, open(STATE_FILE, "w"), indent=1)

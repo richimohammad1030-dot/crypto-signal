@@ -55,6 +55,11 @@ def fund(c, t):
     return sum(rs[a:b]) / (b - a) if b - a >= 24 else None
 
 
+def mesin(q, t):                      # sejak 1 Jan 2027 bot live memakai mesin K4 (swing_k4.py)
+    import versi_2027 as V, swing_k4
+    return swing_k4.EngineK4(q, fund, lambda *a, **k: None, V.MULAI) if V.swing_k4(t + 3600) else sb.Engine(q, fund, lambda *a, **k: None)
+
+
 def inti(s, n0):
     b = lambda v: [round(x, 8) if isinstance(x, float) else x for x in v]
     o = {c: (b(v["pend"][:3]) if v.get("pend") else None, b(v["pos"][:4]) if v.get("pos") else None) for c, v in s["coins"].items() if v.get("pend") or v.get("pos")}
@@ -71,7 +76,7 @@ for h, _ in H:
         if h not in catat:
             baru += 1; GAGAL.clear(); GAGAL.update(s.get("fund_gagal", [])); q = copy.deepcopy(prev); n0 = len(q.get("hist", []))
             lihat = {c: {k: v[:bisect.bisect_right(d["T"], s["last_ts"])] for k, v in d.items()} for c, d in D.items()}
-            sb.Engine(q, fund, lambda *a, **k: None).run(lihat, q["last_ts"]); X, Y = inti(s, n0), inti(q, n0)
+            mesin(q, s["last_ts"]).run(lihat, q["last_ts"]); X, Y = inti(s, n0), inti(q, n0)
             catat[h] = dict(t=s["last_ts"], tutup=len(s.get("hist", [])) - n0, beda={c: [X.get(c), Y.get(c)] for c in sorted(set(X) | set(Y)) if X.get(c) != Y.get(c)})
     prev = s
 json.dump(catat, open(FILE, "w"), indent=0)

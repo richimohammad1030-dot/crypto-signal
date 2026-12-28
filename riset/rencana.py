@@ -33,6 +33,9 @@ def isi(bot, id_, status, hasil, hari):
 
 def tampil(bot, hari):
     R = baca(); catat = json.load(open(berkas_bot(bot), encoding="utf-8")).get("rencana", {})
+    for c in R.get("catatan_sesi", []): print("!", c)
+    S = R.get("standar") or {}
+    if S: print("Standar:", " · ".join(f"{k} {n}" for k, n, _ in S["baru"]), "| Sisa 2026:", "; ".join(S["sisa"]), "| Pagar:", S["pagar"], "\n")
     for p in kini(R, hari):
         print(f"## {p['jenis'].upper()} {p['id']} ({p['mulai']} s.d. {p['selesai']}): {p['judul']}\n{p['sasaran']}")
         for jenis in ("target", "cara"):
@@ -45,7 +48,9 @@ def tampil(bot, hari):
 
 def md():
     R = baca(); L = ["# MILESTONE 2027", "", f"Status: **{R['status']}** · diperbarui {R['diperbarui']}. Berkas ini DIBUAT OTOMATIS dari `rencana_2027.json` (`python riset/rencana.py --md`); jangan diubah tangan.",
-                     "", "Target T1-T9 di `MILESTONE_2026.md` tetap berlaku apa adanya. Sesi riset cukup menjalankan `python riset/rencana.py <bot>`.", ""]
+                     "", "Definisi T1-T9 ada di `MILESTONE_2026.md`. Sesi riset cukup menjalankan `python riset/rencana.py <bot>`.", ""]
+    S = R.get("standar") or {}
+    if S: L += ["## Standar semester 1", S["sumber"], ""] + [f"- {k} · {n} ({d})" for k, n, d in S["baru"]] + ["", "Sisa 2026 yang masih dikejar: " + "; ".join(S["sisa"]) + ".", "", "Pagar: " + S["pagar"], ""]
     for p in R["periode"]:
         L += [f"## {p['id'] if p['jenis'] != 'bulan' else 'Bulan ' + p['id']} · {p['judul']}", f"{p['mulai']} s.d. {p['selesai']}. {p['sasaran']}", "", "Target:"]
         L += [f"- {NAMA[x['bot']]}: {x['teks']}" + (f" ({x['catatan']})" if x.get("catatan") else "") for x in p["target"]] + ["", "Cara:"]

@@ -213,14 +213,14 @@ def jam23(t):
 def items_xau(state, rows):
     T, O, H, L, C = zip(*[(r[0], r[1], r[2], r[3], r[4]) for r in rows])
     cand, ctx = bars(T, O, H, L, C)
-    out, p, pos = {}, state.get("pend"), state.get("pos")
-    if pos:
+    out, p = {}, state.get("pend")
+    for pos in [x for x in (state.get("pos"), state.get("pos2")) if x]:      # pos2/pend2: sinyal tambahan 15:00 (XAU-T8, 2027)
         d = pos["d"]
         out[f"pos-{pos['t0']}"] = dict(symbol="XAUUSD", d=d, side="BUY" if d == 1 else "SELL", tf="H1", entry=pos["e"], sl=pos["sl"],
                                        tp=pos.get("tp"), status="aktif", candles=cand, t=pos["t0"], meta=dict(w=pos.get("w", 1.0)),
                                        analisa=analisa(d, pos["e"], pos["sl"], pos.get("tp"), ctx,
                                                        ["Seluruh posisi ditutup paling lambat pukul 23.00 WIB."]))
-    if p:
+    for p in [x for x in (p, state.get("pend2")) if x]:
         st = p.get("mode") or p.get("strat")
         w = p.get("w", 1.0)
         if "buy" in p:

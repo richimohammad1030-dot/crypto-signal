@@ -205,8 +205,10 @@ def update_bubble(ev, open_rows, t, fmt):
     if ev["trail"]:
         _sec(L, "GESER SL", len(ev["trail"])); L.append("Ubah SL di exchange ke angka baru.")
         rows = []
-        for sym, d, e, old, sl, r0, c in ev["trail"]:
+        for sym, d, e, old, sl, r0, c, *lw in ev["trail"]:
             why = "ikut harga tertinggi 3 hari" if d == -1 else "ikut harga terendah 3 hari"
+            if 0 < (sl - e) * d / r0 <= 0.1001: why = "mengunci untung kecil"
+            if lw and lw[0]: why = "harga sudah melewati SL baru → TUTUP SEKARANG di harga pasar"
             rows += [_head(c, sym, "BUY" if d == 1 else "SELL"), f"   SL    : {fmt(old)} → {fmt(sl)}",
                      f"   Status: {_sl_tag(d, e, sl, r0)}", f"   Alasan: {why}", ""]
         L.append(_pre(rows[:-1]))
