@@ -1044,6 +1044,46 @@
   [
    "Akhir bulan dan kuartal",
    "Tercapai atau gagal ditulis dengan angka. Anda memutuskan langkah berikutnya."
+  ],
+  [
+   "Strategi · Uji maju versi live",
+   "Intraday 5 dari 30 trade. Swing mulai 1 Januari, XAU 4 Januari. Langkah: Setelan live dibekukan sampai 31 Maret; perbaikan hanya di bayangan; Mesin malam mencocokkan tiap trade live dengan mesin riset; Penilaian pertama Februari (≥ 30 trade, ≥ 6 minggu), penilaian terakhir 31 Maret. Cadangan: Bot yang belum untung di Februari diteruskan sampai 31 Maret. Yang tetap rugi berhenti. Peluang: Hitungan: tiap bot 79–83% bila live = backtest, 67–75% bila separuhnya. Ketiganya sekaligus 53% dan 34%. Mesin tanpa keunggulan pun bisa lulus 52–66%, jadi uji maju bukan satu-satunya bukti.",
+   "peta"
+  ],
+  [
+   "Strategi · Profit factor ≥ 1,5",
+   "Swing 1,59 (1,48 dengan koin sesuai masanya), XAU 1,39, Intraday 1,33, FX 1,19. Langkah: XAU: modul balik arah dikecilkan ke 0,25x (1,39 → 1,47). Modul ini sudah lemah sejak 2015–2021, jadi bukan hanya dilihat dari hasil terbaru; Intraday: koin 1–25, jual pagi 0,5x, tutup dengan order limit (1,33 → 1,42); Swing: jaga di atas 1,5 memakai koin sesuai masanya; Sisa celah ditutup mesin tambahan, bukan saringan tambahan. Cadangan: Bila mentok di 1,4: laporkan angka apa adanya dan harga yang harus dibayar (jumlah trade, pertumbuhan). Anda yang memutuskan. Peluang: Penilaian: Swing 60%, XAU 45%, Intraday 25%, FX 10%.",
+   "peta"
+  ],
+  [
+   "Strategi · Order Intraday tiap hari",
+   "44% hari di 2026. Hari kosong hampir seluruhnya saat BTC turun atau netral. Langkah: 5 pengisi sederhana sudah diuji 28 Des: semuanya rugi. Menutup 80% hari menurunkan profit factor 1,22 → 1,02; Cari mesin khusus hari BTC turun dan netral (Januari–Februari); Bila belum ada: order kecil 0,1x. Profit factor 1,31 → 1,23 dan biaya sekitar 3–5% per tahun. Cadangan: Order kecil 0,1x, hanya dengan persetujuan Anda akhir Februari. Peluang: Penilaian: 10% tanpa menurunkan profit factor, 70% dengan order kecil.",
+   "peta"
+  ],
+  [
+   "Strategi · Mesin FX baru",
+   "26 mesin diuji, 0 lolos. Kandidat terkuat TRIO, gagal tahun 2023 dan runtun 11. Langkah: Pencarian jalan terus sampai ketemu, tanpa batas tanggal (sesi Rabu dan Minggu); Mesin yang tutup sebelum 23:00 didahulukan supaya bisa dipasang; TRIO tetap diuji maju di bayangan; Makin banyak ide diuji, makin tinggi syarat lolosnya. Cadangan: 31 Maret belum lolos: bot live berhenti, pencarian jalan terus. Peluang: Penilaian: 10–15% ketemu sebelum 27 Januari, 5–10% lolos semua syarat 31 Maret.",
+   "peta"
+  ],
+  [
+   "Strategi · Trading otomatis",
+   "Kode eksekusi Binance tidak ada di repo, EA MT5 belum dibuat, server belum ada. Langkah: Januari: tulis ulang eksekutor Binance dan EA MT5, uji tanpa order; Februari: order demo 2 minggu; server harus sudah dipilih; Maret: demo genap 4 minggu, paket mulai untuk disetujui; April ukuran minimum, Mei separuh, Juni penuh. Cadangan: Server crypto belum ada: XAU jalan lebih dulu lewat EA MT5, bot crypto tetap manual. Peluang: Penilaian: 80% bila server ada paling lambat 1 Februari, 30% bila tidak.",
+   "peta"
+  ],
+  [
+   "Strategi · Skill bot",
+   "SNR gagal tahap 2 di keempat bot (Intraday 7 putaran). Langkah: Definisi baru: SNR sebagai penentu ukuran posisi di modul yang lemah, bukan saringan; Mulai dari bot dengan modul lemah yang jelas: XAU (balik arah) dan Intraday (jual pagi); Skill ke-2 baru mulai setelah SNR lulus tahap 2. Cadangan: Definisi baru gagal lagi di akhir Februari: minta keputusan Anda, lanjut SNR atau pindah skill. Peluang: Penilaian: 20%.",
+   "peta"
+  ],
+  [
+   "Strategi · Hasil gabungan",
+   "Backtest gabungan versi Januari 5,9% per bulan, drawdown 20%. Langkah: Rem: risiko separuh di drawdown 15%, berhenti di 25%; Risiko per bot tidak dinaikkan untuk mengejar target; Tiap bulan hasil live dibandingkan dengan simulasi. Cadangan: Dua bulan berturut-turut di bawah separuh backtest: risiko diturunkan sampai sebabnya ketemu. Peluang: Hitungan: ≥ 2% per bulan di kuartal 2 77% (55% bila live separuh backtest). Drawdown ≤ 20% 95% (80%).",
+   "peta"
+  ],
+  [
+   "Strategi · Pengelolaan",
+   "Laporan bulanan sudah dijadwalkan di rencana. Langkah: Tiap akhir bulan: tercapai atau gagal, sebabnya, dan jalur yang diganti cadangannya; Target kerja yang telat 7 hari dilaporkan tanpa menunggu akhir bulan. Peluang: Penilaian: 95%.",
+   "peta"
   ]
  ],
  "proses": [
@@ -1106,6 +1146,11 @@
    "tanggal": "2026-12-28",
    "judul": "Target semester 1 dikunci",
    "isi": "Anda mengunci target semester 1. Delapan jalur strategi disusun, dan setiap target dipegang satu jalur dengan cadangannya. Pencarian mesin FX dilanjutkan tanpa batas tanggal."
+  },
+  {
+   "tanggal": "2026-12-28",
+   "judul": "Koreksi simulasi gabungan",
+   "isi": "Empat bot versi Januari di backtest tumbuh 5,9% per bulan dengan drawdown 20%. Angka sebelumnya, 4,8% dan 23%, memakai potongan biaya mesin Swing lama."
   }
  ],
  "standar": {

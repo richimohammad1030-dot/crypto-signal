@@ -21,7 +21,7 @@
     <div class="mesin" id="sistem"></div>
   </section>
   <section class="papan" style="margin-top:20px">
-    <div class="papan-kepala"><h2 id="judul-standar">Standar kualitas</h2><span class="alis">Patokan sebelum sebuah versi dirilis</span></div>
+    <div class="papan-kepala"><h2 id="judul-standar">Standar kualitas</h2><span class="alis" id="ket-standar">Patokan sebelum sebuah versi dirilis</span></div>
     <div class="sel" id="standar" style="--n:5"></div>
     <div class="kecil redup" style="padding:12px 20px;border-top:1px solid var(--garis)">Ditambah standar pendukung lain, seperti ketahanan terhadap perubahan kondisi pasar dan pengujian pada data baru.</div>
   </section>
@@ -51,13 +51,14 @@ var STANDAR = [];
 var CADANGAN = {"judul": "Pengembangan 2026", "tenggat": "2026-12-31", "rilis": {"xau": "live", "fx": "uji_maju", "swing": "live", "intraday": "live"}, "standar": [["T1", "Konsisten setiap tahun", "Tidak ada tahun kalender yang merugi setelah biaya."], ["T2", "Adaptif terhadap kondisi pasar", "Tetap layak ketika karakter pasar berubah, dengan pengaman risiko otomatis."], ["T3", "Profit factor di atas 1,1", "Total profit minimal 1,1 kali total kerugian."], ["T4", "Win rate minimal 40%", "Proporsi trade yang berakhir profit."], ["T5", "Pertumbuhan minimal 10% per tahun", "Dihitung pada tingkat risiko yang digunakan live."], ["T6", "Drawdown maksimal 20%", "Penurunan ekuitas terdalam dari puncak."], ["T7", "Maksimal 10 kekalahan beruntun", "Menjaga ketahanan modal dan psikologis."], ["T8", "Frekuensi peluang memadai", "Jumlah peluang per minggu sesuai standar tiap sistem."], ["T9", "Teruji pada data baru", "Kinerja di luar periode pengembangan sejalan dengan hasil historis."], ["T10", "Analisa teknikal lanjutan", "Tahap awal pengembangan, sebagai persiapan peningkatan pada 2027."]], "linimasa": [["24 Nov 2026", "Program pengembangan dimulai", "Seluruh sistem diukur terhadap 10 standar kualitas."], ["Desember 2026", "Pengujian & penyempurnaan berkelanjutan", "Versi kandidat diuji setiap hari; hanya yang lolos standar yang dirilis."], ["31 Des 2026", "Evaluasi akhir tahun", "Penilaian akhir pencapaian standar setiap sistem."], ["2027", "Peningkatan tahap berikutnya", "Penerapan analisa teknikal lanjutan secara bertahap pada sistem live."]]};   // dipakai bila data.json belum memuat "publik"
 function gambarPublik(P) {
   STANDAR = P.standar || [];
-  $("standar").innerHTML = [
+  if (P.kartu) $("ket-standar").textContent = "Target pengembangan semester ini";
+  $("standar").innerHTML = (P.kartu || [
     ["0", "tahun merugi", "Konsisten setiap tahun kalender"],
     ["≥ 40%", "win rate", "Proporsi trade yang berakhir profit"],
     ["≤ 20%", "drawdown", "Penurunan ekuitas terdalam"],
     ["> 1,1", "profit factor", "Profit dibanding kerugian"],
     ["≥ 10%", "pertumbuhan / tahun", "Pada risiko yang digunakan live"]
-  ].map(function (x) {
+  ]).map(function (x) {
     return '<div><div class="besar"><b>' + x[0] + '</b></div><div class="mono kecil" style="font-weight:600;margin-top:4px">' + x[1] + '</div><div class="kecil redup" style="margin-top:2px">' + x[2] + '</div></div>';
   }).join("");
   var R = P.rencana; if (R) {
@@ -79,10 +80,10 @@ function kotak(j, v, k) { return '<div><div class="alis">' + j + '</div><div cla
 mentah("docs/data.json").then(function (d) {
   var P = (d.publik && d.publik.standar) ? d.publik : CADANGAN; gambarPublik(P);
   var ids = STANDAR.map(function (x) { return x[0]; }), maks = ids.length, tot = 0, n = {};
-  URUT.forEach(function (b) { var L = (d.bot[KUNCI_RISET[b]] || {}).lolos_terbaik || {}; n[b] = ids.filter(function (k) { return L[k]; }).length; tot += n[b]; });
+  URUT.forEach(function (b) { var L = Object.assign({}, (d.bot[KUNCI_RISET[b]] || {}).lolos_terbaik, (P.capaian || {})[b]); n[b] = ids.filter(function (k) { return L[k]; }).length; tot += n[b]; });
   var w = d.waktu || {}, tg = new Date((P.tenggat || "2026-12-31") + "T00:00:00"), th = tg.getFullYear();
   var tgTeks = tg.toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric"});
-  $("ringkas").innerHTML = kotak("Standar terpenuhi", tot + "/" + (maks * 4), Math.round(tot / (maks * 4) * 100) + "% dari target " + th) +
+  $("ringkas").innerHTML = kotak("Standar terpenuhi", tot + "/" + (maks * 4), Math.round(tot / (maks * 4) * 100) + "% dari target " + (P.kartu ? "semester ini" : th)) +
     kotak("Sisa waktu", (w.sisa != null ? w.sisa : "–") + " hari", "Tenggat " + tgTeks) +
     kotak("Skenario diuji", ((d.ringkas && d.ringkas.varian_total) || 0).toLocaleString("id-ID"), "Pengujian kumulatif seluruh sistem") +
     '<div id="rilis"><div class="alis">Rilis terakhir</div><div style="margin-top:8px;font:700 16px/1.3 var(--f-teks)">…</div></div>';
@@ -107,7 +108,7 @@ function rilis() {
     if (x && el) el.textContent = "Rilis terakhir: " + t(x);
   });
 }
-supa("bot_changelog?select=bot,tanggal,judul&order=tanggal.desc,id.desc&limit=50").then(function (r) { LOG = r; rilis(); }).catch(function () {});
+supa("bot_changelog?select=bot,tanggal,judul&order=tanggal.desc,id.desc&limit=50" + sampaiHariIni()).then(function (r) { LOG = r; rilis(); }).catch(function () {});
 </script>
 </body>
 </html>

@@ -236,6 +236,11 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
 .gerb b{display:block;font:700 13px var(--f-teks);color:var(--tinta);margin-bottom:4px}
 .kerja{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;font-size:13.5px;line-height:1.5;color:var(--tinta2)}
 .kerja b{display:block;color:var(--tinta);font:700 13px var(--f-teks);margin-bottom:2px}
+.jl{display:grid}.jl details{border-top:1px solid var(--garis)}.jl details:first-child{border-top:0}
+.jl summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 2px;cursor:pointer;list-style:none;font-size:13.5px;line-height:1.5;color:var(--tinta2)}
+.jl summary::-webkit-details-marker{display:none}.jl summary b{color:var(--tinta);font:700 14px var(--f-teks)}.jl summary .n{font:500 12px var(--f-angka);color:var(--redup);text-align:right}.jl summary>span:last-child{grid-column:1/-1}
+.jl .is{padding:0 2px 14px;font-size:13.5px;line-height:1.55;color:var(--tinta2);max-width:78ch}.jl ol{margin:0 0 8px;padding-left:18px}.jl .is p{margin:0 0 6px}.jl .is p b{color:var(--tinta)}
+.jl .tt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.jl .tt button{font:500 11.5px var(--f-angka);min-height:28px;padding:4px 8px;border:1px solid var(--garis);border-radius:var(--r-kecil);background:none;color:var(--tinta2);cursor:pointer}.jl .tt button.ok{border-color:var(--naik);color:var(--naik)}
 .pros{display:grid}
 .pros>div{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--garis);font-size:13.5px;line-height:1.5;color:var(--tinta2)}
 .pros>div:first-child{border-top:0;padding-top:0}
@@ -310,6 +315,8 @@ pre.lap{white-space:pre-wrap;font:12px/1.5 var(--f-angka);color:var(--tinta2);ba
   <div class="dash" id="tab-rencana" style="display:none">
     <section class="p"><div class="pk"><h2>Peta 2027</h2><span id="renStatus"></span></div><div class="peta" id="peta"></div></section>
     <section class="p" id="renIsi"><div class="kosong2">Memuat…</div></section>
+    <section class="p" id="renStr" style="display:none"><div class="pk"><h2>Strategi per target</h2><span class="kecil redup" id="strSkor"></span></div><div class="jl" id="strJalur"></div>
+      <p class="kecil redup" style="margin:10px 0 0">Tiap target dipegang satu jalur. Tekan jalur untuk langkah dan cadangannya, tekan nomor target untuk membuka bulannya.</p></section>
     <section class="p"><div class="pk"><h2>Kualitas model, 4 bot sebagai satu modal</h2><span class="kecil redup" id="kualTgl"></span></div><div class="kual" id="kual"></div>
       <p class="kecil redup" style="margin:10px 0 0">Simulasi dari data sejak 2022 pada risiko sekarang, dengan XAU versi uji. Hasil live biasanya lebih rendah. Angka kecil = perubahan sejak pengukuran pertama.</p></section>
     <section class="p"><div class="pk"><h2>Cara rencana ini dijalankan</h2></div><div class="kerja" id="renKerja"></div></section>
@@ -543,8 +550,20 @@ function rencana() {
   $("renStatus").innerHTML = REN.status === "terkunci" ? '<span class="lencana lolos">Target terkunci</span>' : kunci ? '<button class="lnk" id="renKunci">draf · kunci target</button>' : '<span class="lencana kurang">Draf</span>';
   if ($("renKunci")) $("renKunci").onclick = function () { bukaKeputusan(kunci); };
   $("renIsi").innerHTML = rincian(f, f.jenis === "bulan" ? namaP(f) + " 2027" : namaP(f), kini[f.id] ? " · berjalan" : hariIni() > f.selesai ? " · selesai" : "", "Target");
-  $("renKerja").innerHTML = (REN.cara_kerja || []).map(function (x) { return '<div><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</div>'; }).join("");
+  strategiTarget();
+  $("renKerja").innerHTML = (REN.cara_kerja || []).filter(function (x) { return x[2] !== "peta"; }).map(function (x) { return '<div><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</div>'; }).join("");
   $("renProses").innerHTML = (REN.proses || []).slice().reverse().map(function (x) { return '<div><time>' + tgl(x.tanggal) + '</time><span><b>' + esc(x.judul) + '</b>' + esc(x.isi) + '</span></div>'; }).join("");
+}
+function strategiTarget() {                                                         // peta strategi per target (28 Des 2026): rencana_2027.json -> peta
+  var J = (REN.peta || {}).jalur || []; if (!J.length) return; var T = {}, tot = 0, ok = 0, buka = {};
+  REN.periode.forEach(function (p) { p.target.forEach(function (x) { T[x.id] = [x, p.id]; }); });
+  $("strJalur").querySelectorAll("details[open]").forEach(function (d) { buka[d.dataset.k] = 1; });
+  $("strJalur").innerHTML = J.map(function (j) {
+    var L = j.target.filter(function (i) { return T[i]; }), n = L.filter(function (i) { return beres(T[i][0]); }).length; tot += L.length; ok += n;
+    return '<details data-k="' + esc(j.kode) + '"' + (buka[j.kode] ? " open" : "") + '><summary><b>' + esc(j.nama) + '</b><span class="n">' + n + '/' + L.length + ' tercapai</span><span>' + esc(j.kini) + '</span></summary><div class="is"><ol>' +
+      j.langkah.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol>' + (j.cadangan ? '<p><b>Cadangan:</b> ' + esc(j.cadangan) + '</p>' : "") + '<p><b>Peluang:</b> ' + esc(j.peluang) + '</p><div class="tt">' +
+      L.map(function (i) { return '<button class="' + (beres(T[i][0]) ? "ok" : "") + '" title="' + esc(T[i][0].teks) + '" onclick="RPILIH=\'' + T[i][1] + '\';rencana();$(\'renIsi\').scrollIntoView({behavior:\'smooth\'})">' + esc(i) + '</button>'; }).join("") + '</div></div></details>'; }).join("");
+  $("strSkor").textContent = ok + " dari " + tot + " target tercapai"; $("renStr").style.display = "";
 }
 function aktivitas() {
   $("aktivitas").innerHTML = (D.aktivitas || []).slice(0, 6).map(function (x) { return '<div><time>' + relatif(x.t * 1000) + '</time><span title="' + esc(x.pesan) + '">' + esc(x.pesan) + '</span></div>'; }).join("") || '<div class="redup">Belum ada aktivitas.</div>';

@@ -130,14 +130,14 @@ supa("bot_signals?select=bot&status=in.(pending,aktif)").then(function (r) {
 }).catch(function () { $("galat").style.display = "block"; });
 mentah("docs/data.json").then(function (d) {
   var P = d.publik || {}; RILIS = P.rilis || {}; gambar(); var ids = (P.standar || []).map(function (x) { return x[0]; }); if (!ids.length) ids = ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10"];
-  var n = 0; URUT.forEach(function (b) { var k = b === "swing" ? "crypto" : b, L = (d.bot && d.bot[k] && d.bot[k].lolos_terbaik) || {}; ids.forEach(function (t) { if (L[t]) n++; }); });
+  var n = 0; URUT.forEach(function (b) { var k = b === "swing" ? "crypto" : b, L = Object.assign({}, d.bot && d.bot[k] && d.bot[k].lolos_terbaik, (P.capaian || {})[b]); ids.forEach(function (t) { if (L[t]) n++; }); });
   var p = Math.round(n / (ids.length * 4) * 100);
   if (P.judul) $("judul-pg").textContent = $("judul-atas").textContent = P.judul;
   if (P.tenggat) $("tenggat-pg").textContent = "Tenggat " + new Date(P.tenggat + "T00:00:00").toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric"});
   $("persen").textContent = p + "%"; $("ms").textContent = n + " dari " + (ids.length * 4) + " standar terpenuhi";
   setTimeout(function () { $("relm").style.width = p + "%"; }, 100);
 }).catch(function () {});
-supa("bot_changelog?select=id,bot,tanggal,judul&order=tanggal.desc,id.desc&limit=3").then(function (r) {
+supa("bot_changelog?select=id,bot,tanggal,judul&order=tanggal.desc,id.desc&limit=3" + sampaiHariIni()).then(function (r) {
   $("log").innerHTML = r.length ? r.map(function (x) {
     return '<div class="bot-' + x.bot + '" style="padding:8px 0;border-top:1px solid var(--garis)"><div class="alis">' +
       new Date(x.tanggal).toLocaleDateString("id-ID", {day: "numeric", month: "short", year: "numeric"}) + ' · ' + (BOT[x.bot] ? BOT[x.bot].nama : "Umum") + '</div>' +

@@ -76,6 +76,8 @@ function supa(path) {
   return fetch(SUPA + "/rest/v1/" + path, {headers: {apikey: KUNCI, Authorization: "Bearer " + KUNCI}, cache: "no-store"})
     .then(function (r) { if (!r.ok) throw new Error("db " + r.status); return r.json(); });
 }
+/* catatan changelog bertanggal depan baru tampil pada harinya (WIB) */
+function sampaiHariIni() { return "&tanggal=lte." + new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); }
 function mentah(file) {
   return fetch(RAW + file + "?t=" + Math.floor(Date.now() / 60000), {cache: "no-store"})
     .then(function (r) { if (!r.ok) throw new Error(file); return r.json(); });

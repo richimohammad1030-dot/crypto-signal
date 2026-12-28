@@ -38,7 +38,7 @@ function gambar() {
   }).join("") : '<div class="kosong">Belum ada catatan.</div>';
 }
 gambarTab();
-supa("bot_changelog?select=*&order=tanggal.desc,id.desc").then(function (r) { L = r; gambar(); }).catch(function () { $("galat").style.display = "block"; });
+supa("bot_changelog?select=*&order=tanggal.desc,id.desc" + sampaiHariIni()).then(function (r) { L = r; gambar(); }).catch(function () { $("galat").style.display = "block"; });
 
 </script>
 </body>
