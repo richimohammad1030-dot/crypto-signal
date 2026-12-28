@@ -1,0 +1,35 @@
+<b>RISET CRYPTO</b>
+Selasa, 29 Des 2026 · sesi direktur (dini hari)
+────────────────────
+
+<b>⚖️ PENILAIAN UJI MAJU K4 (T9)</b>
+────────────────────
+<pre>Data 28 Des 23:46 WIB:
+ K4 24 trade, +0,26R
+ = 0,011R/trade
+ (syarat >= 0,042)
+ juara 17 trade, -2,25R
+Putusan pra-daftar:
+ TERLALU DINI (< 40)
+T9 tetap X
+Nilai ulang tiap >= 40
+ trade (±Feb 2027)</pre>
+
+<b>#124 BATAS SELL DI MESIN</b>
+────────────────────
+<pre>WF pilih 5/6/3/3/3
+ runtun stres 11 -> GAGAL
+Info (pasca-hoc):
+ N tetap 3/4/5 di mesin
+ runtun stres 9/10/10
+ 0 thn minus normal&stres
+-> usulan #125: N=4 tetap
+ diuji maju mulai 2027</pre>
+
+<b>MILESTONE (K4 @0,54%)</b>
+────────────────────
+<pre>T1 V normal, X stres 2025 PIT
+T6 V tipis  T7 V PIT 10
+ (stres daftar bot 11)
+T9 X (uji maju 24/40)</pre>
+Target tidak berubah.

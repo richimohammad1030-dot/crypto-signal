@@ -520,3 +520,7 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - WF memilih N=4 (2022, 2024-26) dan 5 (2023). Jahitan 2022-26: runtun 8/10 stres, 0 tahun minus normal & stres, 9,9/mgg, DD stres 16,8R. K4 dasar 10/11.
 - LOLOS aturan saringan #123. Batas: pasca-proses (slot bebas tidak diisi), hanya daftar bot, runtun stres tepat 10. #124 = batas DI MESIN + WF (CM021).
 - Bila #124 lolos: validasi PIT 2022-26 @0,54% C1/C2 + DD MTM butuh sesi project (data PIT tak ada di saringan malam). Usulan live butuh izin pemilik.
+
+## 29 Des 2026 (sesi direktur, dini hari) — PENILAIAN UJI MAJU K4 + hasil CM021
+- Uji maju K4 (riset/harian/crypto.md 28 Des 23:46 WIB): 24 trade +0,26R (0,011R/trade), juara 17 trade −2,25R. Putusan pra-daftar: TERLALU DINI (< 40). T9 tetap ❌. eksperimen/k4_ujimaju_penilaian_2026-12-29.md.
+- #124 (batas SELL di mesin, N dipilih WF): GAGAL — WF pilih 2023:N6 → runtun stres 11. N tetap 3/4/5: runtun stres 9/10/10, 0 tahun minus normal & stres → info pasca-hoc; #125 usulan uji maju N=4 mulai 2027.
