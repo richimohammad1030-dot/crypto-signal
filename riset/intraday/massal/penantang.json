@@ -1300,5 +1300,26 @@
   "oos": 2.1972400267074983,
   "minus": [],
   "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n3 u30 b0.5 k0.05 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-29",
+  "is_": 5.340198133504022,
+  "oos": 2.8565240377951016,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n3 u120 bNone k0.2 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-29",
+  "is_": 4.856230304602854,
+  "oos": 1.9876189006726357,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM010 ACAK revenge lanjut A sl1.5 tp1.5 h4": {
+  "sejak": "2026-12-29",
+  "is_": 4.839254551476982,
+  "oos": 2.1217693521344714,
+  "minus": [],
+  "status": "penantang"
  }
 }

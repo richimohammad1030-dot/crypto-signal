@@ -4646,5 +4646,50 @@
    2021
   ],
   "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N3 b0.4 k0.2 mon(540, 0.8, 0.25) kombo1.5": {
+  "sejak": "2026-12-29",
+  "is_": 0.6021280910437706,
+  "oos": 1.5250253259708777,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N6 b0.4 k0.3 mon(365, 0.9, 0.0) kombo1.0": {
+  "sejak": "2026-12-29",
+  "is_": 0.5722273297963208,
+  "oos": 2.1464446408188067,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N4 b0.5 k0.15 mon(540, 0.8, 0.25) kombo1.25": {
+  "sejak": "2026-12-29",
+  "is_": 0.5514791115591064,
+  "oos": 1.682459248376088,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N5 b0.4 k0.2 mon(180, 0.8, 0.5) kombo1.0": {
+  "sejak": "2026-12-29",
+  "is_": 0.5403859695696275,
+  "oos": 2.0257362946800272,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+IDw0.75 rezim(0, 0) kunci(3, 0.75, 0.2)": {
+  "sejak": "2026-12-29",
+  "is_": 0.5293964622720585,
+  "oos": 2.172586005056003,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
  }
 }

@@ -1321,5 +1321,40 @@
   "oos": 1.9481777507639118,
   "minus": [],
   "status": "penantang"
+ },
+ "CM009 ACAK TP0.25@0.5R stag3h<-0.1 impas+0.1 kunci-": {
+  "sejak": "2026-12-29",
+  "is_": 4.2180768330818115,
+  "oos": 2.1634723654894317,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.2@0.5R stag1.5h<-0.1 impas+0.1 kunci-": {
+  "sejak": "2026-12-29",
+  "is_": 4.184044404663494,
+  "oos": 2.5076738750498633,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM021 #124 WF batas SELL mesin jahit 2022-26": {
+  "sejak": "2026-12-29",
+  "is_": 3.590607624811322,
+  "oos": 2.439213851203134,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar B PW b0.3 k0.2 p1 d0.1 buf0.1 jeda4": {
+  "sejak": "2026-12-29",
+  "is_": 2.7076075299989153,
+  "oos": 2.123507205014628,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar A PW b0.3 k0.2 p0.75 d0.0 buf0.25 jedaNone": {
+  "sejak": "2026-12-29",
+  "is_": 1.9748735742933967,
+  "oos": 1.9345625535964877,
+  "minus": [],
+  "status": "penantang"
  }
 }

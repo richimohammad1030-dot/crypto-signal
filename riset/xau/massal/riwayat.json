@@ -699,5 +699,16 @@
    "pf": 1.2404077985035393,
    "rasio": 0.5701908219066986
   }
+ },
+ {
+  "tanggal": "2026-12-29",
+  "n_varian": 494,
+  "n_penantang": 108,
+  "terbaik": {
+   "nama": "X021 ACAK modul2 DONw0.75+IDw1.0 rezim(1, 1) kunciNone",
+   "minus": 0,
+   "pf": 1.2198810497848904,
+   "rasio": 0.6613690479616309
+  }
  }
 ]

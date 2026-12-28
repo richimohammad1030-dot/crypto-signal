@@ -4725,5 +4725,95 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026122818-22": {
+  "sejak": "2026-12-29",
+  "is_": 1.0382342954829564,
+  "oos": 0.6137900734062456,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F016 ACAK t7-keluar b1.25 k0.05 p1.0 f0.33 rng50 monPF0.5 jedaNone": {
+  "sejak": "2026-12-29",
+  "is_": 0.7762208983704318,
+  "oos": 0.5446215259603778,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.25 SUS+N3 er5 atas q0.85 w0 N3 mom20 atas q0.8 w0.5": {
+  "sejak": "2026-12-29",
+  "is_": 1.2274095001347565,
+  "oos": 0.4333657055413983,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.75/1.5 B3 er5 atas q0.7 w0.5 monPF pair 730h<1.1": {
+  "sejak": "2026-12-29",
+  "is_": 1.1627727270647343,
+  "oos": 0.49846582267650374,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.5 B3 er5 bawah q0.1 w0 monPF strat 365h<0.9 jeda6": {
+  "sejak": "2026-12-29",
+  "is_": 1.0964500345998518,
+  "oos": 0.5014982431803889,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 SUS vol bawah q0.2 w0.5 monPF pair 730h<0.9": {
+  "sejak": "2026-12-29",
+  "is_": 1.074913033236211,
+  "oos": 0.5010209456375857,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.25 B3 vol bawah q0.3 w0.5 SUS er20 bawah q0.3 w0.5": {
+  "sejak": "2026-12-29",
+  "is_": 1.0416328574625577,
+  "oos": 0.5516784915200902,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.5 SUS er5 bawah q0.15 w0.5 B3 rng5 bawah q0.1 w0.5 monPF strat 730h<0.9": {
+  "sejak": "2026-12-29",
+  "is_": 1.0363841947432744,
+  "oos": 0.40006744888844736,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.25 SUS+N3 er20 atas q0.8 w0.5 jeda6": {
+  "sejak": "2026-12-29",
+  "is_": 1.0274866954016284,
+  "oos": 0.42821755857332783,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr0.25/1.5 B3 er20 atas q0.85 w0.5": {
+  "sejak": "2026-12-29",
+  "is_": 1.005626609930272,
+  "oos": 0.4632976186848113,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
  }
 }
