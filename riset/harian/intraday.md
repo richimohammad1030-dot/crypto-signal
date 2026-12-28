@@ -1,72 +1,76 @@
-# Rutinitas harian INTRADAY · Sun 27 Dec 2026 23:46 WIB
+# Rutinitas harian INTRADAY · Mon 28 Dec 2026 23:46 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Unduh 15 menit OK (1.2 mnt)
+### Unduh 15 menit OK (1.4 mnt)
 ```
-BTC     candle 15m  244908
-ETH     candle 15m  244908
-BNB     candle 15m  244908
-SOL     candle 15m  223535
-XRP     candle 15m  244908
-TRX     candle 15m  244908
-HYPE    candle 15m    9048
-ZEC     candle 15m  244908
-DOGE    candle 15m  244908
-LINK    candle 15m  244908
-NEAR    candle 15m  217395
-ADA     candle 15m  244908
-XLM     candle 15m  244908
-BCH     candle 15m  244908
-LTC     candle 15m  244908
-UNI     candle 15m  219995
-AVAX    candle 15m  219501
-SUI     candle 15m  128084
-GRAM    candle 15m   17124
-HBAR    candle 15m  244908
-TAO     candle 15m   95060
-SHIB    candle 15m  197465
-ENA     candle 15m   95940
-AAVE    candle 15m  217307
-QNT     candle 15m  189805
-ONDO    candle 15m   60012
-PUMP    candle 15m   45330
-ASTER   candle 15m   42932
-WLD     candle 15m  120224
-DOT     candle 15m  222795
-WLFI    candle 15m   46288
-SKY     candle 15m   44772
-PEPE    candle 15m  127868
-ICP     candle 15m  197409
-ARB     candle 15m  132003
-MORPHO  candle 15m   43208
-ETC     candle 15m  244908
-JST     candle 15m  223535
-ALGO    candle 15m  244908
-POL     candle 15m   80188
-JUP     candle 15m  101860
-RENDER  candle 15m   84900
-ATOM    candle 15m  244908
-FIL     candle 15m  217251
-INJ     candle 15m  216727
-AERO    candle 15m   15652
-ZRO     candle 15m   88336
-CAKE    candle 15m  205131
-APT     candle 15m  146939
-NIGHT   candle 15m   27942
+BNB     candle 15m  245004
+BTC     candle 15m  245004
+ETH     candle 15m  245004
+SOL     candle 15m  223631
+TRX     candle 15m  245004
+XRP     candle 15m  245004
+HYPE    candle 15m    9144
+ZEC     candle 15m  245004
+DOGE    candle 15m  245004
+LINK    candle 15m  245004
+NEAR    candle 15m  217491
+ADA     candle 15m  245004
+LTC     candle 15m  245004
+BCH     candle 15m  245004
+XLM     candle 15m  245004
+UNI     candle 15m  220091
+SUI     candle 15m  128180
+AVAX    candle 15m  219597
+GRAM    candle 15m   17220
+TAO     candle 15m   95156
+HBAR    candle 15m  245004
+ENA     candle 15m   96036
+SHIB    candle 15m  197561
+AAVE    candle 15m  217403
+PUMP    candle 15m   45426
+QNT     candle 15m  189901
+ONDO    candle 15m   60108
+ASTER   candle 15m   43028
+WLD     candle 15m  120320
+DOT     candle 15m  222891
+WLFI    candle 15m   46384
+SKY     candle 15m   44868
+PEPE    candle 15m  127964
+MORPHO  candle 15m   43304
+ARB     candle 15m  132099
+ICP     candle 15m  197505
+ETC     candle 15m  245004
+ALGO    candle 15m  245004
+JST     candle 15m  223631
+JUP     candle 15m  101956
+POL     candle 15m   80284
+RENDER  candle 15m   84996
+ATOM    candle 15m  245004
+INJ     candle 15m  216823
+FIL     candle 15m  217347
+AERO    candle 15m   15748
+ZRO     candle 15m   88432
+CAKE    candle 15m  205227
+NIGHT   candle 15m   28038
+APT     candle 15m  147035
 ```
 
 ### Penyebab SL 7 hari + kesetaraan OK (1.1 mnt)
 ```
-Trade live tutup 7 hari terakhir: 5 · SL: 1 · total -0.09R
-Kesetaraan sejak 2026-10-30T09:00 UTC: live 31 trade (+2.60R) · replay 32 trade (+3.27R) · beda 0 · hanya replay 1
+Trade live tutup 7 hari terakhir: 8 · SL: 4 · total -3.20R
+Kesetaraan sejak 2026-10-30T09:00 UTC: live 34 trade (-0.51R) · replay 35 trade (+0.16R) · beda 0 · hanya replay 1
   HANYA REPLAY ATOM B-short isi Thu 26 Nov 14:15 TP +0.65R
 - PUMP B-long isi Sat 26 Dec 10:15 @ 0.00312911 SL Sat 26 Dec 23:15 -1.04R → LONJAKAN: candle SL 3.5 ATR · khusus koin
-Ringkasan penyebab SL: LONJAKAN 1
+- PUMP B-long isi Mon 28 Dec 08:30 @ 0.00328033 SL Mon 28 Dec 13:00 -1.03R → LONJAKAN: candle SL 2.5 ATR · khusus koin
+- UNI B-long isi Mon 28 Dec 09:45 @ 4.4919 SL Mon 28 Dec 14:15 -1.04R → CELAH: B-long, BTC searah, ATR rel normal, SL setelah 4.5 jam · historis kondisi sama: SL 34% dari 899 (modul 32%) → NORMAL
+- TAO B-long isi Mon 28 Dec 11:15 @ 179.168 SL Mon 28 Dec 14:15 -1.04R → LONJAKAN: candle SL 3.1 ATR · BTC ikut (pasar)
+Ringkasan penyebab SL: LONJAKAN 3, CELAH 1
 CELAH berulang 28 hari: ('B-short', 'searah', 'normal') · 4 SL dari 4 trade (100%) vs historis 32% (n 292) → BUKA IDE BARU
+CELAH berulang 28 hari: ('B-long', 'searah', 'normal') · 3 SL dari 5 trade (60%) vs historis 34% (n 899) → BUKA IDE BARU
 Tindakan: NEWS = aman; LONJAKAN = catat; DATA & CELAH = wajib dianalisa di laporan (pola berulang -> ide baru).
 ```
 
-### Bayangan OK (1.1 mnt)
+### Bayangan OK (1.2 mnt)
 ```
 Sejak 30 Oct 2026 16:00 WIB · normalisasi bobot I-25 = 1.426
 minggu    live n  live R replay n replay R  I-25 R  I35a R  I35b R   I36 R   I51 R
@@ -78,11 +82,12 @@ minggu    live n  live R replay n replay R  I-25 R  I35a R  I35b R   I36 R   I51
 2026-W49       4   -2.41        4    -2.40   -3.37   -1.75   -1.75   -2.40   +0.00
 2026-W50       4   -0.76        4    -0.75   -1.30   -0.76   +1.30   -0.75   +0.00
 2026-W52       5   -0.09        5    -0.12   +0.51   -0.76   -0.76   +0.25   +0.00
-total         31   +2.60       32    +3.27   -0.03   -0.68   +1.39   +0.34   +0.00
-Uji maju I-25 sejak 6 Nov: 30 trade · juara +1.96R · I-25 -0.03R · bobot rata-rata 0.92 · syarat usulan: >= 6 minggu & >= 60 trade
-Kandidat I-35 sejak 20 Nov (data baru saja): juara 18 trade -0.03R · I35a 17 trade -0.68R · I35b 15 trade +1.39R
-Kandidat I-36 sejak 21 Nov (data baru saja): juara 18 trade -0.03R · I36 16 trade +0.34R
+2026-W53       3   -3.11        3    -3.11   -1.09   -2.07   -1.03   -2.07   +0.00
+total         34   -0.51       35    +0.16   -1.12   -2.75   +0.36   -1.73   +0.00
+Uji maju I-25 sejak 6 Nov: 33 trade · juara -1.15R · I-25 -1.12R · bobot rata-rata 0.86 · syarat usulan: >= 6 minggu & >= 60 trade
+Kandidat I-35 sejak 20 Nov (data baru saja): juara 21 trade -3.14R · I35a 19 trade -2.75R · I35b 16 trade +0.36R
+Kandidat I-36 sejak 21 Nov (data baru saja): juara 21 trade -3.14R · I36 18 trade -1.73R
 Kandidat I-51 revenge A sejak 3 Des (ATURAN J): 0 trade +0.00R (tambahan di atas juara, slot sendiri)
-Kandidat SZ1.5 bersyarat (I-56) sejak 4 Des: milestone 13 trade -3.27R · SZ1.5 -2.18R (7 trade 0,5x) · menunggu auditor independen
+Kandidat SZ1.5 bersyarat (I-56) sejak 4 Des: milestone 16 trade -6.38R · SZ1.5 -4.25R (9 trade 0,5x) · menunggu auditor independen
 Kandidat: naik uji-maju bila >= 6 minggu & lebih baik dari juara; gagal bila 8 minggu tidak lebih baik
 ```
