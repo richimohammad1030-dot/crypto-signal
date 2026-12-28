@@ -19,6 +19,8 @@ const simpan = (k, v) => { try { localStorage.setItem("mtp-" + k, JSON.stringify
 const nama = (s) => (s === "XAUUSD" || s === "XAU" ? "XAU" : s.endsWith("USDT") ? s.slice(0, -4) : /^(?:EUR|GBP|USD|JPY|AUD|CAD|CHF|NZD){2}$/.test(s) ? s.slice(0, 3) + "/" + s.slice(3) : s);
 const dgs = (b, sym, v) => { const a = Math.abs(v); return b === "fx" ? (sym.endsWith("JPY") ? 3 : 5) : a >= 20 ? 2 : a >= 2 ? 3 : a >= 0.05 ? 4 : a >= 0.0001 ? 6 : 8; };
 const dg = (s) => dgs(s.b, s.sym, s.e), hrg = (s, v) => n(+v.toFixed(dg(s)), dg(s)), pct = (a, b, d = 2) => n(Math.abs(a / b - 1) * 100, d) + "%";
+const JM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>', CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19.5 7"/></svg>';
+const tanda = (s, x = "") => (s.st === "aktif" ? `<span class="st jalan ${x}"><i></i>Berjalan</span>` : s.st === "pending" ? `<span class="st tunggu ${x}">${JM}Menunggu</span>` : `<span class="st ${s.R > 0.05 ? "u" : s.R < -0.05 ? "r" : "n"} ${x}">${CK}Selesai${s.R == null ? "" : s.R > 0.05 ? ", untung" : s.R < -0.05 ? ", rugi" : ", impas"}</span>`);
 const lbl = (b) => (uji(b) ? ' <span class="lbl">Masa uji</span>' : ""), arah = (d) => (d > 0 ? "Beli" : "Jual");
 
 /* ---------- data ---------- */

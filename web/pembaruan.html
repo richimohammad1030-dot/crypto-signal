@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pembaruan · MyTradePro</title>
-<meta name="description" content="Perubahan pada setiap sistem dan target kualitas yang sedang dikejar.">
+<meta name="description" content="Perubahan pada setiap sistem dan kondisi terbarunya.">
 <meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -18,23 +18,23 @@
 <p class="galat" id="galat" hidden>Data belum bisa dimuat. Muat ulang halaman.</p>
 <div class="dua a" style="margin-top:26px">
   <section><div id="bot"></div><div id="log" style="margin-top:14px"><p class="kosong">Memuat…</p></div></section>
-  <div><section><h2>Target semester 1 2027</h2><p style="color:var(--ink2);margin:4px 0 12px">Hasil live sejauh ini dibandingkan dengan target. Target adalah arah pengembangan, bukan janji hasil.</p>
-    <div class="papan gulir"><table class="tb" id="tgt"></table></div><p class="k" style="margin-top:8px" id="tgtk"></p></section>
-  <section style="margin-top:38px"><h2>Agenda</h2><div id="agd" style="margin-top:12px"></div></section></div>
+  <div><section><h2>Kondisi sistem</h2><div id="knd" style="margin-top:12px"></div></section>
+  <section style="margin-top:38px" id="agdS"><h2>Segera berlaku</h2><div id="agd" style="margin-top:12px"></div></section></div>
 </div>
 </main>
 <script>
 "use strict";
-let LOG = [], bot = "semua", smua = false; const kini = new Date(Date.now() + 252e5).toISOString().slice(0, 10), AG = [["2027-01-01", "Versi baru Crypto Swing", "Pengelolaan posisi disempurnakan untuk hasil yang lebih stabil."], ["2027-01-04", "Versi baru XAU/USD", "Ukuran risiko menyesuaikan kualitas sinyal."], ["2027-03-31", "Keputusan kuartal pertama", "Sistem yang belum lolos syarat dasar dihentikan sementara."], ["2027-06-30", "Penilaian semester 1", "Seluruh sistem dinilai terhadap target di atas."]];
+let LOG = [], bot = "semua", smua = false; const kini = new Date(Date.now() + 252e5).toISOString().slice(0, 10), AG = [["2027-01-01", "Versi baru Crypto Swing", "Pengelolaan posisi disempurnakan untuk hasil yang lebih stabil."], ["2027-01-04", "Versi baru XAU/USD", "Ukuran risiko menyesuaikan kualitas sinyal."]];
 const hari = (t, y) => new Date(t + "T12:00:00+07:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", ...(y ? { year: "numeric" } : {}) });
 const gambar = () => { const L = LOG.filter((x) => bot === "semua" || x.bot === bot || x.bot === "semua"); $("log").innerHTML = L.slice(0, smua ? 999 : 8).map((x) => `<article class="lg"><small>${hari(x.tanggal, 1)}<br>${BOT[x.bot] || "Semua sistem"}</small><div><h3>${esc(x.judul)}</h3><p>${esc(x.isi)}</p></div></article>`).join("") || '<p class="kosong">Belum ada perubahan untuk sistem ini.</p>'; if (L.length > 8 && !smua) { $("log").insertAdjacentHTML("beforeend", `<button class="btn">Tampilkan ${L.length - 8} perubahan sebelumnya</button>`); $("log").lastChild.onclick = () => { smua = true; gambar(); }; } };
 document.addEventListener("DOMContentLoaded", () => {
   seg($("bot"), [["semua", "Semua"], ...Object.entries(BOT)], bot, (k) => { bot = k; gambar(); });
-  supa(`bot_changelog?select=bot,tanggal,judul,isi&tanggal=lte.${kini}&order=tanggal.desc,id.desc`).then((r) => { LOG = r; gambar(); }).catch(gagal);
+  supa(`bot_changelog?select=bot,tanggal,judul,isi&tanggal=lte.${kini}&order=tanggal.desc,id.desc`).then((r) => { LOG = r; gambar(); document.dispatchEvent(new Event("log")); }).catch(gagal); document.addEventListener("log", () => kond());
   $("agd").innerHTML = AG.filter((x) => x[0] > kini).map(([t, j, i]) => `<article class="lg"><small>${hari(t, 1)}</small><div><h3>${j}</h3><p>${i}</p></div></article>`).join("");
-  hasil().then((H) => { segar(H[H.length - 1].t1, "Transaksi terakhir"); const s = URUT.map((b) => stat(H.filter((h) => h.b === b))), sel = (ok, v) => `<td class="kanan h ${ok ? "naik" : ""}">${v}</td>`, N = ["XAU", "Forex", "Swing", "Intraday"];
-    $("tgt").innerHTML = `<thead><tr><th>Ukuran</th><th class="kanan">Target</th>${N.map((x) => `<th class="kanan">${x}</th>`).join("")}</tr></thead><tbody><tr><td>Profit factor</td><td class="kanan pas">≥ 1,5</td>${s.map((x) => sel(x.pf >= 1.5, pfT(x))).join("")}</tr><tr><td>Win rate</td><td class="kanan pas">≥ 45%</td>${s.map((x) => sel(x.wr >= 0.45, wrT(x))).join("")}</tr><tr><td>Rugi beruntun</td><td class="kanan pas">≤ 10</td>${s.map((x) => sel(x.cm <= 10, x.cm)).join("")}</tr><tr><td>Transaksi</td><td class="kanan">–</td>${s.map((x) => sel(0, x.n)).join("")}</tr></tbody>`;
-    $("tgtk").textContent = "Hijau berarti sudah di target. Target lain, pertumbuhan 11% per tahun dan penurunan maksimal 20%, dinilai dari pengujian data bertahun-tahun karena catatan live masih pendek."; }).catch(gagal);
+  $("agdS").hidden = !$("agd").innerHTML;
+  const kond = () => { $("knd").innerHTML = URUT.map((b) => { const x = LOG.find((l) => l.bot === b), h = HH.find((v) => v.b === b); return `<article class="lg"><small>${uji(b) ? '<span class="st tunggu">Masa uji</span>' : '<span class="st jalan"><i></i>Aktif</span>'}</small><div><h3><a href="sistem.html#${b}">${BOT[b]}</a></h3><p>${h ? `Live sejak ${wib(h.t0, { day: "numeric", month: "short", year: "numeric" })}. ` : ""}${x ? `Perubahan terakhir ${hari(x.tanggal, 1)}.` : ""}${uji(b) ? " Pantau dulu atau gunakan risiko kecil." : ""}</p></div></article>`; }).join(""); };
+  let HH = []; kond(); hasil().then((H) => { HH = H; segar(H[H.length - 1].t1, "Transaksi terakhir"); kond(); }).catch(gagal);
+
 });
 </script>
 </body>

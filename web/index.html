@@ -19,9 +19,9 @@
   <div><h3>Jadwal berikutnya</h3><div class="jdw" id="jdw" style="margin-top:8px"></div></div>
 </section>
 <p class="galat" id="galat" hidden>Data belum bisa dimuat. Muat ulang halaman, atau lihat sinyal terbaru di Telegram.</p>
-<section class="bag"><header><div><h2>Posisi berjalan</h2><p>Titik menunjukkan harga terakhir di antara stop loss dan target.</p></div><a href="sinyal.html">Semua sinyal</a></header>
+<section class="bag"><header><div><h2>Posisi berjalan<span id="nA"></span></h2><p>Titik menunjukkan harga terakhir di antara stop loss dan target.</p></div><a href="sinyal.html">Semua sinyal</a></header>
   <div class="papan" id="aktif"><p class="kosong">Memuat…</p></div></section>
-<section class="bag"><header><div><h2>Order menunggu</h2><p>Belum terisi. Dibatalkan otomatis bila harga tidak sampai ke entry.</p></div></header>
+<section class="bag"><header><div><h2>Order menunggu<span id="nP"></span></h2><p>Belum terisi. Dibatalkan otomatis bila harga tidak sampai ke entry.</p></div></header>
   <div class="papan" id="tunggu"><p class="kosong">Memuat…</p></div></section>
 <section class="bag"><header><div><h2>Hasil</h2><p>1R sama dengan risiko satu transaksi. Dengan risiko 1% saldo, +2R berarti untung sekitar 2%.</p></div><div id="masa"></div></header>
   <div class="papan"><div class="kv" id="kurva"></div><div class="gulir"><table class="tb" id="perbot"></table></div></div></section>
@@ -40,7 +40,7 @@ const baris = (s, i) => {
 };
 const gambarS = () => {
   const A = S.filter((s) => s.st === "aktif").sort((a, b) => rn(b, akhir(b)) - rn(a, akhir(a))), P = S.filter((s) => s.st === "pending").sort((a, b) => Math.abs(akhir(a) / a.e - 1) - Math.abs(akhir(b) / b.e - 1));
-  adaA = P.some((s) => s.akh);
+  adaA = P.some((s) => s.akh); $("nA").innerHTML = A.length ? `<span class="st jalan"><i></i>${A.length} berjalan</span>` : ""; $("nP").innerHTML = P.length ? `<span class="st tunggu">${JM}${P.length} menunggu</span>` : "";
   $("aktif").innerHTML = A.length ? `<table class="tb lip"><thead><tr><th>Instrumen</th><th>Arah</th><th style="width:34%">Stop loss ke target</th><th class="kanan">Harga terakhir</th><th class="kanan">Sejak rilis</th><th class="kanan">Berjalan</th></tr></thead><tbody>${A.map(baris).join("")}</tbody></table>` : '<p class="kosong">Tidak ada posisi berjalan saat ini.</p>';
   $("tunggu").innerHTML = P.length ? `<table class="tb lip"><thead><tr><th>Instrumen</th><th class="kanan">Order</th><th>Entry</th><th class="kanan">Stop loss</th><th class="kanan">Target</th><th class="kanan">Harga terakhir</th>${adaA ? '<th class="kanan">Berlaku sampai</th>' : ""}</tr></thead><tbody>${P.map(baris).join("")}</tbody></table>` : '<p class="kosong">Tidak ada order menunggu saat ini.</p>';
   gerak($("aktif")); if (S.length) segar(Math.max(...S.map((s) => s.u)));

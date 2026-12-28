@@ -23,16 +23,17 @@
 </main>
 <script>
 "use strict";
-const q = new URLSearchParams(location.search); let bot = BOT[q.get("bot")] ? q.get("bot") : "semua", pilih = q.get("id"), S = [], Z = [], chart = null, tampil = "", KD = 0;
-const HSL = (r) => (r > 0.05 ? "Untung" : r < -0.05 ? "Rugi" : "Impas"), ada = (x) => bot === "semua" || x.b === bot;
+const q = new URLSearchParams(location.search); let bot = BOT[q.get("bot")] ? q.get("bot") : "semua", pilih = q.get("id"), S = [], Z = [], chart = null, tampil = "", tab = null;
+const kel = (s) => (jalan(s) ? s.st : "selesai"), HSL = (r) => (r > 0.05 ? "Untung" : r < -0.05 ? "Rugi" : "Impas"), ada = (x) => bot === "semua" || x.b === bot;
 const baris = (s) => {
   const p = s.c ? akhir(s) : null, z = !jalan(s);
-  return `<button class="it" data-s="${esc(s.id)}" aria-pressed="${s.id === pilih}"><b>${esc(s.k)} <small>${esc(s.side)}</small></b><span style="font-weight:600">${z ? (s.R == null ? "–" : RH(s.R, 2)) : s.st === "aktif" ? RH(rn(s, p)) : pct(p, s.e)}</span><small>${bot === "semua" ? BOT[s.b] : "Rilis " + tgl(s.t)}</small><small>${z ? tgl(s.z || s.u) : s.st === "aktif" ? hrg(s, p) : "ke entry"}</small>${s.st === "aktif" ? jalur(s) : ""}</button>`;
+  return `<button class="it" data-s="${esc(s.id)}" aria-pressed="${s.id === pilih}"><span class="at"><b>${esc(s.k)} <small>${esc(s.side)}</small></b>${tanda(s)}</span><span style="font-weight:600;white-space:nowrap">${z ? (s.R == null ? "–" : RH(s.R, 2)) : s.st === "aktif" ? RH(rn(s, p)) : pct(p, s.e)}</span><small>${bot === "semua" ? BOT[s.b] : "Rilis " + tgl(s.t)}</small><small>${z ? tgl(s.z || s.u) : s.st === "aktif" ? hrg(s, p) : "ke entry"}</small>${s.st === "aktif" ? jalur(s) : ""}</button>`;
 };
 const daftar = () => {
-  const A = S.filter((s) => ada(s) && s.st === "aktif"), P = S.filter((s) => ada(s) && s.st === "pending"), C = Z.filter(ada), g = (t, L, k) => `<h3>${t}<span>${L.length}</span></h3>${L.map(baris).join("") || `<p class="kosong" style="border-bottom:1px solid var(--garis)">${k}</p>`}`;
-  $("dft").innerHTML = g("Berjalan", A, "Tidak ada posisi berjalan.") + g("Menunggu", P, "Tidak ada order menunggu.") + g("Selesai, 14 hari terakhir", C, "Belum ada yang selesai."); gerak($("dft"));
-  const v = [...S, ...Z].find((s) => s.id === pilih) || A[0] || P[0] || C[0]; if (!v) { $("det").innerHTML = '<p class="kosong">Belum ada sinyal untuk sistem ini. Lihat jadwalnya di halaman Sistem.</p>'; return; }
+  const A = S.filter((s) => ada(s) && s.st === "aktif"), P = S.filter((s) => ada(s) && s.st === "pending"), C = Z.filter(ada), G = { aktif: A, pending: P, selesai: C }, ps = [...S, ...Z].find((s) => s.id === pilih);
+  if (!tab) tab = ps ? kel(ps) : A.length ? "aktif" : P.length ? "pending" : "selesai"; const L = G[tab], y = $("dft").scrollTop;
+  $("dft").innerHTML = `<div class="sts">${[["aktif", "Berjalan", A.length ? "<i></i>" : ""], ["pending", "Menunggu", JM], ["selesai", "Selesai", CK]].map(([k, t, i]) => `<button data-k="${k}" aria-pressed="${k === tab}"><b>${G[k].length}</b><span>${i}${t}</span></button>`).join("")}</div>${tab === "selesai" && L.length ? '<p class="k" style="padding:9px 16px;border-bottom:1px solid var(--garis)">14 hari terakhir, terbaru di atas</p>' : ""}${L.map(baris).join("") || `<p class="kosong">${{ aktif: "Tidak ada posisi berjalan saat ini.", pending: "Tidak ada order menunggu saat ini.", selesai: "Belum ada yang selesai dalam 14 hari." }[tab]}</p>`}`; $("dft").scrollTop = y; gerak($("dft"));
+  const v = ps && kel(ps) === tab && ada(ps) ? ps : L[0] || A[0] || P[0] || C[0]; if (!v) { $("det").innerHTML = '<p class="kosong">Belum ada sinyal untuk sistem ini. Lihat jadwalnya di halaman Sistem.</p>'; return; }
   if (v.id !== pilih && innerWidth < 960) $("tata").classList.remove("buka"); pilih = v.id; tandai(); if (tampil !== v.id + v.u) rinci(v);
 };
 const tandai = () => $("dft").querySelectorAll(".it").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === pilih));
@@ -50,8 +51,8 @@ const fakta = (s, L) => `<dl class="fk">${L.filter(Boolean).map(([a, b]) => `<di
 const rinci = async (s) => {
   tampil = s.id + s.u; const z = !jalan(s); if (!s.c || !s.an) { try { const [x] = await supa(`bot_signals?select=candles,analisa&id=eq.${encodeURIComponent(s.id)}`); if (x) { s.c = x.candles && x.candles.length ? x.candles : null; s.an = x.analisa || ""; } } catch (e) { /* chart kosong */ } if (s.id !== pilih) return; }
   const p = akhir(s), r = z ? s.R : rn(s, p), PS = pasang(s), kv = { HIGH: "tinggi", MEDIUM: "sedang", LOW: "rendah" }[s.kv], tR = s.tp == null ? null : Math.abs(s.tp - s.e) / Math.abs(s.e - s.s0);
-  const besar = s.st === "pending" ? "Menunggu" : r == null ? "–" : RH(r, z ? 2 : 1), ar = s.d > 0 ? "Buy" : "Sell";
-  $("det").innerHTML = `<button class="btn kembali" id="kb">Kembali ke daftar</button><div class="jd"><div><h2>${esc(s.side)} ${esc(s.k)}</h2><small>${BOT[s.b]}${lbl(s.b)}<br>Rilis ${tgl(s.t)} WIB${kv ? `, keyakinan ${kv}` : ""}</small></div><div><strong>${besar}</strong><small>${z ? (s.R == null ? "Tidak berlaku" : HSL(s.R)) : s.st === "aktif" ? `berjalan ${lama(Date.now() / 1e3 - s.t)}` : `jarak ${pct(p, s.e)} ke entry`}</small></div></div>
+  const besar = s.st === "pending" ? pct(p, s.e) : r == null ? "–" : RH(r, z ? 2 : 1), ar = s.d > 0 ? "Buy" : "Sell";
+  $("det").innerHTML = `<button class="btn kembali" id="kb">Kembali ke daftar</button><div class="jd"><div><p style="margin-bottom:8px">${tanda(s, "bsr")}</p><h2>${esc(s.side)} ${esc(s.k)}</h2><small>${BOT[s.b]}${lbl(s.b)}<br>Rilis ${tgl(s.t)} WIB${kv ? `, keyakinan ${kv}` : ""}</small></div><div><strong>${besar}</strong><small>${z ? (s.R == null ? "Tidak berlaku" : HSL(s.R)) : s.st === "aktif" ? `berjalan ${lama(Date.now() / 1e3 - s.t)}` : "lagi ke entry"}</small></div></div>
 <p class="cerita">${cerita(s)}</p>${z ? "" : jalur(s)}
 <div class="lvl"><div><small>Stop loss</small><b class="${s.d * (s.sl - s.e) >= 0 ? "naik" : "turun"}">${hrg(s, s.sl)}</b><small>${pct(s.sl, s.e)} dari entry</small></div><div><small>Entry</small><b>${hrg(s, s.e)}</b><small>${esc(s.side)}</small></div><div><small>${sebagian(s) ? "Target 25% posisi" : "Target"}</small><b class="naik">${s.tp == null ? (uji(s.b) ? "Tutup 23:00" : "Lewat kabar") : hrg(s, s.tp)}</b><small>${s.tp == null ? "tanpa target harga" : `${pct(s.tp, s.e)} dari entry${sebagian(s) ? "" : `, ${n(tR, 1)} kali risiko`}`}</small></div><div><small>${z ? "Selesai" : "Harga terakhir"}</small><b>${z ? tgl(s.z || s.u) : hrg(s, p)}</b><small>${z ? "WIB" : `per ${s.c ? tgl(s.c[s.c.length - 1][0] + (s.tf === "M15" ? 900 : 3600)) : tgl(s.u)}`}</small></div></div>
 <div class="grafik" id="grafik"></div>
@@ -88,8 +89,8 @@ const grafik = (s) => {
 };
 const muat = () => Promise.all([terbuka(), supa(`bot_signals?select=${KOLOM}&status=in.(tp,sl,be)&order=closed_at.desc&limit=120`)]).then(([a, b]) => { S = a; const L = Object.fromEntries(Z.map((s) => [s.id, s])); Z = b.map(bentuk).filter(sah).map((s) => { const x = L[s.id]; if (x) { s.c = x.c; s.an = x.an; } return s; }); daftar(); const u = [...S, ...Z].map((s) => s.u); if (u.length) segar(Math.max(...u)); $("galat").hidden = true; }).catch(gagal);
 document.addEventListener("DOMContentLoaded", () => {
-  seg($("bot"), [["semua", "Semua"], ...Object.entries(BOT)], bot, (k) => { bot = k; pilih = null; tampil = ""; history.replaceState(null, "", k === "semua" ? "sinyal.html" : `?bot=${k}`); $("tata").classList.remove("buka"); daftar(); });
-  $("dft").onclick = (e) => { const b = e.target.closest(".it"); if (!b) return; pilih = b.dataset.s; const s = [...S, ...Z].find((x) => x.id === pilih); history.replaceState(null, "", `?bot=${bot === "semua" ? s.b : bot}&id=${encodeURIComponent(pilih)}`); tandai(); $("tata").classList.add("buka"); if (innerWidth < 960) scrollTo(0, 0); rinci(s); };
+  seg($("bot"), [["semua", "Semua"], ...Object.entries(BOT)], bot, (k) => { bot = k; pilih = null; tampil = ""; tab = null; history.replaceState(null, "", k === "semua" ? "sinyal.html" : `?bot=${k}`); $("tata").classList.remove("buka"); daftar(); });
+  $("dft").onclick = (e) => { const w = e.target.closest(".sts button"); if (w) { tab = w.dataset.k; $("dft").scrollTop = 0; daftar(); return; } const b = e.target.closest(".it"); if (!b) return; pilih = b.dataset.s; const s = [...S, ...Z].find((x) => x.id === pilih); history.replaceState(null, "", `?bot=${bot === "semua" ? s.b : bot}&id=${encodeURIComponent(pilih)}`); tandai(); $("tata").classList.add("buka"); if (innerWidth < 960) scrollTo(0, 0); rinci(s); };
   if (pilih) $("tata").classList.add("buka"); ulang(muat); document.addEventListener("tema", () => { const s = [...S, ...Z].find((x) => x.id === pilih); if (s) grafik(s); });
 });
 </script>
