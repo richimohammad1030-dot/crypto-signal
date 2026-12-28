@@ -40,7 +40,8 @@ Permintaan pemilik (24 Des 2026): mesin FX baru dicari dulu dan ditargetkan kete
 | R26 | SELESAI, gagal. Kemiringan kurva suku bunga (tambahan 27 Des) | us_DGS2/DGS10, jp_all, uk_kurva, ch_yield, ca/au (10 tahun BELUM dicek) | Selisih yield 10 tahun − 2 tahun antarnegara meramal arah mata uang [Ang & Chen 2010; Chen & Tsang 2013]. Beda dari R10 (perubahan yield 2 tahun) |
 | R27 | Kurs riil murah/mahal (tambahan 27 Des malam) | FRED RBxxBIS (BIS, kurs riil bulanan, 8 mata uang sejak 1994; akses dicek) | Mata uang yang kurs riilnya jauh di bawah rata-rata 5 tahunnya kembali pelan [Asness, Moskowitz & Pedersen 2013; Menkhoff dkk 2017 "Currency Value"]. Belum pernah diuji di proyek (grep: PPP, REER, kurs riil kosong). Awas: angka BIS bisa direvisi dan terbit ±pertengahan bulan berikutnya |
 | R28 | Premi risiko varian AS (tambahan 27 Des malam) | us_VIXCLS + m5 SPXUSD / Yahoo ^GSPC | VIX kuadrat dikurangi varians nyata = imbalan takut; bila tinggi, USD melemah terhadap mata uang lain 1-4 minggu berikutnya [Londono & Zhou 2017, JFE]. Beda dari F6 (tingkat VIX): cek dulu PRADAFTAR push 22 Des |
-| R29 | Gabungan delapan sinyal lambat, dieksekusi harian 07:00-23:00 WIB (tambahan 28 Des, chat project) | hasil r10 r12 r17 r18 r21 r22 r25 r26 | Sedang dikerjakan chat project 28 Des; sesi terjadwal lanjut ke R27. Aturan: PRADAFTAR_R29.md |
+| R29 | SELESAI, gagal. Gabungan delapan sinyal lambat, trade harian 07:00-23:00 WIB (28 Des, chat project) | hasil r10 r12 r17 r18 r21 r22 r25 r26 | Lihat Status |
+| R30 | DAHULUKAN. Arus tick akun Cent (tambahan 28 Des) | tick Exness Cent `ticks.ex2archive.com` (alat unduh: lihat bekal/ dan `riset/fx/bayangan_m4.py`; tahun mulai BELUM dicek) | Jumlah tick naik lawan turun dan kepadatan tick per jam = wakil arus order [Evans & Lyons 2002]; apakah arahnya berlanjut beberapa jam? Sumber data yang belum pernah dipakai sebagai sinyal. Masuk dan keluar di hari yang sama. Bila data mulai sesudah 2016, bagi masa data itu sendiri 60/40 dan tulis di pra-daftar |
 | R15 | Gabungan | pelengkap yang lolos | TRIO + pelengkap, risiko rata, `trio.mesin_akhir()` |
 
 Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis di pra-daftar.
@@ -66,7 +67,17 @@ Catatan data (25 Des): AUDJPY HistData 2012 hanya berisi 7-22 Okt; WTIUSD jarang
 | R24 | 27 Des 13:23 | GAGAL di PILIH: 6 varian, semua minus −0,27..−3,14; sebelum biaya pun ±0. UJI tersegel |
 | R25 | 27 Des 19:23 | GAGAL di PILIH: 9 varian, terbaik "komoditas dunia 26 minggu" -> AUD/NZD/CAD lawan JPY/EUR/CHF Sharpe +0,42, PF 1,12, 9/11 tahun; varian utama 13 minggu +0,01. Komoditas dan kurs bergerak di minggu yang sama, sisanya habis (mirip R10). UJI tersegel |
 | R26 | 27 Des 19:23 | GAGAL di PILIH: 9 varian (10 thn − 3 bln, data OECD bulanan karena yield harian AUD/NZD tidak ada), semua minus −0,10..−0,85. UJI tersegel |
+| R29 | 28 Des (chat project) | GAGAL di PILIH: 4 varian, utama Sharpe −0,07, PF 0,99, 4/11 tahun; tahan 24 jam −0,41. Delapan sinyal makro digabung tetap tidak menutup biaya. UJI tersegel |
 | R27 | berikutnya (28 Des 13:23) | Pra-daftar BELUM ditulis; tulis & push dulu |
+
+## Sesudah 31 Desember (pemilik, 28 Des 2026: cari terus sampai ketemu yang paling bagus)
+1. Pencarian tidak punya batas tanggal. Sejak 1 Januari: satu keluarga per hari (Sen, Sel, Kam, Jum, Sab 13:23 WIB; Rab & Min dikerjakan sesi Riset Bot FX).
+2. **Bisa dipasang**: mesin harus masuk dan keluar di hari yang sama, tutup paling lambat 23:00 WIB (aturan pemilik). Mesin yang menginap boleh dicatat, tetapi bukan KETEMU tanpa izin pemilik.
+3. **Standar 2027**: selain T1-T8, mesin dinilai juga terhadap PF ≥ 1,5, win rate ≥ 45%, pertumbuhan ≥ 11% per tahun. KETEMU = T1-T8 lolos; standar 2027 dilaporkan apa adanya.
+4. **Makin banyak dicoba, makin ketat**: sesudah pembukaan UJI ke-6, syarat Sharpe UJI naik dari 0,5 menjadi 0,7, dan ke-12 menjadi 0,9. Paling banyak 2 pembukaan per bulan. Data sejak 14 Nov 2026 hanya untuk uji maju.
+5. Utamakan sumber data yang belum pernah dipakai. Keluarga makro mingguan (R23, R27, R28) prioritas rendah sejak R29 gagal.
+6. Ide habis = tulis 3 ide baru beserta alasan ekonominya, jangan mengulang yang gagal dengan nama lain.
+7. Aturan 31 Maret untuk bot live tetap: belum lolos -> bot live berhenti. Pencarian mesin tidak ikut berhenti.
 
 ## Penutup 31 Desember
 Sesi terakhir menulis putusan: **KETEMU** (nama mesin, tabel T1–T8, mulai uji maju 1 Jan) atau **BELUM KETEMU** (kandidat terbaik yang tetap diuji di Q1, kekurangannya, dan apa yang akan dicoba berikutnya). Aturan 31 Maret tetap berlaku: belum lolos → FX stop dan modal pindah ke bot yang lolos.

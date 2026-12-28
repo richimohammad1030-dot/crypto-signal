@@ -1,6 +1,6 @@
 # MILESTONE 2027
 
-Status: **draf** · diperbarui 2026-12-28. Berkas ini DIBUAT OTOMATIS dari `rencana_2027.json` (`python riset/rencana.py --md`); jangan diubah tangan.
+Status: **terkunci** · diperbarui 2026-12-28. Berkas ini DIBUAT OTOMATIS dari `rencana_2027.json` (`python riset/rencana.py --md`); jangan diubah tangan.
 
 Definisi T1-T9 ada di `MILESTONE_2026.md`. Sesi riset cukup menjalankan `python riset/rencana.py <bot>`.
 
@@ -22,7 +22,7 @@ Pagar: T1, T2, T6 (drawdown ≤ 20%), T7 (kalah beruntun ≤ 10), dan T8 tidak l
 2027-01-01 s.d. 2027-12-31. Semester 1 mengejar standar baru dan menjalankan trading otomatis. Semester 2 ditahan: targetnya dibahas bersama paling lambat Juni.
 
 Target:
-- Semua: Keempat bot memenuhi profit factor ≥ 1,5, win rate ≥ 45%, dan pertumbuhan ≥ 11% per tahun paling lambat 30 Juni (Kini (sejak 2022): Swing 1,59 · 68% · 25%. XAU 1,39 · 49% · 20%. Intraday 1,27 · 64% · 30%. FX 1,19 · 40% · 12% (2023–26))
+- Semua: Keempat bot memenuhi profit factor ≥ 1,5, win rate ≥ 45%, dan pertumbuhan ≥ 11% per tahun paling lambat 30 Juni (Kini (sejak 2022): Swing 1,59 · 68% · 25%. XAU 1,39 · 49% · 20%. Intraday 1,33 · 64% · 26% (dengan pemulihan dan ukuran setengah). FX 1,19 · 40% · 12% (2023–26))
 - Semua: Automation mulai April, semua bot yang lolos otomatis paling lambat 30 Juni
 - Intraday: Setiap hari ada order Intraday yang terisi paling lambat 30 Juni (Kini 45% hari di backtest 2026 dan 22 dari 61 hari di live)
 - Semua: Skill SNR dipakai live di ≥ 1 bot, dan skill ke-2 berjalan (Kini semua bot masih di tahap 2 SNR)
@@ -80,7 +80,7 @@ Cara:
 - Semua: Token tambahan diajukan Jumat bila ada pekerjaan yang jelas menaikkan peluang (tiap Jumat sebelum 17:00)
 
 Keputusan pemilik: 31 Mar: bot yang belum lolos T1–T9 dihentikan, modalnya pindah ke bot yang lolos.
-Bila gagal: FX dihentikan lebih awal bila mesin baru tidak ketemu sampai 27 Januari.
+Bila gagal: Pencarian mesin FX jalan terus sampai ketemu. Bila 31 Maret belum ada yang lolos, bot FX live berhenti mengirim sinyal dan modalnya pindah, tetapi pencarian tidak berhenti.
 
 ## Q2 · Automation berjalan, standar baru tercapai
 2027-04-01 s.d. 2027-06-30. Bot yang lolos dieksekusi otomatis, sementara versi live dinaikkan ke standar baru.
@@ -124,19 +124,23 @@ Keputusan pemilik: Isi target periode ini.
 
 Target:
 - Semua: Versi terbaik Swing (1 Jan) dan XAU (4 Jan) terpasang live, 0 selisih dengan mesin riset selama 2 minggu (Kode dan uji kesetaraan sudah siap 28 Des)
-- FX: ≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai paling lambat 27 Januari (25 mesin baru diuji 24–27 Des, 0 lolos)
+- FX: ≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai paling lambat 27 Januari (26 mesin baru diuji 24–28 Des, 0 lolos. Lewat 27 Januari pencarian tetap jalan, tetapi uji maju tidak sempat selesai sebelum 31 Maret)
 - Semua: Profit factor: kelompok trade yang menariknya ke bawah 1,5 ditemukan di tiap bot, ≥ 1 perbaikan per bot masuk bayangan (Pilih di data lama, uji di data yang belum dilihat)
-- Intraday: Penyebab hari tanpa order terukur, dan ≥ 2 rancangan pengisi hari kosong diuji (Kini 45% hari punya order terisi)
+- Intraday: Penyebab hari tanpa order terukur, dan ≥ 2 rancangan pengisi hari kosong diuji (Penyebab sudah terukur 28 Des (2026): 28% hari BTC turun dan 14% hari BTC netral tanpa order, 12% hari ada order tetapi tidak terisi. 5 pengisi sederhana diuji, semuanya rugi)
 - Semua: Kode eksekusi Binance dan EA MT5 tersimpan di repo dan lulus uji tanpa mengirim order (Eksekutor Binance tidak ada di repo; EA MT5 belum dibuat)
 - Semua: SNR: definisi baru ditulis dan diuji tahap 2 di keempat bot (Aturan Anda: skill berikutnya tidak dimulai sebelum SNR tuntas)
 
 Cara:
-- FX: Cari pelengkap TRIO dari sumber data baru; aturan ditulis dulu, data uji dibuka satu kali (minggu ke-1 sampai 3)
+- FX: Cari mesin FX setiap hari (2x sampai 31 Des, lalu 1x); aturan ditulis dulu, data uji dibuka satu kali per ide (tiap hari sampai ketemu)
 - Swing: Hitung ulang risiko K4 (aturan tiap 1 Januari) dan laporkan bila berbeda dari 0,54% (minggu ke-1)
 - Semua: Saringan malam memakai versi live baru sebagai pembanding dan standar S1–S3 sebagai skor (minggu ke-1)
 - Semua: Laporan bulan: tercapai atau gagal, dan sebabnya (31 Jan)
+- XAU: Modul balik arah XAU dikecilkan ke 0,25x di bayangan: profit factor backtest 1,39 → 1,47, drawdown 11,9% → 9,6% (minggu ke-1)
+- Intraday: Modul pagi hanya koin peringkat 1–25, jual pagi 0,5x, dan tutup dengan order limit: profit factor backtest 1,33 → 1,42 (minggu ke-1, di bayangan)
+- Swing: Bandingkan koin peringkat 1–10 dengan 11+ (sejak 2024 profit factor 1,93 lawan 1,1) memakai daftar koin sesuai masanya (minggu ke-2)
+- Intraday: Mesin khusus hari BTC turun dan netral, aturan ditulis sebelum diuji (minggu ke-2 sampai 4)
 
-Keputusan pemilik: Bila FX belum punya mesin baru pada 27 Januari: hentikan FX lebih awal atau tidak.
+Keputusan pemilik: Laporan akhir Januari: strategi mana yang diganti cadangannya.
 
 ## Bulan 02 · Putusan uji maju, eksekusi demo mulai
 2027-02-01 s.d. 2027-02-28. Tiga uji maju selesai sekitar pertengahan bulan. Order demo mulai dikirim otomatis.
@@ -154,6 +158,8 @@ Cara:
 - Semua: Rem drawdown (15% separuh, 25% berhenti) diuji di data sejarah (minggu ke-2)
 - XAU: Risiko lot terkecil emas ≤ ukuran sinyal terkecil (0,1% saldo) (minggu ke-1)
 - Semua: Laporan bulan (28 Feb)
+- Intraday: Bila mesin hari kosong belum lolos: ajukan pilihan order kecil 0,1x (menutup 80% hari, biaya sekitar 3–5% per tahun) (28 Feb, keputusan Anda)
+- Semua: Bot yang belum untung di penilaian Februari tetap diuji dengan setelan sama; penilaian terakhir 31 Maret (Februari)
 
 Keputusan pemilik: Tempat eksekusi: jalur gratis atau server berbayar.
 
@@ -171,6 +177,7 @@ Cara:
 - Semua: Audit independen semua versi yang akan otomatis (minggu ke-2 dan 3)
 - XAU: Jumat Agung: emas libur, FX tetap mengirim sinyal (26 Mar)
 - Semua: Laporan bulan dan kuartal (31 Mar)
+- Semua: Versi dengan profit factor lebih tinggi masuk live hanya bila menang di bayangan ≥ 6 minggu (minggu ke-3)
 
 Keputusan pemilik: 31 Mar: bot mana yang mulai otomatis pada April.
 
@@ -187,6 +194,7 @@ Target:
 Cara:
 - Semua: Bot pertama minggu ke-1, bot kedua minggu ke-3 (sepanjang bulan)
 - Semua: Laporan bulan (30 Apr)
+- Semua: Bot yang profit factor versi ujinya masih di bawah 1,5 mendapat satu mesin tambahan, bukan saringan tambahan (sepanjang April)
 
 Keputusan pemilik: Naik ke risiko separuh di Mei, atau tahan.
 
@@ -203,6 +211,7 @@ Target:
 Cara:
 - Semua: Bot ketiga otomatis bila lolos (minggu ke-2)
 - Semua: Laporan bulan (31 Mei)
+- Semua: Perpanjang bayangan versi terbaik sampai 30 Juni supaya angka Juni bukan dari backtest saja (sepanjang Mei)
 
 Keputusan pemilik: Naik ke risiko penuh di Juni, dan pasang SNR atau tidak.
 

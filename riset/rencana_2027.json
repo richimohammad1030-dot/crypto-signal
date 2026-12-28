@@ -1,7 +1,7 @@
 {
  "_catatan": "Rencana 2027 revisi 4 (tahun, semester, kuartal, bulan). Dibaca Ruang Owner tab Rencana dan riset/rencana.py. tipe target: kerja = dalam kendali, WAJIB tercapai; hasil = tergantung data/pasar, bila meleset cadangan dijalankan. Sesi riset bot TIDAK mengubah berkas ini: catat kemajuan lewat `python riset/rencana.py <bot> --isi <id> <status> \"hasil\"` (masuk status.json bot). Target bot 'semua', hasil evaluasi, dan proses[] diisi dari chat project / sesi direktur.",
  "judul": "Rencana 2027",
- "status": "draf",
+ "status": "terkunci",
  "diperbarui": "2026-12-28",
  "periode": [
   {
@@ -18,7 +18,7 @@
      "bot": "semua",
      "teks": "Keempat bot memenuhi profit factor ≥ 1,5, win rate ≥ 45%, dan pertumbuhan ≥ 11% per tahun paling lambat 30 Juni",
      "status": "belum",
-     "catatan": "Kini (sejak 2022): Swing 1,59 · 68% · 25%. XAU 1,39 · 49% · 20%. Intraday 1,27 · 64% · 30%. FX 1,19 · 40% · 12% (2023–26)",
+     "catatan": "Kini (sejak 2022): Swing 1,59 · 68% · 25%. XAU 1,39 · 49% · 20%. Intraday 1,33 · 64% · 26% (dengan pemulihan dan ukuran setengah). FX 1,19 · 40% · 12% (2023–26)",
      "tipe": "hasil"
     },
     {
@@ -249,7 +249,7 @@
     }
    ],
    "gerbang": "31 Mar: bot yang belum lolos T1–T9 dihentikan, modalnya pindah ke bot yang lolos.",
-   "cadangan": "FX dihentikan lebih awal bila mesin baru tidak ketemu sampai 27 Januari.",
+   "cadangan": "Pencarian mesin FX jalan terus sampai ketemu. Bila 31 Maret belum ada yang lolos, bot FX live berhenti mengirim sinyal dan modalnya pindah, tetapi pencarian tidak berhenti.",
    "hasil": ""
   },
   {
@@ -387,7 +387,7 @@
      "bot": "fx",
      "teks": "≥ 1 mesin baru lolos T1–T8 di data yang belum dipakai paling lambat 27 Januari",
      "status": "belum",
-     "catatan": "25 mesin baru diuji 24–27 Des, 0 lolos",
+     "catatan": "26 mesin baru diuji 24–28 Des, 0 lolos. Lewat 27 Januari pencarian tetap jalan, tetapi uji maju tidak sempat selesai sebelum 31 Maret",
      "tipe": "hasil"
     },
     {
@@ -403,7 +403,7 @@
      "bot": "intraday",
      "teks": "Penyebab hari tanpa order terukur, dan ≥ 2 rancangan pengisi hari kosong diuji",
      "status": "belum",
-     "catatan": "Kini 45% hari punya order terisi",
+     "catatan": "Penyebab sudah terukur 28 Des (2026): 28% hari BTC turun dan 14% hari BTC netral tanpa order, 12% hari ada order tetapi tidak terisi. 5 pengisi sederhana diuji, semuanya rugi",
      "tipe": "kerja"
     },
     {
@@ -427,8 +427,8 @@
     {
      "id": "01-C1",
      "bot": "fx",
-     "teks": "Cari pelengkap TRIO dari sumber data baru; aturan ditulis dulu, data uji dibuka satu kali",
-     "kapan": "minggu ke-1 sampai 3",
+     "teks": "Cari mesin FX setiap hari (2x sampai 31 Des, lalu 1x); aturan ditulis dulu, data uji dibuka satu kali per ide",
+     "kapan": "tiap hari sampai ketemu",
      "status": "belum"
     },
     {
@@ -451,9 +451,37 @@
      "teks": "Laporan bulan: tercapai atau gagal, dan sebabnya",
      "kapan": "31 Jan",
      "status": "belum"
+    },
+    {
+     "id": "01-C5",
+     "bot": "xau",
+     "teks": "Modul balik arah XAU dikecilkan ke 0,25x di bayangan: profit factor backtest 1,39 → 1,47, drawdown 11,9% → 9,6%",
+     "kapan": "minggu ke-1",
+     "status": "belum"
+    },
+    {
+     "id": "01-C6",
+     "bot": "intraday",
+     "teks": "Modul pagi hanya koin peringkat 1–25, jual pagi 0,5x, dan tutup dengan order limit: profit factor backtest 1,33 → 1,42",
+     "kapan": "minggu ke-1, di bayangan",
+     "status": "belum"
+    },
+    {
+     "id": "01-C7",
+     "bot": "crypto",
+     "teks": "Bandingkan koin peringkat 1–10 dengan 11+ (sejak 2024 profit factor 1,93 lawan 1,1) memakai daftar koin sesuai masanya",
+     "kapan": "minggu ke-2",
+     "status": "belum"
+    },
+    {
+     "id": "01-C8",
+     "bot": "intraday",
+     "teks": "Mesin khusus hari BTC turun dan netral, aturan ditulis sebelum diuji",
+     "kapan": "minggu ke-2 sampai 4",
+     "status": "belum"
     }
    ],
-   "gerbang": "Bila FX belum punya mesin baru pada 27 Januari: hentikan FX lebih awal atau tidak.",
+   "gerbang": "Laporan akhir Januari: strategi mana yang diganti cadangannya.",
    "cadangan": "",
    "hasil": ""
   },
@@ -539,6 +567,20 @@
      "teks": "Laporan bulan",
      "kapan": "28 Feb",
      "status": "belum"
+    },
+    {
+     "id": "02-C5",
+     "bot": "intraday",
+     "teks": "Bila mesin hari kosong belum lolos: ajukan pilihan order kecil 0,1x (menutup 80% hari, biaya sekitar 3–5% per tahun)",
+     "kapan": "28 Feb, keputusan Anda",
+     "status": "belum"
+    },
+    {
+     "id": "02-C6",
+     "bot": "semua",
+     "teks": "Bot yang belum untung di penilaian Februari tetap diuji dengan setelan sama; penilaian terakhir 31 Maret",
+     "kapan": "Februari",
+     "status": "belum"
     }
    ],
    "gerbang": "Tempat eksekusi: jalur gratis atau server berbayar.",
@@ -611,6 +653,13 @@
      "teks": "Laporan bulan dan kuartal",
      "kapan": "31 Mar",
      "status": "belum"
+    },
+    {
+     "id": "03-C4",
+     "bot": "semua",
+     "teks": "Versi dengan profit factor lebih tinggi masuk live hanya bila menang di bayangan ≥ 6 minggu",
+     "kapan": "minggu ke-3",
+     "status": "belum"
     }
    ],
    "gerbang": "31 Mar: bot mana yang mulai otomatis pada April.",
@@ -676,6 +725,13 @@
      "teks": "Laporan bulan",
      "kapan": "30 Apr",
      "status": "belum"
+    },
+    {
+     "id": "04-C3",
+     "bot": "semua",
+     "teks": "Bot yang profit factor versi ujinya masih di bawah 1,5 mendapat satu mesin tambahan, bukan saringan tambahan",
+     "kapan": "sepanjang April",
+     "status": "belum"
     }
    ],
    "gerbang": "Naik ke risiko separuh di Mei, atau tahan.",
@@ -740,6 +796,13 @@
      "bot": "semua",
      "teks": "Laporan bulan",
      "kapan": "31 Mei",
+     "status": "belum"
+    },
+    {
+     "id": "05-C3",
+     "bot": "semua",
+     "teks": "Perpanjang bayangan versi terbaik sampai 30 Juni supaya angka Juni bukan dari backtest saja",
+     "kapan": "sepanjang Mei",
      "status": "belum"
     }
    ],
@@ -1038,6 +1101,11 @@
    "tanggal": "2026-12-28",
    "judul": "Versi terbaik disiapkan untuk live",
    "isi": "Swing pindah otomatis 1 Januari, XAU pada sinyal pertama 4 Januari. Mesin live sama dengan mesin riset di seluruh sejarah. Versi XAU ini lolos T1–T8 di dua sumber data."
+  },
+  {
+   "tanggal": "2026-12-28",
+   "judul": "Target semester 1 dikunci",
+   "isi": "Anda mengunci target semester 1. Delapan jalur strategi disusun, dan setiap target dipegang satu jalur dengan cadangannya. Pencarian mesin FX dilanjutkan tanpa batas tanggal."
   }
  ],
  "standar": {
@@ -1083,6 +1151,181 @@
  "catatan_sesi": [
   "VERSI LIVE BARU (mengalahkan teks tugas terjadwal): Swing = K4 @0,54% sejak 1 Jan 2027 (swing_k4.py); XAU = XAU-T8 satu sinyal sejak 4 Jan 2027 (gold_t8.py, tanpa tren menginap); Intraday dan FX tidak berubah. Rincian: riset/PEMASANGAN_2027.md.",
   "Standar yang dikejar = S1-S6 (rencana_2027.json -> standar). T1, T2, T6, T7, T8 = pagar, tidak boleh dilanggar.",
-  "Setelan versi live tidak diubah di tengah uji maju; perbaikan diuji di bayangan lebih dulu."
- ]
+  "Setelan versi live tidak diubah di tengah uji maju; perbaikan diuji di bayangan lebih dulu.",
+  "Target semester 1 DIKUNCI pemilik 28 Des 2026. Strategi per target = kunci \"peta\" (riset/PETA_STRATEGI_2027.md). Perbaikan dikerjakan di bayangan; jangan menyesuaikan setelan supaya angka terlihat lolos.",
+  "FX: pencarian mesin jalan terus sampai ketemu (pemilik, 28 Des). M4 tidak dipasang."
+ ],
+ "dikunci": "2026-12-28 (pemilik, chat project): target semester 1",
+ "peta": {
+  "_catatan": "Peta strategi semester 1 (28 Des 2026, diminta pemilik). Tiap target dipegang tepat satu jalur. Peluang = hitungan dari sejarah bila tertulis \"hitungan\", selain itu penilaian peneliti. Diperbarui tiap akhir bulan.",
+  "jalur": [
+   {
+    "kode": "J1",
+    "nama": "Uji maju versi live",
+    "target": [
+     "01-T1",
+     "02-T1",
+     "02-T2",
+     "03-T1",
+     "Q1-T1"
+    ],
+    "kini": "Intraday 5 dari 30 trade. Swing mulai 1 Januari, XAU 4 Januari.",
+    "langkah": [
+     "Setelan live dibekukan sampai 31 Maret; perbaikan hanya di bayangan",
+     "Mesin malam mencocokkan tiap trade live dengan mesin riset",
+     "Penilaian pertama Februari (≥ 30 trade, ≥ 6 minggu), penilaian terakhir 31 Maret"
+    ],
+    "cadangan": "Bot yang belum untung di Februari diteruskan sampai 31 Maret. Yang tetap rugi berhenti.",
+    "peluang": "Hitungan: tiap bot 79–83% bila live = backtest, 67–75% bila separuhnya. Ketiganya sekaligus 53% dan 34%. Mesin tanpa keunggulan pun bisa lulus 52–66%, jadi uji maju bukan satu-satunya bukti."
+   },
+   {
+    "kode": "J2",
+    "nama": "Profit factor ≥ 1,5",
+    "target": [
+     "01-T3",
+     "02-T3",
+     "04-T3",
+     "05-T3",
+     "06-T2",
+     "Q2-T1",
+     "S1-T2",
+     "2027-T1"
+    ],
+    "kini": "Swing 1,59 (1,48 dengan koin sesuai masanya), XAU 1,39, Intraday 1,33, FX 1,19.",
+    "langkah": [
+     "XAU: modul balik arah dikecilkan ke 0,25x (1,39 → 1,47). Modul ini sudah lemah sejak 2015–2021, jadi bukan hanya dilihat dari hasil terbaru",
+     "Intraday: koin 1–25, jual pagi 0,5x, tutup dengan order limit (1,33 → 1,42)",
+     "Swing: jaga di atas 1,5 memakai koin sesuai masanya",
+     "Sisa celah ditutup mesin tambahan, bukan saringan tambahan"
+    ],
+    "cadangan": "Bila mentok di 1,4: laporkan angka apa adanya dan harga yang harus dibayar (jumlah trade, pertumbuhan). Anda yang memutuskan.",
+    "peluang": "Penilaian: Swing 60%, XAU 45%, Intraday 25%, FX 10%."
+   },
+   {
+    "kode": "J3",
+    "nama": "Order Intraday tiap hari",
+    "target": [
+     "01-T4",
+     "02-T4",
+     "03-T5",
+     "04-T4",
+     "05-T4",
+     "06-T3",
+     "Q2-T3",
+     "2027-T3"
+    ],
+    "kini": "44% hari di 2026. Hari kosong hampir seluruhnya saat BTC turun atau netral.",
+    "langkah": [
+     "5 pengisi sederhana sudah diuji 28 Des: semuanya rugi. Menutup 80% hari menurunkan profit factor 1,22 → 1,02",
+     "Cari mesin khusus hari BTC turun dan netral (Januari–Februari)",
+     "Bila belum ada: order kecil 0,1x. Profit factor 1,31 → 1,23 dan biaya sekitar 3–5% per tahun"
+    ],
+    "cadangan": "Order kecil 0,1x, hanya dengan persetujuan Anda akhir Februari.",
+    "peluang": "Penilaian: 10% tanpa menurunkan profit factor, 70% dengan order kecil."
+   },
+   {
+    "kode": "J4",
+    "nama": "Mesin FX baru",
+    "target": [
+     "01-T2",
+     "Q1-T2"
+    ],
+    "kini": "26 mesin diuji, 0 lolos. Kandidat terkuat TRIO, gagal tahun 2023 dan runtun 11.",
+    "langkah": [
+     "Pencarian setiap hari sampai ketemu, tanpa batas tanggal",
+     "Mesin yang tutup sebelum 23:00 didahulukan supaya bisa dipasang",
+     "TRIO tetap diuji maju di bayangan",
+     "Makin banyak ide diuji, makin tinggi syarat lolosnya"
+    ],
+    "cadangan": "31 Maret belum lolos: bot live berhenti, pencarian jalan terus.",
+    "peluang": "Penilaian: 10–15% ketemu sebelum 27 Januari, 5–10% lolos semua syarat 31 Maret."
+   },
+   {
+    "kode": "J5",
+    "nama": "Trading otomatis",
+    "target": [
+     "01-T5",
+     "02-T5",
+     "03-T3",
+     "03-T4",
+     "04-T1",
+     "04-T2",
+     "05-T1",
+     "05-T2",
+     "06-T1",
+     "Q1-T4",
+     "Q2-T2",
+     "S1-T3",
+     "2027-T2"
+    ],
+    "kini": "Kode eksekusi Binance tidak ada di repo, EA MT5 belum dibuat, server belum ada.",
+    "langkah": [
+     "Januari: tulis ulang eksekutor Binance dan EA MT5, uji tanpa order",
+     "Februari: order demo 2 minggu; server harus sudah dipilih",
+     "Maret: demo genap 4 minggu, paket mulai untuk disetujui",
+     "April ukuran minimum, Mei separuh, Juni penuh"
+    ],
+    "cadangan": "Server crypto belum ada: XAU jalan lebih dulu lewat EA MT5, bot crypto tetap manual.",
+    "peluang": "Penilaian: 80% bila server ada paling lambat 1 Februari, 30% bila tidak."
+   },
+   {
+    "kode": "J6",
+    "nama": "Skill bot",
+    "target": [
+     "01-T6",
+     "02-T6",
+     "04-T5",
+     "05-T5",
+     "06-T4",
+     "Q1-T5",
+     "Q2-T4",
+     "2027-T4"
+    ],
+    "kini": "SNR gagal tahap 2 di keempat bot (Intraday 7 putaran).",
+    "langkah": [
+     "Definisi baru: SNR sebagai penentu ukuran posisi di modul yang lemah, bukan saringan",
+     "Mulai dari bot dengan modul lemah yang jelas: XAU (balik arah) dan Intraday (jual pagi)",
+     "Skill ke-2 baru mulai setelah SNR lulus tahap 2"
+    ],
+    "cadangan": "Definisi baru gagal lagi di akhir Februari: minta keputusan Anda, lanjut SNR atau pindah skill.",
+    "peluang": "Penilaian: 20%."
+   },
+   {
+    "kode": "J7",
+    "nama": "Hasil gabungan",
+    "target": [
+     "03-T2",
+     "06-T6",
+     "Q1-T3",
+     "Q2-T5",
+     "S1-T4",
+     "2027-T5"
+    ],
+    "kini": "Backtest gabungan versi Januari 5,9% per bulan, drawdown 20%.",
+    "langkah": [
+     "Rem: risiko separuh di drawdown 15%, berhenti di 25%",
+     "Risiko per bot tidak dinaikkan untuk mengejar target",
+     "Tiap bulan hasil live dibandingkan dengan simulasi"
+    ],
+    "cadangan": "Dua bulan berturut-turut di bawah separuh backtest: risiko diturunkan sampai sebabnya ketemu.",
+    "peluang": "Hitungan: ≥ 2% per bulan di kuartal 2 77% (55% bila live separuh backtest). Drawdown ≤ 20% 95% (80%)."
+   },
+   {
+    "kode": "J8",
+    "nama": "Pengelolaan",
+    "target": [
+     "06-T5",
+     "S1-T1",
+     "2027-T6"
+    ],
+    "kini": "Laporan bulanan sudah dijadwalkan di rencana.",
+    "langkah": [
+     "Tiap akhir bulan: tercapai atau gagal, sebabnya, dan jalur yang diganti cadangannya",
+     "Target kerja yang telat 7 hari dilaporkan tanpa menunggu akhir bulan"
+    ],
+    "cadangan": "",
+    "peluang": "Penilaian: 95%."
+   }
+  ]
+ }
 }

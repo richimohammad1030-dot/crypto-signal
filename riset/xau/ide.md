@@ -164,3 +164,5 @@ tahan-biaya #142, SL lebar #143, meta-model #144/#145, modul PDR #134, monitor d
 
 
 **22 Des 2026 (push pemilik):** ide A (perak) & D (FOMC) kini diuji: G1 noise-area, G2 perak lead, G3 real-yield, G4 VIX, G5 COT, G6 residu USD, G7 FOMC — semua `gagal` saringan IS (19 varian). CPI belum (jadwal BLS terblokir). Aturan: riset/push_2026_12_22/PRADAFTAR.md
+
+**28 Des 2026 (chat project), TARGET S1 PF ≥ 1,5 · #147 modul MR 0,25x di atas XAU-T8 satu sinyal** `kandidat` (untuk bayangan; hitungan bobot sesudah trade, urutan kunci tidak dihitung ulang): 2022+ PF 1,39 → 1,47, WR 49%, +19,5 → +17,9%/thn, DD 11,9 → 9,6, runtun 7, 0 tahun minus sejak 2015. MR dimatikan: PF 1,52 tetapi runtun 11 sejak 2015 (T7 gagal) → tidak dipakai. Alasan sebelum melihat 2022+: MR sudah lemah di 2015-21 (PF 1,06; REV 1,04, K6 1,11, KOMBO 1,55, SUS 1,31). Data 2022+ tetap sudah pernah dilihat proyek → vonis lewat bayangan. SUS sejak 2024 PF 0,98: pantau.

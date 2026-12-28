@@ -36,6 +36,10 @@ def tampil(bot, hari):
     for c in R.get("catatan_sesi", []): print("!", c)
     S = R.get("standar") or {}
     if S: print("Standar:", " · ".join(f"{k} {n}" for k, n, _ in S["baru"]), "| Sisa 2026:", "; ".join(S["sisa"]), "| Pagar:", S["pagar"], "\n")
+    aktif = {x["id"] for p in kini(R, hari) for x in p["target"] if x["bot"] in (bot, "semua")}
+    for j in (R.get("peta") or {}).get("jalur", []):
+        if aktif & set(j["target"]): print(f"Strategi {j['kode']} {j['nama']} [{' '.join(i for i in j['target'] if i in aktif)}]: " + " | ".join(j["langkah"]) + (f" | Cadangan: {j['cadangan']}" if j["cadangan"] else ""))
+    print()
     for p in kini(R, hari):
         print(f"## {p['jenis'].upper()} {p['id']} ({p['mulai']} s.d. {p['selesai']}): {p['judul']}\n{p['sasaran']}")
         for jenis in ("target", "cara"):
@@ -56,6 +60,11 @@ def md():
         L += [f"- {NAMA[x['bot']]}: {x['teks']}" + (f" ({x['catatan']})" if x.get("catatan") else "") for x in p["target"]] + ["", "Cara:"]
         L += [f"- {NAMA[x['bot']]}: {x['teks']} ({x['kapan']})" for x in p["cara"]] + ["", f"Keputusan pemilik: {p['gerbang']}"] + ([f"Bila gagal: {p['cadangan']}"] if p.get("cadangan") else []) + [""]
     open(os.path.join(D, "MILESTONE_2027.md"), "w", encoding="utf-8").write("\n".join(L))
+    if R.get("peta"):
+        teks = {x["id"]: x["teks"] for p in R["periode"] for x in p["target"]}; L = ["# PETA STRATEGI SEMESTER 1 2027", "", "DIBUAT OTOMATIS dari `rencana_2027.json` -> `peta`. " + R["peta"]["_catatan"], ""]
+        for j in R["peta"]["jalur"]:
+            L += [f"## {j['kode']} · {j['nama']}", f"Kini: {j['kini']}", "", "Strategi:"] + [f"{n}. {x}" for n, x in enumerate(j["langkah"], 1)] + [""] + ([f"Cadangan: {j['cadangan']}"] if j["cadangan"] else []) + [f"Peluang: {j['peluang']}", "", "Target yang dipegang:"] + [f"- {i}: {teks[i]}" for i in j["target"]] + [""]
+        open(os.path.join(D, "PETA_STRATEGI_2027.md"), "w", encoding="utf-8").write("\n".join(L))
 
 
 if __name__ == "__main__":

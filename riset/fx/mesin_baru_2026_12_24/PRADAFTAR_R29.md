@@ -15,3 +15,16 @@ V1 utama · V2 sama, tahan 24 jam (mengukur harga aturan tutup 23:00; tidak bisa
 
 ## Gerbang (AGENDA.md)
 PILIH 2006-2016, dinilai pada V1: Sharpe >= 0,7, PF >= 1,15, >= 7/11 tahun untung, >= 40 trade/tahun, untung pada stres biaya, V3 dan V4 rata-rata R > 0. Lolos -> UJI dibuka satu kali (pembukaan #2). Catatan: R22 sudah pernah dibuka di UJI (+0,28), jadi UJI R29 tidak sepenuhnya bersih. Gagal -> UJI tersegel. Arah tidak dibalik.
+
+---
+# HASIL R29 (PILIH 2006-2016): GAGAL. UJI tidak dibuka.
+| Varian | Sharpe (stres) | PF | tahun untung | R sebelum biaya |
+|---|---|---|---|---|
+| V1 utama | -0,07 (-0,46) | 0,99 | 4/11 | +0,018 |
+| V2 tahan 24 jam | -0,41 (-0,77) | 0,96 | 4/11 | +0,009 |
+| V3 empat pasangan | -0,08 (-0,48) | 0,99 | 4/11 | +0,018 |
+| V4 selisih >= 1 | -0,28 (-0,62) | 0,97 | 4/11 | +0,011 |
+
+- Kelebihan sebelum biaya (+0,018R) habis oleh biaya (0,020R). Paruh pertama +0,36, paruh kedua -0,47.
+- Menahan sampai besok tidak menolong, jadi aturan tutup 23:00 bukan penyebabnya.
+- Arti: arah makro lambat tidak berguna untuk trade harian, juga bila digabung. Keluarga makro mingguan berikutnya (R23, R27, R28) turun prioritas; dahulukan sumber data yang belum pernah dipakai.
