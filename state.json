@@ -808,7 +808,7 @@
    }
   }
  },
- "last_ts": 1798470000,
+ "last_ts": 1798477200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -816,65 +816,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-12-21T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-28",
-  "new": [
-   "ZECUSDT",
-   "NEARUSDT",
-   "AEROUSDT",
-   "BTCUSDT",
-   "TRXUSDT",
-   "PUMPUSDT",
-   "XLMUSDT",
-   "AVAXUSDT",
-   "ASTERUSDT",
-   "ZROUSDT",
-   "GRAMUSDT",
-   "HYPEUSDT",
-   "HBARUSDT"
-  ],
+  "date": "2026-12-29",
+  "new": [],
   "upd": {},
-  "cancel": [
-   [
-    "XRPUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "INJUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "SOLUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "ENAUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "BTCUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "AAVEUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "AEROUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "AVAXUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ],
-   [
-    "TRXUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "GRAMUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ]
-  ]
+  "cancel": []
  },
  "hist": [
   [
@@ -1656,15 +1601,13 @@
     "d": 1
    }
   },
-  "t": 1798473828
+  "t": 1798480994
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.354,
   "n": 75,
-  "t": 1798473779
+  "t": 1798480994
  },
- "fund_gagal": [
-  "QNT"
- ]
+ "fund_gagal": []
 }
