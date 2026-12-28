@@ -131,7 +131,7 @@ Target:
 - Semua: SNR: definisi baru ditulis dan diuji tahap 2 di keempat bot (Aturan Anda: skill berikutnya tidak dimulai sebelum SNR tuntas)
 
 Cara:
-- FX: Cari mesin FX setiap hari (2x sampai 31 Des, lalu 1x); aturan ditulis dulu, data uji dibuka satu kali per ide (tiap hari sampai ketemu)
+- FX: Cari mesin FX sampai ketemu (2x sehari sampai 31 Des, lalu Rabu dan Minggu); aturan ditulis dulu, data uji dibuka satu kali per ide (terus sampai ketemu)
 - Swing: Hitung ulang risiko K4 (aturan tiap 1 Januari) dan laporkan bila berbeda dari 0,54% (minggu ke-1)
 - Semua: Saringan malam memakai versi live baru sebagai pembanding dan standar S1–S3 sebagai skor (minggu ke-1)
 - Semua: Laporan bulan: tercapai atau gagal, dan sebabnya (31 Jan)

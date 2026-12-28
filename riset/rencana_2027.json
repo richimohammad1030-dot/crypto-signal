@@ -427,8 +427,8 @@
     {
      "id": "01-C1",
      "bot": "fx",
-     "teks": "Cari mesin FX setiap hari (2x sampai 31 Des, lalu 1x); aturan ditulis dulu, data uji dibuka satu kali per ide",
-     "kapan": "tiap hari sampai ketemu",
+     "teks": "Cari mesin FX sampai ketemu (2x sehari sampai 31 Des, lalu Rabu dan Minggu); aturan ditulis dulu, data uji dibuka satu kali per ide",
+     "kapan": "terus sampai ketemu",
      "status": "belum"
     },
     {
@@ -1232,7 +1232,7 @@
     ],
     "kini": "26 mesin diuji, 0 lolos. Kandidat terkuat TRIO, gagal tahun 2023 dan runtun 11.",
     "langkah": [
-     "Pencarian setiap hari sampai ketemu, tanpa batas tanggal",
+     "Pencarian jalan terus sampai ketemu, tanpa batas tanggal (sesi Rabu dan Minggu)",
      "Mesin yang tutup sebelum 23:00 didahulukan supaya bisa dipasang",
      "TRIO tetap diuji maju di bayangan",
      "Makin banyak ide diuji, makin tinggi syarat lolosnya"

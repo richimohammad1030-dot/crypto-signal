@@ -71,7 +71,7 @@ Catatan data (25 Des): AUDJPY HistData 2012 hanya berisi 7-22 Okt; WTIUSD jarang
 | R27 | berikutnya (28 Des 13:23) | Pra-daftar BELUM ditulis; tulis & push dulu |
 
 ## Sesudah 31 Desember (pemilik, 28 Des 2026: cari terus sampai ketemu yang paling bagus)
-1. Pencarian tidak punya batas tanggal. Sejak 1 Januari: satu keluarga per hari (Sen, Sel, Kam, Jum, Sab 13:23 WIB; Rab & Min dikerjakan sesi Riset Bot FX).
+1. Pencarian tidak punya batas tanggal. Sejak 1 Januari dikerjakan sesi Riset Bot FX (Rab & Min dini hari), satu keluarga per sesi. Sesi tambahan harian menunggu izin pemilik.
 2. **Bisa dipasang**: mesin harus masuk dan keluar di hari yang sama, tutup paling lambat 23:00 WIB (aturan pemilik). Mesin yang menginap boleh dicatat, tetapi bukan KETEMU tanpa izin pemilik.
 3. **Standar 2027**: selain T1-T8, mesin dinilai juga terhadap PF ≥ 1,5, win rate ≥ 45%, pertumbuhan ≥ 11% per tahun. KETEMU = T1-T8 lolos; standar 2027 dilaporkan apa adanya.
 4. **Makin banyak dicoba, makin ketat**: sesudah pembukaan UJI ke-6, syarat Sharpe UJI naik dari 0,5 menjadi 0,7, dan ke-12 menjadi 0,9. Paling banyak 2 pembukaan per bulan. Data sejak 14 Nov 2026 hanya untuk uji maju.

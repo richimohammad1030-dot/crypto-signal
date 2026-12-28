@@ -67,7 +67,7 @@ Target yang dipegang:
 Kini: 26 mesin diuji, 0 lolos. Kandidat terkuat TRIO, gagal tahun 2023 dan runtun 11.
 
 Strategi:
-1. Pencarian setiap hari sampai ketemu, tanpa batas tanggal
+1. Pencarian jalan terus sampai ketemu, tanpa batas tanggal (sesi Rabu dan Minggu)
 2. Mesin yang tutup sebelum 23:00 didahulukan supaya bisa dipasang
 3. TRIO tetap diuji maju di bayangan
 4. Makin banyak ide diuji, makin tinggi syarat lolosnya
