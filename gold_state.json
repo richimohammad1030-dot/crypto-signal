@@ -1,5 +1,5 @@
 {
- "last_ts": 1798470000,
+ "last_ts": 1798480800,
  "pend": null,
  "pos": null,
  "recap_week": "2026-12-21T00:00:00+07:00",
@@ -1272,9 +1272,12 @@
  },
  "web": {
   "ids": {},
-  "t": 1798473942
+  "t": 1798485994
  },
- "cad2_log": {},
- "cad_aktif": false,
- "libur": "2026-12-25"
+ "cad2_log": {
+  "Hyperliquid": 2
+ },
+ "cad_aktif": true,
+ "libur": "2026-12-25",
+ "cad2_warn": 1798485993
 }
