@@ -5,7 +5,7 @@ Saklar: `versi_2027.py`. Sebelum 1 Jan 2027 00:00 WIB bot berjalan persis sepert
 |---|---|---|---|
 | Swing | K4 @0,54% (`swing_k4.py`) | 1 Jan 2027 | PF 1,59 · WR 68% · +24,7%/thn · DD 7,7% · runtun 9 (daftar koin sekarang; sesuai masanya PF 1,48, +20,6%/thn) |
 | XAU | XAU-T8 satu sinyal (`gold_t8.py`), risiko 0,1-1,0% | 4 Jan 2027 (1 Jan libur) | PF 1,39 · WR 49% · +19,5%/thn · DD 11,9% · runtun 7 |
-| Intraday | tetap (sudah versi terbaik sejak 21 Des) | - | PF 1,27 · WR 64% · +30,0%/thn · DD 11,9% · runtun 8 |
+| Intraday | tetap (sudah versi terbaik sejak 21 Des) | - | PF 1,33 · WR 64% · +26%/thn · DD 9% · runtun 9 (dengan I-51 dan SZ1.5; v3 polos 1,27 · +30%) |
 | FX | tetap, menunggu keputusan pemilik | - | M4 menahan posisi indeks berhari-hari dan melanggar aturan tutup 23:00 |
 
 ## Swing K4
