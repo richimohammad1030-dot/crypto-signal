@@ -39,7 +39,7 @@ $("pilT").onclick = (e) => { const b = e.target.closest("button"); if (b) pilihT
 let TERISI = [], S = [], H = [], K = [], cap = "", siap = false;                                    // S sinyal, H hasil selesai [waktu, bot, instrumen, R], K kabar
 const KOLOM = "id,bot,symbol,side,tf,entry,sl,tp,status,conviction,analisa,meta,created_at,updated_at,closed_at";
 const supa = (p) => fetch(`${SUPA}/rest/v1/${p}`, { headers: { apikey: KUNCI, Authorization: "Bearer " + KUNCI }, cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("db " + r.status); return r.json(); });
-const det = (t) => (t ? Date.parse(t) / 1000 : null), nama = (s) => (s === "XAUUSD" ? "XAU" : s.endsWith("USDT") ? s.slice(0, -4) : /^[A-Z]{6}$/.test(s) ? s.slice(0, 3) + "/" + s.slice(3) : s);
+const det = (t) => (t ? Date.parse(t) / 1000 : null), nama = (s) => (s === "XAUUSD" ? "XAU" : s.endsWith("USDT") ? s.slice(0, -4) : /^(?:EUR|GBP|USD|JPY|AUD|CAD|CHF|NZD){2}$/.test(s) ? s.slice(0, 3) + "/" + s.slice(3) : s);
 const jalan = (s) => s.st === "aktif" || s.st === "pending";
 const bentuk = (x) => {
   const s = { id: x.id, b: x.bot, sym: x.symbol || "", k: nama(x.symbol || ""), side: x.side || "", st: x.status, tf: x.tf, e: +x.entry, sl: +x.sl, tp: x.tp == null ? null : +x.tp, kv: x.conviction, an: x.analisa || "",
