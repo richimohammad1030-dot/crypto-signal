@@ -689,5 +689,30 @@
   "rank": 20,
   "btc": 1,
   "skor": 0
+ },
+ {
+  "waktu_tutup_wib": "2026-12-30 02:00",
+  "sym": "UNIUSDT",
+  "d": 1,
+  "t0": 1798358400,
+  "t1": 1798570800,
+  "entry": 4.62,
+  "exit": 4.525,
+  "R": -0.258,
+  "alasan": "cut-loss stagnan",
+  "label": "MEDIUM",
+  "mfe": 0.639,
+  "mae": -0.68,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 7.955,
+  "ext": 4.965,
+  "trend": 1.631,
+  "dist": 0.675,
+  "mom20": 13.113,
+  "rank": 15,
+  "btc": 1,
+  "skor": 1
  }
 ]
