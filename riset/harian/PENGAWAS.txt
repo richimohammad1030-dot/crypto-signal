@@ -1,13 +1,13 @@
-🛰 <b>PENGAWAS HARIAN</b> · Tue 29 Dec 00:20 WIB
+🛰 <b>PENGAWAS HARIAN</b> · Wed 30 Dec 00:22 WIB
 
-🟠 <b>XAU</b> · data Dukascopy XAU 21 hari: 0 hari bursa &lt; 20 candle · live: minggu lalu +0.01R · minggu ini -1.37R · saringan malam: 488 varian · sesi riset terakhir 2026-12-22
-🔴 BARU SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task
+🟠 <b>XAU</b> · data Dukascopy XAU 21 hari: 0 hari bursa &lt; 20 candle · live: minggu lalu +0.01R · minggu ini -0.26R · saringan malam: 479 varian · sesi riset terakhir 2026-12-22
+• SESI RISET TERLAMBAT: laporan terakhir 7 hari lalu (jadwal 2x/minggu) → cek scheduled task
 
-🟠 <b>FX</b> · live: minggu lalu -0.67R · minggu ini +0.00R · saringan malam: 588 varian · sesi riset terakhir 2026-12-28
-• PENANTANG SIAP (9, P ≥ 0,90): F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122605-24 → sesi berikutnya WAJIB walk-forward + bayangan
+🟠 <b>FX</b> · live: minggu lalu -0.67R · minggu ini -1.07R · saringan malam: 580 varian · sesi riset terakhir 2026-12-29
+• PENANTANG SIAP (9, P ≥ 0,90): F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026122618-20 → sesi berikutnya WAJIB walk-forward + bayangan
 
-✅ <b>Crypto swing</b> · live: minggu lalu -3.48R · minggu ini -0.49R · saringan malam: 168 varian · sesi riset terakhir 2026-12-28
+✅ <b>Crypto swing</b> · live: minggu lalu -3.48R · minggu ini -0.92R · saringan malam: 167 varian · sesi riset terakhir 2026-12-29
 
-✅ <b>Crypto intraday</b> · live: minggu lalu -0.09R · minggu ini -3.11R · saringan malam: 573 varian · sesi riset terakhir 2026-12-27
+✅ <b>Crypto intraday</b> · live: minggu lalu -0.09R · minggu ini -3.11R · saringan malam: 572 varian · sesi riset terakhir 2026-12-27
 
 🚀 Layak automation: belum ada
