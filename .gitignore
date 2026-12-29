@@ -10,5 +10,7 @@ riset/data/*
 !riset/data/funding_hl_swing.json.gz
 # data riset FX MAJOR (H1 Dukascopy) ikut di-commit
 !forex_major/data/
+# data halaman Saham ikut di-commit (saham/harga.py, saham/laporan.py)
+!web/data/
 _site/
 owner/dist/

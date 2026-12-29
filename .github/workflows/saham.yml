@@ -1,0 +1,38 @@
+name: Harga Saham
+
+# Harga penutupan 171 saham dan indeks untuk halaman Saham MyTradePro (saham/harga.py). Penyala utama: alat/penjadwal.py
+# (16:45 WIB sesudah bursa Indonesia tutup, 05:30 WIB sesudah bursa Amerika tutup); jadwal di bawah hanya cadangan.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "50 10 * * 1-5"
+    - cron: "10 23 * * 1-5"
+  push:
+    branches: [desain-baru]
+    paths: ["saham/**", ".github/workflows/saham.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: saham-data-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  harga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Ambil harga
+        env:
+          TELEGRAM_TOKEN: ${{ github.ref_name == 'main' && secrets.TELEGRAM_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ github.ref_name == 'main' && secrets.TELEGRAM_CHAT_ID || '' }}
+        run: python -u saham/harga.py
+      - name: Simpan
+        env:
+          SIMPAN_CABANG: ${{ github.ref_name }}
+        run: bash alat/simpan.sh "harga saham $(date -u +%Y-%m-%dT%H:%M)" web/data/saham-harga.js

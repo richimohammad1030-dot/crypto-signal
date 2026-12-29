@@ -1,0 +1,42 @@
+"""Alat bersama data Saham MyTradePro (halaman web/saham.html). Hanya pustaka bawaan Python."""
+import json, os, re, sys, urllib.request
+AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+F_HARGA, F_LAPORAN = os.path.join(AKAR, "web/data/saham-harga.js"), os.path.join(AKAR, "web/data/saham-laporan.js")
+UA = "MyTradePro/1.0 (+https://mytradepro.pages.dev)"
+
+
+def unduh(url, ua=UA, detik=40, maks=60_000_000):
+    r = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip"})
+    with urllib.request.urlopen(r, timeout=detik) as f:
+        b = f.read(maks)
+        if f.headers.get("Content-Encoding") == "gzip":
+            import gzip
+            b = gzip.decompress(b)
+    return b.decode("utf-8", "replace")
+
+
+def baca(path, nama):
+    if not os.path.exists(path): return {}
+    t = open(path, encoding="utf8").read()
+    return json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
+
+
+def tulis(path, nama, isi):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    t = json.dumps(isi, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+    with open(path + ".baru", "w", encoding="utf8") as f: f.write(f"window.{nama}={t};\n")
+    os.replace(path + ".baru", path)
+
+
+def bersih(t):
+    """Nama dari situs lain: buang tanda yang bisa menjadi HTML."""
+    return re.sub(r"\s+", " ", re.sub(r"[<>\"`{}\\]", " ", str(t or ""))).strip()[:60]
+
+
+def kabari(teks):
+    """Pesan pribadi ke pemilik (bukan kanal). Diam bila token tidak ada, misalnya saat uji di branch."""
+    print("KABAR:", teks)
+    if not os.environ.get("TELEGRAM_TOKEN"): return
+    sys.path.insert(0, AKAR)
+    from signal_bot import tg_send
+    tg_send(teks)

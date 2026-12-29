@@ -1,0 +1,34 @@
+name: Laporan Keuangan Saham
+
+# Minggu 09:00 WIB (penyala: alat/penjadwal.py). Berkas hanya berubah bila ada laporan, dividen, atau riwayat baru (saham/laporan.py).
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [desain-baru]
+    paths: ["saham/laporan.py", "saham/sec.py", "saham/daftar.json", ".github/workflows/saham-laporan.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: saham-data-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  laporan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Cek laporan baru
+        env:
+          TELEGRAM_TOKEN: ${{ github.ref_name == 'main' && secrets.TELEGRAM_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ github.ref_name == 'main' && secrets.TELEGRAM_CHAT_ID || '' }}
+        run: python -u saham/laporan.py
+      - name: Simpan
+        env:
+          SIMPAN_CABANG: ${{ github.ref_name }}
+        run: bash alat/simpan.sh "laporan saham $(date -u +%Y-%m-%d)" web/data/saham-laporan.js

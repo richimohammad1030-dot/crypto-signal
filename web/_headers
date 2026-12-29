@@ -6,3 +6,5 @@
   Cache-Control: no-cache
 /app/*
   Cache-Control: no-cache
+/data/*
+  Cache-Control: no-cache

@@ -3,7 +3,7 @@
 Empat bot sinyal (XAU, FX major, crypto swing, crypto intraday) beserta riset, pengawasan, dan pelaporannya. Semua berjalan sendiri di
 GitHub Actions. Bot **hanya mengirim sinyal ke Telegram dan situs**; tidak ada yang membuka posisi di akun mana pun.
 
-## Bagan organisasi: 20 agen aktif
+## Bagan organisasi: 22 agen aktif
 
 | No | Agen | Tugas | Jadwal (WIB) | Berkas |
 |---|---|---|---|---|
@@ -28,6 +28,9 @@ GitHub Actions. Bot **hanya mengirim sinyal ke Telegram dan situs**; tidak ada y
 | | **Tim laporan** | | | |
 | 16 | Dashboard | data halaman Riset dan Ruang Owner | tiap 30 menit | `riset/dashboard/bangun.py` · `dashboard.yml` |
 | 17 | Laporan bulanan | uji ulang dan patokan kesehatan | tanggal 1, 08:00 | `laporan-bulanan.yml` |
+| | **Tim saham** (halaman Saham di situs) | | | |
+| 21 | Harga saham | harga penutupan 171 saham dan indeks | 16:45 dan 05:30, hari bursa | `saham/harga.py` · `saham.yml` |
+| 22 | Laporan saham | cek laporan keuangan dan dividen baru | Minggu 09:00 | `saham/laporan.py` · `saham-laporan.yml` |
 | | **Tim jurnal** (repo `journal-trading` dan Supabase) | | | |
 | 18 | Jurnal MT5 | menyalin trade Exness ke jurnal | tiap 15 menit | `sync-agent/` · `sync.yml` |
 | 19 | Jurnal Binance | menyalin trade Binance Futures ke jurnal | tiap 15 menit | fungsi `binance-sync` |
@@ -61,6 +64,7 @@ Perubahan ke bot live ─> hanya setelah pemilik setuju ─> uji kesetaraan ─>
 | `riset/harian/` | hasil rutinitas terbaru; arsip 14 hari |
 | `riset/laporan/` | laporan per bot, direktur, auditor, dan audit tahunan |
 | `jurnal/` | hasil sinyal bot per bulan |
+| `saham/`, `web/data/` | pengambil data halaman Saham dan hasilnya; daftar IDX80 di `saham/daftar.json` diperbarui tangan saat evaluasi indeks |
 | `web/`, `owner/`, `docs/` | situs MyTradePro, Ruang Owner, data dashboard |
 
 ## Aturan yang tidak boleh dilanggar
