@@ -4815,5 +4815,91 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F028 ACAK NFP w0.0 atas ACAK lintas F012x5 w0.5 + F026 jeda- #2026122905-1": {
+  "sejak": "2026-12-29",
+  "is_": 0.990107633982575,
+  "oos": 0.639165212817687,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122905-15": {
+  "sejak": "2026-12-29",
+  "is_": 0.9778265774595601,
+  "oos": 0.6999399407006177,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x5 w0.5 + F026 jeda- #2026122905-4": {
+  "sejak": "2026-12-29",
+  "is_": 0.9653555659578716,
+  "oos": 0.6423458066190942,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2026122905-23": {
+  "sejak": "2026-12-29",
+  "is_": 0.8876997034903644,
+  "oos": 0.681300177559884,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122905-27": {
+  "sejak": "2026-12-29",
+  "is_": 0.8838425349910464,
+  "oos": 0.6832557968944807,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F018 ACAK saklar O1 biaya>0.12 w0.0 vol<None w0.5 N3+SUS+B3": {
+  "sejak": "2026-12-29",
+  "is_": 0.841623737874134,
+  "oos": 0.4274119383475328,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x1 w0.33 + F026 jeda- #2026122905-25": {
+  "sejak": "2026-12-29",
+  "is_": 0.8402986752893131,
+  "oos": 0.8010576367649588,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122905-19": {
+  "sejak": "2026-12-29",
+  "is_": 0.8148005526147529,
+  "oos": 0.6114508881439416,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2026122905-35": {
+  "sejak": "2026-12-29",
+  "is_": 0.7726373161628703,
+  "oos": 0.5881218930146235,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F012 ACAK snr1/1.5 SUS+N3 rng5 bawah q0.2 w0 monPF pair 730h<1.1 jeda7": {
+  "sejak": "2026-12-29",
+  "is_": 2.0855796742666213,
+  "oos": 0.4141056581822383,
+  "minus": [],
+  "status": "penantang"
  }
 }
