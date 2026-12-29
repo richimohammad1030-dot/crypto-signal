@@ -524,3 +524,8 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 ## 29 Des 2026 (sesi direktur, dini hari) — PENILAIAN UJI MAJU K4 + hasil CM021
 - Uji maju K4 (riset/harian/crypto.md 28 Des 23:46 WIB): 24 trade +0,26R (0,011R/trade), juara 17 trade −2,25R. Putusan pra-daftar: TERLALU DINI (< 40). T9 tetap ❌. eksperimen/k4_ujimaju_penilaian_2026-12-29.md.
 - #124 (batas SELL di mesin, N dipilih WF): GAGAL — WF pilih 2023:N6 → runtun stres 11. N tetap 3/4/5: runtun stres 9/10/10, 0 tahun minus normal & stres → info pasca-hoc; #125 usulan uji maju N=4 mulai 2027.
+
+## 29 Des b (sesi direktur, pagi) — KOREKSI hitungan OOS/IS di file cm017/cm019/cm020/cm021
+- _rinci membagi R IS dengan 5 tahun (2019 sebagian ikut) → IS terlalu kecil, OOS/IS terlalu besar. Diperbaiki (IS = 2020-23).
+- Angka benar dari tabel per tahun: K4 dasar IS 61,0 R/thn, OOS 40,0 → 0,66 (< 0,7, sejalan dgn T9 resmi gagal). #122 maks 3: IS 48,3, OOS 35,2 → 0,73 (info, #122 tetap gagal krn 2022 stres).
+- Putusan #119/#120/#122/#123/#124 TIDAK berubah (aturannya memakai tahun minus, runtun, atau laporan saringan, bukan rasio _rinci).

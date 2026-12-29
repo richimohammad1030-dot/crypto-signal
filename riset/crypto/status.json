@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 10,
-  "fokus": "29 Des: uji maju K4 TERLALU DINI (24/40, 0,011R/trade < 0,042; juara −2,25R). #124 batas SELL di mesin+WF GAGAL (runtun stres 11); N tetap 3-5 lolos runtun & tahun minus tetapi pasca-hoc → usulan #125 uji maju 2027. T9 ❌.",
+  "fokus": "29 Des: uji maju K4 TERLALU DINI (24/40). Koreksi rasio OOS/IS file cm017-cm021 (K4 daftar bot 0,66 < 0,7, sejalan T9 gagal). Ide #119-#124 gagal; #125 (batas 4 SELL) usulan uji maju 2027. T9 ❌.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,

@@ -33,3 +33,16 @@ T6 V tipis  T7 V PIT 10
  (stres daftar bot 11)
 T9 X (uji maju 24/40)</pre>
 Target tidak berubah.
+
+════════════════════
+<b>SESI PAGI (29 Des)</b>
+────────────────────
+<pre>KOREKSI hitungan OOS/IS
+ di file cm017-cm021:
+ 2019 (sebagian) ikut
+ dibagi -> rasio terlalu
+ tinggi. Diperbaiki.
+K4 daftar bot: IS 61,0
+ OOS 40,0 -> 0,66 < 0,7
+ (sejalan T9 resmi gagal)
+Putusan ide tidak berubah</pre>

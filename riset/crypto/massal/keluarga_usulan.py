@@ -339,7 +339,7 @@ def _rinci(nama, tr, B=0.03):
             e += z; pk = max(pk, e); m = max(m, pk - e)
         return m
     rs = [x["r"] for x in tr]; rst = [x["r"] - B * x.get("w", 1.0) for x in tr]
-    isr = sum(a[0] for y, a in th.items() if y <= 2023) / max(1, len([y for y in th if y <= 2023]))
+    isr = sum(a[0] for y, a in th.items() if 2020 <= y <= 2023) / max(1, len([y for y in th if 2020 <= y <= 2023]))   # 29 Des: 2019 (sebagian) tidak dihitung
     oos_y = [y for y in th if y >= 2024]; t_akhir = max(x["t1"] for x in tr); thn_oos = max(0.1, (t_akhir - 1704067200) / 31557600)
     oosr = sum(th[y][0] for y in oos_y) / thn_oos
     mgg = len(tr) / max(1, (max(x["t0"] for x in tr) - min(x["t0"] for x in tr)) / 604800)
