@@ -1,0 +1,32 @@
+🔬 CARI MESIN FX BARU · Selasa 29 Des, sesi 13:23
+
+Putusan: BELUM KETEMU. Dua keluarga diuji di masa pilih (2006-2016), dua-duanya gagal. Masa uji tidak dibuka.
+
+1️⃣ R35 · Ikut gerak besar bervolume tinggi: GAGAL
+• Idenya: kemarin terlihat gerak besar dengan volume tinggi cenderung berlanjut. Aturannya dikunci, lalu diperiksa di 18 pasangan silang tanpa dolar.
+• Caranya: masuk 07:00 WIB esok harinya searah gerak, tutup 23:00 WIB.
+• Hasil: Sharpe +0,09 (syarat +0,70), PF 1,03 (syarat 1,15), untung 7 dari 11 tahun. Dengan biaya 1,5 kali, jadi rugi.
+• Untung kecil itu pinjaman dari pasangan mayor. Bagian yang berdiri sendiri rugi (−0,13).
+• Gerak bervolume RENDAH malah berlanjut lebih kuat. Jadi volume bukan penyebabnya, dan ide volume ditutup.
+
+2️⃣ R37 · Berita koran: GAGAL JELAS
+• Idenya: saat berita perang atau ketidakpastian kebijakan melonjak, uang lari ke tempat aman. Dolar Australia, Selandia Baru, dan Kanada mungkin masih melemah sehari sesudahnya.
+• Datanya: dua indeks berita harian yang belum pernah dipakai di proyek ini. Tanggalnya sudah dicek dengan bom Paris 2015 dan Brexit 2016.
+• 12 versi, semuanya rugi: Sharpe −0,35 s.d. −1,32. Versi utama −0,81, untung 3 dari 10 tahun.
+• Artinya: berita koran sudah basi keesokan harinya. Sebelum biaya pun hasilnya ±0.
+
+⛔ R34 · Rilis data Inggris, Kanada, Australia: tidak bisa diuji
+Tanggal rilis 2006-2016 tidak lengkap di situs resminya. Tidak ada angka yang dihitung.
+
+📊 Rekap 24-29 Des (di luar babak awal R1-R9)
+Dua puluh tiga uji, belum ada yang lolos sampai akhir. Yang paling dekat masih sama:
+• R11 ikut reaksi bank sentral: pilih +1,00, jumlah kejadian kurang, gagal saat diulang di bank lain
+• R22 ikut saham unggul: pilih +0,93, uji +0,28
+• R18 arus modal Jepang: pilih +0,60
+
+📌 Jatah masa UJI: terpakai 1, sisa 5 dari 6. Susunan TRIO + pelengkap: sisa 2 dari 2.
+
+➡️ Sesi berikutnya (29 Des 19:23)
+R38: pedagang ritel Jepang. Bursa Tokyo menerbitkan jumlah posisi ritel tiap hari, dan arsipnya bisa dibaca sejak Agustus 2008. Idenya: saat posisi mereka ditutup paksa, harga terdorong terlalu jauh lalu kembali. Kelemahannya: masa pilihnya hanya 8 tahun, bukan 11.
+
+Jujur soal peluang: sisa lima sesi sampai 31 Des, termasuk sesi penutup. "Belum ketemu" tetap hasil yang paling mungkin. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.
