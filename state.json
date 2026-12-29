@@ -91,12 +91,14 @@
    }
   },
   "ZEC": {
-   "pend": [
+   "pend": null,
+   "pos": [
     1,
     845.0,
-    763.7932731624643
+    766.6,
+    1798552800,
+    81.20672683753571
    ],
-   "pos": null,
    "conv": "MEDIUM",
    "feat": {
     "slpct": 9.61,
@@ -110,11 +112,7 @@
    }
   },
   "DOGE": {
-   "pend": [
-    -1,
-    0.0426,
-    0.046176260653631555
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -130,18 +128,23 @@
    }
   },
   "LINK": {
-   "pend": null,
+   "pend": [
+    -1,
+    6.71,
+    7.31002424981756
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 5.675,
-    "ext": 1.9,
-    "trend": 1.701,
-    "dist": 20.432,
-    "mom20": -13.274,
+    "slpct": 8.942,
+    "ext": 2.548,
+    "trend": 0.295,
+    "dist": 10.6,
+    "mom20": 1.354,
     "rank": 9,
-    "btc": -1,
-    "skor": 1
+    "btc": 0,
+    "skor": 1,
+    "fund": 1.188405e-05
    }
   },
   "ADA": {
@@ -180,7 +183,7 @@
    "pos": [
     -1,
     0.11,
-    0.1168,
+    0.1166,
     1798455600,
     0.0075255430150903135
    ],
@@ -216,16 +219,16 @@
    "pend": [
     -1,
     35.07,
-    38.13549551161521
+    38.19499836805607
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.741,
-    "ext": 4.15,
-    "trend": 0.761,
-    "dist": 12.448,
-    "mom20": -12.194,
+    "slpct": 8.911,
+    "ext": 3.39,
+    "trend": 0.827,
+    "dist": 12.749,
+    "mom20": -9.606,
     "rank": 14,
     "btc": 0,
     "skor": 1,
@@ -305,16 +308,16 @@
    "pend": [
     1,
     190.8,
-    173.5425375324088
+    174.31053765262203
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.045,
-    "ext": 0.587,
-    "trend": 1.548,
-    "dist": 7.463,
-    "mom20": 17.406,
+    "slpct": 8.642,
+    "ext": 0.813,
+    "trend": 1.537,
+    "dist": 7.568,
+    "mom20": 13.914,
     "rank": 20,
     "btc": 0,
     "skor": 0
@@ -459,16 +462,16 @@
    "pend": [
     -1,
     0.3687,
-    0.3923904585752479
+    0.3937416906332688
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 6.425,
-    "ext": 1.174,
-    "trend": 0.468,
-    "dist": 8.408,
-    "mom20": -0.511,
+    "slpct": 6.792,
+    "ext": 1.826,
+    "trend": 0.458,
+    "dist": 7.188,
+    "mom20": 2.322,
     "rank": 27,
     "btc": 0,
     "skor": 1,
@@ -814,7 +817,7 @@
    }
   }
  },
- "last_ts": 1798549200,
+ "last_ts": 1798556400,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -828,7 +831,8 @@
    "BCHUSDT",
    "TAOUSDT",
    "DOGEUSDT",
-   "LTCUSDT"
+   "LTCUSDT",
+   "LINKUSDT"
   ],
   "upd": {},
   "cancel": [
@@ -847,6 +851,10 @@
    [
     "BCHUSDT",
     "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "DOGEUSDT",
+    "funding rate tidak positif (filter SELL)"
    ]
   ]
  },
@@ -1536,7 +1544,7 @@
    -0.431
   ]
  ],
- "digest_key": "2026-12-29-2",
+ "digest_key": "2026-12-30-0",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1626,26 +1634,28 @@
     "sym": "TAOUSDT",
     "d": 1
    },
-   "DOGE": {
-    "id": "swing-db299175aae4",
-    "t": 1798545833,
-    "sym": "DOGEUSDT",
-    "d": -1
-   },
    "LTC": {
     "id": "swing-84c1e52dfa5e",
     "t": 1798545833,
     "sym": "LTCUSDT",
     "d": -1
+   },
+   "LINK": {
+    "id": "swing-9a63960f50fd",
+    "t": 1798560247,
+    "sym": "LINKUSDT",
+    "d": -1
    }
   },
-  "t": 1798553004
+  "t": 1798560247
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.328,
   "n": 76,
-  "t": 1798553004
+  "t": 1798560196
  },
- "fund_gagal": []
+ "fund_gagal": [
+  "QNT"
+ ]
 }
