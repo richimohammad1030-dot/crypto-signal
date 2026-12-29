@@ -1,5 +1,5 @@
 {
- "last_ts": 1798520400,
+ "last_ts": 1798524000,
  "pend": null,
  "pos": {
   "d": -1,
@@ -1309,12 +1309,12 @@
     "d": -1
    }
   },
-  "t": 1798524430
+  "t": 1798530083
  },
  "cad2_log": {
-  "Hyperliquid": 3
+  "Hyperliquid": 4
  },
  "cad_aktif": true,
  "libur": "2026-12-25",
- "cad2_warn": 1798524429
+ "cad2_warn": 1798530083
 }
