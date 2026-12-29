@@ -1299,12 +1299,9 @@
  },
  "web": {
   "ids": {},
-  "t": 1798560470
+  "t": 1798562784
  },
- "cad2_log": {
-  "Hyperliquid": 3
- },
- "cad_aktif": true,
- "libur": "2026-12-25",
- "cad2_warn": 1798560470
+ "cad2_log": {},
+ "cad_aktif": false,
+ "libur": "2026-12-25"
 }
