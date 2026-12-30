@@ -41,6 +41,14 @@ class Laporan(unittest.TestCase):
         B = [r[:5] + [30] + r[6:] for r in L]; self.assertTrue(laporan.gabung(L, B, "us")[2])   # laba melompat tanpa laporan baru
         self.assertEqual(laporan.gabung(L, L[:18], "us")[0].__len__(), 20)
 
+    def test_pembulatan_bukan_laporan_baru(self):
+        o = ["AAAA", "", "", 0, 100, 10, 50.0, 2, .0300] + [0] * 9 + ["September 2026", 0]; o[15] = 200.0
+        r = o[:6] + [50.6, 2, .0304] + o[9:]; r[4] = 105; g, lap, _ = laporan.gabung([o], [r], "id")
+        self.assertEqual((laporan.intisari(g, "id") == laporan.intisari([o], "id"), lap), (True, []))
+        self.assertEqual(g[0][15], 210.0)        # harga naik 5%, jumlah saham tetap
+        r = o[:5] + [12, 53.0, 2, .0400] + o[9:18] + ["Desember 2026", 0]; g, lap, _ = laporan.gabung([o], [r], "id")
+        self.assertEqual((g[0][5], g[0][8], lap), (12, .0400, ["AAAA"]))
+
     def test_nama_dibersihkan(self):
         self.assertNotIn("<", umum.bersih("<img src=x onerror=1> PT A & B"))
 

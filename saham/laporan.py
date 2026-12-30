@@ -141,6 +141,12 @@ def gabung(lama, baru, m, daftar=None):
     aneh = [k for k, r in B.items() if k in L and L[k][ia] == r[ia] and L[k][ie] and abs(r[ie] / L[k][ie] - 1) > .3 and abs((r[ip] * L[k][ie]) / (L[k][ip] * r[ie] or 1) - 1) > .25]
     if len(aneh) > .15 * len(B): return lama, [], f"laba {len(aneh)} saham berubah besar tanpa laporan baru"
     for k in aneh: B[k] = L[k]
+    if m == "id":      # modal per saham dihitung dari harga dibagi PBV yang dibulatkan: tanpa laporan baru, selisih kecil hanya pembulatan
+        for k, r in B.items():
+            o = L.get(k)
+            if o and o[ia] == r[ia] and o[6] and abs(r[6] / o[6] - 1) < .05 and abs(r[8] - o[8]) < .004: r[6], r[8] = o[6], o[8]
+            # nilai pasar sumber memakai penutupan kemarin, harganya bisa harga berjalan: jumlah saham lama dipertahankan
+            if o and o[4] and r[4] and o[15] and abs((r[15] / r[4]) / (o[15] / o[4]) - 1) < .1: r[15] = bulat(r[4] * o[15] / o[4], 1)
     out = list(B.values()) + [r for k, r in L.items() if k not in B and (m == "us" or k in DAFTAR["idx80"])]
     if m == "id": out.sort(key=lambda r: r[0])
     return out, [k for k in B if k in L and L[k][ia] != B[k][ia]], ""
