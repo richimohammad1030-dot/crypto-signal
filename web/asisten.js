@@ -17,7 +17,7 @@ gaya.textContent = `
 .as header div{flex:1;min-width:0}.as header b{display:block;font:600 18px/1.25 var(--judul)}.as header small{display:block;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .as .ik{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--ink2);cursor:pointer;padding:0}.as .ik:hover{background:var(--isi)}.as .ik:disabled{opacity:.4;cursor:default}
 .as-isi{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:14px}
-.as-isi p,.as-isi ul{margin:0 0 9px!important;font-size:15px!important;max-width:none!important;color:inherit!important}.as-isi ul{padding-left:19px}.as-isi li{margin:0 0 4px}.as-isi>div>:last-child{margin-bottom:0!important}
+.as-isi p,.as-isi ul{margin:0 0 9px!important;font-size:15px!important;max-width:none!important;color:inherit!important}.as-isi ul{padding-left:19px}.as-isi li{margin:0 0 4px}.as-isi li.d{margin-left:17px;list-style:circle}.as-isi>div>:last-child{margin-bottom:0!important}
 .as-p{align-self:flex-end;max-width:86%;background:var(--isi);border-radius:12px 12px 3px 12px;padding:9px 13px;overflow-wrap:anywhere}.as-p img{display:block;max-width:100%;max-height:170px;border-radius:6px;margin-bottom:7px}
 .as-j{overflow-wrap:anywhere}.as-j.salah{border:1px solid var(--garis);border-radius:8px;padding:10px 13px;color:var(--ink2)}
 .as-t{display:flex;flex-direction:column;gap:8px}.as-t button{text-align:left;min-height:44px;padding:9px 13px;border:1px solid var(--garis);border-radius:8px;background:none;color:var(--ink);font:500 15px/1.4 var(--teks);cursor:pointer}.as-t button:hover{background:var(--isi)}
@@ -39,7 +39,7 @@ const P = document.createElement("section");
 P.className = "as"; P.hidden = true; P.setAttribute("role", "dialog"); P.setAttribute("aria-label", "Asisten saham");
 P.innerHTML = `<header><div><b>Asisten saham</b><small></small></div><button type="button" class="ik ul" aria-label="Mulai percakapan baru" title="Percakapan baru">${IK.ulang}</button><button type="button" class="ik tt" aria-label="Tutup asisten">${IK.tutup}</button></header>
 <div class="as-isi" aria-live="polite"></div>
-<form><div class="as-lam" hidden><img alt="Chart yang akan dikirim"><span>Chart siap dikirim</span><button type="button" class="ik hp" aria-label="Hapus gambar">${IK.tutup}</button></div>
+<form><div class="as-lam" hidden><img alt="Chart yang akan dikirim"><span>Chart siap dikirim</span><button type="button" class="ik hpg" aria-label="Hapus gambar">${IK.tutup}</button></div>
 <div class="as-br"><button type="button" class="ik gb" aria-label="Unggah tangkapan layar chart" title="Unggah tangkapan layar chart">${IK.gambar}</button><textarea rows="1" maxlength="600" placeholder="Tulis pertanyaan" aria-label="Pertanyaan"></textarea><button class="ik krm" aria-label="Kirim">${IK.kirim}</button></div>
 <input type="file" accept="image/*" hidden><p class="as-ct">Jawaban dibuat AI dan bisa keliru. Bukan saran membeli atau menjual. Jangan unggah gambar yang memuat saldo atau data pribadi.</p></form>`;
 document.body.append(buka, P);
@@ -49,10 +49,10 @@ let gambar = "", lalu = [], sibuk = null, sejak = 0;
 /* teks model -> HTML aman: paragraf, daftar, tebal */
 const rapi = (t) => {
   const tb = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, ""), o = []; let L = [], G = [];
-  const tuang = () => { if (L.length) { o.push(`<ul>${L.map((x) => `<li>${tb(x)}</li>`).join("")}</ul>`); L = []; } if (G.length) { o.push(`<p>${G.map(tb).join("<br>")}</p>`); G = []; } };
+  const tuang = () => { if (L.length) { o.push(`<ul>${L.map((x) => `<li${x[0] ? ' class="d"' : ""}>${tb(x[1])}</li>`).join("")}</ul>`); L = []; } if (G.length) { o.push(`<p>${G.map(tb).join("<br>")}</p>`); G = []; } };
   for (const b of t.replace(/\r/g, "").split("\n")) {
-    const l = b.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
-    if (l) { if (G.length) tuang(); L.push(l[1]); } else if (!b.trim()) tuang(); else { if (L.length) tuang(); G.push(b.replace(/^#+\s*/, "")); }
+    const l = b.match(/^(\s*)(?:[-*•]|\d+[.)])\s+(.*)/);
+    if (l) { if (G.length) tuang(); L.push([l[1].length > 0 && L.length > 0, l[2]]); } else if (!b.trim()) tuang(); else { if (L.length) tuang(); G.push(b.replace(/^#+\s*/, "")); }
   }
   tuang(); return o.join("");
 };
@@ -117,7 +117,7 @@ const tinggi = () => { tx.style.height = "auto"; tx.style.height = Math.min(120,
 const tampil = (v) => { P.hidden = !v; buka.hidden = v; if (v) { if (!lalu.length && !sibuk) sambut(); if (matchMedia("(min-width:601px)").matches) tx.focus(); } else buka.focus({ preventScroll: true }); };
 buka.onclick = () => tampil(true); q(".tt").onclick = () => tampil(false);
 q(".ul").onclick = () => { sibuk?.abort(); lalu = []; sejak++; pasang(""); sambut(); tx.focus(); };
-q(".gb").onclick = () => fl.click(); q(".hp").onclick = () => pasang(""); fl.onchange = () => { if (fl.files[0]) muat(fl.files[0]); };
+q(".gb").onclick = () => fl.click(); q(".hpg").onclick = () => pasang(""); fl.onchange = () => { if (fl.files[0]) muat(fl.files[0]); };
 q("form").onsubmit = (e) => { e.preventDefault(); tanya(tx.value); };
 tx.oninput = tinggi; tx.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); tanya(tx.value); } };
 P.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); tampil(false); } });

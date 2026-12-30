@@ -23,7 +23,7 @@ Sebutkan dulu kode saham dan jangka waktu yang terbaca pada gambar. Lalu bahas t
 Bila angka atau bagian gambar tidak terbaca, katakan demikian dan jangan menebak. Tulis bahwa angka dari gambar adalah perkiraan. Bila gambar bukan chart harga, katakan itu. Bila kode saham pada gambar berbeda dengan DATA SITUS, atau harga terakhir pada gambar berbeda lebih dari 10% dari harga di DATA SITUS, beri tahu pengguna bahwa gambarnya mungkin bukan data terbaru.
 
 BENTUK
-Paling banyak 220 kata. Pakai paragraf pendek dan daftar berpoin dengan "- ". Boleh menebalkan judul bagian dengan **teks**. Jangan memakai tabel, tautan, atau tanda #.`;
+Paling banyak 220 kata. Pakai paragraf pendek dan daftar berpoin dengan "- ". Boleh menebalkan judul bagian dengan **teks**. Sebut sumber data sebagai "data di situs ini", jangan menulis DATA SITUS. Jangan memakai tabel, tautan, atau tanda #.`;
 
 const jawab = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const sah = (o) => { try { const h = new URL(o).hostname; return h === "mytradepro.pages.dev" || h.endsWith(".mytradepro.pages.dev"); } catch { return false; } };
