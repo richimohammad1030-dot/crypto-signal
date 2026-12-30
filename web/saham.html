@@ -576,8 +576,24 @@ const tk=(t,s)=>t.replace(/\{(nw|pbv|per|div)\}/g,(_,k)=>k==='nw'?({'1':'di bawa
 D.filter(s=>!s.o).forEach(s=>{s.z=s.z.map(t=>tk(t,s));s.x=s.x.map(t=>tk(t,s));s.r=tk(s.r,s)});
 $('ctt').textContent=`Data laporan disusun ${bln(LP.disusun)}. Harga terakhir: Indonesia ${bln(HG.id.tgl)}, Amerika Serikat ${bln(HG.us.tgl)}.`;
 depan();rute();
+/* data untuk asisten (asisten.js): saham yang sedang dibuka, atau kode dan nama yang disebut dalam pertanyaan */
+const polos=t=>String(t??'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const ringkasS=s=>{const u=s.us?'dolar AS':'rupiah',a=s.yy.map((v,i)=>v===null?null:`${s.lab-9+i} ${f(v,s.us?2:0)}`).filter(Boolean);
+ return[`${s.k} (${s.n}), ${s.us?'bursa Amerika Serikat':'Bursa Efek Indonesia'}, sektor ${s.sek||'-'}. ${polos(s.w?'':s.s)}`,
+ `Harga penutupan ${TG(s.us?'us':'id')}: ${rp(s.p,s)}${s.ch==null?'':`, perubahan harian ${f(s.ch,2)}%`}. Nilai pasar ${s.us?'$'+f(s.mc,0)+' miliar':'Rp'+f(s.mc,1)+' triliun'}.`,
+ `PER ${s.e>0?f(per(s),1)+' kali':'tidak ada karena rugi'}; PBV ${s.b>0?f(s.p/s.b,2)+' kali':'tidak ada karena modal negatif'}; ROE ${s.b>0?f(roe(s),1)+'%':'-'}; dividen 12 bulan ${f(s.d/s.p*100,1)}% dari harga; laba per saham 12 bulan ${f(s.e,s.us?2:1)} ${u}.`,
+ `Laba per saham tahunan (${u}): ${a.join(', ')}.`,
+ `Hasil model (${lulus(s)[0]} dari ${lulus(s)[1]} terpenuhi): ${KM.filter(k=>k!=='magic'||s.us).map(k=>{const o=M[k].x(s);return`${M[k].n}: ${o.a}, ${o.v===null?o.b:kata(k,o)}`}).join('; ')}.`,
+ `Kekuatan: ${(s.o?kuat(s):s.z||[]).map(polos).join(' ')||'-'}`,`Risiko: ${(s.o?risiko(s):s.x||[]).map(polos).join(' ')||'-'}`].join('\n')};
+const sebut=t=>{const K=new Set((t.match(/[A-Za-z][A-Za-z.\-]{0,5}/g)||[]).filter(w=>w===w.toUpperCase()||w.length===4).map(w=>w.toUpperCase().replace('.','-'))),l=t.toLowerCase(),umum=/^(bank|indo|global|united|american|the|first|energi|energy)$/;
+ return D.filter(s=>K.has(s.k)&&(s.k.length>1||new RegExp('\\b'+s.k+'\\b').test(t))||(n=>n.length>4&&!umum.test(n)&&l.includes(n))(s.n.toLowerCase())).sort((a,b)=>(a.us?1:0)-(b.us?1:0)||b.mc-a.mc).slice(0,3)};
+window.ASISTEN={saham:()=>{const s=D.find(x=>x.id===S.k);return s?{kode:s.k,nama:s.n}:null},
+ konteks:t=>{const s=D.find(x=>x.id===S.k),L=sebut(t);if(s&&!L.includes(s))L.unshift(s);
+  const m=M[S.mdl],atas=p=>DS(p).map(s=>({s,o:m.x(s)})).filter(x=>x.o.v===1).sort((a,b)=>(b.o.sk??-1e9)-(a.o.sk??-1e9)).slice(0,6).map(x=>`${x.s.k} (${x.o.a})`).join(', ')||'tidak ada';
+  return{teks:(L.length?L.slice(0,3).map(ringkasS).join('\n\n'):`Tidak ada saham tertentu yang disebut. Situs memantau ${DS('id').length} saham Indonesia dan ${DS('us').length} saham Amerika Serikat.\nTeratas menurut model ${m.n}. Indonesia: ${atas('id')}. Amerika Serikat: ${atas('us')}.`)+`\n\nArti model: ${KM.map(k=>M[k].n+' = '+polos(M[k].q)).join(' ')}`}}};
 addEventListener('DOMContentLoaded',()=>document.body.prepend(document.querySelector('.pita')));
 })();
 </script>
+<script src="asisten.js" defer></script>
 </body>
 </html>
