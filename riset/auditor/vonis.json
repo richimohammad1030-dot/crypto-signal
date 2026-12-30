@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-30 00:22 WIB",
+ "tanggal": "2026-12-31 00:24 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,12 +23,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.1/6 mgg, 7/30 trade (±6.3/mgg)",
+     "bukti": "uji maju baru 1.2/6 mgg, 8/30 trade (±6.4/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 02 Feb 2027)"
     },
     "B5": {
      "status": "ok",
-     "bukti": "live +0.29R vs ekspektasi +0.38R (z -0.04)",
+     "bukti": "live +0.25R vs ekspektasi +0.44R (z -0.08)",
      "tindakan": ""
     },
     "B6": {
@@ -92,12 +92,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.0/6 mgg, 1/30 trade (±1.0/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 13 Jul 2027)"
+     "bukti": "uji maju baru 1.1/6 mgg, 3/30 trade (±2.7/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 10 Mar 2027)"
     },
     "B5": {
      "status": "belum",
-     "bukti": "baru 1 trade live sejak versi ini",
+     "bukti": "baru 3 trade live sejak versi ini",
      "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
@@ -139,7 +139,7 @@
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5 ditambal; uji maju paling cepat 13 Jul 2027"
+   "perkiraan": "setelah celah A1, A3, B5 ditambal; uji maju paling cepat 10 Mar 2027"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -162,12 +162,12 @@
     },
     "B4": {
      "status": "ok",
-     "bukti": "9.6 mgg, 69 trade sejak 24 Oct",
+     "bukti": "9.7 mgg, 70 trade sejak 24 Oct",
      "tindakan": ""
     },
     "B5": {
      "status": "ok",
-     "bukti": "live +12.48R vs ekspektasi +19.67R (z -0.95)",
+     "bukti": "live +12.22R vs ekspektasi +19.95R (z -1.02)",
      "tindakan": ""
     },
     "B6": {
@@ -231,7 +231,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.2/6 mgg, 8/30 trade (±6.5/mgg)",
+     "bukti": "uji maju baru 1.4/6 mgg, 8/30 trade (±5.9/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 01 Feb 2027)"
     },
     "B5": {

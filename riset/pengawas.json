@@ -1,11 +1,11 @@
 {
- "diperbarui": "2026-12-30 00:22",
+ "diperbarui": "2026-12-31 00:24",
  "alarm": {
   "xau": [
-   "SESI RISET TERLAMBAT: laporan terakhir 7 hari lalu (jadwal 2x/minggu) → cek scheduled task"
+   "SESI RISET TERLAMBAT: laporan terakhir 8 hari lalu (jadwal 2x/minggu) → cek scheduled task"
   ],
   "fx": [
-   "PENANTANG SIAP (9, P ≥ 0,90): F027 ACAK lintas F012x3 w0.67 + F026 jeda- #2026122618-20 → sesi berikutnya WAJIB walk-forward + bayangan"
+   "PENANTANG SIAP (5, P ≥ 0,90): F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2026122718-36 → sesi berikutnya WAJIB walk-forward + bayangan"
   ],
   "crypto": [],
   "intraday": []
@@ -13,23 +13,23 @@
  "info": {
   "xau": [
    "data Dukascopy XAU 21 hari: 0 hari bursa < 20 candle",
-   "live: minggu lalu +0.01R · minggu ini -0.26R",
-   "saringan malam: 479 varian",
+   "live: minggu lalu +0.01R · minggu ini -0.31R",
+   "saringan malam: 486 varian",
    "sesi riset terakhir 2026-12-22"
   ],
   "fx": [
-   "live: minggu lalu -0.67R · minggu ini -1.07R",
-   "saringan malam: 580 varian",
-   "sesi riset terakhir 2026-12-29"
+   "live: minggu lalu -0.67R · minggu ini -2.33R",
+   "saringan malam: 585 varian",
+   "sesi riset terakhir 2026-12-30"
   ],
   "crypto": [
-   "live: minggu lalu -3.48R · minggu ini -0.92R",
-   "saringan malam: 167 varian",
+   "live: minggu lalu -3.48R · minggu ini -1.18R",
+   "saringan malam: 169 varian",
    "sesi riset terakhir 2026-12-29"
   ],
   "intraday": [
    "live: minggu lalu -0.09R · minggu ini -3.11R",
-   "saringan malam: 572 varian",
+   "saringan malam: 571 varian",
    "sesi riset terakhir 2026-12-27"
   ]
  },
