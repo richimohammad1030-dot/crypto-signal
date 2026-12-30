@@ -21,7 +21,7 @@ gaya.textContent = `
 .as-p{align-self:flex-end;max-width:86%;background:var(--isi);border-radius:12px 12px 3px 12px;padding:9px 13px;overflow-wrap:anywhere}.as-p img{display:block;max-width:100%;max-height:170px;border-radius:6px;margin-bottom:7px}
 .as-j{overflow-wrap:anywhere}.as-j.salah{border:1px solid var(--garis);border-radius:8px;padding:10px 13px;color:var(--ink2)}
 .as-t{display:flex;flex-direction:column;gap:8px}.as-t button{text-align:left;min-height:44px;padding:9px 13px;border:1px solid var(--garis);border-radius:8px;background:none;color:var(--ink);font:500 15px/1.4 var(--teks);cursor:pointer}.as-t button:hover{background:var(--isi)}
-.as-tg{display:inline-flex;gap:5px;align-items:center;color:var(--ink3)}.as-tg i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:asd 1.1s infinite}.as-tg i:nth-child(2){animation-delay:.18s}.as-tg i:nth-child(3){animation-delay:.36s}@keyframes asd{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.as-uk{margin-left:9px}.as-tg{display:inline-flex;gap:5px;align-items:center;color:var(--ink3)}.as-tg i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:asd 1.1s infinite}.as-tg i:nth-child(2){animation-delay:.18s}.as-tg i:nth-child(3){animation-delay:.36s}@keyframes asd{0%,60%,100%{opacity:.25}30%{opacity:1}}
 .as form{border-top:1px solid var(--garis);padding:10px 10px 8px}.as-br{display:flex;align-items:flex-end;gap:4px;border:1px solid var(--garis);border-radius:10px;background:var(--bg);padding:3px}.as-br:focus-within{border-color:var(--ink)}
 .as textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;color:var(--ink);font:400 16px/1.45 var(--teks);padding:10px 4px;max-height:120px}.as textarea::placeholder{color:var(--ink3)}
 .as .krm{background:var(--ink);color:var(--bg)}.as .krm:hover{background:var(--ink)}
@@ -44,7 +44,7 @@ P.innerHTML = `<header><div><b>Asisten saham</b><small></small></div><button typ
 <input type="file" accept="image/*" hidden><p class="as-ct">Jawaban dibuat AI dan bisa keliru. Bukan saran membeli atau menjual. Jangan unggah gambar yang memuat saldo atau data pribadi.</p></form>`;
 document.body.append(buka, P);
 const q = (s) => P.querySelector(s), isi = q(".as-isi"), tx = q("textarea"), fl = q("input"), lam = q(".as-lam"), krm = q(".krm");
-let gambar = "", lalu = [], sibuk = null, sejak = 0;
+let gambar = "", mentah = null, lalu = [], sibuk = null, sejak = 0;
 
 /* teks model -> HTML aman: paragraf, daftar, tebal */
 const rapi = (t) => {
@@ -69,32 +69,48 @@ function sambut() {
   e.onclick = (v) => { const b = v.target.closest("button"); if (!b) return; if ("g" in b.dataset) fl.click(); else tanya(b.textContent); };
   isi.scrollTop = 0; sejak = 0;
 }
-const pasang = (g) => { gambar = g; lam.hidden = !g; if (g) q(".as-lam img").src = g; else fl.value = ""; };
+const pasang = (g) => { gambar = g; lam.hidden = !g; if (g) q(".as-lam img").src = g; else { fl.value = ""; mentah = null; } };
 
 /* gambar dikecilkan di perangkat pengguna: sisi terpanjang 1400 piksel, JPG, di bawah 1 MB */
 async function muat(f) {
   if (!f || !f.type.startsWith("image/")) return balon("as-j salah", "Berkas itu bukan gambar. Pilih tangkapan layar berformat JPG atau PNG.");
   try {
-    const b = await createImageBitmap(f); let s = Math.min(1, 1400 / Math.max(b.width, b.height)), m = .88, u = "";
+    const b = await createImageBitmap(f); mentah = b; let s = Math.min(1, 1400 / Math.max(b.width, b.height)), m = .88, u = "";
     for (let i = 0; i < 5; i++) { const c = document.createElement("canvas"); c.width = Math.round(b.width * s); c.height = Math.round(b.height * s); const k = c.getContext("2d"); k.fillStyle = "#fff"; k.fillRect(0, 0, c.width, c.height); k.drawImage(b, 0, 0, c.width, c.height); u = c.toDataURL("image/jpeg", m); if (u.length < 1e6) break; s *= .8; m -= .08; }
     pasang(u); if (!tx.value) tx.placeholder = "Tambahkan pertanyaan"; tx.focus();
   } catch (e) { balon("as-j salah", "Gambar tidak dapat dibuka. Coba simpan sebagai JPG atau PNG, lalu unggah lagi."); }
 }
 
+/* mengukur chart di perangkat pengguna: lilin dari piksel, angka sumbu dibaca AI, lalu dicocokkan. -> [kalimat hasil, kode saham pada gambar] */
+async function ukur(g, b, sinyal, kabar) {
+  let s = null, kd = "";
+  try {
+    kabar("Mengukur chart Anda");
+    if (!window.BacaChart) await new Promise((a, z) => { const e = document.createElement("script"); e.src = "chart-baca.js"; e.onload = a; e.onerror = z; document.head.append(e); });
+    let p = null; const m = fetch("/api/tanya", { method: "POST", signal: sinyal, headers: { "content-type": "application/json" }, body: JSON.stringify({ sumbu: true, gambar: g }) }).then((r) => r.json()).catch(() => null);
+    if (b) { const q = Math.min(1, 2200 / b.width), c = document.createElement("canvas"); c.width = Math.round(b.width * q); c.height = Math.round(b.height * q); const x = c.getContext("2d", { willReadFrequently: true }); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); await new Promise((a) => setTimeout(a, 30)); p = window.BacaChart.piksel({ w: c.width, h: c.height, data: x.getImageData(0, 0, c.width, c.height).data }); }
+    s = await m; if (!s || s.salah) return ["", ""]; const i = window.ASISTEN?.cari?.(s.kode); kd = i ? i.kode : "";
+    if (!p || !s.chart) return [`Pengukuran chart tidak tersedia. Kode pada gambar: ${s.kode || "tidak terbaca"}, jangka waktu ${s.jangka || "tidak terbaca"}.`, kd];
+    let r = window.BacaChart.hitung(p, s); if (r && i) for (const k of [1000, .001]) if (Math.abs(r.akhir * k / i.harga - 1) < .1) r = window.BacaChart.hitung(p, { ...s, harga: s.harga.map((v) => v * k) });
+    window.ASISTEN_CHART = { s, r }; return [r ? window.BacaChart.uraikan(r, { kode: s.kode, jangka: s.jangka, id: i ? i.id : r.akhir >= 50 && Number.isInteger(s.harga[0]) && s.harga.every(Number.isInteger) && !i, harga: i?.harga }) : `Pengukuran chart tidak tersedia. Kode pada gambar: ${s.kode}, jangka waktu ${s.jangka}. Angka sumbu harga yang terbaca: ${s.harga.join(", ")}.`, kd];
+  } catch (x) { if (x.name === "AbortError") throw x; return ["", kd]; }
+}
+
 async function tanya(t) {
   t = (t || "").trim(); if (sibuk || (!t && !gambar)) return;
-  const g = gambar; isi.querySelector(".as-t")?.remove();
+  const g = gambar, bm = mentah; isi.querySelector(".as-t")?.remove();
   if (!g && TEKNIKAL.test(t) && !/fundamental|\barti\b|\bapa itu\b|jelaskan istilah|maksud/i.test(t) && !lalu.some((x) => x.g)) {            // hemat jatah: chart memang wajib
     balon("as-p", esc(t)); tx.value = ""; tinggi();
     const e = balon("as-j", "<p>Untuk analisis teknikal, saya perlu melihat chart-nya. Unggah tangkapan layar dari aplikasi sekuritas atau TradingView, dengan harga di sumbu kanan dan jangka waktunya terlihat.</p>"), b = document.createElement("div"); b.className = "as-t"; b.innerHTML = `<button type="button">Unggah tangkapan layar chart</button>`; b.onclick = () => fl.click(); e.append(b); bawah(true); return;
   }
-  const k = window.ASISTEN?.konteks?.(t) || { teks: "" };
   balon("as-p", (g ? `<img src="${g}" alt="Chart yang Anda kirim">` : "") + esc(t || "Analisis chart ini"));
   tx.value = ""; tinggi(); pasang(""); tx.placeholder = "Tulis pertanyaan";
   const e = balon("as-j", `<span class="as-tg" role="status" aria-label="Sedang menyusun jawaban"><i></i><i></i><i></i></span>`), n = ++sejak;
   sibuk = new AbortController(); krm.disabled = true; isi.setAttribute("aria-busy", "true"); const jam = setTimeout(() => sibuk?.abort(), 90000); let h = "", gagal = "";
   try {
-    const r = await fetch("/api/tanya", { method: "POST", signal: sibuk.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ tanya: t, konteks: k.teks, gambar: g || undefined, lalu: lalu.slice(-3).map(({ p, j }) => ({ p, j })) }) });
+    let bc = "", kd = ""; if (g) { [bc, kd] = await ukur(g, bm, sibuk.signal, (x) => { const u = e.querySelector(".as-tg"); if (u) u.insertAdjacentHTML("afterend", `<small class="as-uk">${x}</small>`); }); }
+    const k = window.ASISTEN?.konteks?.(t + (kd ? " " + kd : ""), kd) || { teks: "" };
+    const r = await fetch("/api/tanya", { method: "POST", signal: sibuk.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ tanya: t, konteks: k.teks + (bc ? "\n\n" + bc : ""), gambar: g || undefined, lalu: lalu.slice(-3).map(({ p, j }) => ({ p, j })) }) });
     if (!r.ok || !(r.headers.get("content-type") || "").includes("event-stream")) { let j = {}; try { j = await r.json(); } catch (x) { /* bukan JSON */ } gagal = j.salah || "Asisten belum tersedia. Coba lagi nanti."; }
     else {
       const baca = r.body.getReader(), td = new TextDecoder(); let sisa = "", tunda = 0;
@@ -108,7 +124,7 @@ async function tanya(t) {
     }
   } catch (x) { gagal = h.trim() ? "" : x.name === "AbortError" ? "Jawaban terlalu lama. Coba lagi sebentar lagi." : "Tidak dapat terhubung. Periksa koneksi internet Anda, lalu coba lagi."; }
   clearTimeout(jam); sibuk = null; krm.disabled = false; isi.removeAttribute("aria-busy"); if (n !== sejak) return;
-  if (gagal) { e.className = "as-j salah"; e.textContent = gagal; if (!tx.value) tx.value = t; if (g && !gambar) pasang(g); tinggi(); }
+  if (gagal) { e.className = "as-j salah"; e.textContent = gagal; if (!tx.value) tx.value = t; if (g && !gambar) { pasang(g); mentah = bm; } tinggi(); }
   else { e.innerHTML = rapi(h); lalu.push({ p: (g ? "[mengirim gambar chart] " : "") + (t || "Analisis chart ini"), j: h, g: !!g }); }
   bawah();
 }

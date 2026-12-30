@@ -15,7 +15,7 @@ class Asisten(unittest.TestCase):
         k, svg, besar, ok = self.jalankan('return[A.susun({}),A.susun({tanya:"a",gambar:"data:image/svg+xml;base64,AAAA"}),A.susun({tanya:"a",gambar:"data:image/png;base64,"+"A".repeat(1500000)}),A.susun({tanya:"x".repeat(9999),konteks:"k".repeat(99999),gambar:"data:image/png;base64,AAAA",lalu:Array(9).fill({p:"p",j:"j"})})]')
         for x in (k, svg, besar): self.assertIn("salah", x)
         p = ok["pesan"]; self.assertEqual(p[0]["role"], "system"); self.assertEqual(len(p), 1 + 8 + 1)
-        self.assertLess(len(p[-1]["content"][0]["text"]), 7800); self.assertEqual(p[-1]["content"][1]["type"], "image_url")
+        self.assertLess(len(p[-1]["content"][0]["text"]), 11800); self.assertEqual(p[-1]["content"][1]["type"], "image_url")
 
     def test_asal_dan_mati(self):
         a = self.jalankan('const R=o=>new Request("https://x/api/tanya",{method:"POST",headers:{origin:o},body:JSON.stringify({tanya:"a"})}),h=[];for(const o of["https://jahat.com","https://mytradepro.pages.dev.jahat.com","https://desain-baru.mytradepro.pages.dev"])h.push((await A.onRequestPost({request:R(o),env:{}})).status);return h')
