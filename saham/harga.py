@@ -47,6 +47,7 @@ def susun_saham(baris, lama, acuan, pasar):
         id_ = b[0].startswith("IDX:")
         if id_ != (pasar == "id"): continue
         k = b[0].split(":")[-1].replace(".", "-"); p, c, t = angka(b[1]), angka(b[2]), tanggal(b[3])
+        if acuan and k not in acuan: continue                                                   # kode di lembar yang tidak dipantau situs
         if not p or p <= 0 or c is None or abs(c) > 100 or not t: continue
         dekat = [x for x in ((lama.get(k) or [None])[0], acuan.get(k)) if x]
         if dekat and all(max(p / x, x / p) > LOMPAT for x in dekat): tahan.append(k); continue

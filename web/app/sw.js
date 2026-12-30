@@ -1,16 +1,20 @@
-// Service worker aplikasi MyTradePro: menerima notifikasi dan menyimpan tampilan supaya tetap terbuka saat sinyal internet hilang.
-const SIMPAN = "mtp-app-3", ISI = ["./", "gaya.css", "aplikasi.js", "insight.js", "manifest.webmanifest", "ikon-192.png", "lambang.png"];
+// Service worker aplikasi MyTradePro: menerima notifikasi dan menyimpan tampilan. VERSI diisi sidik isi oleh alat/bangun_web.js saat situs dibangun.
+const SIMPAN = "mtp-app-VERSI", ISI = ["./", "gaya.css", "aplikasi.js", "saham.js", "insight.js", "/font/onest.woff2", "manifest.webmanifest", "ikon-192.png", "lambang.png"];
 
-self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(SIMPAN).then((c) => c.addAll(ISI))); });
+self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(SIMPAN).then((c) => c.addAll(ISI.map((x) => new Request(x, { cache: "reload" }))))); });
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("mtp-app-") && x !== SIMPAN).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 
-// Selalu ambil versi terbaru dulu; simpanan hanya dipakai saat jaringan gagal. Data sinyal tidak pernah diambil dari simpanan.
+// Tampilan: dibuka dari simpanan supaya langsung muncul; versi baru dipasang utuh oleh pemasangan service worker (nama SIMPAN berganti tiap isi aplikasi berubah).
+// Data saham: jaringan dulu, simpanan bila tidak tersambung. Data sinyal tidak pernah diambil dari simpanan.
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.origin !== location.origin || !u.pathname.startsWith("/app/")) return;
+  if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  if (/^\/data\/(hp-|saham)/.test(u.pathname)) {
+    e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const s = r.clone(); e.waitUntil(caches.open("mtp-data").then((c) => c.put(e.request, s))); } return r; }).catch(() => caches.match(e.request).then((r) => r || Response.error()))); return;
+  }
+  if (!u.pathname.startsWith("/app/") && u.pathname !== "/font/onest.woff2") return;
   const kunci = e.request.mode === "navigate" ? "./" : e.request;
-  e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const s = r.clone(); e.waitUntil(caches.open(SIMPAN).then((c) => c.put(kunci, s))); } return r; })
-    .catch(() => caches.match(kunci).then((r) => r || Response.error())));
+  e.respondWith(caches.open(SIMPAN).then((c) => c.match(kunci)).then((r) => r || fetch(e.request)));
 });
 
 self.addEventListener("push", (e) => {

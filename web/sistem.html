@@ -2,34 +2,53 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sistem · MyTradePro</title>
-<meta name="description" content="Cara kerja empat sistem sinyal: jadwal, lama posisi, risiko, dan hasil live masing-masing.">
+<title>Tentang · MyTradePro</title>
+<meta name="description" content="Tujuan MyTradePro, cara kerja empat sistem sinyal, sumber data, cara pakai, dan catatan perubahan.">
 <meta name="theme-color" content="#F6F5F0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="preload" href="/font/plex-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/font/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('tema');if(!t)t='terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='terang'}})()</script>
 <link rel="stylesheet" href="situs.css">
 <script src="situs.js"></script>
 </head>
 <body data-hal="sistem">
 <main>
-<h1>Empat sistem, empat ritme</h1>
-<p class="k" style="font-size:15px;margin-top:10px;max-width:72ch">Pilih yang cocok dengan waktu dan pasar Anda. Semua sinyal dirilis otomatis dengan aturan yang sama setiap hari.</p>
-<p class="galat" id="galat" hidden>Hasil live belum bisa dimuat. Muat ulang halaman.</p>
-<div id="sis" style="margin-top:28px"></div>
-<div class="bag dua">
-  <section><h2 style="margin-bottom:14px">Cara mengikuti</h2><ol class="lgk">
+<section class="buka1"><div><h1>Tentang MyTradePro</h1><p>Tempat memeriksa saham sebelum membuka broker, dan mengikuti sinyal trading yang hasilnya bisa dicek satu per satu.</p></div></section>
+<p class="galat" id="galat" hidden>Sebagian data belum bisa dimuat. Muat ulang halaman ini.</p>
+<div class="tabh" id="tabT" role="tablist" aria-label="Isi halaman"><button role="tab" data-t="tentang">Tujuan</button><button role="tab" data-t="sistem">Sistem sinyal</button><button role="tab" data-t="panduan">Cara pakai</button><button role="tab" data-t="sumber">Sumber data</button><button role="tab" data-t="pembaruan">Pembaruan</button><button role="tab" data-t="aplikasi">Aplikasi HP</button></div>
+
+<section data-k="tentang" class="meja">
+ <div class="pnl k7"><header><h2>Apa yang bisa Anda lakukan di sini</h2></header>
+  <a class="kab" href="saham.html"><h3><span>Memeriksa saham</span><small id="tS">Indonesia dan Amerika Serikat</small></h3><p>Laporan 10 tahun, valuasi, pembanding di sektornya, dan nilai menurut sepuluh model dari buku dan jurnal keuangan.</p></a>
+  <a class="kab" href="saham.html#ipo"><h3><span>Membaca calon IPO</span><small>Sebelum dicatat di bursa</small></h3><p>Bisnis, keuangan, penggunaan dana, dan risiko perusahaan yang akan melantai.</p></a>
+  <a class="kab" href="sinyal.html"><h3><span>Mengikuti sinyal</span><small>Emas, forex, kripto</small></h3><p>Entry, stop loss, dan target dirilis sebelum posisi dibuka, lengkap dengan hitungan ukuran posisi.</p></a>
+  <a class="kab" href="kinerja.html"><h3><span>Menguji rekam jejaknya</span><small>Untung dan rugi</small></h3><p>Setiap transaksi yang selesai tercatat dan bisa diunduh, termasuk yang rugi.</p></a></div>
+ <div class="k5"><div class="pnl"><header><h2>Batasannya</h2></header><div style="padding:6px 16px 14px"><ul class="lgk" style="margin-top:8px"><li>Semua isi situs adalah informasi dan bahan belajar, bukan ajakan membeli atau menjual.</li><li>Kami tidak menerima dana, tidak mengelola akun, dan tidak membuka posisi untuk siapa pun.</li><li>"Lolos" pada sebuah model berarti syarat hitungannya terpenuhi, bukan jaminan harga akan naik.</li><li>Data diambil dari pihak ketiga dan bisa keliru atau terlambat. Cocokkan dengan laporan resmi sebelum mengambil keputusan.</li><li>Hasil masa lalu tidak menjamin hasil berikutnya.</li></ul></div></div></div>
+</section>
+
+<section data-k="sistem" hidden><div id="plB" style="margin-bottom:16px"></div><div id="sis"></div></section>
+
+<section data-k="panduan" class="meja" hidden>
+ <div class="pnl k5"><header><h2>Mengikuti sinyal</h2></header><div style="padding:14px 16px"><ol class="lgk">
     <li><b>Gabung channel Telegram.</b> Emas dan forex di @callmyxau, kripto di @callcoinbybot.</li>
     <li><b>Buka sinyalnya di sini.</b> Halaman <a href="sinyal.html">Sinyal</a> menghitung ukuran posisi dari saldo dan risiko Anda.</li>
     <li><b>Pasang entry, stop loss, dan target sekaligus.</b> Jangan memasang posisi tanpa stop loss.</li>
-    <li><b>Ikuti kabar berikutnya.</b> Order bisa dibatalkan, dan stop loss Crypto Swing digeser selama posisi berjalan.</li></ol></section>
-  <section><h2 style="margin-bottom:14px">Yang sering ditanyakan</h2>
-    <details class="tny"><summary>Apa itu R?</summary><p>R adalah besar risiko satu transaksi. Kalau Anda siap rugi $10 di satu sinyal, 1R = $10. Hasil +2R berarti untung $20, dan −1R berarti rugi $10.</p></details>
+    <li><b>Ikuti kabar berikutnya.</b> Order bisa dibatalkan, dan stop loss Crypto Swing digeser selama posisi berjalan.</li></ol></div><header style="border-top:1px solid var(--garis)"><h2>Memeriksa saham</h2></header><div style="padding:14px 16px"><ol class="lgk"><li><b>Cari sahamnya.</b> Tekan tombol Cari, lalu ketik kode atau nama perusahaan.</li><li><b>Baca kotak hitam di atas.</b> Isinya kesimpulan, daya tarik, dan risiko utama.</li><li><b>Bandingkan.</b> Buka Kinerja dan valuasi, lalu lihat Pembanding.</li><li><b>Tanyakan.</b> Asisten di pojok kanan bawah membaca data saham itu dan gambar chart Anda.</li><li><b>Cocokkan dengan laporan resmi</b> sebelum memutuskan di broker.</li></ol></div></div>
+ <div class="k7"><h2 style="font-size:19px;margin:6px 0 10px">Yang sering ditanyakan</h2><details class="tny"><summary>Apa itu R?</summary><p>R adalah besar risiko satu transaksi. Kalau Anda siap rugi $10 di satu sinyal, 1R = $10. Hasil +2R berarti untung $20, dan −1R berarti rugi $10.</p></details>
     <details class="tny"><summary>Kenapa order bisa batal tanpa untung atau rugi?</summary><p>Order menunggu harga tertentu. Bila harga tidak sampai ke sana sampai batas waktunya, order dihapus dan tidak dihitung sebagai transaksi.</p></details>
     <details class="tny"><summary>Kenapa ada bulan yang rugi?</summary><p>Setiap sistem punya masa rugi. Hasilnya tetap ditampilkan apa adanya di halaman Kinerja supaya Anda bisa menilai sebelum ikut.</p></details>
     <details class="tny"><summary>Apa arti “Masa uji”?</summary><p>Sistem emas dan forex masih mengumpulkan bukti di pasar yang berjalan. Pantau dulu, atau gunakan risiko kecil.</p></details>
-    <details class="tny"><summary>Harga di broker saya sedikit berbeda, apakah masalah?</summary><p>Selisih kecil itu wajar karena tiap broker punya spread sendiri. Kalau harga sudah jauh melewati entry, tunggu sinyal berikutnya.</p></details></section>
-</div>
+    <details class="tny"><summary>Harga di broker saya sedikit berbeda, apakah masalah?</summary><p>Selisih kecil itu wajar karena tiap broker punya spread sendiri. Kalau harga sudah jauh melewati entry, tunggu sinyal berikutnya.</p></details></div>
+</section>
+
+<section data-k="sumber" hidden><div class="pnl"><header><h2>Asal setiap data</h2><small id="sbT"></small></header><table class="tb lip smb"><thead><tr><th>Data</th><th>Sumber</th><th>Diperbarui</th></tr></thead><tbody id="sbI"></tbody></table></div></section>
+
+<section data-k="pembaruan" class="meja" hidden><div class="k8"><div id="bot"></div><div id="log" style="margin-top:14px"><p class="kosong">Memuat…</p></div></div>
+ <div class="k4"><div class="pnl"><header><h2>Kondisi sistem</h2></header><div id="knd"></div></div><div class="pnl" id="agdS" style="margin-top:16px"><header><h2>Segera berlaku</h2></header><div id="agd"></div></div></div></section>
+
+<section data-k="aplikasi" class="meja" hidden>
+ <div class="pnl k7"><header><h2>Aplikasi MyTradePro</h2></header><div style="padding:14px 16px 18px"><p style="color:var(--ink2)">Versi ringkas untuk HP: sinyal berjalan dan menunggu, notifikasi, hitung ukuran posisi, serta saham pantauan Anda. Tidak perlu akun dan tidak lewat toko aplikasi.</p><p style="margin-top:14px"><a class="btn utama" href="app/">Buka aplikasi</a></p></div></div>
+ <div class="pnl k5"><header><h2>Memasangnya</h2></header><div style="padding:14px 16px 18px"><h3>Android</h3><ol class="lgk" style="margin:6px 0 16px"><li>Buka tautan aplikasi di Chrome.</li><li>Tekan Pasang, lalu izinkan notifikasi.</li></ol><h3>iPhone, iOS 16.4 atau lebih baru</h3><ol class="lgk" style="margin-top:6px"><li>Buka tautan aplikasi di Safari.</li><li>Tekan tombol Bagikan, lalu Tambah ke Layar Utama.</li><li>Buka dari layar utama, lalu nyalakan notifikasi.</li></ol></div></div>
+</section>
 </main>
 <script>
 "use strict";
@@ -39,11 +58,30 @@ const FK = {
   fx: ["Sinyal tujuh pasangan mata uang utama, dikirim saat harga sudah dekat ke entry.", [["Pasar", "EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD"], ["Jadwal sinyal", "Selasa sampai Jumat, dipantau tiap 15 menit pukul 07:00 sampai 21:00 WIB"], ["Penutupan", "Paling lambat 23:00 WIB"], ["Jumlah", "Paling banyak 4 posisi per hari"], ["Risiko per transaksi", "0,75% dari saldo"]]],
   swing: ["Mengikuti pergerakan kripto besar selama beberapa hari.", [["Pasar", "Kripto berkapitalisasi besar (futures USDT)"], ["Jadwal sinyal", "Setiap hari, dicek tiap 4 jam"], ["Penutupan", "25% posisi di target, sisanya mengikuti stop loss yang digeser"], ["Jumlah", "Paling banyak 10 posisi dan order"], ["Risiko per transaksi", t27 ? "0,54% dari saldo" : "0,8% dari saldo"]]],
   intraday: ["Transaksi kripto jangka pendek dengan target dan batas waktu yang jelas.", [["Pasar", "Kripto likuid (futures USDT)"], ["Jadwal sinyal", "Setiap hari, dicek tiap 15 menit. Sinyal utama pukul 07:00 WIB"], ["Penutupan", "Di target, stop loss, atau batas waktu, paling lama 24 jam"], ["Jumlah", "Paling banyak 3 posisi bersamaan"], ["Risiko per transaksi", "Sampai 1% dari saldo"]]] };
+const SB = [["Harga saham dan indeks", "Google Finance", "Setelah bursa tutup: 16:45 WIB untuk Indonesia, 05:30 WIB untuk Amerika Serikat"], ["Laporan saham Indonesia", "Makmur dan CariSaham, dicocokkan satu sama lain", "Setiap Minggu"], ["Laporan saham Amerika Serikat", "SEC, lembaga pengawas pasar modal Amerika Serikat", "Setiap Minggu"], ["Jumlah saham dan daftar perusahaan Amerika Serikat", "CompaniesMarketCap, anggota indeks S&amp;P 500, 400, dan 600", "Tiap tiga bulan"], ["Calon IPO", "Prospektus e-IPO, dokumen SEC, dan berita. Ditulis tangan", "Saat ada perkembangan"], ["Chart dan ringkasan teknikal", "TradingView, ditampilkan langsung dari situsnya", "Langsung dari sumbernya"], ["Emas dan Bitcoin", "Binance. Emas memakai token PAXG yang mengikuti harga emas per ons", "Bersama harga saham"], ["Sinyal dan hasilnya", "Empat sistem otomatis MyTradePro", "Tiap menit selama halaman terbuka"], ["Asisten", "Model AI Gemma dari Google, dijalankan di Cloudflare. Pertanyaan dan gambar tidak kami simpan", "Saat Anda bertanya"]];
+let LOG = [], bot = "semua", smua = false, HH = [], pl = "xau"; const kini = new Date(Date.now() + 252e5).toISOString().slice(0, 10), AG = [["2027-01-01", "Versi baru Crypto Swing", "Pengelolaan posisi disempurnakan untuk hasil yang lebih stabil."], ["2027-01-04", "Versi baru XAU/USD", "Ukuran risiko menyesuaikan kualitas sinyal."]];
+const hari = (t, y) => new Date(t + "T12:00:00+07:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", ...(y ? { year: "numeric" } : {}) });
+const gambarL = () => { const L = LOG.filter((x) => bot === "semua" || x.bot === bot || x.bot === "semua"); $("log").innerHTML = L.slice(0, smua ? 999 : 7).map((x) => `<article class="lg"><small>${hari(x.tanggal, 1)}<br>${BOT[x.bot] || "Semua sistem"}</small><div><h3>${esc(x.judul)}</h3><p>${esc(x.isi)}</p></div></article>`).join("") || '<p class="kosong">Belum ada perubahan untuk sistem ini.</p>'; if (L.length > 7 && !smua) { $("log").insertAdjacentHTML("beforeend", `<button class="btn">Tampilkan ${L.length - 7} perubahan sebelumnya</button>`); $("log").lastChild.onclick = () => { smua = true; gambarL(); }; } };
+const kond = () => { $("knd").innerHTML = URUT.map((b) => { const x = LOG.find((l) => l.bot === b), h = HH.find((v) => v.b === b); return `<a class="kab" href="#${b}"><h3><span>${BOT[b]}</span>${uji(b) ? '<span class="st tunggu">Masa uji</span>' : '<span class="st jalan"><i></i>Aktif</span>'}</h3><p>${h ? `Live sejak ${wib(h.t0, { day: "numeric", month: "short", year: "numeric" })}. ` : ""}${x ? `Perubahan terakhir ${hari(x.tanggal)}.` : ""}${uji(b) ? " Pantau dulu atau gunakan risiko kecil." : ""}</p></a>`; }).join(""); };
+/* satu sistem ditampilkan tiap kali */
+const gambarB = () => {
+  const b = pl; $("sis").innerHTML = `<section class="sis"><div><h2>${BOT[b]}${lbl(b)}</h2><p style="color:var(--ink2);margin-top:6px">${FK[b][0]}</p><dl class="fk" style="margin-top:12px">${FK[b][1].map(([a, c]) => `<div><dt>${a}</dt><dd>${c}</dd></div>`).join("")}</dl><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><a class="btn utama" href="sinyal.html?bot=${b}">Lihat sinyal</a><a class="btn" href="kinerja.html?bot=${b}">Rekam jejak</a><a class="btn" href="${TG[b]}" target="_blank" rel="noopener">Telegram</a></p></div><div><div class="papan" id="hb"><p class="kosong">Memuat hasil live…</p></div></div></section>`;
+  if (!HH.length) return; const L = HH.filter((h) => h.b === b), s = stat(L), mg = L.length > 1 ? L.length / Math.max(1, (Date.now() / 1e3 - L[0].t0) / 604800) : 0, k = (t, v) => `<div><dt>${t}</dt><dd><b>${v}</b></dd></div>`;
+  $("hb").innerHTML = `<div class="kv"></div><dl class="angka rapat">${k("Win rate", wrT(s))}${k("Profit factor", pfT(s))}${k("Per minggu", n(mg, 1))}${k("Lama posisi", s.lm ? lama(s.lm) : "–")}</dl>`; kurva($("hb").firstChild, L, 240);
+};
+const tabT = (t, tulis) => {
+  if (BOT[t]) { pl = t; t = "sistem"; } if (!document.querySelector(`[data-k="${t}"]`)) t = "tentang";
+  document.querySelectorAll("[data-k]").forEach((x) => { x.hidden = x.dataset.k !== t; }); document.querySelectorAll("#tabT button").forEach((b) => { const p = b.dataset.t === t; b.setAttribute("aria-selected", p); if (p) b.scrollIntoView({ block: "nearest", inline: "nearest" }); }); if (tulis) history.replaceState(null, "", "#" + t);
+  if (t === "sistem") { seg($("plB"), Object.entries(BOT), pl, (k) => { pl = k; history.replaceState(null, "", "#" + k); gambarB(); }); gambarB(); }
+};
 document.addEventListener("DOMContentLoaded", () => {
-  $("sis").innerHTML = URUT.map((b) => `<section class="sis" id="${b}"><div><h2>${BOT[b]}${lbl(b)}</h2><p style="color:var(--ink2);margin-top:6px">${FK[b][0]}</p><dl class="fk" style="margin-top:12px">${FK[b][1].map(([a, c]) => `<div><dt>${a}</dt><dd>${c}</dd></div>`).join("")}</dl><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><a class="btn utama" href="sinyal.html?bot=${b}">Lihat sinyal</a><a class="btn" href="kinerja.html?bot=${b}">Rekam jejak</a><a class="btn" href="${TG[b]}" target="_blank" rel="noopener">Telegram</a></p></div><div><div class="papan" id="h-${b}"><p class="kosong">Memuat hasil live…</p></div></div></section>`).join("");
-  if (location.hash) { const e = document.querySelector(location.hash); if (e) e.scrollIntoView(); }
-  let H = []; const g = () => URUT.forEach((b) => { const L = H.filter((h) => h.b === b), s = stat(L), mg = L.length > 1 ? L.length / Math.max(1, (Date.now() / 1e3 - L[0].t0) / 604800) : 0, k = (t, v) => `<div><dt>${t}</dt><dd><b>${v}</b></dd></div>`; $("h-" + b).innerHTML = `<div class="kv"></div><dl class="angka rapat">${k("Win rate", wrT(s))}${k("Profit factor", pfT(s))}${k("Per minggu", n(mg, 1))}${k("Lama posisi", s.lm ? lama(s.lm) : "–")}</dl>`; kurva($("h-" + b).firstChild, L, 220); });
-  ulang(() => hasil().then((x) => { if (x.length === H.length) return; H = x; segar(H[H.length - 1].t1, "Transaksi terakhir"); g(); }).catch(gagal)); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; if (H.length) g(); } });
+  tabT(location.hash.slice(1)); $("tabT").onclick = (e) => { const b = e.target.closest("button"); if (b) tabT(b.dataset.t, true); }; addEventListener("hashchange", () => { tabT(location.hash.slice(1)); scrollTo(0, 0); });
+  $("sbI").innerHTML = SB.map((x) => `<tr><td><b class="h">${x[0]}</b></td><td class="lebar">${x[1]}</td><td class="k">${x[2]}</td></tr>`).join("");
+  seg($("bot"), [["semua", "Semua"], ...Object.entries(BOT)], bot, (k) => { bot = k; gambarL(); });
+  $("agd").innerHTML = AG.filter((x) => x[0] > kini).map(([t, j, i]) => `<div class="kab"><h3><span>${j}</span><small>${hari(t)}</small></h3><p>${i}</p></div>`).join(""); $("agdS").hidden = !$("agd").innerHTML; kond();
+  supa(`bot_changelog?select=bot,tanggal,judul,isi&tanggal=lte.${kini}&order=tanggal.desc,id.desc`).then((r) => { LOG = r; gambarL(); kond(); }).catch(gagal);
+  fetch("data/ringkas.json").then((r) => r.json()).then((j) => { $("tS").textContent = `${n(j.id.n)} Indonesia, ${n(j.us.n)} Amerika Serikat`; $("sbT").textContent = `Harga terakhir: Indonesia ${j.id.tgl}, Amerika Serikat ${j.us.tgl}`; }).catch(() => {});
+  ulang(() => hasil().then((x) => { if (x.length === HH.length) return; HH = x; segar(HH[HH.length - 1].t1, "Transaksi terakhir"); gambarB(); kond(); }).catch(gagal)); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; if (HH.length) gambarB(); } });
 });
 </script>
 </body>

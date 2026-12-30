@@ -1,9 +1,9 @@
 """LAPORAN KEUANGAN SAHAM, dicek tiap Minggu; berkas hanya berubah bila ada laporan, dividen, atau riwayat baru.
 
 Indonesia: Makmur (laba per kuartal, PBV, dividen, rasio lancar, margin kotor) dan CariSaham (riwayat 10 tahun, arus kas, utang), dicocokkan satu sama lain.
-           Daftarnya di saham/daftar.json, disusun saham/pilih.py (nilai pasar >= Rp1 triliun, transaksi >= Rp1 miliar per hari).
-Amerika  : data resmi SEC (saham/sec.py); jumlah saham dari CompaniesMarketCap; daftar anggota S&P 500 dari github.com/datasets.
-Empat saham berulasan lengkap (LENGKAP) angkanya ditulis tangan di web/saham.html; di sini hanya dipantau dan pemilik dikabari bila ada laporan baru.
+           Daftarnya di saham/daftar.json, disusun saham/pilih.py (nilai pasar >= Rp200 miliar, transaksi >= Rp80 juta per hari).
+Amerika  : data resmi SEC (saham/sec.py); jumlah saham dari CompaniesMarketCap; daftarnya di saham/daftar_as.json, disusun saham/pilih_as.py (S&P 500, 400, dan 600).
+Empat saham berulasan lengkap (LENGKAP) angkanya ditulis tangan di web/saham-inti.js; di sini hanya dipantau dan pemilik dikabari bila ada laporan baru.
 Batas buatan sendiri (bukan dari paper): laba 12 bulan > 1,5x rata-rata 3 tahun = "puncak"; ROE antar sumber tidak cocok = "beda".
 Pakai: python saham/laporan.py [--uji] [--pasar id|us]"""
 import csv, datetime as dt, html, io, json, os, re, sys, tempfile, time
@@ -22,10 +22,11 @@ DIVIDEN = {"AADI": (463.32 + 1182.74, "2027-06-01"), "ITMG": (992 + 1286.83, "20
 KOM = set("AADI ADMR ADRO AMMN ANTM BRMS BRPT BUMI DEWA DKFT ENRG ESSA HRUM INCO INDY INKP ITMG MBMA MDKA MEDC NICL PTBA PTRO RATU TINS TPIA AALI DSNG LSIP TAPG UNTR HRTA".split())
 SEKTOR = [("Non-Primer", "Konsumen nonprimer"), ("Primer", "Konsumen primer"), ("Energi", "Energi"), ("Bahan", "Bahan baku"), ("Industri", "Industri"), ("Kesehatan", "Kesehatan"),
           ("Keuangan", "Keuangan"), ("Properti", "Properti"), ("Teknologi", "Teknologi"), ("Infrastruktur", "Infrastruktur"), ("Transportasi", "Transportasi")]
+DAFTAR_AS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "daftar_as.json"), encoding="utf8"))["saham"]   # disusun saham/pilih_as.py
+BURSA = {"TXSE": "Texas Stock Exchange", "CBOE": "Cboe"}
 GICS = {"Information Technology": "Teknologi informasi", "Communication Services": "Komunikasi", "Consumer Discretionary": "Konsumen nonprimer", "Consumer Staples": "Konsumen primer",
         "Health Care": "Kesehatan", "Financials": "Keuangan", "Industrials": "Industri", "Energy": "Energi", "Utilities": "Utilitas", "Real Estate": "Properti", "Materials": "Bahan baku"}
 NAMA = {"MCD": "McDonald's", "GE": "GE Aerospace", "PEP": "PepsiCo", "QCOM": "Qualcomm", "AMD": "Advanced Micro Devices", "KLAC": "KLA Corporation", "ANTM": "Aneka Tambang", "TINS": "Timah"}
-KEMBAR = {"GOOGL": "GOOG", "FOXA": "FOX", "NWSA": "NWS"}         # dua kelas saham perusahaan yang sama: satu saja yang ditampilkan
 LEWATI = {"BX", "IBKR"}                                   # sebagian saham tidak diperdagangkan: laba per saham tidak bisa dihitung dari nilai pasar
 CIK_LAMA = {"XOM": "0000034088", "BLK": "0001364742"}     # perusahaan yang berganti induk: riwayat ada di nomor lama
 BULAN = "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split()
@@ -167,10 +168,13 @@ def saham_beredar(path):
 
 
 def amerika():
-    C = {r["Symbol"].replace(".", "-"): r for r in csv.DictReader(io.StringIO(unduh("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv")))}
-    L = {}
-    for hal in range(1, 9):
-        s = unduh(f"https://companiesmarketcap.com/usa/largest-companies-in-the-usa-by-market-cap/?page={hal}", PERAMBAN); time.sleep(1.5)
+    C = {r["k"]: r for r in DAFTAR_AS}; L = {}
+    for hal in range(1, 41):                                                  # berhenti bila semua sudah ketemu atau halamannya habis
+        if all(k in L for k in C): break
+        try: s = unduh(f"https://companiesmarketcap.com/usa/largest-companies-in-the-usa-by-market-cap/?page={hal}", PERAMBAN); time.sleep(1.2)
+        except Exception as e:
+            if hal < 9: raise
+            break
         for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", s, re.S):
             m = re.search(r'class="company-name">(.*?)</div>.*?</span>([A-Z\.\-]+)</div>', tr, re.S)
             p, mc = re.search(r'price-td" data-sort="([\d.]+)"', tr), re.search(r'class="td-right" data-sort="([\d.]+)"', tr)
@@ -179,40 +183,45 @@ def amerika():
     G = {b[0].split(":")[-1].replace(".", "-"): harga.angka(b[1]) for b in harga.lembar("Saham") if b and not b[0].startswith("IDX:")}
     U, gagal = [], []
     for k, c in C.items():
-        if k in LEWATI or KEMBAR.get(k) in C: continue
-        x = L.get(k) or (dict(n=c["Security"], p=G[k], mc=None) if G.get(k) else None)
-        if x: U.append({**x, "k": k, "ch": 0, "cik": c["CIK"].zfill(10), "gics": c["GICS Sector"], "sub": c["GICS Sub-Industry"], "nm": x["n"]})
+        if k in LEWATI: continue
+        x = L.get(k) or (dict(n=c["n"], p=G[k], mc=None) if G.get(k) else None)
+        if x: U.append({**x, "k": k, "ch": 0, "cik": c["cik"], "gics": c["gics"], "sub": c["sub"], "nm": x["n"], "s": c["s"]})
         else: gagal.append(f"{k} (harga tidak ada)")
-    with tempfile.TemporaryDirectory() as T:
-        siap = []
+    # urutan: S&P 500, S&P 400, lalu S&P 600 dari yang terbesar; SAHAM_TARGET hanya dipakai saat menyusun daftar baru
+    U.sort(key=lambda x: (x["s"], 0) if x["s"] == 500 else (510 + x["s"] / 100, -(x["mc"] or 0))); target = int(os.environ.get("SAHAM_TARGET") or 0)
+    R = []
+    with tempfile.TemporaryDirectory() as T:                                      # satu per satu, supaya berkas SEC (beberapa MB tiap perusahaan) tidak menumpuk
         for x in U:
+            if target and len(R) >= target: break
+            if len(gagal) > 60 and len(R) < len(gagal): break                         # sumber menolak: berhenti, jangan memaksa
+            nama = [(x["k"], x["cik"])] + ([(x["k"] + "_lama", CIK_LAMA[x["k"]])] if x["k"] in CIK_LAMA else [])
             try:
-                for nama, cik in [(x["k"], x["cik"])] + ([(x["k"] + "_lama", CIK_LAMA[x["k"]])] if x["k"] in CIK_LAMA else []):
-                    open(os.path.join(T, nama + ".json"), "w").write(ambil_sec(cik)); time.sleep(.3)
+                for n, cik in nama: open(os.path.join(T, n + ".json"), "w").write(ambil_sec(cik)); time.sleep(.25)
                 if x["mc"] is None: x["mc"] = x["p"] * saham_beredar(os.path.join(T, x["k"] + ".json"))
-                siap.append(x)
-            except Exception as e:
-                gagal.append(f"{x['k']} ({str(e)[:50]})")
-                if len(gagal) > 40 and len(siap) < len(gagal): break
-        R = []
-        for x in siap:
-            try: r, log = sec.hitung_as([x], T); R += r; gagal += [f"{a} ({b})" for a, b in log]
-            except Exception as e: gagal.append(f"{x['k']} ({type(e).__name__})"); continue
-            if not r: continue
-            try:
-                F = json.load(open(os.path.join(T, x["k"] + ".json"), encoding="utf8"))["facts"]; sec.gabung(F, x["k"], T)
-                RINCI["us"][x["k"]] = rinci.as_(F, daftar_laporan(x["cik"]), r[0], C[x["k"]]); time.sleep(0 if os.environ.get("SAHAM_SEC") else .2)
-            except Exception as e: print("rincian", x["k"], "dilewati:", type(e).__name__, str(e)[:80])
+                r, log = sec.hitung_as([x], T); gagal += [f"{a} ({b})" for a, b in log]
+                if not r: continue
+                if r[0]["catat"] == "beda" or not r[0]["ey"]: gagal.append(f"{x['k']} (laba per saham tidak cocok)"); continue
+                R += r; c = C[x["k"]]; r[0]["s"] = x["s"]
+                try:
+                    F = json.load(open(os.path.join(T, x["k"] + ".json"), encoding="utf8"))["facts"]; sec.gabung(F, x["k"], T)
+                    RINCI["us"][x["k"]] = rinci.as_(F, daftar_laporan(x["cik"]), r[0], {"Exchange": BURSA.get(c["bursa"], c["bursa"]), "GICS Sub-Industry": x["sub"], "Headquarters Location": c["hq"], "Founded": c["berdiri"], "Date added": c["masuk"]}); time.sleep(0 if os.environ.get("SAHAM_SEC") else .2)
+                except Exception as e: print("rincian", x["k"], "dilewati:", type(e).__name__, str(e)[:80])
+            except Exception as e: gagal.append(f"{x['k']} ({type(e).__name__}: {str(e)[:50]})")
+            finally:
+                for n, _ in nama:
+                    if os.path.exists(os.path.join(T, n + ".json")): os.remove(os.path.join(T, n + ".json"))
     out = []
     for r in R:
-        if r["catat"] == "beda" or not r["ey"]: gagal.append(f"{r['k']} (laba per saham tidak cocok)"); continue
         e, b, d = r["e"], r["b"], r["d"]; ey = {sec.tahun(t): v for t, v in r["ey"]}; lab = max(ey); y = [ey.get(t) for t in range(lab - 9, lab + 1)]; t3 = [v for v in y[-3:] if v is not None]; a3 = sum(t3) / len(t3)   # tahun yang tidak ada dikosongkan, bukan diisi tahun yang lebih lama
         cat = "rugi" if e <= 0 else "modal" if b <= 0 else "puncak" if a3 <= 0 or e > 1.5 * a3 else ""
         g = tumbuh(e, b, d, y[-1], G_AS)
         Y, B, _ = r["akhir"].split("-")
         out.append([r["k"], bersih(NAMA.get(r["k"]) or re.sub(r"\s*\(.*?\)", "", r["n"])), GICS[r["sek"]], r["p"], 0, bulat(e), bulat(b), bulat(d), bulat(g, 4), bulat(r["c"]), [bulat(v) for v in y],
-                    lab, 10 if r["k"] == "TMO" else r["nd"], cat, bulat(r["mc"] / 1e9, 0), r["fs"], r["fin"], f"{BULAN[int(B) - 1]} {Y}", int(r["cik"]), int(r["sek"] == "Energy"), r["tb"]])
+                    lab, 10 if r["k"] == "TMO" else r["nd"], cat, bulat(r["mc"] / 1e9, 0 if r["mc"] >= 1e11 else 1), r["fs"], r["fin"], f"{BULAN[int(B) - 1]} {Y}", int(r["cik"]), int(r["sek"] == "Energy"), r["tb"], r["s"]])
     return out, gagal
+
+
+AS = {x["k"] for x in DAFTAR_AS}
 
 
 def gabung(lama, baru, m, daftar=None):
@@ -229,7 +238,7 @@ def gabung(lama, baru, m, daftar=None):
             if o and o[ia] == r[ia] and o[6] and abs(r[6] / o[6] - 1) < .05 and abs(r[8] - o[8]) < .004: r[6], r[8] = o[6], o[8]
             # nilai pasar sumber memakai penutupan kemarin, harganya bisa harga berjalan: jumlah saham lama dipertahankan
             if o and o[4] and r[4] and o[15] and abs((r[15] / r[4]) / (o[15] / o[4]) - 1) < .1: r[15] = bulat(r[4] * o[15] / o[4], 1)
-    out = list(B.values()) + [r for k, r in L.items() if k not in B and (m == "us" or k in DAFTAR["id"])]
+    out = list(B.values()) + [r for k, r in L.items() if k not in B and k in (AS if m == "us" else DAFTAR["id"])]
     if m == "id": out.sort(key=lambda r: r[0])
     return out, [k for k in B if k in L and L[k][ia] != B[k][ia]], ""
 

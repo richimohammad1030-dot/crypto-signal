@@ -1,7 +1,7 @@
 {
  "name": "MyTradePro",
  "short_name": "MyTradePro",
- "description": "Sinyal emas, forex, dan crypto.",
+ "description": "Sinyal emas, forex, kripto, dan saham pantauan.",
  "id": "/app/",
  "start_url": "/app/",
  "scope": "/app/",

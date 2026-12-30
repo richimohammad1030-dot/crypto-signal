@@ -34,6 +34,8 @@ const bentuk = (x) => {
   s.R = !jalan(s) && m.R != null ? +m.R : null; return s;                              // R di sinyal berjalan = sisa transaksi sebelumnya
 };
 const sah = (s) => isFinite(s.e) && isFinite(s.sl) && s.e !== s.s0;
+/* tanpa seluruh candle: hanya candle terakhir, dipakai Beranda supaya ringan */
+const terbukaR = () => supa(`bot_signals?select=${KOLOM},akhir:candles->-1&status=in.(aktif,pending)&limit=60`).then((x) => x.map((s) => bentuk({ ...s, candles: s.akhir ? [s.akhir] : null })).filter(sah).sort((a, b) => (a.st === b.st ? b.t - a.t : a.st === "aktif" ? -1 : 1)));
 const terbuka = () => supa(`bot_signals?select=${KOLOM},candles&status=in.(aktif,pending)&limit=60`).then((x) => x.map(bentuk).filter(sah).sort((a, b) => (a.st === b.st ? b.t - a.t : a.st === "aktif" ? -1 : 1)));
 const akhir = (s) => (s.c ? s.c[s.c.length - 1][4] : s.e), sebagian = (s) => s.b === "swing" && s.tp != null;                          // Crypto Swing: target = +1R untuk 25% posisi, SL-nya bergeser
 const r0 = (s) => (sebagian(s) ? Math.abs(s.tp - s.e) : Math.abs(s.e - s.s0)) || 1, rn = (s, p) => (s.d * (p - s.e)) / r0(s);
@@ -85,16 +87,41 @@ const gagal = (e) => { console.error(e); const g = $("galat"); if (g) g.hidden =
 const ulang = (f, d = 60000) => { f(); setInterval(() => { if (!document.hidden) f(); }, d); };
 
 /* ---------- kerangka ---------- */
-const HAL = [["index.html", "beranda", "Beranda", '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>'], ["sinyal.html", "sinyal", "Sinyal", '<path d="M3 16l5-6 4 3 5-8 4 5M3 21h18"/>'], ["saham.html", "saham", "Saham", '<path d="M4 20h16M7 16v-4M12 16V6M17 16v-7"/><path d="M5.5 12h3M10.5 6h3M15.5 9h3"/>'], ["kinerja.html", "kinerja", "Kinerja", '<path d="M5 20v-8M12 20V4M19 20v-5"/>'], ["sistem.html", "sistem", "Sistem", '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'], ["pembaruan.html", "pembaruan", "Pembaruan", '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>']];
+const HAL = [["index.html", "beranda", "Beranda", '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>'], ["saham.html", "saham", "Saham", '<path d="M4 20h16M7 16v-4M12 16V6M17 16v-7"/><path d="M5.5 12h3M10.5 6h3M15.5 9h3"/>'], ["sinyal.html", "sinyal", "Sinyal", '<path d="M3 16l5-6 4 3 5-8 4 5M3 21h18"/>'], ["kinerja.html", "kinerja", "Kinerja", '<path d="M5 20v-8M12 20V4M19 20v-5"/>'], ["sistem.html", "sistem", "Tentang", '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/>']];
 const ikon = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const KACA = '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>';
 const kerangka = () => {
   const ak = document.body.dataset.hal, tt = (x, i) => `<a href="${x[0]}"${x[1] === ak ? ' aria-current="page"' : ""}>${i ? ikon(x[3]) : ""}${x[2]}</a>`;
-  document.body.insertAdjacentHTML("afterbegin", `<header class="atas"><div><a class="merek" href="index.html"><i><b></b><b></b><b></b><b></b></i>MyTradePro</a><nav class="nav" aria-label="Menu utama">${HAL.map((x) => tt(x)).join("")}</nav><div class="ujung"><small class="segar" id="segar"></small>
+  document.body.insertAdjacentHTML("afterbegin", `<header class="atas"><div><a class="merek" href="index.html"><i><b></b><b></b><b></b><b></b></i>MyTradePro</a><nav class="nav" aria-label="Menu utama">${HAL.map((x) => tt(x)).join("")}</nav><div class="ujung"><small class="segar" id="segar"></small><button class="crt" id="crt" aria-label="Cari saham atau halaman">${ikon(KACA)}<span>Cari</span><kbd>/</kbd></button>
 <details class="menu" id="tg"><summary class="btn">Telegram</summary><div><a href="${TG.xau}" target="_blank" rel="noopener">@callmyxau<small>Sinyal emas dan forex</small></a><a href="${TG.swing}" target="_blank" rel="noopener">@callcoinbybot<small>Sinyal crypto swing dan intraday</small></a></div></details><button class="ikon" id="tema"></button></div></div></header>`);
-  document.body.insertAdjacentHTML("beforeend", `<footer class="kaki"><p>Informasi dan edukasi, bukan ajakan membeli atau menjual. Trading berisiko tinggi dan hasil masa lalu tidak menjamin hasil berikutnya.</p><nav aria-label="Tautan lain"><a href="jurnal.html">Jurnal akun (segera)</a><a href="${TG.xau}" target="_blank" rel="noopener">@callmyxau</a><a href="${TG.swing}" target="_blank" rel="noopener">@callcoinbybot</a></nav></footer><nav class="bawah" aria-label="Menu utama">${HAL.map((x) => tt(x, 1)).join("")}</nav>`);
+  document.body.insertAdjacentHTML("beforeend", `<footer class="kaki"><p>Informasi dan edukasi, bukan ajakan membeli atau menjual. Trading dan investasi berisiko, dan hasil masa lalu tidak menjamin hasil berikutnya.</p><nav aria-label="Tautan lain"><a href="sistem.html#sumber">Sumber data</a><a href="sistem.html#pembaruan">Pembaruan</a><a href="sistem.html#aplikasi">Aplikasi HP</a><a href="jurnal.html">Jurnal akun (segera)</a><a href="${TG.xau}" target="_blank" rel="noopener">@callmyxau</a><a href="${TG.swing}" target="_blank" rel="noopener">@callcoinbybot</a></nav></footer><nav class="bawah" aria-label="Menu utama">${HAL.map((x) => tt(x, 1)).join("")}</nav>`);
   const D = document.documentElement, g = () => { const m = D.dataset.theme === "gelap"; document.querySelector('meta[name="theme-color"]')?.setAttribute("content", m ? "#111318" : "#F6F5F0"); $("tema").innerHTML = ikon(m ? '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>' : '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>'); $("tema").setAttribute("aria-label", m ? "Ganti ke tema terang" : "Ganti ke tema gelap"); }; g();
   $("tema").onclick = () => { D.dataset.theme = D.dataset.theme === "gelap" ? "terang" : "gelap"; try { localStorage.setItem("tema", D.dataset.theme); } catch (e) { /* penyimpanan mati */ } g(); document.dispatchEvent(new Event("tema")); };
-  document.addEventListener("click", (e) => { if (!$("tg").contains(e.target)) $("tg").open = false; });
+  document.addEventListener("click", (e) => { if (!$("tg").contains(e.target)) $("tg").open = false; if (e.target.closest("[data-cari], #crt")) cariBuka(); });
+  addEventListener("keydown", (e) => { if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) { e.preventDefault(); cariBuka(); } });
+  // halaman lain disiapkan browser saat kursor mendekati tautannya, sehingga terasa langsung terbuka
+  if (HTMLScriptElement.supports?.("speculationrules")) { const x = document.createElement("script"); x.type = "speculationrules"; x.textContent = JSON.stringify({ prefetch: [{ where: { selector_matches: ".nav a, .bawah a" }, eagerness: "moderate" }] }); document.head.append(x); }
+};
+/* pencarian: 1.500 saham dan halaman situs; daftarnya baru dimuat saat pertama kali dibuka */
+const TUJU = [["index.html", "Beranda", "Ringkasan pasar, sinyal, dan hasil"], ["saham.html", "Saham", "Peta pasar, peringkat model, dan IPO"], ["saham.html#semua-saham", "Semua saham Indonesia", "Urutkan dan saring"], ["saham.html#semua-saham-as", "Semua saham Amerika Serikat", "Urutkan dan saring"], ["sinyal.html", "Sinyal", "Emas, forex, dan kripto"], ["kinerja.html", "Kinerja", "Rekam jejak seluruh transaksi"], ["sistem.html", "Tentang", "Tujuan, sumber data, dan cara pakai"], ["sistem.html#pembaruan", "Pembaruan", "Catatan perubahan"], ["app/", "Aplikasi HP", "Pasang di Android dan iPhone"]];
+let cariD = null, cariL = null;
+const keSaham = (id) => (document.body.dataset.hal === "saham" ? "#" + id : "saham.html#" + id);
+const cariBuka = () => {
+  if (!cariD) {
+    cariD = document.createElement("dialog"); cariD.className = "crd"; cariD.setAttribute("aria-label", "Pencarian");
+    cariD.innerHTML = '<form><input type="search" placeholder="Kode atau nama saham" aria-label="Kode atau nama saham" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="crl"><button type="button">Tutup</button></form><div role="listbox" id="crl"></div>'; document.body.append(cariD);
+    const [fo, ls] = cariD.children, x = fo.firstChild; let P = 0;
+    const isi = () => {
+      const q = x.value.trim().toLowerCase(), S = (cariL || []).map((s) => { const k = s[1].toLowerCase(), m = s[2].toLowerCase(); return [k === q ? 4 : k.startsWith(q) ? 3 : m.startsWith(q) ? 2 : (" " + m).includes(" " + q) ? 1 : 0, s]; }), H = q ? S.filter((s) => s[0]).sort((a, b) => b[0] - a[0]).slice(0, 8) : [], T = TUJU.filter((t) => !q || (t[1] + " " + t[2]).toLowerCase().includes(q));
+      ls.innerHTML = H.map(([, s]) => `<a role="option" href="${keSaham(s[0])}"><b>${esc(s[1])}</b><span>${esc(s[2])}</span><small>${s[3] ? "Amerika Serikat" : "Indonesia"}</small></a>`).join("") + T.slice(0, q ? 4 : 9).map((t) => `<a role="option" href="${t[0]}" style="grid-template-columns:auto minmax(0,1fr)"><b>${t[1]}</b><small>${t[2]}</small></a>`).join("") || `<p>${cariL ? "Tidak ada yang cocok. Coba kode lain, misalnya BBCA atau AAPL." : "Memuat daftar saham…"}</p>`;
+      P = 0; tandaiC();
+    };
+    const tandaiC = () => [...ls.querySelectorAll("a")].forEach((a, i) => { a.setAttribute("aria-selected", i === P); if (i === P) a.scrollIntoView({ block: "nearest" }); });
+    x.oninput = isi; fo.lastChild.onclick = () => cariD.close(); cariD.onclick = (e) => { if (e.target === cariD || e.target.closest("a")) cariD.close(); };
+    x.onkeydown = (e) => { const n1 = ls.querySelectorAll("a").length; if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); P = (P + (e.key === "ArrowDown" ? 1 : -1) + n1) % (n1 || 1); tandaiC(); } }; fo.onsubmit = (e) => { e.preventDefault(); ls.querySelectorAll("a")[P]?.click(); };
+    fetch(document.querySelector('meta[name="data-cari"]')?.content || "data/cari.json").then((r) => r.json()).then((j) => { cariL = j; isi(); }).catch(() => { cariL = []; isi(); }); cariD.isi = isi;
+  }
+  cariD.firstChild.reset(); cariD.isi(); cariD.showModal();
 };
 const segar = (t, k = "Diperbarui") => { $("segar").textContent = `${k} ${tgl(t)} WIB`; };
 document.addEventListener("DOMContentLoaded", kerangka);

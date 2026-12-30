@@ -1,5 +1,6 @@
 """Uji data halaman Saham: jam bursa, penahan harga melompat, laba 12 bulan, penggabungan laporan, dan keutuhan berkas."""
 import datetime as dt, json, os, sys, unittest
+from unittest import mock
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(AKAR, "saham"))
 import harga, laporan, rinci, umum, sec
@@ -77,7 +78,8 @@ class Laporan(unittest.TestCase):
         L = [[f"K{i}", "", "", 100, 0, 10, 50] + [0] * 10 + ["September 2026"] for i in range(20)]
         self.assertTrue(laporan.gabung(L, L[:5], "us")[2])                 # terlalu sedikit terbaca
         B = [r[:5] + [30] + r[6:] for r in L]; self.assertTrue(laporan.gabung(L, B, "us")[2])   # laba melompat tanpa laporan baru
-        self.assertEqual(laporan.gabung(L, L[:18], "us")[0].__len__(), 20)
+        with mock.patch.object(laporan, "AS", {r[0]: {} for r in L}): self.assertEqual(len(laporan.gabung(L, L[:18], "us")[0]), 20)   # gagal terbaca: baris lama dipakai
+        with mock.patch.object(laporan, "AS", {r[0]: {} for r in L[:19]}): self.assertEqual(len(laporan.gabung(L, L[:18], "us")[0]), 19)   # dikeluarkan dari daftar: ikut hilang
 
     def test_pembulatan_bukan_laporan_baru(self):
         o = ["AAAA", "", "", 0, 100, 10, 50.0, 2, .0300] + [0] * 9 + ["September 2026", 0]; o[15] = 200.0
@@ -102,14 +104,25 @@ class Laporan(unittest.TestCase):
 class Berkas(unittest.TestCase):
     def test_utuh(self):
         h, l = umum.baca(umum.F_HARGA, ""), umum.baca(umum.F_LAPORAN, "")
-        for m, n in (("id", 22), ("us", 21)):
-            self.assertGreaterEqual(len(l[m]), 180); self.assertTrue(all(len(r) == n for r in l[m]))
+        for m, n in (("id", 22), ("us", 22)):
+            self.assertGreaterEqual(len(l[m]), 500); self.assertTrue(all(len(r) == n for r in l[m]))
             self.assertGreaterEqual(len([r for r in l[m] if r[0] in h[m]["h"]]), .9 * len(l[m]))
         self.assertGreaterEqual(len(h["pasar"]), 6)
 
     def test_halaman_memuat_datanya(self):
         t = open(os.path.join(AKAR, "web/saham.html"), encoding="utf8").read()
         for f in ("data/saham-laporan.js", "data/saham-harga.js", "situs.js", "situs.css"): self.assertIn(f, t)
+
+    def test_kode_inti_dimuat_dan_aplikasi_ringan(self):
+        a = lambda f: open(os.path.join(AKAR, "web", f), encoding="utf8").read()
+        for f in ("saham-inti.js", "saham.js", "saham.css"): self.assertIn(f, a("saham.html"))
+        self.assertIn("mtp-app-VERSI", a("app/sw.js"))                     # diisi saat situs dibangun; bila hilang, versi baru aplikasi tidak terpasang
+        self.assertNotIn("saham.js", a("app/index.html"))                  # bagian saham dimuat hanya bila dibuka
+        for f in ("data/saham-laporan.js", "fonts.googleapis"): self.assertNotIn(f, a("app/index.html"))
+
+    def test_daftar_amerika(self):
+        L = json.load(open(os.path.join(AKAR, "saham/daftar_as.json"), encoding="utf8")); L = L.get("saham", L) if isinstance(L, dict) else L
+        k = [x["k"] for x in L]; self.assertEqual(len(k), len(set(k))); self.assertEqual(len(k), 1000)
 
 
 if __name__ == "__main__":

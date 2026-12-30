@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MyTradePro</title>
-<meta name="description" content="Aplikasi sinyal trading MyTradePro: emas, forex, dan crypto.">
+<meta name="description" content="Aplikasi MyTradePro: sinyal emas, forex, dan kripto, serta saham pantauan Anda.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -13,8 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="/font/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
@@ -31,12 +30,15 @@
 <div id="putar"><button id="main" aria-label="Putar ulang pergerakan"></button><div style="flex:1"><div id="jam"><span>36 jam terakhir</span><span id="jamT"></span></div><input type="range" id="waktu" min="0" max="1000" value="1000" aria-label="Geser waktu"></div></div></div>
 <div class="badan">
 <div class="bid ajak" id="ajak" hidden><div style="display:block"><h2 id="ajJ"></h2><p class="k" id="ajI" style="margin-top:4px"></p></div><div><button class="utama" id="ajOk"></button><button class="tipis" id="ajNo">Nanti</button></div></div>
+<div class="bid" id="shmB" hidden></div>
 <div class="bid" id="hitung"><div><h2>Pengecekan sinyal berikutnya</h2><p class="k">Sinyal muncul hanya bila syaratnya terpenuhi.</p></div><div id="jdw"></div></div>
 <div class="bid" id="denyut"><header><div><h2>Hasil sejak live</h2><span class="k" id="ket">30 transaksi, sentuh batangnya</span></div><span id="total"></span></header><div id="btg"></div></div>
 <h2 style="margin-top:6px">Insight</h2>
 <div id="wawas" tabindex="0" aria-label="Insight, geser ke samping"></div><p class="k" id="segarK"></p></div></section>
 
 <section class="hal kanan" id="sinyal"><div class="badan"><h1>Sinyal</h1><div class="cip" data-cip></div><div class="seg" id="segS" style="--n:3;--i:0"></div><div id="daftar" style="display:grid;gap:12px"></div></div></section>
+
+<section class="hal kanan" id="saham"><div class="badan"></div></section>
 
 <section class="hal kanan" id="kinerja"><div class="badan"><h1>Kinerja</h1><div class="cip" data-cip></div><div id="ujiK"></div>
 <div><div id="kBesar"></div><p class="k" id="kKet"></p></div><svg id="kurva" role="img" aria-label="Kurva hasil kumulatif, geser untuk melihat tiap transaksi"></svg>
@@ -49,7 +51,7 @@
 <div class="bid" style="background:var(--sur)"><h2 style="margin-bottom:6px">Notifikasi</h2><div id="sak"></div><div id="izin"><p class="k" id="izT"></p><button class="utama" id="izB"></button><button class="lain" id="izOff" hidden>Matikan notifikasi di HP ini</button></div></div>
 <div class="bid" id="pandu"><h2>Pasang di layar utama</h2><div class="seg" id="segH" style="--n:2;--i:0;background:var(--bg)"></div><div id="gmb"></div><p id="lgk" style="min-height:3em;font-weight:500"></p><button class="utama" id="pasang" hidden>Pasang sekarang</button><button class="utama" id="lanjut">Langkah berikutnya</button></div>
 <a class="tg" href="https://t.me/callmyxau">Telegram XAU dan Forex<small>@callmyxau</small></a><a class="tg" href="https://t.me/callcoinbybot">Telegram Crypto<small>@callcoinbybot</small></a>
-<p class="k">Sinyal bersifat informasi dan edukasi, bukan ajakan membeli atau menjual. Trading berisiko tinggi; keputusan tetap di tangan Anda.</p></div></section>
+<a class="tg" href="/index.html" target="_blank" rel="noopener">Buka situs lengkap<small>mytradepro.pages.dev</small></a><p class="k">Isi aplikasi bersifat informasi dan edukasi, bukan ajakan membeli atau menjual. Trading berisiko tinggi; keputusan tetap di tangan Anda.</p></div></section>
 </main>
 
 <nav id="nav" style="--i:0" aria-label="Menu"></nav>

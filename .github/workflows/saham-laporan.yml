@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [desain-baru]
-    paths: ["saham/laporan.py", "saham/sec.py", "saham/rinci.py", "saham/daftar.json", ".github/workflows/saham-laporan.yml"]
+    paths: ["saham/laporan.py", "saham/sec.py", "saham/rinci.py", "saham/daftar.json", "saham/daftar_as.json", ".github/workflows/saham-laporan.yml"]
 
 permissions:
   contents: write

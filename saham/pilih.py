@@ -1,6 +1,6 @@
 """PILIH SAHAM INDONESIA yang dipantau. Dijalankan tangan, misalnya tiap tiga bulan; menulis saham/daftar.json.
 
-Syarat: nilai pasar >= Rp1 triliun, nilai transaksi rata-rata tiga bulan >= Rp1 miliar per hari, tidak di papan pemantauan khusus (notasi X),
+Syarat: nilai pasar >= Rp200 miliar, nilai transaksi rata-rata tiga bulan >= Rp80 juta per hari, tidak di papan pemantauan khusus (notasi X),
 dan punya laporan sedikitnya empat kuartal. Lama: sekitar satu jam karena membuka halaman tiap perusahaan satu per satu.
 Pakai: python saham/pilih.py [folder_simpanan]"""
 import datetime as dt, json, os, re, sys, time
@@ -12,7 +12,7 @@ F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "daftar.json")
 
 def layak(d):
     n = (d.get("summary") or {}).get("avgThreeMonthsVolume") or 0
-    return (d.get("marketCap") or 0) >= 1e12 and n * (d.get("prevPrice") or 0) >= 1e9 and "X" not in (d.get("notations") or []) and len(d.get("earningsPerShare") or []) >= 4
+    return (d.get("marketCap") or 0) >= 2e11 and n * (d.get("prevPrice") or 0) >= 8e7 and "X" not in (d.get("notations") or []) and len(d.get("earningsPerShare") or []) >= 4
 
 
 def main():
@@ -30,7 +30,7 @@ def main():
         if len(gagal) > 60: raise SystemExit("terlalu banyak halaman gagal dibaca, daftar lama dipertahankan")
     lama = json.load(open(F, encoding="utf8")); print(len(K), "perusahaan,", len(pilih), "terpilih; gagal:", gagal)
     print("masuk:", sorted(set(pilih) - set(lama.get("id", []))), "\nkeluar:", sorted(set(lama.get("id", [])) - set(pilih)))
-    json.dump({"disusun": dt.date.today().isoformat(), "syarat": "nilai pasar >= Rp1 triliun, transaksi >= Rp1 miliar per hari, bukan papan pemantauan khusus", "id": pilih, "lq45": lama["lq45"]}, open(F, "w", encoding="utf8"), indent=0)
+    json.dump({"disusun": dt.date.today().isoformat(), "syarat": "nilai pasar >= Rp200 miliar, transaksi >= Rp80 juta per hari, bukan papan pemantauan khusus", "id": pilih, "lq45": lama["lq45"]}, open(F, "w", encoding="utf8"), indent=0)
 
 
 if __name__ == "__main__": main()

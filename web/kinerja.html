@@ -2,30 +2,24 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kinerja · MyTradePro</title>
-<meta name="description" content="Rekam jejak lengkap keempat sistem: kurva hasil, per bulan, per instrumen, dan seluruh transaksi.">
+<title>Kinerja sinyal · MyTradePro</title>
+<meta name="description" content="Rekam jejak lengkap keempat sistem sinyal: kurva hasil, per bulan, per instrumen, dan seluruh transaksi.">
 <meta name="theme-color" content="#F6F5F0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="preload" href="/font/plex-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/font/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('tema');if(!t)t='terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='terang'}})()</script>
 <link rel="stylesheet" href="situs.css">
 <script src="situs.js"></script>
 </head>
 <body data-hal="kinerja">
 <main>
-<h1>Kinerja sejak live</h1>
-<p class="k" style="font-size:15px;margin-top:10px;max-width:72ch" id="ket">Semua transaksi yang selesai, termasuk yang rugi. 1R sama dengan risiko satu transaksi.</p>
-<div class="saring"><div id="bot"></div><div id="masa"></div></div>
+<section class="buka1"><div><h1>Kinerja sinyal sejak live</h1><p id="ket">Semua transaksi yang selesai, termasuk yang rugi. 1R sama dengan risiko satu transaksi.</p></div></section>
+<div class="saring" style="margin-top:0"><div id="bot"></div><div id="masa"></div></div>
 <p class="galat" id="galat" hidden>Data belum bisa dimuat. Muat ulang halaman, atau lihat sinyal terbaru di Telegram.</p>
-<dl class="papan angka e" id="angka" style="margin-top:18px"></dl>
-<section class="bag"><header><div><h2>Kurva hasil</h2><p id="contoh"></p></div><div id="rsk"></div></header><div class="papan kv" id="kurva"></div></section>
-<section class="bag"><header><div><h2>Per bulan</h2></div></header><div class="papan gulir"><table class="tb" id="bulan"></table></div></section>
-<div class="bag dua">
-  <section><header class="kep"><div><h2>Per instrumen</h2></div><button class="btn" id="semuaI" hidden></button></header><div class="papan"><table class="tb" id="ins"></table></div></section>
-  <section><header class="kep"><div><h2>Seberapa sering untung dan rugi</h2></div></header><div class="papan" id="sebar"></div><h3 style="margin:24px 0 10px">Beli dan jual</h3><div class="papan"><table class="tb" id="arh"></table></div></section>
-</div>
-<section class="bag"><header><div><h2>Semua transaksi</h2><p id="trxN"></p></div><button class="btn" id="csv">Unduh CSV</button></header>
-  <div class="papan"><div class="pn"><div id="hsl"></div><input class="cari" id="cari" type="search" placeholder="Cari instrumen" aria-label="Cari instrumen" style="max-width:230px"></div><table class="tb lip" id="trx"></table><p class="kosong" id="lagi" hidden><button class="btn">Tampilkan 25 lagi</button></p></div></section>
+<div class="tabh" id="tabK" role="tablist" aria-label="Isi kinerja"><button role="tab" data-t="ringkasan">Ringkasan</button><button role="tab" data-t="bulanan">Per bulan</button><button role="tab" data-t="instrumen">Instrumen dan sebaran</button><button role="tab" data-t="transaksi">Semua transaksi</button></div>
+<section data-k="ringkasan" class="meja"><div class="pnl k7"><header><h2>Kurva hasil</h2><div id="rsk"></div></header><div class="kv" id="kurva"></div><footer style="padding-block:8px"><span id="contoh"></span></footer></div><div class="pnl k5"><header><h2>Angka utama</h2></header><dl class="angka" id="angka"></dl></div></section>
+<section data-k="bulanan" class="meja" hidden><div class="pnl k8"><header><h2>Hasil tiap bulan</h2></header><div class="gulir"><table class="tb" id="bulan"></table></div></div><div class="pnl k4"><header><h2>Beli dan jual</h2></header><table class="tb" id="arh"></table></div></section>
+<section data-k="instrumen" class="meja" hidden><div class="pnl k6"><header><h2>Per instrumen</h2><button class="btn" id="semuaI" hidden></button></header><table class="tb" id="ins"></table></div><div class="pnl k6"><header><h2>Seberapa sering untung dan rugi</h2></header><div id="sebar"></div></div></section>
+<section data-k="transaksi" hidden><div class="pnl"><header><h2>Semua transaksi</h2><small id="trxN"></small><div id="hsl"></div><input class="cari" id="cari" type="search" placeholder="Cari instrumen" aria-label="Cari instrumen" style="max-width:180px;min-height:36px"><button class="btn" id="csv">Unduh CSV</button></header><table class="tb lip" id="trx"></table><p class="kosong" id="lagi" hidden><button class="btn">Tampilkan 25 lagi</button></p></div></section>
 </main>
 <script>
 "use strict";
@@ -35,7 +29,7 @@ const harga = (h, v) => { const d = dgs(h.b, h.sym, v); return isFinite(v) ? n(+
 const gambar = () => {
   const L = L0(), s = stat(L), k = (t, v, c) => `<div><dt>${t}</dt><dd><b>${v}</b><small>${c}</small></dd></div>`, r1 = (v) => (v == null ? "–" : RH(v, 2));
   $("angka").innerHTML = k("Hasil", s.n ? RH(s.tot) : "–", `${s.n} transaksi`) + k("Win rate", wrT(s), `${s.w} untung dari ${s.n}`) + k("Profit factor", pfT(s), "total untung dibagi total rugi") + k("Rata-rata per transaksi", r1(s.rt), "untung dan rugi digabung") + k("Rata-rata saat untung", r1(s.aw), "per transaksi untung") + k("Rata-rata saat rugi", r1(s.al), "per transaksi rugi") + k("Penurunan terdalam", s.dd ? `<span class="turun">−${n(s.dd, 1)}R</span>` : "–", `${s.cm} rugi beruntun terpanjang`) + k("Lama posisi", s.lm ? lama(s.lm) : "–", "nilai tengah");
-  kurva($("kurva"), L, 290); let c = 1000; L.forEach((h) => (c *= 1 + (h.R * rk) / 100)); $("contoh").innerHTML = L.length ? `Contoh: saldo 1.000 dengan risiko ${n(rk, rk % 1 ? 1 : 0)}% per transaksi menjadi <b class="${wr(c - 1000)}">${n(c)}</b>, bila semua sinyal diikuti dan belum dipotong biaya.` : "";
+  kurva($("kurva"), L, 300); let c = 1000; L.forEach((h) => (c *= 1 + (h.R * rk) / 100)); $("contoh").innerHTML = L.length ? `Contoh: saldo 1.000 dengan risiko ${n(rk, rk % 1 ? 1 : 0)}% per transaksi menjadi <b class="${wr(c - 1000)}">${n(c)}</b>, bila semua sinyal diikuti dan belum dipotong biaya.` : "";
   const bl = (h) => wib(h.t1, { year: "numeric", month: "2-digit" }).split("/").reverse().join("-"), M = [...new Set(L.map(bl))].sort().reverse(), kol = bot === "semua" ? URUT : [bot], mx = Math.max(1, ...M.flatMap((m) => kol.map((b) => Math.abs(sm(L.filter((h) => bl(h) === m && h.b === b).map((h) => h.R))))));
   const sel = (Q) => { if (!Q.length) return '<td class="kanan k">–</td>'; const v = sm(Q.map((h) => h.R)); return `<td class="kanan" style="background:color-mix(in srgb,var(--${v >= 0 ? "uB" : "rB"}) ${Math.round(Math.min(1, Math.abs(v) / mx) * 85 + 10)}%,transparent)"><b class="h ${wr(v)}">${R(v)}</b><small>${Q.length} transaksi, ${wrT(stat(Q))}</small></td>`; };
   $("bulan").innerHTML = `<thead><tr><th>Bulan</th>${kol.map((b) => `<th class="kanan">${BOT[b]}</th>`).join("")}${kol.length > 1 ? '<th class="kanan">Gabungan</th>' : ""}</tr></thead><tbody>${M.map((m) => { const Q = L.filter((h) => bl(h) === m); return `<tr><td><b class="h">${wib(Q[0].t1, { month: "long", year: "numeric" })}</b></td>${kol.map((b) => sel(Q.filter((h) => h.b === b))).join("")}${kol.length > 1 ? sel(Q) : ""}</tr>`; }).join("")}</tbody>`;
@@ -54,14 +48,16 @@ const daftar = () => {
   $("trx").innerHTML = L.length ? `<thead><tr><th>Selesai</th><th>Instrumen</th><th>Arah</th><th class="kanan">Masuk</th><th class="kanan">Keluar</th><th class="kanan">Lama</th><th class="kanan">Hasil</th></tr></thead><tbody>${L.slice(0, N).map((h) => `<tr><td class="sbn">${tgl(h.t1)}</td><td><b class="h">${esc(h.k)}</b><small>${BOT[h.b]}</small><small class="hp">${tgl(h.t1)}, ${arah(h.d).toLowerCase()}, ${lama(h.t1 - h.t0)}</small></td><td class="sbn">${arah(h.d)}</td><td class="kanan sbn">${harga(h, h.e)}</td><td class="kanan sbn">${harga(h, h.x)}</td><td class="kanan sbn">${lama(h.t1 - h.t0)}</td><td class="kanan h">${RH(h.R, 2)}</td></tr>`).join("")}</tbody>` : '<tbody><tr><td class="kosong">Tidak ada transaksi yang cocok.</td></tr></tbody>';
   $("lagi").hidden = L.length <= N;
 };
+const tabK = (t, tulis) => { if (!document.querySelector(`[data-k="${t}"]`)) t = "ringkasan"; document.querySelectorAll("[data-k]").forEach((x) => { x.hidden = x.dataset.k !== t; }); document.querySelectorAll("#tabK button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === t)); if (tulis) history.replaceState(null, "", "#" + t); if (t === "ringkasan" && H.length) kurva($("kurva"), L0(), 300); };
 document.addEventListener("DOMContentLoaded", () => {
+  tabK(location.hash.slice(1)); $("tabK").onclick = (e) => { const b = e.target.closest("button"); if (b) tabK(b.dataset.t, true); }; addEventListener("hashchange", () => tabK(location.hash.slice(1)));
   const ub = (f) => (k) => { f(k); N = 25; gambar(); };
   seg($("bot"), [["semua", "Semua"], ...Object.entries(BOT)], bot, ub((k) => { bot = k; })); seg($("masa"), [["7", "7 hari"], ["30", "30 hari"], ["90", "90 hari"], ["semua", "Sejak live"]], masa, ub((k) => { masa = k; }));
   seg($("rsk"), [["0.5", "Risiko 0,5%"], ["1", "1%"], ["2", "2%"]], "1", (k) => { rk = +k; gambar(); }); seg($("hsl"), [["semua", "Semua"], ["u", "Untung"], ["r", "Rugi"]], hs, (k) => { hs = k; N = 25; daftar(); });
   $("cari").oninput = (e) => { cr = e.target.value.trim().toLowerCase().replace("/", ""); N = 25; daftar(); }; $("lagi").onclick = () => { N += 25; daftar(); }; $("semuaI").onclick = () => { luas = !luas; gambar(); };
   $("csv").onclick = () => { const w = (t) => new Date(t * 1e3 + 252e5).toISOString().slice(0, 16).replace("T", " "), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([["masuk_wib,selesai_wib,sistem,instrumen,arah,harga_masuk,harga_keluar,hasil_R", ...saring().map((h) => [w(h.t0), w(h.t1), BOT[h.b], h.k, h.d > 0 ? "beli" : "jual", h.e, h.x, h.R].join(","))].join("\n")], { type: "text/csv" })); a.download = "mytradepro-transaksi.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   ulang(() => hasil().then((x) => { if (x.length === H.length) return; H = x; segar(H[H.length - 1].t1, "Transaksi terakhir"); $("ket").textContent = `Semua ${H.length} transaksi yang selesai sejak ${hr(H[0].t1)} ${wib(H[0].t1, { year: "numeric" })}, termasuk yang rugi. 1R sama dengan risiko satu transaksi. Hasil Crypto Swing dan XAU belum dipotong biaya broker.`; gambar(); }).catch(gagal));
-  let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; if (H.length) kurva($("kurva"), L0(), 290); } });
+  let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; if (H.length) kurva($("kurva"), L0(), 300); } });
 });
 </script>
 </body>

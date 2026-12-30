@@ -1,6 +1,6 @@
 name: Harga Saham
 
-# Harga penutupan sekitar 680 saham dan indeks untuk halaman Saham MyTradePro (saham/harga.py). Penyala utama: alat/penjadwal.py
+# Harga penutupan sekitar 1.500 saham dan indeks untuk halaman Saham MyTradePro (saham/harga.py). Penyala utama: alat/penjadwal.py
 # (16:45 WIB sesudah bursa Indonesia tutup, 05:30 WIB sesudah bursa Amerika tutup); jadwal di bawah hanya cadangan.
 on:
   workflow_dispatch: {}
