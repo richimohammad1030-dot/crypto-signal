@@ -721,5 +721,16 @@
    "pf": 1.2485049124993293,
    "rasio": 0.5457982090379524
   }
+ },
+ {
+  "tanggal": "2026-12-30",
+  "n_varian": 488,
+  "n_penantang": 116,
+  "terbaik": {
+   "nama": "X011 ACAK kombo_sl1.75 mr_q0.5 k6_q0.6 w_rez0.75 mon_hari180 mon_amb1 mon_w0 mon_n20 oco_hari365 oco_amb1.3 oco_n8",
+   "minus": 1,
+   "pf": 1.226874684802817,
+   "rasio": 0.6515230730858812
+  }
  }
 ]

@@ -1,12 +1,12 @@
 {
- "tanggal": "2026-12-28",
+ "tanggal": "2026-12-29",
  "alarm": [
-  "SESI RISET TERLAMBAT: laporan terakhir 6 hari lalu (jadwal 2x/minggu) → cek scheduled task"
+  "SESI RISET TERLAMBAT: laporan terakhir 7 hari lalu (jadwal 2x/minggu) → cek scheduled task"
  ],
  "info": [
   "data Dukascopy XAU 21 hari: 0 hari bursa < 20 candle",
-  "live: minggu lalu +0.01R · minggu ini -1.37R",
-  "saringan malam: 488 varian",
+  "live: minggu lalu +0.01R · minggu ini -0.26R",
+  "saringan malam: 479 varian",
   "sesi riset terakhir 2026-12-22"
  ]
 }

@@ -1756,5 +1756,35 @@
   "P_semua": 0.686,
   "P_oos": 0.717,
   "siap": false
+ },
+ "F012 ACAK snr0.25/1 N3 mom20 atas q0.7 w0 jeda7": {
+  "tanggal": "2026-12-30",
+  "P_semua": 0.715,
+  "P_oos": 0.681,
+  "siap": false
+ },
+ "F026 ACAK ansambel K10 #2026122918-35": {
+  "tanggal": "2026-12-30",
+  "P_semua": 0.756,
+  "P_oos": 0.775,
+  "siap": false
+ },
+ "F028 ACAK NFP w0.5 atas ACAK ansambel K10 #2026122918-7": {
+  "tanggal": "2026-12-30",
+  "P_semua": 0.673,
+  "P_oos": 0.629,
+  "siap": false
+ },
+ "F026 ACAK ansambel K5 #2026122918-38": {
+  "tanggal": "2026-12-30",
+  "P_semua": 0.715,
+  "P_oos": 0.74,
+  "siap": false
+ },
+ "F026 ACAK ansambel K10 #2026122918-2": {
+  "tanggal": "2026-12-30",
+  "P_semua": 0.676,
+  "P_oos": 0.66,
+  "siap": false
  }
 }
