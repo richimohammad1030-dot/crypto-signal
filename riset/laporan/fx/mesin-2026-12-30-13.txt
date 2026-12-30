@@ -1,0 +1,32 @@
+🔬 CARI MESIN FX BARU · Rabu 30 Des, sesi 13:23
+
+Putusan: BELUM KETEMU. Dua keluarga diuji di masa pilih, dua-duanya gagal. Masa uji tidak dibuka.
+
+⏭️ R40 · Hari Fed membeli obligasi: TIDAK DIJALANKAN
+Sebelum diuji, saya hitung dulu jumlah harinya. Di masa uji 2017-2026, Fed hanya rutin membeli di sekitar 5 tahun (2019-2022 dan 2026). Syarat "untung 7 dari 10 tahun" jadi mustahil dipenuhi. Syaratnya tidak dilonggarkan, jadi ide ini dilewati.
+
+1️⃣ R42 · Saat dolar sulit dipinjam: GAGAL
+• Idenya: kalau meminjam dolar lewat pasar valas lebih mahal dari bunga resmi, dolar sedang langka. Mungkin besoknya dolar menguat.
+• Datanya baru: poin swap harian USD/JPY di bursa Tokyo, 2.181 hari. Mutunya bagus, tekanan dolar akhir 2008, akhir 2011, dan 2015-2016 terlihat jelas.
+• Caranya: 8 versi, dolar lawan 6 atau 3 mata uang, masuk 07:00 WIB, tutup 23:00 WIB, masa pilih 2009-2016.
+• Hasil terbaik (versi utama): Sharpe +0,18 (syarat +0,70), PF 1,06 (syarat 1,15), untung 5 dari 8 tahun. Versi lain +0,04 sampai −0,61.
+• Artinya: kelangkaan dolar terjadi bersamaan dengan gerak kurs, bukan mendahuluinya. Saat sinyalnya terbaca, geraknya sudah lewat.
+
+2️⃣ R41 · Takut saham AS jatuh: GAGAL
+• Idenya: kalau harga perlindungan terhadap jatuhnya saham naik padahal VIX diam, mungkin pelaku besar sedang berjaga. Besoknya yen dan franc bisa menguat.
+• Datanya baru: indeks SKEW dan VVIX dari bursa CBOE, masa pilih 2007-2016, 8 versi.
+• Hasil versi utama: Sharpe −0,38. Terbaik +0,27, PF 1,10, untung 6 dari 10 tahun, tetapi versi tetangganya rugi dan untungnya hanya di paruh pertama.
+• Artinya: arahnya sedikit benar sebelum biaya, tetapi besarnya hampir sama dengan biaya trading. Rumpun "ketakutan saham AS" ditutup untuk trade harian (VIX dan premi varians juga sudah gagal).
+
+📊 Rekap 24-30 Des (di luar babak awal R1-R9)
+Dua puluh tujuh uji, belum ada yang lolos sampai akhir. Yang paling dekat masih sama:
+• R11 ikut reaksi bank sentral: pilih +1,00, jumlah kejadian kurang, gagal saat diulang di bank lain
+• R22 ikut saham unggul: pilih +0,93, uji +0,28
+• R18 arus modal Jepang: pilih +0,60
+
+📌 Jatah masa UJI: terpakai 1, sisa 5 dari 6. Susunan TRIO + pelengkap: sisa 2 dari 2.
+
+➡️ Sesi berikutnya (30 Des 19:23)
+R36: jumlah posisi terbuka di bursa berjangka yang bertambah (uang baru masuk). Datanya sudah ada. Kelemahannya: mingguan, dan tiga keluarga mingguan sebelumnya gagal. Cadangan: R27 kurs riil murah atau mahal.
+
+Jujur soal peluang: sisa tiga sesi sampai 31 Des, termasuk sesi penutup. "Belum ketemu" tetap hasil yang paling mungkin. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.
