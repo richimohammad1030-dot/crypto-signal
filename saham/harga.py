@@ -8,7 +8,7 @@ import csv, datetime as dt, io, json, os, sys
 from collections import Counter
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from umum import F_HARGA, F_LAPORAN, baca, kabari, tulis, unduh
+from umum import F_HARGA, F_LAPORAN, baca, kabari, tulis, unduh, ringkas
 
 LEMBAR = "1cnIA-YsfQ4dHszajYow3oFtrwbTt6EOat6dSk4M7ZKE"
 JKT, NYC = ZoneInfo("Asia/Jakarta"), ZoneInfo("America/New_York")
@@ -101,6 +101,7 @@ def main(uji=False):
         if d and (kini.date() - dt.date.fromisoformat(d["tgl"])).days > 6: masalah.append(f"{m}: harga terakhir {d['tgl']}, sudah lebih dari 6 hari")
     print("pasar:", [x[:4] for x in baru["pasar"]])
     if not uji and baru["id"] and baru["us"]: tulis(F_HARGA, "SAHAM_HARGA", baru)
+    ringkas("Harga saham", "; ".join([f"{m} {baru[m]['tgl']} {len(baru[m]['h'])} saham" for m in ("id", "us") if baru.get(m)] + [f"{len(baru['pasar'])} indeks dan harga pasar"] + masalah), bool(masalah))
     if masalah: kabari("Harga saham MyTradePro: " + "; ".join(masalah))
     return 0
 

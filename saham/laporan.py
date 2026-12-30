@@ -7,7 +7,7 @@ Batas buatan sendiri (bukan dari paper): laba 12 bulan > 1,5x rata-rata 3 tahun 
 Pakai: python saham/laporan.py [--uji] [--pasar id|us]"""
 import csv, datetime as dt, html, io, json, os, re, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from umum import F_LAPORAN, baca, bersih, kabari, tulis, unduh
+from umum import F_LAPORAN, baca, bersih, kabari, tulis, unduh, ringkas
 import sec
 
 PERAMBAN = "Mozilla/5.0 (compatible; MyTradePro/1.0; +https://mytradepro.pages.dev)"
@@ -154,20 +154,22 @@ def intisari(R, m):
 
 def main():
     uji = "--uji" in sys.argv; pilih = sys.argv[sys.argv.index("--pasar") + 1] if "--pasar" in sys.argv else None
-    lama = baca(F_LAPORAN, "SAHAM_LAPORAN"); baru = dict(lama); pesan, ubah = [], False
+    lama = baca(F_LAPORAN, "SAHAM_LAPORAN"); baru = dict(lama); pesan, ubah, hasil, buruk = [], False, [], False
     for m, ambil in (("id", indonesia), ("us", amerika)):
         if pilih and m != pilih: continue
         try: R, gagal = ambil()
-        except Exception as e: pesan.append(f"{m}: gagal ({type(e).__name__}: {str(e)[:80]})"); continue
+        except Exception as e: buruk = True; pesan.append(f"{m}: gagal ({type(e).__name__}: {str(e)[:80]})"); continue
         print(m, len(R), "terbaca; gagal:", gagal)
+        hasil.append(f"{m} {len(R)} saham terbaca, gagal {len(gagal)}" + (f": {', '.join(gagal)}" if gagal else ""))
         G, lap, batal = gabung(lama.get(m, []), R, m)
-        if batal: pesan.append(f"{m}: tidak disimpan, {batal}"); continue
+        if batal: buruk = True; pesan.append(f"{m}: tidak disimpan, {batal}"); continue
         if intisari(G, m) != intisari(lama.get(m, []), m): baru[m] = G; ubah = True; print(m, "laporan baru:", lap)
         perlu = [k for k in lap if k in LENGKAP]
         if perlu: pesan.append(f"laporan baru {', '.join(perlu)}: ulasan di halaman Saham perlu ditinjau")
         if lap: pesan.append(f"{m}: {len(lap)} saham memakai laporan terbaru")
     if ubah and not uji: baru["disusun"] = dt.date.today().isoformat(); tulis(F_LAPORAN, "SAHAM_LAPORAN", baru)
     print("berubah" if ubah else "tidak ada perubahan")
+    ringkas("Laporan saham", "; ".join(hasil + pesan + ["berkas berubah" if ubah else "tidak ada perubahan"]), buruk)
     if pesan: kabari("Laporan saham MyTradePro: " + "; ".join(pesan))
 
 

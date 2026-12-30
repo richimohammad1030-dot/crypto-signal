@@ -40,3 +40,8 @@ def kabari(teks):
     sys.path.insert(0, AKAR)
     from signal_bot import tg_send
     tg_send(teks)
+
+
+def ringkas(judul, teks, masalah=False):
+    """Hasil singkat yang tampil di halaman run GitHub, supaya run hijau yang datanya tidak lengkap tetap terlihat."""
+    if os.environ.get("GITHUB_ACTIONS"): print(f"::{'warning' if masalah else 'notice'} title={judul}::" + re.sub(r"[\r\n%]+", " ", teks)[:900])
