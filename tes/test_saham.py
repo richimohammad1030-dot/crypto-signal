@@ -49,6 +49,14 @@ class Laporan(unittest.TestCase):
         r = o[:5] + [12, 53.0, 2, .0400] + o[9:18] + ["Desember 2026", 0]; g, lap, _ = laporan.gabung([o], [r], "id")
         self.assertEqual((g[0][5], g[0][8], lap), (12, .0400, ["AAAA"]))
 
+    def test_satuan_salah_dikosongkan(self):
+        T = lambda kali: "|Pendapatan|%s T|%s T|Laba bersih|%s T|%s T|Earning per Share (EPS)|90|100|Aset|%s T|%s T|Utang|2,0 T|3,0 T|Operating Cashflow|1,0 T|2,0 T|Capital Expenditure (CAPEX)|0,5 T|0,5 T|Free Cashflow (FCF)|0,5 T|1,5 T|EBITDA|1,5 T|2,0 T|" % tuple(str(x * kali) for x in (9, 10, 0.9, 1.0, 18, 19)).__class__(str(x * kali).replace(".", ",") for x in (9, 10, 0.9, 1.0, 18, 19))
+        kol = [("2024", ""), ("2025", "")]; q = {"pricePerSales": 1.0, "grossProfitMargin": 30}; saham = (10e12, 1000)
+        F, tb = laporan.tambahan_id(T(1), kol, 2, q, False, 2025, saham)
+        self.assertEqual(tb, [round(.3 * 10 / 19, 4), 2.0, 3.0, 1.5]); self.assertEqual(F[5], None); self.assertEqual(F[0], 1)
+        self.assertEqual(laporan.tambahan_id(T(1000), kol, 2, q, False, 2025, saham), (None, [None] * 4))   # juta terbaca miliar
+        self.assertEqual(laporan.tambahan_id(T(1), kol, 2, q, True, 2025, saham), (None, None))             # lembaga keuangan
+
     def test_nama_dibersihkan(self):
         self.assertNotIn("<", umum.bersih("<img src=x onerror=1> PT A & B"))
 
@@ -56,8 +64,8 @@ class Laporan(unittest.TestCase):
 class Berkas(unittest.TestCase):
     def test_utuh(self):
         h, l = umum.baca(umum.F_HARGA, ""), umum.baca(umum.F_LAPORAN, "")
-        for m, n in (("id", 20), ("us", 20)):
-            self.assertGreaterEqual(len(l[m]), 75); self.assertTrue(all(len(r) == n for r in l[m]))
+        for m, n in (("id", 22), ("us", 21)):
+            self.assertGreaterEqual(len(l[m]), 180); self.assertTrue(all(len(r) == n for r in l[m]))
             self.assertGreaterEqual(len([r for r in l[m] if r[0] in h[m]["h"]]), .9 * len(l[m]))
         self.assertGreaterEqual(len(h["pasar"]), 6)
 

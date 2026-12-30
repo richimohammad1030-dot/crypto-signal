@@ -83,6 +83,48 @@ def gabung(F,k,D_FOLDER):
         for tax,g in json.load(open(p))['facts'].items():
             for t,v in g.items():
                 for u,a in v['units'].items(): F.setdefault(tax,{}).setdefault(t,{}).setdefault('units',{}).setdefault(u,[]).extend(a)
+def tambahan(F,gics,akhir,mc):
+    """Bahan model Laba Kotor, EV/EBITDA, Arus Kas Bebas, dan Magic Formula, dalam miliar dolar. -> [laba kotor/aset, EBITDA, utang bersih, arus kas bebas, EBIT, ROC]
+    Kolom yang tidak dilaporkan berisi None. Utang yang tidak ditemukan padahal ada beban bunga = None, bukan nol."""
+    T=lambda tags:(lambda r:r[0] if r and r[1]==akhir else None)(ttm(dur(F,tags)))
+    def I(tags):
+        v=inst(F,tags);return v[max(v)] if v else None
+    A=I(['Assets']);rev=None
+    for t in(['RevenueFromContractWithCustomerExcludingAssessedTax'],['Revenues'],['RevenueFromContractWithCustomerIncludingAssessedTax'],['SalesRevenueNet']):
+        r=T(t)
+        if r and (rev is None or r>rev): rev=r
+    gp=T(['GrossProfit'])
+    if gp is None and rev:
+        for t in('CostOfRevenue','CostOfGoodsAndServicesSold','CostOfGoodsSold','CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization'):
+            c=T([t])
+            if c and 0<c<rev: gp=rev-c;break
+    bunga=next((x for x in(T([t]) for t in('InterestExpense','InterestExpenseNonoperating','InterestExpenseDebt','InterestIncomeExpenseNonoperatingNet')) if x),None)
+    ebit=T(['OperatingIncomeLoss'])
+    if ebit is None:
+        pt=next((x for x in(T([t]) for t in('IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest','IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments')) if x is not None),None)
+        ebit=pt+abs(bunga) if pt is not None and bunga else None
+    da=max([x for x in(T([t]) for t in('DepreciationDepletionAndAmortization','DepreciationAmortizationAndAccretionNet','DepreciationAndAmortization','DepreciationAmortizationAndOther')) if x] or [0]) or None
+    if da is None:
+        d1,d2=T(['Depreciation']),T(['AmortizationOfIntangibleAssets']);da=(d1+(d2 or 0)) if d1 else None
+    kas=I(['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','Cash'])
+    inv=I(['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent','DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent']) or 0
+    n1=I(['LongTermDebtNoncurrent','LongTermDebtAndCapitalLeaseObligations','LongTermNotesPayable','SeniorLongTermNotes'])
+    pendek=I(['DebtCurrent']);lancar=I(['LongTermDebtCurrent','LongTermDebtAndCapitalLeaseObligationsCurrent','LongTermDebtAndFinanceLeaseObligationsCurrent']) or 0
+    if pendek is None: pendek=lancar+(I(['ShortTermBorrowings','CommercialPaper','OtherShortTermBorrowings']) or 0)
+    tot=I(['LongTermDebt','LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities','DebtInstrumentCarryingAmount'])
+    ut=n1+pendek if n1 is not None else max(tot,tot-lancar+pendek) if tot is not None else pendek if pendek else 0 if not bunga or abs(bunga)<.002*(A or 1) else None
+    lain=(I(['MinorityInterest','RedeemableNoncontrollingInterestEquityCarryingAmount']) or 0)+(I(['PreferredStockValue','PreferredStockValueOutstanding']) or 0)
+    nd=ut+lain-kas-inv if ut is not None and kas is not None else None
+    cfo=T(['NetCashProvidedByUsedInOperatingActivities']) 
+    if cfo is None: cfo=T(['NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'])
+    cx=next((x for x in(T([t]) for t in('PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets','PaymentsToAcquireOtherPropertyPlantAndEquipment','PaymentsToAcquirePropertyPlantAndEquipmentAndIntangibleAssets','PaymentsForCapitalImprovements')) if x is not None),None)
+    ca,cl,ppe=I(['AssetsCurrent']),I(['LiabilitiesCurrent']),I(['PropertyPlantAndEquipmentNet','PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization'])
+    roc=None
+    if None not in(ebit,ca,cl,ppe,kas) and gics not in('Utilities','Real Estate'):
+        modal=max(0,(ca-kas-inv)-(cl-pendek))+ppe
+        if modal>0: roc=round(min(ebit/modal,9.99),4)
+    B=lambda x,n=4:None if x is None else round(x/1e9,n)
+    return[None if gp is None or not A else round(gp/A,4),B(ebit+da) if ebit is not None and da is not None else None,B(nd),B(cfo-cx) if cfo is not None and cx is not None else None,B(ebit),roc]
 def hitung_as(U, D_FOLDER):
     R=[];LOG=[]
     for x in U:
@@ -142,6 +184,6 @@ def hitung_as(U, D_FOLDER):
             else: catat='beda'
         d=div/sh;dq=dt_[0] if dt_ and dt_[1]>SEGAR else 0
         if dq and (not d or .72<=dq/d<=1.4): d=dq
-        R.append(dict(k=k,n=x['nm'],sek=x['gics'],sub=x['sub'],p=x['p'],ch=x['ch'],mc=x['mc'],e=e,b=b,d=d,catat=catat,dps=dt_[0] if dt_ and dt_[1]>SEGAR else None,akhir=akhir,be=be,fe=fe,ey=[(z[:4],round(ep[z],3)) for z in ey],epsfy=ep[ey[-1]] if ey else None,efy=na[fe][1]/sh,nd=sum(1 for z in sorted(na)[-10:] if adadiv(z)),npos=len(na),c=cr,fs=fs,sub_m=sub,fin=int(fin),why=why,sp=[(z[1],z[2]) for z in sp],cik=x['cik'],tag=tag))
+        R.append(dict(k=k,n=x['nm'],sek=x['gics'],sub=x['sub'],p=x['p'],ch=x['ch'],mc=x['mc'],e=e,b=b,d=d,catat=catat,dps=dt_[0] if dt_ and dt_[1]>SEGAR else None,akhir=akhir,be=be,fe=fe,ey=[(z[:4],round(ep[z],3)) for z in ey],epsfy=ep[ey[-1]] if ey else None,efy=na[fe][1]/sh,nd=sum(1 for z in sorted(na)[-10:] if adadiv(z)),npos=len(na),c=cr,fs=fs,sub_m=sub,fin=int(fin),why=why,sp=[(z[1],z[2]) for z in sp],cik=x['cik'],tag=tag,tb=None if x['gics']=='Financials' else tambahan(F,x['gics'],akhir,x['mc'])))
 
     return R,LOG

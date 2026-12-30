@@ -46,7 +46,7 @@ def susun_saham(baris, lama, acuan, pasar):
     for b in baris:
         id_ = b[0].startswith("IDX:")
         if id_ != (pasar == "id"): continue
-        k = "BRK-B" if b[0] == "NYSE:BRK.B" else b[0].split(":")[-1]; p, c, t = angka(b[1]), angka(b[2]), tanggal(b[3])
+        k = b[0].split(":")[-1].replace(".", "-"); p, c, t = angka(b[1]), angka(b[2]), tanggal(b[3])
         if not p or p <= 0 or c is None or abs(c) > 100 or not t: continue
         dekat = [x for x in ((lama.get(k) or [None])[0], acuan.get(k)) if x]
         if dekat and all(max(p / x, x / p) > LOMPAT for x in dekat): tahan.append(k); continue

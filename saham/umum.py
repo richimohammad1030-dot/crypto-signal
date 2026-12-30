@@ -1,11 +1,20 @@
 """Alat bersama data Saham MyTradePro (halaman web/saham.html). Hanya pustaka bawaan Python."""
-import json, os, re, sys, urllib.request
+import hashlib, json, os, re, sys, urllib.request
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F_HARGA, F_LAPORAN = os.path.join(AKAR, "web/data/saham-harga.js"), os.path.join(AKAR, "web/data/saham-laporan.js")
 UA = "MyTradePro/1.0 (+https://mytradepro.pages.dev)"
 
 
 def unduh(url, ua=UA, detik=40, maks=60_000_000):
+    """Isi halaman sebagai teks. SAHAM_SIMPAN=folder menyimpan hasil unduhan supaya uji berulang tidak membebani sumber."""
+    f = os.path.join(os.environ["SAHAM_SIMPAN"], hashlib.md5(url.encode()).hexdigest()) if os.environ.get("SAHAM_SIMPAN") else ""
+    if f and os.path.exists(f): return open(f, encoding="utf8").read()
+    t = _unduh(url, ua, detik, maks)
+    if f: open(f, "w", encoding="utf8").write(t)
+    return t
+
+
+def _unduh(url, ua, detik, maks):
     r = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(r, timeout=detik) as f:
         b = f.read(maks)
