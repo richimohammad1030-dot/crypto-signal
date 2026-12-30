@@ -125,6 +125,9 @@ def tambahan(F,gics,akhir,mc):
         if modal>0: roc=round(min(ebit/modal,9.99),4)
     B=lambda x,n=4:None if x is None else round(x/1e9,n)
     return[None if gp is None or not A else round(gp/A,4),B(ebit+da) if ebit is not None and da is not None else None,B(nd),B(cfo-cx) if cfo is not None and cx is not None else None,B(ebit),roc]
+def tahun(e):
+    """Tahun buku dari tanggal penutupannya. Tahun 52/53 minggu yang ditutup 1-10 Januari dihitung sebagai tahun sebelumnya."""
+    return int(e[:4])-(e[5:7]=='01' and int(e[8:10])<=10)
 def hitung_as(U, D_FOLDER):
     R=[];LOG=[]
     for x in U:
@@ -144,7 +147,7 @@ def hitung_as(U, D_FOLDER):
         ep,sp=eps10(F);ey=sorted(ep)[-10:]
         pays=dur(F,['PaymentsOfDividendsCommonStock','PaymentsOfDividends','PaymentsOfOrdinaryDividends','DividendsCommonStockCash','DividendsCommonStock','PaymentsOfDividendsCommonStockAndRestrictedStockUnits']);dv=ttm(pays) if pays else None
         dps=dur(F,['CommonStockDividendsPerShareDeclared','CommonStockDividendsPerShareCashPaid'],'USD/shares');dt_=ttm(dps) if dps else None
-        div=dv[0] if dv and dv[1]>SEGAR else 0
+        div=abs(dv[0]) if dv and dv[1]>SEGAR else 0                                   # sebagian perusahaan menulis pembayaran dividen sebagai angka minus
         da=yrs(pays);dy=yrs(dps)
         def adadiv(e): return (da.get(e) and da[e][1]>0) or (dy.get(e) and dy[e][1]>0)
         A=inst(F,['Assets']);AC=inst(F,['AssetsCurrent']);LC=inst(F,['LiabilitiesCurrent'])
@@ -184,6 +187,6 @@ def hitung_as(U, D_FOLDER):
             else: catat='beda'
         d=div/sh;dq=dt_[0] if dt_ and dt_[1]>SEGAR else 0
         if dq and (not d or .72<=dq/d<=1.4): d=dq
-        R.append(dict(k=k,n=x['nm'],sek=x['gics'],sub=x['sub'],p=x['p'],ch=x['ch'],mc=x['mc'],e=e,b=b,d=d,catat=catat,dps=dt_[0] if dt_ and dt_[1]>SEGAR else None,akhir=akhir,be=be,fe=fe,ey=[(z[:4],round(ep[z],3)) for z in ey],epsfy=ep[ey[-1]] if ey else None,efy=na[fe][1]/sh,nd=sum(1 for z in sorted(na)[-10:] if adadiv(z)),npos=len(na),c=cr,fs=fs,sub_m=sub,fin=int(fin),why=why,sp=[(z[1],z[2]) for z in sp],cik=x['cik'],tag=tag,tb=None if x['gics']=='Financials' else tambahan(F,x['gics'],akhir,x['mc'])))
+        R.append(dict(k=k,n=x['nm'],sek=x['gics'],sub=x['sub'],p=x['p'],ch=x['ch'],mc=x['mc'],e=e,b=b,d=d,catat=catat,dps=dt_[0] if dt_ and dt_[1]>SEGAR else None,akhir=akhir,be=be,fe=fe,ey=[(z,round(ep[z],3)) for z in ey],epsfy=ep[ey[-1]] if ey else None,efy=na[fe][1]/sh,nd=sum(1 for z in sorted(na)[-10:] if adadiv(z)),npos=len(na),c=cr,fs=fs,sub_m=sub,fin=int(fin),why=why,sp=[(z[1],z[2]) for z in sp],cik=x['cik'],tag=tag,tb=None if x['gics']=='Financials' else tambahan(F,x['gics'],akhir,x['mc'])))
 
     return R,LOG

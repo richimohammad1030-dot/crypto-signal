@@ -66,13 +66,14 @@ def tumbuh(e, b, d, fy, batas):
     return min(batas, max(0, (e / b if b > 0 else .5) * (1 - min(1, max(0, po))))) if e > 0 else 0
 
 
-def tambahan_id(u, kol, n, q, keu, lab, saham):
+def tambahan_id(u, kol, n, q, keu, lab, saham, pk={}):
     """F-Score (8 dari 9 tanda; perubahan rasio lancar tidak tersedia) dan bahan model lain dari tabel tahunan CariSaham, dalam triliun rupiah.
     -> (tanda, [laba kotor/aset, EBITDA, utang, arus kas bebas]); lembaga keuangan: tidak dihitung.
     Satuan di tabel itu kadang salah (juta terbaca triliun), jadi jumlah saham dan penjualannya dicocokkan dulu dengan Makmur; yang tidak cocok dikosongkan."""
     if keu: return None, None
     K = [(int(y), a) for y, a in kol]; i, j = K.index((lab, "")), K.index((lab - 1, "")) if (lab - 1, "") in K else None
     g = lambda t: baris(u, t, n); R, N, E, A, U, C, B_, X, L = (g(t) for t in ("Pendapatan", "Laba bersih", "Earning per Share (EPS)", "Aset", "Utang", "Operating Cashflow", "Capital Expenditure (CAPEX)", "Free Cashflow (FCF)", "EBITDA"))
+    E = [None if v is None else v / (1 if a else pk.get(int(y), 1)) for v, (y, a) in zip(E, kol)]
     kosong = [None] * 4; dekat = lambda a, b, k: bool(a and b and a * b > 0 and 1 / k < a / b < k)
     if not (R[i] and A[i] and N[i] and E[i]) or R[i] < 0 or not dekat(N[i] / E[i], saham[0] / saham[1], 1.8): return None, kosong
     ps = q.get("pricePerSales")
@@ -94,6 +95,13 @@ def tambahan_id(u, kol, n, q, keu, lab, saham):
     return F, [round(gm / 100 * R[i] / A[i], 4) if gm and abs(gm) <= 100 else None, B(eb), B(ut), B(fc)]
 
 
+def jadwal(c):
+    """Dividen terakhir pada jadwal CariSaham yang tanggal ex-nya dalam 12 bulan terakhir."""
+    B = {x[:3]: i + 1 for i, x in enumerate(BULAN)}; B.update({"Agt": 8, "Ags": 8}); m = re.search(r"Jadwal dividen\|Cum date\|Ex date\|Pembayaran\|Dividen\|\s*[^|]*\|\s*(\d+) (\w{3})\w* (\d{4})\s*\|[^|]*\|\s*Rp\s?([\d.,]+)", c)
+    if not m or m[2] not in B: return 0
+    return (angka(m[4]) or 0) if 0 <= (dt.date.today() - dt.date(int(m[3]), B[m[2]], int(m[1]))).days <= 365 else 0
+
+
 def satu_id(k):
     m = unduh(f"https://www.makmur.id/id/saham/{k.lower()}", PERAMBAN); time.sleep(.6)
     c = teks(unduh(f"https://carisaham.com/emiten/profile/{k}", PERAMBAN))
@@ -106,18 +114,24 @@ def satu_id(k):
     E, V = baris(u, "Earning per Share (EPS)", n), baris(u, "Dividen per saham (DPS)", n)
     fy = {int(y): v for (y, a), v in zip(kol, E) if not a and v is not None}; dv = {int(y): v for (y, a), v in zip(kol, V) if not a}
     lab = max(fy); e = laba_12_bulan(Q, q["earningPerShare"], fy); b = p / q["priceBookValue"]
-    dps = q.get("dividendPerShare") or 0
+    # laba per saham sebagian tahun di sumber belum disesuaikan pecah saham (saham/rinci.py): disamakan dengan jumlah saham sekarang
+    N, M = baris(u, "Laba bersih", n), baris(u, "Modal (Equity)", n); it = [i for i, (_, a) in enumerate(kol) if not a]
+    pk = rinci.pecah([int(kol[i][0]) for i in it], [E[i] for i in it], [N[i] for i in it], [M[i] for i in it], d["marketCap"] / p, next((M[i] for i, (_, a) in enumerate(kol) if a), None))
+    fy = {t: v / pk.get(t, 1) for t, v in fy.items()}
+    dps = q.get("dividendPerShare") or 0; jd = jadwal(c); dps = jd if jd > 1.1 * dps else dps                 # Makmur kadang belum memasukkan dividen terakhir
+    F_ = max([1, *pk.values()]); F_ = round(F_) if abs(F_ / round(F_) - 1) < .06 else F_
+    if F_ > 1.8 and e > 0 and dps > e and .1 <= dps / e / F_ <= 1: dps /= F_                                   # dividen sebelum pecah saham
     if k in DIVIDEN and dt.date.today().isoformat() < DIVIDEN[k][1]: dps = DIVIDEN[k][0]
     y = [fy.get(t) for t in range(lab - 9, lab + 1)]; t3 = [v for v in y[-3:] if v is not None]; a3 = sum(t3) / len(t3)
     r1, r2 = e / b * 100, q.get("returnOnEquity") or 0; Y, qq = max(Q); ganti = (Y - 1, 4) not in Q and qq < 4
     cat = "rugi" if e <= 0 else "beda" if not ganti and abs(r1 - r2) > 3 and not (r2 and .67 <= r1 / r2 <= 1.5) else "puncak" if a3 <= 0 or e > 1.5 * a3 else ""
     w = re.search(r"\|Situs web\|([^|]+)\|", c); w = re.sub(r"^https?://", "", w[1].strip()).strip("/ ").lower() if w else ""
-    try: RINCI["id"][k] = rinci.id_(c, d, lab)
+    try: RINCI["id"][k] = rinci.id_(c, d, lab, pk, k)
     except Exception as x: print("rincian", k, "dilewati:", type(x).__name__, str(x)[:80])
     return [k, bersih(NAMA.get(k) or re.sub(r"\s*\(Persero\)|\s*Tbk\.?|^PT\.?\s+", "", d["name"])), next(v for a, v in SEKTOR if a in d["sector"]), bersih(d.get("subIndustry") or d.get("subSector")),
             p, bulat(e), bulat(b, 1 if b < 1000 else 0), bulat(dps), bulat(tumbuh(e, b, dps, fy[lab], G_ID), 4), None if "Keuangan" in d["sector"] else q.get("currentRatio"),
             [None if v is None else bulat(v, 1 if abs(v) < 100 else 0) for v in y], sum(1 for t in range(lab - 9, lab + 1) if (dv.get(t) or 0) > 0), int(k in DAFTAR["lq45"]), cat,
-            w if re.fullmatch(r"[a-z0-9.\-]+\.[a-z]{2,}(/[\w\-/]*)?", w) and k != "ISAT" else "", bulat(d["marketCap"] / 1e12, 1), int(k in KOM), int(d["subSector"] == "Bank"), f"{BULAN[qq * 3 - 1]} {Y}", lab, *tambahan_id(u, kol, n, q, "Keuangan" in d["sector"], lab, (d["marketCap"], p))]
+            w if re.fullmatch(r"[a-z0-9.\-]+\.[a-z]{2,}(/[\w\-/]*)?", w) and k != "ISAT" else "", bulat(d["marketCap"] / 1e12, 1), int(k in KOM), int(d["subSector"] == "Bank"), f"{BULAN[qq * 3 - 1]} {Y}", lab, *tambahan_id(u, kol, n, q, "Keuangan" in d["sector"], lab, (d["marketCap"], p), pk)]
 
 
 def indonesia():
@@ -192,11 +206,11 @@ def amerika():
     out = []
     for r in R:
         if r["catat"] == "beda" or not r["ey"]: gagal.append(f"{r['k']} (laba per saham tidak cocok)"); continue
-        e, b, d, y = r["e"], r["b"], r["d"], [v for _, v in r["ey"]]; a3 = sum(y[-3:]) / 3; lab = int(r["ey"][-1][0])
+        e, b, d = r["e"], r["b"], r["d"]; ey = {sec.tahun(t): v for t, v in r["ey"]}; lab = max(ey); y = [ey.get(t) for t in range(lab - 9, lab + 1)]; t3 = [v for v in y[-3:] if v is not None]; a3 = sum(t3) / len(t3)   # tahun yang tidak ada dikosongkan, bukan diisi tahun yang lebih lama
         cat = "rugi" if e <= 0 else "modal" if b <= 0 else "puncak" if a3 <= 0 or e > 1.5 * a3 else ""
         g = tumbuh(e, b, d, y[-1], G_AS)
         Y, B, _ = r["akhir"].split("-")
-        out.append([r["k"], bersih(NAMA.get(r["k"]) or re.sub(r"\s*\(.*?\)", "", r["n"])), GICS[r["sek"]], r["p"], 0, bulat(e), bulat(b), bulat(d), bulat(g, 4), bulat(r["c"]), [None] * (10 - len(y)) + [bulat(v) for v in y],
+        out.append([r["k"], bersih(NAMA.get(r["k"]) or re.sub(r"\s*\(.*?\)", "", r["n"])), GICS[r["sek"]], r["p"], 0, bulat(e), bulat(b), bulat(d), bulat(g, 4), bulat(r["c"]), [bulat(v) for v in y],
                     lab, 10 if r["k"] == "TMO" else r["nd"], cat, bulat(r["mc"] / 1e9, 0), r["fs"], r["fin"], f"{BULAN[int(B) - 1]} {Y}", int(r["cik"]), int(r["sek"] == "Energy"), r["tb"]])
     return out, gagal
 

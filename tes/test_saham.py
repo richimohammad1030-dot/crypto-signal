@@ -2,7 +2,7 @@
 import datetime as dt, json, os, sys, unittest
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(AKAR, "saham"))
-import harga, laporan, rinci, umum
+import harga, laporan, rinci, umum, sec
 UTC = dt.timezone.utc
 
 
@@ -42,6 +42,15 @@ class Rinci(unittest.TestCase):
     def test_satuan_salah_dikosongkan(self):
         r = rinci.id_(self.TEKS, {**self.D, "mostRecentQuarter": {"pricePerSales": 0.4}}, 2025)   # penjualan tersirat 1.000 kali lebih besar
         self.assertFalse(any(v is not None for k in rinci.BARIS_ID for v in r[k])); self.assertEqual(r["eps"], [100, 120, 110])
+
+    def test_pecah_saham(self):
+        T = [2020, 2021, 2022, 2023, 2024]; M = [900, 920, 950, 980, 1000]
+        p = rinci.pecah(T, [500, 520, 540, 560, 110], [100, 104, 108, 112, 110], M, 100 / 100, 1000)      # pecah 1:5 sesudah 2023, riwayat belum disesuaikan
+        self.assertEqual({k: round(v, 2) for k, v in p.items()}, {2020: 5, 2021: 5, 2022: 5, 2023: 5})
+        p = rinci.pecah(T, [100, 104, 540, 112, 110], [100, 104, 108, 112, 110], M, 1.0, 1000)              # satu tahun menyimpang sendirian
+        self.assertEqual({k: round(v, 2) for k, v in p.items()}, {2022: 5})
+        self.assertEqual(rinci.pecah(T, [500, 520, 108, 112, 110], [100, 104, 108, 112, 110], [200, 210, 950, 980, 1000], 1.0, 1000), {})   # modal ikut melonjak: penerbitan saham baru
+        self.assertEqual((sec.tahun("2023-01-01"), sec.tahun("2023-01-31"), sec.tahun("2022-12-31")), (2022, 2023, 2022))
 
     def test_berkas_semua_saham(self):
         L = umum.baca(umum.F_LAPORAN, "SAHAM_LAPORAN")

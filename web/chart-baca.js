@@ -66,8 +66,8 @@
   /* garis lurus yang paling banyak dilewati pasangan (letak, angka); angka yang salah baca tersisih sendiri */
   function garis(P, N, tol, min) {
     let T = null; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) for (let a = 0; a < N.length; a++) for (let b = a + 1; b < N.length; b++) {
-      const m = (N[b] - N[a]) / (P[j] - P[i]); if (!m) continue; const c = N[a] - m * P[i]; let n = 0, e = 0, q = 0;
-      for (const v of N) { let t = 1e9; for (const p of P) t = Math.min(t, Math.abs((v - c) / m - p)); if (t <= tol) { n++; e += t; } } q = n - e / (n || 1) / tol;
+      const m = (N[b] - N[a]) / (P[j] - P[i]); if (!m) continue; const c = N[a] - m * P[i]; let n = 0, e = 0, q = 0; const pakai = new Set();
+      for (const v of N) { let t = 1e9, k = -1; for (let u = 0; u < P.length; u++) { const z = Math.abs((v - c) / m - P[u]); if (z < t) { t = z; k = u; } } if (t <= tol && !pakai.has(k)) { pakai.add(k); n++; e += t; } } q = n - e / (n || 1) / tol;   // satu letak hanya untuk satu angka
       if (!T || q > T.q) T = { q, n, m, c, e: e / (n || 1) };
     } return T && T.n >= min ? T : null;
   }

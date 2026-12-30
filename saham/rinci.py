@@ -8,7 +8,8 @@ from umum import AKAR, bersih
 import sec
 
 F_ID, F_AS = os.path.join(AKAR, "web/data/saham"), os.path.join(AKAR, "web/data/saham-as")
-BARIS_ID = {"rev": "Pendapatan", "eb": "EBITDA", "ni": "Laba bersih", "aset": "Aset", "modal": "Modal (Equity)", "utang": "Utang", "ocf": "Operating Cashflow", "capex": "Capital Expenditure (CAPEX)", "fcf": "Free Cashflow (FCF)"}
+BARIS_ID = {"rev": "Pendapatan", "eb": "EBITDA", "ni": "Laba bersih", "aset": "Aset", "modal": "Modal (Equity)", "utang": "Utang", "ocf": "Operating Cashflow", "capex": "Capital Expenditure (CAPEX)", "fcf": "Free Cashflow (FCF)",
+            "piut": "Piutang (Receivables)", "ivs": "Investasi Jangka Pendek", "ivl": "Investasi Jangka Panjang", "divb": "Pembayaran Dividen"}
 
 
 def b4(v, bagi=1.0):
@@ -39,16 +40,45 @@ def _potong(c, a, *z):
 def _nama(t): return bersih(re.sub(r"\s+", " ", t))
 
 
-def id_(c, d, lab):
+HARGA_PECAH = {"ISAT": (4, "2024-10-14")}                 # harga 3 dan 5 tahun di Makmur belum disesuaikan: kode -> (pecah berapa, tanggal)
+
+
+def pecah(th, E, N, M, kini, m_kini=None):
+    """Tahun yang laba per sahamnya belum disesuaikan pecah saham di sumber. E = laba per saham, N = laba bersih, M = modal, kini = jumlah saham sekarang.
+    Jumlah saham tersirat (N / E) dibandingkan dengan tahun sesudahnya. Dianggap pecah saham bila jumlahnya pernah sama seperti sekarang pada tahun yang lebih lama,
+    atau kelipatannya hampir bulat sementara modal tidak bertambah banyak (jadi bukan penerbitan saham baru). -> {tahun: pembagi}"""
+    r = [E[i] * kini / N[i] if E[i] and N[i] and E[i] * N[i] > 0 else None for i in range(len(th))]
+    out, lv, mv, bagi = {}, 1.0, m_kini, 1                                       # lv = tingkat jumlah saham tahun sesudahnya, bagi = kelipatan pecah saham sampai tahun itu
+    for i in range(len(th) - 1, -1, -1):
+        if r[i] is None:
+            if bagi > 1: out[th[i]] = bagi
+            continue
+        x = r[i] / (lv * bagi); lama = [v for v in r[:i] if v]
+        if x > 1.8 and any(v <= 1.25 * lv * bagi for v in lama) or x < .6 and any(v >= .8 * lv * bagi for v in lama): out[th[i]] = r[i] / lv; continue   # menyimpang sendirian
+        k = max(1, round(x))
+        if x > 1.8 and abs(x / k - 1) < .04 and M[i] and mv and 0 < mv / M[i] < 1.6: bagi *= k; x /= k
+        if bagi > 1: out[th[i]] = bagi
+        lv *= max(x, 1); mv = M[i] or mv
+    return out
+
+
+def id_(c, d, lab, pk={}, kode=""):
     """c = teks halaman CariSaham, d = equityDetail Makmur, lab = tahun buku terakhir. -> dict"""
     u = c[c.index("Ringkasan laporan keuangan tahunan"):]; j = u.find("Penjelasan istilah"); u = u[:j] if j > 0 else u
     kol = re.findall(r"(\d{4})\s?\|(Anlz\|)?", re.match(r".*?\|Pos\|((?:\d{4}\s?\|(?:Anlz\|)?)+)", u)[1]); n = len(kol)
     ix = [i for i, (y, a) in enumerate(kol) if not a and lab - 9 <= int(y) <= lab]; th = [int(kol[i][0]) for i in ix]
     G = lambda t: [_baris(u, t, n)[i] for i in ix]
     R = {k: G(t) for k, t in BARIS_ID.items()}; eps, dps, npm = G("Earning per Share (EPS)"), G("Dividen per saham (DPS)"), G("Net Profit Margin (NPM)")
+    for i, t in enumerate(th):                                                      # pecah saham yang belum disesuaikan; dividennya diperiksa sendiri terhadap total dividen yang dibayar
+        if t not in pk: continue
+        if eps[i]: eps[i] /= pk[t]
     # satuan di sumber kadang salah (juta terbaca triliun): jumlah saham tersirat harus sebanding dengan jumlah saham sekarang
     beredar = d.get("tradableShares") or 0
     if d.get("prevPrice") and d.get("marketCap"): beredar = d["marketCap"] / d["prevPrice"]
+    for i, t in enumerate(th):
+        if t in pk and dps[i] and pk[t] > 1:
+            z = abs(R["divb"][i] or 0); z = dps[i] * beredar / z if z else pk[t]
+            if abs(z / pk[t] - 1) < .35: dps[i] /= pk[t]
     for i in range(len(ix)):
         N, E = R["ni"][i], eps[i]
         if N and E and beredar and not 1 / 15 < (N / E) / beredar < 15:
@@ -56,8 +86,14 @@ def id_(c, d, lab):
         if R["rev"][i] and N is not None and npm[i] is not None and abs(N / R["rev"][i] * 100 - npm[i]) > max(3, abs(npm[i]) * .12): R["rev"][i] = None
         if R["utang"][i] is not None and (R["utang"][i] < 0 or (R["aset"][i] and R["utang"][i] > 1.2 * R["aset"][i])): R["utang"][i] = None
         if R["aset"][i] and R["modal"][i] and R["modal"][i] > 1.02 * R["aset"][i]: R["modal"][i] = None
+        for k in ("piut", "ivs", "ivl"):
+            if R[k][i] is not None and (R[k][i] < 0 or (R["aset"][i] and R[k][i] > R["aset"][i])): R[k][i] = None
         o, x, f = R["ocf"][i], R["capex"][i], R["fcf"][i]
         if None not in (o, x, f) and abs(o - abs(x) - f) > .08 * max(abs(o), abs(x)): R["capex"][i] = R["fcf"][i] = None
+    for i in range(1, len(ix)):                                                     # pendapatan satu tahun jatuh jauh di bawah tahun sebelum dan sesudahnya padahal labanya tidak: salah baca di sumber
+        a, b, x, y = R["rev"][i - 1], R["rev"][i], R["ni"][i - 1], R["ni"][i]
+        a = a or next((v for v in reversed(R["rev"][:i]) if v), None)
+        if a and b and x and y and 0 < b < .6 * a and y > .75 * x > 0: R["rev"][i] = None
     if "Keuangan" in str(d.get("sector")):                                          # bank: arti "pendapatan" di sumber kadang berganti antar tahun (kotor atau sesudah beban bunga)
         for i in range(1, len(ix)):
             a, b, x, y = R["rev"][i - 1], R["rev"][i], R["ni"][i - 1], R["ni"][i]
@@ -68,7 +104,27 @@ def id_(c, d, lab):
     q = {a: (v / 100 if isinstance(v, (int, float)) else None) for a, v in (d.get("mostRecentQuarter") or {}).items()}
     jual = next((x for x in reversed(R["rev"]) if x), None)                         # penjualan harus sebanding dengan nilai pasar / (harga terhadap penjualan) di Makmur
     if jual and q.get("pricePerSales") and d.get("marketCap") and not 1 / 6 < jual / (d["marketCap"] / q["pricePerSales"]) < 6: R = {k: [None] * len(ix) for k in R}
-    s = d.get("summary") or {}; rv = s.get("returnVal") or {}
+    # kolom tahun berjalan yang disetahunkan CariSaham (laba rugi dan arus kas), neraca memakai kuartal terakhir
+    jl = None; ia = next((i for i, (y, a) in enumerate(kol) if a), None); sd = re.search(r"disetahunkan dari (\d) kuartal \(s\.d\. (\d+ \w+ \d{4})\)", u)
+    if ia is not None and sd and any(v is not None for v in R["ni"]):
+        A = {k: _baris(u, t, n)[ia] for k, t in {**BARIS_ID, "eps": "Earning per Share (EPS)"}.items()}; b = [v for v in R["aset"] if v]
+        if A["aset"] and b and 1 / 4 < A["aset"] / b[-1] < 4: jl = {"th": int(kol[ia][0]), "sd": sd[2], **{k: b4(v, 1 if k == "eps" else 1e9) for k, v in A.items() if v is not None}}
+    s = d.get("summary") or {}; dd = s.get("drawdown") or {}; rv = s.get("returnVal") or {}
+    hr = {k: round(rv[k] / 100, 1) for k in ("1m", "3m", "6m", "1y", "3y", "5y") if isinstance(rv.get(k), (int, float))}; turun5 = {k: round(dd[k] / 100, 1) for k in ("1y", "5y") if isinstance(dd.get(k), (int, float))}
+    # riwayat harga di sumber kadang belum disesuaikan pecah saham
+    kk = lambda k, F: hr.__setitem__(k, round(((1 + hr[k] / 100) * F - 1) * 100, 1))
+    if kode in HARGA_PECAH:
+        F, tg = HARGA_PECAH[kode]; lewat = (dt.date.today() - dt.date.fromisoformat(tg)).days / 365.25
+        for k, t in (("3y", 3), ("5y", 5)):
+            if t > lewat and hr.get(k, 0) < -70: kk(k, F)
+        if lewat < 5: turun5.pop("5y", None)
+    F = pk.get(lab, 1)
+    if F > 1.8:                                                                     # pecah saham sesudah tahun buku terakhir
+        U = ("1m", "3m", "6m", "1y", "3y", "5y"); a = next((n for n, k in enumerate(U[:4]) if hr.get(k, 0) < -(1 - 1.5 / F) * 100), None)
+        if a is not None:
+            for k in U[a:]:
+                if k in hr: kk(k, F)
+            turun5 = {}
     pm = _potong(c, "Pemegang saham dengan kepemilikan 1% atau lebih|Nama|Jumlah saham|Persentase|", "|Lihat ", "|Profil ")
     pm = [[_nama(pm[i]), _angka(pm[i + 2])] for i in range(0, len(pm) - 2, 3) if _angka(pm[i + 2]) is not None]
     umum = sum(x[1] for x in pm if x[0].startswith("Masyarakat")); pm = [["Saham treasuri (dibeli kembali perusahaan)" if x[0].lower().startswith("saham treasury") else x[0], x[1]] for x in pm if not x[0].startswith("Masyarakat")]
@@ -86,8 +142,8 @@ def id_(c, d, lab):
     tq = statistics.median([abs(a[2]) for a in ks]) if ks else 0; ks = [(a, b, None if tq and abs(v) > 15 * tq else v) for a, b, v in ks]
     return {"th": th, **{k: [b4(x, 1e9) for x in v] for k, v in R.items()}, "eps": [b4(x) for x in eps], "dps": [b4(x) for x in dps],
             "kw": [[f"K{a[1]} {a[0]}", b4(a[2])] for a in ks[-12:]],
-            "rs": {k: q.get(a) for k, a in (("gpm", "grossProfitMargin"), ("opm", "operatingProfitMargin"), ("npm", "netIncomeMargin"), ("roa", "returnOnAssets"), ("der", "debtEquityRatio"), ("cr", "currentRatio"), ("qr", "quickRatio"), ("ps", "pricePerSales"))},
-            "hr": {k: round(rv[k] / 100, 1) for k in ("1m", "3m", "6m", "1y", "3y", "5y") if isinstance(rv.get(k), (int, float))}, "hrt": dt.date.today().isoformat(),
+            "rs": {k: q.get(a) for k, a in (("gpm", "grossProfitMargin"), ("opm", "operatingProfitMargin"), ("npm", "netIncomeMargin"), ("roa", "returnOnAssets"), ("der", "debtEquityRatio"), ("cr", "currentRatio"), ("ps", "pricePerSales"))},
+            "hr": hr, "hrt": dt.date.today().isoformat(), "dd": turun5, "jl": jl,
             "vol": int(s["avgThreeMonthsVolume"]) if s.get("avgThreeMonthsVolume") else None, "lb": int(beredar) or None,
             "pm": pm, "ak": an[:10], "akn": len(an), "di": urut(di), "ko": urut(ko), "dv": jd,
             "pr": {"papan": satu("Papan pencatatan"), "cat": satu("Tanggal pencatatan"), "alamat": bersih(al.get("address")) if len(str(al.get("address") or "")) <= 60 else re.sub(r"[<>\"`{}\\]", " ", str(al["address"]))[:140].strip()}}
@@ -135,7 +191,8 @@ def _kuartal(F, tags, besar=False):
 
 def as_(F, sub, r, baris):
     """F = facts SEC, sub = daftar laporan SEC, r = hasil sec.hitung_as, baris = baris constituents.csv. -> dict"""
-    ni = sec.yrs(sec.pilih(F)[1]); E = sorted(ni)[-10:]; g = lambda d: [b4(d.get(e), 1e6) for e in E]
+    ni = sec.yrs(sec.pilih(F)[1]); E = sorted(ni)[-10:]; tb = sec.tahun; E = E[max([i for i in range(1, len(E)) if tb(E[i]) - tb(E[i - 1]) != 1] or [0]):]   # hanya tahun yang berurutan
+    g = lambda d: [b4(d.get(e), 1e6) for e in E]
     rev, gp, op = _tahunan(F, PEND, True), _tahunan(F, ["GrossProfit"]), _tahunan(F, ["OperatingIncomeLoss"])
     biaya = _tahunan(F, ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"])
     for e in E:
@@ -144,21 +201,28 @@ def as_(F, sub, r, baris):
     pj, pd, tot = _titik(F, ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations"]), _titik(F, ["LongTermDebtCurrent", "DebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent"]), _titik(F, ["LongTermDebt"])
     ut = {e: pj[e] + pd.get(e, 0) if e in pj else tot[e] for e in E if e in pj or e in tot}
     ocf = _tahunan(F, ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"]); cx = _tahunan(F, CAPEX)
+    L1 = {"kas": ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "CashAndDueFromBanks"], "al": ["AssetsCurrent"], "kl": ["LiabilitiesCurrent"], "sedia": ["InventoryNet"], "piut": ["AccountsReceivableNetCurrent", "ReceivablesNetCurrent"], "gw": ["Goodwill"], "liab": ["Liabilities"], "rl": ["RetainedEarningsAccumulatedDeficit"]}
+    L2 = {"rnd": ["ResearchAndDevelopmentExpense"], "sga": ["SellingGeneralAndAdministrativeExpense"], "bunga": ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt", "InterestAndDebtExpense"], "dna": ["DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet", "DepreciationAndAmortization"], "pajak": ["IncomeTaxExpenseBenefit"],
+          "inv": ["NetCashProvidedByUsedInInvestingActivities"], "dana": ["NetCashProvidedByUsedInFinancingActivities"], "divb": ["PaymentsOfDividends", "PaymentsOfDividendsCommonStock"], "sbc": ["ShareBasedCompensation"]}
+    lain = {**{k: g(_titik(F, t)) for k, t in L1.items()}, **{k: g(_tahunan(F, t)) for k, t in L2.items()}}; lain = {k: v for k, v in lain.items() if any(x is not None for x in v)}
     beli = _tahunan(F, ["PaymentsForRepurchaseOfCommonStock"]); eps = dict(r["ey"])
     # dividen per saham disesuaikan pecah saham dengan perbandingan yang sama seperti laba per saham
     mentah = {e: v[1] for e, v in sec.yrs(sec.dur(F, ["EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "EarningsPerShareBasic"], "USD/shares")).items()}
     dps = {e: v[1] for e, v in sec.yrs(sec.dur(F, ["CommonStockDividendsPerShareDeclared", "CommonStockDividendsPerShareCashPaid"], "USD/shares")).items()}
-    fk = lambda e: (eps[e[:4]] / mentah[e]) if mentah.get(e) and eps.get(e[:4]) else 1
+    fk = lambda e: (eps[e] / mentah[e]) if mentah.get(e) and eps.get(e) else 1
     qn, qr = _kuartal(F, sec.NI if not r["fin"] else ["NetIncomeLoss", *sec.NI]), _kuartal(F, PEND, True); Q = sorted(qn)[-12:]
     # pendapatan yang lebih kecil daripada laba = hanya sebagian pendapatan yang terbaca (umumnya properti dan bank): dikosongkan
     rev = {e: v for e, v in rev.items() if not (e in ni and ni[e][1] > .95 * v)}; qr = {e: v for e, v in qr.items() if not (e in qn and qn[e] > .95 * v)}
+    for a, e in zip(E, E[1:]):                                                      # hanya sebagian pendapatan yang terbaca
+        if 0 < rev.get(e, 0) < .6 * rev.get(a, 0) and ni[e][1] > .75 * ni[a][1] > 0: rev.pop(e)
+    lain = {k: ([None if v is None else abs(v) for v in x] if k == "divb" else x) for k, x in lain.items()}
     fl, x = [], sub["filings"]["recent"]; jml = {"10-K": 0, "10-Q": 0, "8-K": 0, "DEF 14A": 0}; batas = {"10-K": 2, "10-Q": 3, "8-K": 5, "DEF 14A": 1}
     for i, m in enumerate(x["form"]):
         if m not in jml or jml[m] >= batas[m] or not x["primaryDocument"][i]: continue
         jml[m] += 1; it = [ISI8K[a] for a in x["items"][i].split(",") if a in ISI8K] if m == "8-K" else []
         fl.append([m, x["filingDate"][i], x["reportDate"][i], f"{x['accessionNumber'][i].replace('-', '')}/{x['primaryDocument'][i]}", it[0] if it else ""])
-    return {"th": [int(e[:4]) for e in E], "rev": g(rev), "gp": g(gp), "op": g(op), "ni": [b4(ni[e][1], 1e6) for e in E], "aset": g(aset), "modal": g(modal), "utang": g(ut), "ocf": g(ocf),
-            "capex": g(cx), "fcf": [b4(ocf[e] - cx[e], 1e6) if e in ocf and e in cx else None for e in E], "beli": g(beli), "eps": [eps.get(e[:4]) for e in E], "dps": [b4(dps[e] * fk(e)) if e in dps else None for e in E],
+    return {"th": [tb(e) for e in E], "rev": g(rev), "gp": g(gp), "op": g(op), "ni": [b4(ni[e][1], 1e6) for e in E], "aset": g(aset), "modal": g(modal), "utang": g(ut), "ocf": g(ocf),
+            **lain, "capex": g(cx), "fcf": [b4(ocf[e] - cx[e], 1e6) if e in ocf and e in cx else None for e in E], "beli": g(beli), "eps": [eps.get(e) for e in E], "dps": [b4(dps[e] * fk(e)) if e in dps else None for e in E],
             "kw": [[e, b4(qn[e], 1e6), b4(qr.get(e), 1e6)] for e in Q], "lb": int(r["mc"] / r["p"]), "lp": fl,
             "pr": {"bursa": bersih(baris.get("Exchange") or (sub.get("exchanges") or [""])[0]), "usaha": bersih(baris.get("GICS Sub-Industry")), "kantor": bersih(baris.get("Headquarters Location")), "berdiri": bersih(baris.get("Founded")),
                    "sp": bersih(baris.get("Date added")), "tb": sub.get("fiscalYearEnd") or "", "cik": int(r["cik"])}}
