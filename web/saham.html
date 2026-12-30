@@ -582,7 +582,7 @@ const ringkasS=s=>{const u=s.us?'dolar AS':'rupiah',a=s.yy.map((v,i)=>v===null?n
  return[`${s.k} (${s.n}), ${s.us?'bursa Amerika Serikat':'Bursa Efek Indonesia'}, sektor ${s.sek||'-'}. ${polos(s.w?'':s.s)}`,
  `Harga penutupan ${TG(s.us?'us':'id')}: ${rp(s.p,s)}${s.ch==null?'':`, perubahan harian ${f(s.ch,2)}%`}. Nilai pasar ${s.us?'$'+f(s.mc,0)+' miliar':'Rp'+f(s.mc,1)+' triliun'}.`,
  `PER ${s.e>0?f(per(s),1)+' kali':'tidak ada karena rugi'}; PBV ${s.b>0?f(s.p/s.b,2)+' kali':'tidak ada karena modal negatif'}; ROE ${s.b>0?f(roe(s),1)+'%':'-'}; dividen 12 bulan ${f(s.d/s.p*100,1)}% dari harga; laba per saham 12 bulan ${f(s.e,s.us?2:1)} ${u}.`,
- `Laba per saham tahunan (${u}): ${a.join(', ')}.`,
+ `Laba per saham tahunan (${u}): ${a.join(', ')}.${s.yy[9]>0?` Laba 12 bulan terakhir ${f(Math.abs(s.e/s.yy[9]-1)*100)}% ${s.e<s.yy[9]?'lebih rendah':'lebih tinggi'} daripada tahun buku ${s.lab}.`:''}${s.e3>0?` Terhadap rata-rata ${t3(s)}: ${f(s.e/s.e3,2)} kali.`:''}`,
  `Hasil model (${lulus(s)[0]} dari ${lulus(s)[1]} terpenuhi): ${KM.filter(k=>k!=='magic'||s.us).map(k=>{const o=M[k].x(s);return`${M[k].n}: ${o.a}, ${o.v===null?o.b:kata(k,o)}`}).join('; ')}.`,
  `Kekuatan: ${(s.o?kuat(s):s.z||[]).map(polos).join(' ')||'-'}`,`Risiko: ${(s.o?risiko(s):s.x||[]).map(polos).join(' ')||'-'}`].join('\n')};
 const sebut=t=>{const K=new Set((t.match(/[A-Za-z][A-Za-z.\-]{0,5}/g)||[]).filter(w=>w===w.toUpperCase()||w.length===4).map(w=>w.toUpperCase().replace('.','-'))),l=t.toLowerCase(),umum=/^(bank|indo|global|united|american|the|first|energi|energy)$/;
