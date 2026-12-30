@@ -2,7 +2,7 @@
    style.css tidak dipakai lagi oleh situs ini, tetapi masih disalin Ruang Owner (owner/build.sh): jangan dihapus. */
 :root{--judul:"Newsreader",Georgia,serif;--teks:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
 :root[data-theme="terang"]{color-scheme:light;--bg:#F6F5F0;--sur:#FCFBF8;--isi:#ECEAE2;--garis:#DAD7CB;--ink:#141416;--ink2:#46464D;--ink3:#6B6B73;--untung:#047857;--rugi:#C81E1E;--uB:#DCEBE2;--rB:#F6DFDB}
-:root[data-theme="gelap"]{color-scheme:dark;--bg:#0E0F12;--sur:#15171B;--isi:#1F2227;--garis:#2C3037;--ink:#F3F2EE;--ink2:#B9B9BF;--ink3:#8E8F97;--untung:#34C38F;--rugi:#F0837B;--uB:#12342A;--rB:#3F2220}
+:root[data-theme="gelap"]{color-scheme:dark;--bg:#111318;--sur:#191C22;--isi:#242830;--garis:#363B45;--ink:#EDECE7;--ink2:#C5C6CC;--ink3:#A0A2AC;--untung:#4FC99B;--rugi:#F58F86;--uB:#17392D;--rB:#472A2A}
 *{box-sizing:border-box}
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--teks);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}

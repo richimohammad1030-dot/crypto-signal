@@ -28,13 +28,13 @@ gaya.textContent = `
 .as-lam{display:flex;align-items:center;gap:10px;padding:0 2px 9px;font-size:13.5px;color:var(--ink2)}.as-lam[hidden]{display:none}.as-lam img{height:46px;max-width:90px;object-fit:cover;border-radius:5px;border:1px solid var(--garis)}.as-lam span{flex:1}
 .as-ct{margin:7px 4px 0!important;font-size:12.5px!important;line-height:1.45!important;color:var(--ink3)!important;max-width:none!important}
 .as.seret{outline:2px dashed var(--ink);outline-offset:-6px}
-@media(max-width:899px){.as-buka{right:14px;bottom:calc(74px + env(safe-area-inset-bottom))}main{padding-bottom:70px}}
+@media(max-width:899px){.as-buka{right:14px;bottom:calc(74px + env(safe-area-inset-bottom))}main{padding-bottom:70px}.as-buka.ringkas{width:50px;padding:0;justify-content:center}.as-buka.ringkas span{display:none}}
 @media(max-width:600px){.as{inset:0;width:auto;height:100dvh;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}}
 @media(prefers-reduced-motion:reduce){.as-tg i{animation:none}}@media print{.as,.as-buka{display:none}}`;
 document.head.append(gaya);
 
 const buka = document.createElement("button");
-buka.type = "button"; buka.className = "as-buka"; buka.innerHTML = IK.chat + "Tanya saham"; buka.setAttribute("aria-haspopup", "dialog");
+buka.type = "button"; buka.className = "as-buka"; buka.innerHTML = IK.chat + "<span>Tanya saham</span>"; buka.setAttribute("aria-label", "Tanya saham"); addEventListener("scroll", () => buka.classList.toggle("ringkas", scrollY > 240), { passive: true }); buka.setAttribute("aria-haspopup", "dialog");
 const P = document.createElement("section");
 P.className = "as"; P.hidden = true; P.setAttribute("role", "dialog"); P.setAttribute("aria-label", "Asisten saham");
 P.innerHTML = `<header><div><b>Asisten saham</b><small></small></div><button type="button" class="ik ul" aria-label="Mulai percakapan baru" title="Percakapan baru">${IK.ulang}</button><button type="button" class="ik tt" aria-label="Tutup asisten">${IK.tutup}</button></header>
