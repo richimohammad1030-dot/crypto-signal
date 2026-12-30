@@ -1,0 +1,7 @@
+# Pengaturan Cloudflare Pages untuk situs MyTradePro. Hanya menambah akses Workers AI (env.AI) untuk functions/api/tanya.js.
+name = "mytradepro"
+pages_build_output_dir = "_site"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
