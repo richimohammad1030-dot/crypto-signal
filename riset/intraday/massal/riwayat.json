@@ -743,5 +743,16 @@
    "pf": 1.3183092112117103,
    "rasio": 3.2971446318767885
   }
+ },
+ {
+  "tanggal": "2026-12-31",
+  "n_varian": 789,
+  "n_penantang": 27,
+  "terbaik": {
+   "nama": "IM010 ACAK revenge lanjut AB sl2 tp1 h4",
+   "minus": 0,
+   "pf": 1.3092981821966825,
+   "rasio": 3.326645950616993
+  }
  }
 ]
