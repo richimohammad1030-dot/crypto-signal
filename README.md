@@ -65,6 +65,7 @@ Perubahan ke bot live ─> hanya setelah pemilik setuju ─> uji kesetaraan ─>
 | `riset/laporan/` | laporan per bot, direktur, auditor, dan audit tahunan |
 | `jurnal/` | hasil sinyal bot per bulan |
 | `saham/`, `web/data/` | pengambil data halaman Saham dan hasilnya; daftar saham Indonesia di `saham/daftar.json` disusun ulang dengan `saham/pilih.py` tiap tiga bulan, lalu kodenya ditambahkan ke Google Sheets Harga Pasar MyTradePro |
+| `functions/api/tanya.js`, `web/asisten.js`, `wrangler.toml` | asisten AI di halaman Saham: tombol di pojok, server Cloudflare Workers AI (tanpa kunci, jatah gratis harian), 20 pertanyaan per pengunjung per hari |
 | `web/`, `owner/`, `docs/` | situs MyTradePro, Ruang Owner, data dashboard |
 
 ## Aturan yang tidak boleh dilanggar
