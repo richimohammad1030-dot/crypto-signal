@@ -554,7 +554,6 @@
 {"k": "CRUS", "n": "Cirrus Logic", "s": 400, "gics": "Information Technology", "sub": "Semiconductors", "hq": "Austin, Texas", "berdiri": "", "masuk": "", "cik": "0000772406", "bursa": "Nasdaq"},
 {"k": "CSL", "n": "Carlisle Companies", "s": 400, "gics": "Industrials", "sub": "Building Products[5]", "hq": "Phoenix, Arizona", "berdiri": "", "masuk": "", "cik": "0000790051", "bursa": "NYSE"},
 {"k": "CTRE", "n": "CareTrust REIT", "s": 400, "gics": "Real Estate", "sub": "Health Care REITs", "hq": "Dana Point, California", "berdiri": "", "masuk": "", "cik": "0001590717", "bursa": "NYSE"},
-{"k": "CTVA", "n": "Corteva", "s": 400, "gics": "Materials", "sub": "Fertilizers & Agricultural Chemicals", "hq": "Indianapolis, Indiana", "berdiri": "", "masuk": "", "cik": "0001755672", "bursa": "NYSE"},
 {"k": "CUZ", "n": "Cousins Properties", "s": 400, "gics": "Real Estate", "sub": "Office REITs", "hq": "Atlanta, Georgia", "berdiri": "", "masuk": "", "cik": "0000025232", "bursa": "NYSE"},
 {"k": "CVLT", "n": "CommVault Systems", "s": 400, "gics": "Information Technology", "sub": "Systems Software", "hq": "Tinton Falls, New Jersey", "berdiri": "", "masuk": "", "cik": "0001169561", "bursa": "Nasdaq"},
 {"k": "CW", "n": "Curtiss-Wright", "s": 400, "gics": "Industrials", "sub": "Aerospace & Defense", "hq": "Davidson, North Carolina", "berdiri": "", "masuk": "", "cik": "0000026324", "bursa": "NYSE"},
@@ -998,5 +997,6 @@
 {"k": "WAY", "n": "Waystar Holding Corp", "s": 600, "gics": "Health Care", "sub": "Health Care Technology", "hq": "Lehi, Utah", "berdiri": "", "masuk": "", "cik": "0001990354", "bursa": "Nasdaq"},
 {"k": "WHD", "n": "Cactus, Inc.", "s": 600, "gics": "Energy", "sub": "Oil & Gas Equipment & Services", "hq": "Houston, Texas", "berdiri": "", "masuk": "", "cik": "0001699136", "bursa": "NYSE"},
 {"k": "YOU", "n": "Clear Secure, Inc.", "s": 600, "gics": "Information Technology", "sub": "Application Software", "hq": "New York City, New York", "berdiri": "", "masuk": "", "cik": "0001856314", "bursa": "NYSE"},
-{"k": "ZWS", "n": "Zurn Elkay Water Solutions Corp.", "s": 600, "gics": "Industrials", "sub": "Industrial Machinery & Supplies & Components", "hq": "Milwaukee, Wisconsin", "berdiri": "", "masuk": "", "cik": "0001439288", "bursa": "NYSE"}
+{"k": "ZWS", "n": "Zurn Elkay Water Solutions Corp.", "s": 600, "gics": "Industrials", "sub": "Industrial Machinery & Supplies & Components", "hq": "Milwaukee, Wisconsin", "berdiri": "", "masuk": "", "cik": "0001439288", "bursa": "NYSE"},
+{"k": "WDFC", "n": "WD-40 Company", "s": 600, "gics": "Consumer Staples", "sub": "Household Products", "hq": "San Diego, California", "berdiri": "", "masuk": "", "cik": "0000105132", "bursa": "Nasdaq"}
 ]}

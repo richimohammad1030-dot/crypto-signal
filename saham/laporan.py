@@ -27,7 +27,7 @@ BURSA = {"TXSE": "Texas Stock Exchange", "CBOE": "Cboe"}
 GICS = {"Information Technology": "Teknologi informasi", "Communication Services": "Komunikasi", "Consumer Discretionary": "Konsumen nonprimer", "Consumer Staples": "Konsumen primer",
         "Health Care": "Kesehatan", "Financials": "Keuangan", "Industrials": "Industri", "Energy": "Energi", "Utilities": "Utilitas", "Real Estate": "Properti", "Materials": "Bahan baku"}
 NAMA = {"MCD": "McDonald's", "GE": "GE Aerospace", "PEP": "PepsiCo", "QCOM": "Qualcomm", "AMD": "Advanced Micro Devices", "KLAC": "KLA Corporation", "ANTM": "Aneka Tambang", "TINS": "Timah"}
-LEWATI = {"BX", "IBKR"}                                   # sebagian saham tidak diperdagangkan: laba per saham tidak bisa dihitung dari nilai pasar
+LEWATI = {"BX", "IBKR", "CTVA"}                                   # sebagian saham tidak diperdagangkan: laba per saham tidak bisa dihitung dari nilai pasar; CTVA: bisnis benih dipisah menjadi VYLR 1 Okt 2026, laporan lamanya tidak cocok lagi dengan harganya
 CIK_LAMA = {"XOM": "0000034088", "BLK": "0001364742"}     # perusahaan yang berganti induk: riwayat ada di nomor lama
 BULAN = "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split()
 bulat = lambda v, n=2: None if v is None else (int(v) if round(v, n) == int(v) else round(v, n))
