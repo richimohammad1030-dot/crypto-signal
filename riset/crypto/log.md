@@ -529,3 +529,7 @@ Rincian: riset/push_2026_12_22/LAPORAN.md (pra-daftar PRADAFTAR.md). C1-C5 + C1E
 - _rinci membagi R IS dengan 5 tahun (2019 sebagian ikut) → IS terlalu kecil, OOS/IS terlalu besar. Diperbaiki (IS = 2020-23).
 - Angka benar dari tabel per tahun: K4 dasar IS 61,0 R/thn, OOS 40,0 → 0,66 (< 0,7, sejalan dgn T9 resmi gagal). #122 maks 3: IS 48,3, OOS 35,2 → 0,73 (info, #122 tetap gagal krn 2022 stres).
 - Putusan #119/#120/#122/#123/#124 TIDAK berubah (aturannya memakai tahun minus, runtun, atau laporan saringan, bukan rasio _rinci).
+
+## 31 Des 2026 — LAPORAN AKHIR 2026 (sesi direktur)
+- Ringkas semua bot ditulis di riset/laporan/crypto/riset-2026-12-31.txt. Lolos T1-T9: intraday (versi live). XAU-T8 & crypto K4: T1-T8 dekat, T9 lewat uji maju. FX M4: T1 gagal.
+- Uji maju K4 (riset/harian/crypto.md 30 Des 23:47 WIB): 28 trade +0,27R, juara 19 trade −2,99R → masih terlalu dini.

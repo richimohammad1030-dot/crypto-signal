@@ -4,7 +4,7 @@
   "t2": true,
   "t9": false,
   "keyakinan": 10,
-  "fokus": "29 Des: uji maju K4 TERLALU DINI (24/40). Koreksi rasio OOS/IS file cm017-cm021 (K4 daftar bot 0,66 < 0,7, sejalan T9 gagal). Ide #119-#124 gagal; #125 (batas 4 SELL) usulan uji maju 2027. T9 ❌.",
+  "fokus": "31 Des AKHIR: K4 @0,54% HL T1-T8 normal lolos (stres 2025 PIT & runtun stres daftar bot 11 belum), T9 ❌ (uji maju 28/40, +0,27R vs juara −2,99R). #125 usulan uji maju 2027.",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -123,7 +123,7 @@
       "status": "selesai"
     }
   ],
-  "sesi_terakhir": "2026-12-26",
+  "sesi_terakhir": "2026-12-31",
   "_catatan": "Status crypto untuk dashboard. Diperbarui sesi riset crypto (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
   "mitigasi_sl": [
     {
