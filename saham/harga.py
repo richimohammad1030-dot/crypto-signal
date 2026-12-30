@@ -50,7 +50,8 @@ def susun_saham(baris, lama, acuan, pasar):
         if not p or p <= 0 or c is None or abs(c) > 100 or not t: continue
         dekat = [x for x in ((lama.get(k) or [None])[0], acuan.get(k)) if x]
         if dekat and all(max(p / x, x / p) > LOMPAT for x in dekat): tahan.append(k); continue
-        h[k] = [p, round(c, 2)]; tgl[t] += 1
+        hi, lo = (angka(b[5]), angka(b[6])) if len(b) > 6 else (None, None)                      # tertinggi dan terendah 52 minggu
+        h[k] = [p, round(c, 2)] + ([max(hi, p), min(lo, p)] if hi and lo and 0 < lo <= hi and hi / p < 40 and p / lo < 40 else []); tgl[t] += 1
     return (tgl.most_common(1)[0][0] if tgl else None), h, tahan
 
 

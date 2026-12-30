@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [desain-baru]
-    paths: ["saham/laporan.py", "saham/sec.py", "saham/daftar.json", ".github/workflows/saham-laporan.yml"]
+    paths: ["saham/laporan.py", "saham/sec.py", "saham/rinci.py", "saham/daftar.json", ".github/workflows/saham-laporan.yml"]
 
 permissions:
   contents: write
@@ -31,4 +31,4 @@ jobs:
       - name: Simpan
         env:
           SIMPAN_CABANG: ${{ github.ref_name }}
-        run: bash alat/simpan.sh "laporan saham $(date -u +%Y-%m-%d)" web/data/saham-laporan.js
+        run: bash alat/simpan.sh "laporan saham $(date -u +%Y-%m-%d)" web/data/saham-laporan.js web/data/saham web/data/saham-as

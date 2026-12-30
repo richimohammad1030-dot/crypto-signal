@@ -1,8 +1,8 @@
 """Uji data halaman Saham: jam bursa, penahan harga melompat, laba 12 bulan, penggabungan laporan, dan keutuhan berkas."""
-import datetime as dt, os, sys, unittest
+import datetime as dt, json, os, sys, unittest
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(AKAR, "saham"))
-import harga, laporan, umum
+import harga, laporan, rinci, umum
 UTC = dt.timezone.utc
 
 
@@ -21,6 +21,35 @@ class Harga(unittest.TestCase):
         tgl, h, tahan = harga.susun_saham(B, {"AAAA": [2500, 0], "BBBB": [1000, 0]}, {"AAAA": 2500, "BBBB": 990}, "id")
         self.assertEqual((tgl, h, tahan), ("2026-12-29", {"BBBB": [1010.0, 1.0]}, ["AAAA"]))
         self.assertEqual(harga.susun_saham(B, {"AAAA": [2500, 0]}, {"AAAA": 500}, "id")[2], [])      # laporan sudah menyesuaikan: dilepas
+
+
+class Rinci(unittest.TestCase):
+    TEKS = ("|Ringkasan laporan keuangan tahunan X (T = triliun)|Pos|2023|2024|2025|2026 |Anlz|Laporan Laba Rugi|Pendapatan|10,0 T|12,0 T|11,0 T|9,0 T|EBITDA|2,0 T|2,4 T|2,2 T|1,0 T|Laba bersih|1,0 T|1,2 T|1,1 T|500 M|"
+            "Net Profit Margin (NPM)|10,0%|10,0%|10,0%|5,0%|Earning per Share (EPS)|100,00|120,00|110,00|50,00|Neraca Keuangan|Aset|20,0 T|21,0 T|22.000 T|22,0 T|Modal (Equity)|9,0 T|9,5 T|10,0 T|10,0 T|Utang|3,0 T|-|2,0 T|2,0 T|"
+            "Laporan Arus Kas|Operating Cashflow|1,5 T|1,6 T|1,4 T|-|Capital Expenditure (CAPEX)|500 M|600 M|400 M|-|Free Cashflow (FCF)|1,0 T|1,0 T|300 M|-|Dividen per saham (DPS)|40|50|55|-|Penjelasan istilah|"
+            "Jadwal dividen|Cum date|Ex date|Pembayaran|Dividen|-|6 Nov 2026|23 Nov 2026|Rp30|Pemegang saham X|Pemegang saham dengan kepemilikan 1% atau lebih|Nama|Jumlah saham|Persentase|PT Induk <b>|6.000|60,00%|Masyarakat Non Warkat|3.500|35,00%|Masyarakat Warkat|500|5,00%|Profil X|"
+            "Papan pencatatan|Utama|Tanggal pencatatan|19 Sep 1989|Anak|Nama|Lokasi|Kepemilikan|PT Anak|Tambang|Indonesia|99,90%|Manajemen X|Direksi|Andi|Direktur|Budi|Presiden Direktur|Dewan Komisaris|Citra|Komisaris|Komite Audit|Facebook|")
+    D = {"marketCap": 5e12, "prevPrice": 500, "sector": "Industri", "mostRecentQuarter": {"pricePerSales": 45, "netIncomeMargin": 1000}, "summary": {"returnVal": {"1m": 125}, "avgThreeMonthsVolume": 1000}, "earningsPerShare": [{"year": 2026, "quarter": 1, "data": {"eps": 2500}}]}
+
+    def test_baca_indonesia(self):
+        r = rinci.id_(self.TEKS, self.D, 2025)
+        self.assertEqual((r["th"], r["rev"], r["ni"]), ([2023, 2024, 2025], [10000, 12000, 11000], [1000, 1200, 1100]))
+        self.assertEqual(r["aset"], [20000, 21000, None])                                     # 22.000 T = salah satuan
+        self.assertEqual((r["fcf"], r["capex"]), ([1000, 1000, None], [500, 600, None]))      # 2025 tidak cocok dengan operasi dikurangi belanja
+        self.assertEqual(r["pm"], [["PT Induk b", 60.0], ["Masyarakat", 40.0]]); self.assertEqual(r["di"][0], ["Budi", "Presiden Direktur"])
+        self.assertEqual((r["dv"], r["ak"], r["kw"], r["hr"]), ([["6 Nov 2026", "23 Nov 2026", "Rp30"]], [["PT Anak", "Tambang", 99.9]], [["K1 2026", 25]], {"1m": 1.2}))
+
+    def test_satuan_salah_dikosongkan(self):
+        r = rinci.id_(self.TEKS, {**self.D, "mostRecentQuarter": {"pricePerSales": 0.4}}, 2025)   # penjualan tersirat 1.000 kali lebih besar
+        self.assertFalse(any(v is not None for k in rinci.BARIS_ID for v in r[k])); self.assertEqual(r["eps"], [100, 120, 110])
+
+    def test_berkas_semua_saham(self):
+        L = umum.baca(umum.F_LAPORAN, "SAHAM_LAPORAN")
+        for m, folder in (("id", rinci.F_ID), ("us", rinci.F_AS)):
+            kode = {r[0] for r in L[m]}; self.assertEqual(kode - {f[:-5] for f in os.listdir(folder)}, set())
+            for k in kode:
+                t = open(os.path.join(folder, k + ".json"), encoding="utf8").read(); j = json.loads(t); self.assertNotRegex(t, "[<>]|NaN")
+                for n in ("rev", "ni", "aset", "modal", "utang", "ocf", "capex", "fcf", "eps", "dps"): self.assertEqual(len(j[n]), len(j["th"]), k)
 
 
 class Laporan(unittest.TestCase):

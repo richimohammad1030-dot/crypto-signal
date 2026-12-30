@@ -10,8 +10,9 @@ import csv, datetime as dt, html, io, json, os, re, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from umum import F_LAPORAN, baca, bersih, kabari, tulis, unduh, ringkas
-import sec
+import rinci, sec
 
+RINCI = {"id": {}, "us": {}}                               # rincian per saham (saham/rinci.py), ditulis ke berkas tersendiri
 PERAMBAN = "Mozilla/5.0 (compatible; MyTradePro/1.0; +https://mytradepro.pages.dev)"
 DAFTAR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "daftar.json"), encoding="utf8"))
 LENGKAP = ("BBCA", "BBRI", "ASII", "ICBP")
@@ -111,6 +112,8 @@ def satu_id(k):
     r1, r2 = e / b * 100, q.get("returnOnEquity") or 0; Y, qq = max(Q); ganti = (Y - 1, 4) not in Q and qq < 4
     cat = "rugi" if e <= 0 else "beda" if not ganti and abs(r1 - r2) > 3 and not (r2 and .67 <= r1 / r2 <= 1.5) else "puncak" if a3 <= 0 or e > 1.5 * a3 else ""
     w = re.search(r"\|Situs web\|([^|]+)\|", c); w = re.sub(r"^https?://", "", w[1].strip()).strip("/ ").lower() if w else ""
+    try: RINCI["id"][k] = rinci.id_(c, d, lab)
+    except Exception as x: print("rincian", k, "dilewati:", type(x).__name__, str(x)[:80])
     return [k, bersih(NAMA.get(k) or re.sub(r"\s*\(Persero\)|\s*Tbk\.?|^PT\.?\s+", "", d["name"])), next(v for a, v in SEKTOR if a in d["sector"]), bersih(d.get("subIndustry") or d.get("subSector")),
             p, bulat(e), bulat(b, 1 if b < 1000 else 0), bulat(dps), bulat(tumbuh(e, b, dps, fy[lab], G_ID), 4), None if "Keuangan" in d["sector"] else q.get("currentRatio"),
             [None if v is None else bulat(v, 1 if abs(v) < 100 else 0) for v in y], sum(1 for t in range(lab - 9, lab + 1) if (dv.get(t) or 0) > 0), int(k in DAFTAR["lq45"]), cat,
@@ -137,6 +140,11 @@ def ambil_sec(cik):
     f = os.path.join(d, f"CIK{cik}.json") if d else ""
     if f and os.path.exists(f): return open(f, encoding="utf8").read()
     return unduh(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", detik=90)
+
+
+def daftar_laporan(cik):
+    d = os.environ.get("SAHAM_SEC"); f = os.path.join(d, f"S{cik}.json") if d else ""
+    return json.load(open(f, encoding="utf8")) if f and os.path.exists(f) else json.loads(unduh(f"https://data.sec.gov/submissions/CIK{cik}.json", detik=60))
 
 
 def saham_beredar(path):
@@ -175,7 +183,12 @@ def amerika():
         R = []
         for x in siap:
             try: r, log = sec.hitung_as([x], T); R += r; gagal += [f"{a} ({b})" for a, b in log]
-            except Exception as e: gagal.append(f"{x['k']} ({type(e).__name__})")
+            except Exception as e: gagal.append(f"{x['k']} ({type(e).__name__})"); continue
+            if not r: continue
+            try:
+                F = json.load(open(os.path.join(T, x["k"] + ".json"), encoding="utf8"))["facts"]; sec.gabung(F, x["k"], T)
+                RINCI["us"][x["k"]] = rinci.as_(F, daftar_laporan(x["cik"]), r[0], C[x["k"]]); time.sleep(0 if os.environ.get("SAHAM_SEC") else .2)
+            except Exception as e: print("rincian", x["k"], "dilewati:", type(e).__name__, str(e)[:80])
     out = []
     for r in R:
         if r["catat"] == "beda" or not r["ey"]: gagal.append(f"{r['k']} (laba per saham tidak cocok)"); continue
@@ -224,6 +237,9 @@ def main():
         hasil.append(f"{m} {len(R)} saham terbaca, gagal {len(gagal)}" + (f": {', '.join(gagal)}" if gagal else ""))
         G, lap, batal = gabung(lama.get(m, []), R, m)
         if batal: buruk = True; pesan.append(f"{m}: tidak disimpan, {batal}"); continue
+        semua = {r[0] for r in G}; isi = {k: v for k, v in RINCI[m].items() if k in semua}
+        if not uji and len(isi) >= .7 * len(semua): print(m, "rincian ditulis:", rinci.simpan(rinci.F_ID if m == "id" else rinci.F_AS, isi, semua), "dari", len(isi))
+        elif len(isi) < .7 * len(semua): pesan.append(f"{m}: rincian hanya {len(isi)} dari {len(semua)} saham, berkas lama dipakai")
         if intisari(G, m) != intisari(lama.get(m, []), m): baru[m] = G; ubah = True; print(m, "laporan baru:", lap)
         perlu = [k for k in lap if k in LENGKAP]
         if perlu: pesan.append(f"laporan baru {', '.join(perlu)}: ulasan di halaman Saham perlu ditinjau")
