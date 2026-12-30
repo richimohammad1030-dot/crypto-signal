@@ -297,7 +297,7 @@ def fetch_dukascopy(after_ts):
     berhenti = []
     def ambil(k):
         if k in simpan: return [k, *simpan[k]]
-        if berhenti: return None
+        if any(b < k for b in berhenti): return None                                # hanya jam SESUDAH jam gagal; jam yang lebih awal tetap diselesaikan
         try: r = _duka_jam_xau(k)
         except Exception as e: print("Dukascopy rusak:", e, wib(k)); r = None
         if r is None and not hidup and not _tepi_pekan(k): berhenti.append(k)        # riset (tanpa batas waktu): jangan mencoba sisanya

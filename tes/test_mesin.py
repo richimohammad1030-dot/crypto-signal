@@ -124,6 +124,15 @@ class UnduhXau(unittest.TestCase):
         U = self.utc; self.rusak = {"23/04h"}
         self.assertEqual(len(self.jalan(U(2026, 12, 23, 10) + 300, U(2026, 12, 22, 23), hidup=False)), 4); self.assertFalse(os.path.exists(self.g.JAM_FILE))
 
+    def test_riset_jam_awal_yang_lambat_tetap_dipakai(self):
+        import time as T
+        U = self.utc; self.rusak = {"23/04h"}; asal = self.g._duka_get                       # jam 03 selesai jauh sesudah jam 04 gagal, jam 02 baru mulai sesudahnya
+        def lambat(url, *a, **k):
+            if url.endswith(("/00h_ticks.bi5", "/01h_ticks.bi5", "/03h_ticks.bi5")): T.sleep(.1)
+            return asal(url, *a, **k)
+        self.g._duka_get = lambat
+        self.assertEqual([r[0] for r in self.jalan(U(2026, 12, 23, 10) + 300, U(2026, 12, 22, 23), hidup=False)], [U(2026, 12, 23, h) for h in range(4)])
+
     def test_bot_jam_gagal_diisi_cadangan_atau_dipotong(self):
         import types, time as T
         U = self.utc; g = self.g; now = U(2026, 12, 23, 10) + 300; self.rusak = {"23/04h"}
