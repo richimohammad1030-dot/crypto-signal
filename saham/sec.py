@@ -50,7 +50,7 @@ def pilih(F):
     return ('gabungan',d,r) if r and r[1]>SEGAR else None
 SPL=[1.5,2,3,4,5,6,7,8,10,15,20,25,30,50]
 def eps10(F):
-    d=dur(F,['EarningsPerShareDiluted','EarningsPerShareBasicAndDiluted','EarningsPerShareBasic'],'USD/shares');a=yrs(d)
+    d=dur(F,['EarningsPerShareDiluted','EarningsPerShareBasicAndDiluted','EarningsPerShareBasic','IncomeLossFromContinuingOperationsPerDilutedShare'],'USD/shares');a=yrs(d)
     es=sorted(a)
     if not es: return {},[]
     fac=1.0;out={};K=[]

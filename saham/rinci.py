@@ -179,7 +179,8 @@ def _kuartal(F, tags, besar=False):
     for t in tags:
         d = {k: v[1] for k, v in sec.dur(F, [t]).items()}; hari = lambda k: (sec.D(k[1]) - sec.D(k[0])).days; K = {}
         for k, v in d.items():
-            if 75 <= hari(k) <= 105: K[k[1]] = v
+            # sebagian laporan tahunan menandai laba setahun sebagai laba kuartal penutup: angka itu diabaikan dan dihitung ulang di bawah
+            if 75 <= hari(k) <= 105 and not (v and any(e == k[1] and 345 <= hari((s, e)) <= 380 and x == v for (s, e), x in d.items())): K[k[1]] = v
         for (s, e), v in d.items():
             if 345 <= hari((s, e)) <= 380 and e not in K:
                 m = [x for (a, b), x in d.items() if a == s and 250 <= hari((a, b)) <= 290]
@@ -207,7 +208,7 @@ def as_(F, sub, r, baris):
     lain = {**{k: g(_titik(F, t)) for k, t in L1.items()}, **{k: g(_tahunan(F, t)) for k, t in L2.items()}}; lain = {k: v for k, v in lain.items() if any(x is not None for x in v)}
     beli = _tahunan(F, ["PaymentsForRepurchaseOfCommonStock"]); eps = dict(r["ey"])
     # dividen per saham disesuaikan pecah saham dengan perbandingan yang sama seperti laba per saham
-    mentah = {e: v[1] for e, v in sec.yrs(sec.dur(F, ["EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "EarningsPerShareBasic"], "USD/shares")).items()}
+    mentah = {e: v[1] for e, v in sec.yrs(sec.dur(F, ["EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "EarningsPerShareBasic", "IncomeLossFromContinuingOperationsPerDilutedShare"], "USD/shares")).items()}
     dps = {e: v[1] for e, v in sec.yrs(sec.dur(F, ["CommonStockDividendsPerShareDeclared", "CommonStockDividendsPerShareCashPaid"], "USD/shares")).items()}
     fk = lambda e: (eps[e] / mentah[e]) if mentah.get(e) and eps.get(e) else 1
     qn, qr = _kuartal(F, sec.NI if not r["fin"] else ["NetIncomeLoss", *sec.NI]), _kuartal(F, PEND, True); Q = sorted(qn)[-12:]
@@ -221,8 +222,12 @@ def as_(F, sub, r, baris):
         if m not in jml or jml[m] >= batas[m] or not x["primaryDocument"][i]: continue
         jml[m] += 1; it = [ISI8K[a] for a in x["items"][i].split(",") if a in ISI8K] if m == "8-K" else []
         fl.append([m, x["filingDate"][i], x["reportDate"][i], f"{x['accessionNumber'][i].replace('-', '')}/{x['primaryDocument'][i]}", it[0] if it else ""])
+    divb, lbr = _tahunan(F, L2["divb"]), {e: v[1] for e, v in sec.yrs(sec.dur(F, ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"], "shares")).items()}; DP = {e: dps[e] * fk(e) for e in E if e in dps}
+    for e in E:                                                                     # dividen per saham harus sebanding dengan dividen yang dibayar (sumber kadang menulis satu kuartal saja, atau mengulang dividen khusus tahun lalu)
+        b, lb = divb.get(e), lbr.get(e) / fk(e) if lbr.get(e) else 0
+        if b and DP.get(e) and lb > 0 and not .45 < DP[e] * lb / abs(b) < 2.2: DP[e] = abs(b) / lb
     return {"th": [tb(e) for e in E], "rev": g(rev), "gp": g(gp), "op": g(op), "ni": [b4(ni[e][1], 1e6) for e in E], "aset": g(aset), "modal": g(modal), "utang": g(ut), "ocf": g(ocf),
-            **lain, "capex": g(cx), "fcf": [b4(ocf[e] - cx[e], 1e6) if e in ocf and e in cx else None for e in E], "beli": g(beli), "eps": [eps.get(e) for e in E], "dps": [b4(dps[e] * fk(e)) if e in dps else None for e in E],
+            **lain, "capex": g(cx), "fcf": [b4(ocf[e] - cx[e], 1e6) if e in ocf and e in cx else None for e in E], "beli": g(beli), "eps": [eps.get(e) for e in E], "dps": [b4(DP.get(e)) for e in E],
             "kw": [[e, b4(qn[e], 1e6), b4(qr.get(e), 1e6)] for e in Q], "lb": int(r["mc"] / r["p"]), "lp": fl,
             "pr": {"bursa": bersih(baris.get("Exchange") or (sub.get("exchanges") or [""])[0]), "usaha": bersih(baris.get("GICS Sub-Industry")), "kantor": bersih(baris.get("Headquarters Location")), "berdiri": bersih(baris.get("Founded")),
                    "sp": bersih(baris.get("Date added")), "tb": sub.get("fiscalYearEnd") or "", "cik": int(r["cik"])}}
