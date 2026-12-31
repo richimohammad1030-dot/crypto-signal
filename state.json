@@ -4,19 +4,19 @@
    "pend": [
     1,
     51691.63,
-    48019.031272454406
+    47648.557623452994
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 7.105,
-    "ext": 5.187,
-    "trend": 1.088,
-    "dist": 1.356,
-    "mom20": 8.781,
+    "slpct": 7.822,
+    "ext": 1.752,
+    "trend": 1.053,
+    "dist": 4.045,
+    "mom20": 6.293,
     "rank": 0,
     "btc": 1,
-    "skor": 3
+    "skor": 4
    }
   },
   "ETH": {
@@ -99,7 +99,7 @@
    "pos": [
     1,
     845.0,
-    775.3,
+    784.7,
     1798552800,
     81.20672683753571,
     {
@@ -246,19 +246,19 @@
    "pend": [
     1,
     5.059,
-    4.544130653363609
+    4.533588520166546
    ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "HIGH",
    "feat": {
-    "slpct": 10.177,
-    "ext": 6.942,
-    "trend": 1.814,
-    "dist": 0.761,
-    "mom20": 32.47,
+    "slpct": 10.386,
+    "ext": 4.076,
+    "trend": 1.861,
+    "dist": 3.243,
+    "mom20": 29.261,
     "rank": 15,
     "btc": 1,
-    "skor": 0
+    "skor": 2
    }
   },
   "AVAX": {
@@ -341,11 +341,7 @@
    }
   },
   "ENA": {
-   "pend": [
-    1,
-    0.139,
-    0.12220081844599415
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -378,16 +374,16 @@
    "pend": [
     1,
     100.21,
-    90.46200660513918
+    89.78995940882393
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.728,
-    "ext": 2.264,
-    "trend": 0.397,
-    "dist": 2.848,
-    "mom20": 8.259,
+    "slpct": 10.398,
+    "ext": 0.15,
+    "trend": 0.403,
+    "dist": 4.568,
+    "mom20": 5.97,
     "rank": 23,
     "btc": 1,
     "skor": 1
@@ -445,7 +441,7 @@
    "pos": [
     1,
     0.003501,
-    0.003095,
+    0.003136,
     1798491600,
     0.000484811603474316
    ],
@@ -462,19 +458,23 @@
    }
   },
   "ASTER": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.3687,
+    0.39651359969509004
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 6.131,
-    "ext": 1.811,
-    "trend": 0.704,
-    "dist": 7.609,
-    "mom20": 2.255,
+    "slpct": 7.544,
+    "ext": 0.117,
+    "trend": 0.208,
+    "dist": 7.737,
+    "mom20": -1.41,
     "rank": 27,
     "btc": -1,
     "skor": 0,
-    "fund": 7.365354166666668e-06
+    "fund": 1.0617720833333334e-05
    }
   },
   "DOT": {
@@ -494,11 +494,7 @@
    }
   },
   "WLD": {
-   "pend": [
-    1,
-    0.2734,
-    0.24141851583226573
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -529,15 +525,19 @@
    }
   },
   "SKY": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.03932,
+    0.04361533873507917
+   ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 10.66,
-    "ext": 0.28,
-    "trend": 0.278,
-    "dist": 8.735,
-    "mom20": -6.668,
+    "slpct": 10.924,
+    "ext": 1.865,
+    "trend": 0.181,
+    "dist": 6.835,
+    "mom20": -8.698,
     "rank": 31,
     "btc": -1,
     "skor": -1,
@@ -623,11 +623,7 @@
    }
   },
   "JST": {
-   "pend": [
-    1,
-    0.19527,
-    0.17261613362903375
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -642,18 +638,22 @@
    }
   },
   "ALGO": {
-   "pend": null,
+   "pend": [
+    1,
+    0.1229,
+    0.10312939876794631
+   ],
    "pos": null,
-   "conv": "LOW",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 13.546,
-    "ext": 0.261,
-    "trend": 1.005,
-    "dist": 15.846,
-    "mom20": 27.228,
+    "slpct": 16.087,
+    "ext": 0.301,
+    "trend": 1.146,
+    "dist": 4.856,
+    "mom20": 8.09,
     "rank": 38,
-    "btc": -1,
-    "skor": -2
+    "btc": 1,
+    "skor": 0
    }
   },
   "POL": {
@@ -817,7 +817,7 @@
    }
   }
  },
- "last_ts": 1798722000,
+ "last_ts": 1798729200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -833,7 +833,10 @@
    "ENAUSDT",
    "AAVEUSDT",
    "JSTUSDT",
-   "UNIUSDT"
+   "UNIUSDT",
+   "ASTERUSDT",
+   "SKYUSDT",
+   "ALGOUSDT"
   ],
   "upd": {
    "LTCUSDT": [
@@ -860,6 +863,18 @@
    ],
    [
     "LTCUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ENAUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "WLDUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "JSTUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1577,7 +1592,7 @@
    -0.33
   ]
  ],
- "digest_key": "2026-12-31-2",
+ "digest_key": "2027-01-01-0",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1644,22 +1659,10 @@
     "sym": "NEARUSDT",
     "d": 1
    },
-   "WLD": {
-    "id": "swing-9129956744b7",
-    "t": 1798675450,
-    "sym": "WLDUSDT",
-    "d": 1
-   },
    "BTC": {
     "id": "swing-f5115ac0abdf",
     "t": 1798689835,
     "sym": "BTCUSDT",
-    "d": 1
-   },
-   "ENA": {
-    "id": "swing-d1be1710b362",
-    "t": 1798689835,
-    "sym": "ENAUSDT",
     "d": 1
    },
    "AAVE": {
@@ -1668,26 +1671,40 @@
     "sym": "AAVEUSDT",
     "d": 1
    },
-   "JST": {
-    "id": "swing-f23c54e6eb43",
-    "t": 1798689835,
-    "sym": "JSTUSDT",
-    "d": 1
-   },
    "UNI": {
     "id": "swing-ddc172b16607",
     "t": 1798704174,
     "sym": "UNIUSDT",
     "d": 1
+   },
+   "ASTER": {
+    "id": "swing-c47024120016",
+    "t": 1798733046,
+    "sym": "ASTERUSDT",
+    "d": -1
+   },
+   "SKY": {
+    "id": "swing-ba2484d6cc2c",
+    "t": 1798733046,
+    "sym": "SKYUSDT",
+    "d": -1
+   },
+   "ALGO": {
+    "id": "swing-1ed68595df8b",
+    "t": 1798733046,
+    "sym": "ALGOUSDT",
+    "d": 1
    }
   },
-  "t": 1798725790
+  "t": 1798733046
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.26,
   "n": 79,
-  "t": 1798725790
+  "t": 1798732994
  },
- "fund_gagal": []
+ "fund_gagal": [
+  "QNT"
+ ]
 }
