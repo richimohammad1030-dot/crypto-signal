@@ -16,7 +16,7 @@ const pasar = (p) => {                                                        //
   const A = DS(p), H = A.filter((s) => s.ch != null), w = ((st.mdl = "wajar"), urut(p).filter((x) => x.o.v !== null));
   return { tgl: TG(p), n: A.length, arah: [H.filter((s) => s.ch > 0).length, H.filter((s) => s.ch === 0).length, H.filter((s) => s.ch < 0).length], lolos: w.filter((x) => x.o.v === 1).length, dinilai: w.length };
 };
-const buka = I.filter((o) => !LW[o.k] || Date.now() < Date.parse(LW[o.k] + "T23:59:00+07:00"));
+const buka = I.filter((o) => o.bt ? false : !LW[o.k] || Date.now() < Date.parse(LW[o.k] + "T23:59:00+07:00"));
 tulis("data/ringkas.json", { pasar: PT, id: pasar("id"), us: pasar("us"), model: KM.length, ipo: { id: buka.filter((o) => !o.us).length, us: buka.filter((o) => o.us).length, dekat: buka.filter((o) => o.tg).slice(0, 2).map((o) => ({ id: "ipo-" + o.k.toLowerCase(), k: o.k, tg: o.tg })) } });
 tulis("data/cari.json", D.map((s) => [s.id, s.k, s.n, s.us ? 1 : 0]));
 
