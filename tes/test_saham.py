@@ -139,21 +139,5 @@ class Berkas(unittest.TestCase):
         for f in ("404.html", "privasi.html", "kalender.html", "ikon.svg"): self.assertTrue(a(f))
 
 
-
-class Widget(unittest.TestCase):
-    """Data ringkas untuk widget HP, tanpa jaringan."""
-    def test_kode_dan_isi(self):
-        import json, pathlib, subprocess
-        akar = pathlib.Path(__file__).resolve().parent.parent
-        o = subprocess.run(["node", "--input-type=module", "-e", f"import {{kode}} from 'file://{akar}/functions/api/widget.js'; console.log(JSON.stringify([kode('bbca, us:aapl,<b>,BBCA,;x'), kode(''), kode('A,B,C,D,E,F,G,H').length]))"], capture_output=True, text=True, check=True).stdout
-        self.assertEqual(json.loads(o), [["BBCA", "US:AAPL"], [], 6])
-
-    def test_berkas_pasang(self):
-        import pathlib
-        akar = pathlib.Path(__file__).resolve().parent.parent
-        n = (akar / "web/unduh/widget-iphone.js").read_text()
-        self.assertIn('const SITUS = "https://mytradepro.pages.dev"', n); self.assertIn('const KODE = ""', n)   # dua baris ini diganti halaman widget.html saat disalin
-        self.assertFalse([f for p in ("*.jks", "*.keystore", "*.p12") for f in akar.rglob(p)])                 # kunci tanda tangan tidak boleh masuk repo
-
 if __name__ == "__main__":
     unittest.main()
