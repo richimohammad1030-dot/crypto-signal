@@ -117,6 +117,7 @@ async function tanya(t) {
   sibuk = new AbortController(); krm.disabled = true; isi.setAttribute("aria-busy", "true"); const jam = setTimeout(() => sibuk?.abort(), 90000); let h = "", gagal = "";
   try {
     let bc = "", kd = ""; if (g) { [bc, kd] = await ukur(g, bm, sibuk.signal, (x) => { const u = e.querySelector(".as-tg"); if (u) u.insertAdjacentHTML("afterend", `<small class="as-uk">${x}</small>`); }); }
+    await window.ASISTEN?.siap?.(t + (kd ? " " + kd : ""));
     const k = window.ASISTEN?.konteks?.(t + (kd ? " " + kd : ""), kd) || { teks: "" };
     const r = await fetch("/api/tanya", { method: "POST", signal: sibuk.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ tanya: t, konteks: k.teks + istilahK(t) + (bc ? "\n\n" + bc : ""), gambar: g || undefined, lalu: lalu.slice(-3).map(({ p, j }) => ({ p, j })) }) });
     if (!r.ok || !(r.headers.get("content-type") || "").includes("event-stream")) { let j = {}; try { j = await r.json(); } catch (x) { /* bukan JSON */ } gagal = j.salah || "Asisten belum tersedia. Coba lagi nanti."; }
