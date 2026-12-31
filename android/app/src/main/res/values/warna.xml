@@ -1,0 +1,2 @@
+<resources><color name="kertas">#FCFBF8</color><color name="ink">#141416</color><color name="ink3">#66666E</color><color name="garis">#DAD7CB</color><color name="untung">#047857</color><color name="rugi">#C81E1E</color><color name="lambang_latar">#141416</color>
+<style name="Tema" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/kertas</item></style></resources>

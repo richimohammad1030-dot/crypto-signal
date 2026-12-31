@@ -1,0 +1,25 @@
+name: Aplikasi Android
+# Membangun APK MyTradePro (aplikasi web + widget) dan menggambar widgetnya untuk diperiksa. APK belum ditandatangani: kuncinya tidak disimpan di repo.
+on:
+  workflow_dispatch:
+    inputs: { situs: { description: Alamat situs, default: mytradepro.pages.dev } }
+  push: { branches: [desain-baru], paths: ["android/**", ".github/workflows/aplikasi-android.yml"] }
+permissions: { contents: read }
+concurrency: { group: "android-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.11.1 }
+      - run: gradle -p android testDebugUnitTest --no-daemon -Psitus="$SITUS"
+        env: { SITUS: "${{ inputs.situs || 'desain-baru.mytradepro.pages.dev' }}" }
+      - run: gradle -p android assembleRelease --no-daemon -Psitus="$SITUS"
+        env: { SITUS: "${{ inputs.situs || 'desain-baru.mytradepro.pages.dev' }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: "android/app/build/gambar\nandroid/app/build/outputs/apk\nandroid/app/build/reports/tests", retention-days: 14 }

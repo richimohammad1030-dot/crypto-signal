@@ -1,0 +1,27 @@
+plugins { id "com.android.application" }
+// -Psitus=... mengganti alamat situs (mis. pratinjau) untuk versi uji; versi uji punya nama dan id sendiri supaya bisa dipasang berdampingan
+def situs = project.property("situs"), uji = situs != "mytradepro.pages.dev"
+android {
+    namespace "dev.mytradepro.app"
+    compileSdk 35
+    defaultConfig {
+        applicationId uji ? "dev.mytradepro.app.uji" : "dev.mytradepro.app"
+        minSdk 26; targetSdk 35; versionCode 1; versionName "1.0"
+        buildConfigField "String", "SITUS", "\"https://${situs}\""
+        manifestPlaceholders = [situs: situs]
+        resValue "string", "app_name", uji ? "MyTradePro Uji" : "MyTradePro"
+        resValue "string", "alamat", "https://${situs}/app/?apk=1"
+        resValue "string", "penyedia_notifikasi", uji ? "dev.mytradepro.app.uji.berkas" : "dev.mytradepro.app.berkas"
+        resValue "string", "asset_statements", "[{\\\"relation\\\":[\\\"delegate_permission/common.handle_all_urls\\\"],\\\"target\\\":{\\\"namespace\\\":\\\"web\\\",\\\"site\\\":\\\"https://${situs}\\\"}}]"
+    }
+    buildFeatures { buildConfig true }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests { includeAndroidResources = true } }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.14.1"
+}
