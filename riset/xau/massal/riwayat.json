@@ -765,5 +765,16 @@
    "pf": 1.2557319992438687,
    "rasio": 0.6847013969763883
   }
+ },
+ {
+  "tanggal": "2027-01-01",
+  "n_varian": 735,
+  "n_penantang": 115,
+  "terbaik": {
+   "nama": "X019 ACAK kunci-runtun NNone bNone kNone mon(540, 1.1, 0.5) kombo1.5",
+   "minus": 0,
+   "pf": 1.2497312811797814,
+   "rasio": 0.635945189702368
+  }
  }
 ]
