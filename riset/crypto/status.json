@@ -1,10 +1,10 @@
 {
   "nama": "Crypto swing",
-  "risiko": 0.8,
+  "risiko": 0.54,
   "t2": true,
   "t9": false,
   "keyakinan": 10,
-  "fokus": "31 Des AKHIR: K4 @0,54% HL T1-T8 normal lolos (stres 2025 PIT & runtun stres daftar bot 11 belum), T9 ❌ (uji maju 28/40, +0,27R vs juara −2,99R). #125 usulan uji maju 2027.",
+  "fokus": "1 Jan 2027: K4 @0,54% LIVE (swing_k4.py). 01-C2 tercapai: R-WF17 dihitung ulang (latih s.d. 31 Des) -> 0,54% tetap. Uji maju bayangan K4 sejak 4 Des: 32 trade -0,39R bersih (juara 21 trade -3,97R); belum 40 trade. Penilaian pertama live Feb (J1).",
   "skill": {
     "nama": "SNR",
     "tahap": 2,
@@ -63,6 +63,11 @@
       "minggu": "2026-12-04",
       "teks": "Data: celah Nov 2026 (721 jam, semua koin) di data riset → ditambal di sebab_sl/bayangan (lengkapi_celah.py); perbaikan unduh_crypto.py = usulan (B4)",
       "status": "jalan"
+    },
+    {
+      "minggu": "2027-01-01",
+      "teks": "01-C2: R-WF17 tiap 1 Jan -> DD latih maks 31,4R (PIT 2022), daftar bot 23,6R -> risiko 2027 0,54% = live, tidak berubah",
+      "status": "selesai"
     }
   ],
   "blocker": [
@@ -102,9 +107,9 @@
       "id": "B-CRYPTO-R054",
       "bot": "crypto",
       "judul": "Risiko K4 0,54% (aturan ex-ante R-WF17)",
-      "detail": "18 Des: pemilik SETUJU risiko K4 0,54% (usulan sesi push 18 Des, push-2026-12-18.md; dihitung ulang tiap 1 Jan atau bila DD MTM stres baru > DD latih). Pemasangan di bot/bayangan di luar folder riset → menunggu sesi project. Sesi riset tidak mengubah bot live.",
+      "detail": "18 Des: pemilik SETUJU risiko K4 0,54% (usulan sesi push 18 Des, push-2026-12-18.md; dihitung ulang tiap 1 Jan atau bila DD MTM stres baru > DD latih). Pemasangan di bot/bayangan di luar folder riset → menunggu sesi project. Sesi riset tidak mengubah bot live. · 1 Jan 2027: terpasang live (swing_k4.py, PEMASANGAN_2027.md); dihitung ulang 1 Jan: tetap 0,54%.",
       "sejak": "2026-12-18",
-      "status": "disetujui pemilik, menunggu pemasangan"
+      "status": "selesai"
     },
     {
       "id": "B-CRYPTO-FUNDGAGAL",
@@ -123,7 +128,7 @@
       "status": "selesai"
     }
   ],
-  "sesi_terakhir": "2026-12-31",
+  "sesi_terakhir": "2027-01-01",
   "_catatan": "Status crypto untuk dashboard. Diperbarui sesi riset crypto (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
   "mitigasi_sl": [
     {
@@ -355,7 +360,7 @@
   "revenge_susulan": true,
   "revenge_susulan_catatan": "Belum live. K2 (revenge searah 72 W3) di bayangan sejak 1 Des; K4 = K2 + kunci di mesin sejak 4 Des (revenge hanya dari SL nyata). Keputusan pemilik: B3 (±29 Des).",
   "versi_milestone": {
-    "nama": "K4 @ risiko 0,54% (bayangan)",
+    "nama": "K4 @ risiko 0,54% (live sejak 1 Jan 2027)",
     "diukur": "2026-12-22",
     "bukti": "eksperimen/k4_funding_hl_pradaftar.md · eksperimen/k4.py + k4_mesin_2026-12-04.py (mesin asli) + k4_wf_2026-12-04.py; laporan riset/laporan/crypto/riset-2026-12-04.md",
     "angka": "22 Des malam, diuji ulang dengan funding Hyperliquid seperti bot live, @0,54% PIT 2022-26: +20,6%/thn (aturan ketat +19,7%), PF 1,48, WR 67%, runtun 10, DD mark-to-market 10,9%, 0 tahun minus. STRES: 2025 minus (-0,8% / -3,8%). T9: PIT 32,4 & daftar bot 36,7 < 44,1. · Angka lama (funding Binance): 22 Des @0,54%, PIT 2022-26: +22,8%/thn, DD tutup 8,4%, DD mark-to-market stres 15,5%, runtun 10, WR 67%, PF 1,54, 0 tahun minus. Angka lama @0,85% (15 Des): 15 Des (data s.d. 14 Des, mesin live-konsisten, risiko 0,85%, tanpa pemilihan): PIT 2022-26 WR 66,9%, PF 1,54, +35,9%/thn, DD tutup 12,9%, runtun 10, 0 minus; stres -0,03R PF 1,29, +20,7%/thn, DD tutup 18,5%, runtun 10 (2025 +2,0%). DD MARK-TO-MARKET (ekuitas per jam termasuk posisi terbuka, #117): PIT nominal 17,1%, STRES 23,2% (T6 ❌; risiko ±0,73% = 20%); daftar bot nominal 15,7%, stres 17,7% (✅). Daftar bot 2022-26 PF 1,62, +40,9%/thn, DD tutup 11,2%, runtun 9; stres PF 1,36, runtun 9. T9 (aturan 4 Des, ambang 0,7 × 61,0 = 42,7): daftar bot 43,8 LOLOS tipis, PIT 39,2 GAGAL. Tanpa 2% terbaik PF 1,00 (bot) / 0,93 (PIT). Trade 11,4/mgg.",
@@ -444,6 +449,25 @@
       "durasi_menit": 60,
       "token": "tidak terukur",
       "target": "1 target TURUN: T6 K4 @0,85% ❌ bila DD diukur mark-to-market (PIT stres 23,2%; wajib audit #3). T9 tetap ❌ (PIT 39,2). 0 target naik. 6 padanan CM013 di mesin gagal T8."
+    },
+    {
+      "tanggal": "2027-01-01",
+      "jenis": "opex-sesi-terjadwal",
+      "durasi_menit": 12,
+      "token": "tidak terukur",
+      "target": "01-C2 tercapai (risiko K4 2027 = 0,54%, tidak berubah). 0 target naik/turun."
     }
-  ]
+  ],
+  "rencana": {
+    "01-C2": {
+      "status": "tercapai",
+      "hasil": "R-WF17 latih s.d. 31 Des 2026: DD MTM stres daftar bot 23,6R (18 Des 23,8R), PIT 31,4R (bear 2022, tetap maksimum) -> risiko 2027 = 17/31,4 = 0,54%, SAMA dengan live. PIT tidak diunduh ulang; DD tutup stres kini 5,4R",
+      "tanggal": "2027-01-01"
+    },
+    "01-C7": {
+      "status": "belum",
+      "hasil": "Jadwal minggu ke-2 (sesi 5/8 Jan); butuh data PIT",
+      "tanggal": "2027-01-01"
+    }
+  }
 }

@@ -1,0 +1,6 @@
+Crypto swing 1 Jan 2027: K4 @0,54% live mulai hari ini.
+- 01-C2 TERCAPAI: risiko dihitung ulang (aturan R-WF17, data s.d. 31 Des): DD latih maks 31,4R (PIT 2022), daftar bot 23,6R -> risiko 2027 tetap 0,54%. Tidak ada usulan perubahan.
+- Kesehatan OK, kesetaraan live=mesin beda 0, 0 SL dalam 7 hari (5 cut-loss stagnan).
+- Uji maju K4 bayangan sejak 4 Des: 32 trade -0,39R (juara -3,97R), belum 40 trade.
+- Batas: PIT tidak diunduh ulang (argumen batas, DD sekarang 5,4R).
+- Berikut: 01-C7 koin 1-10 vs 11+ (minggu ke-2).
