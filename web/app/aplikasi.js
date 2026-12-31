@@ -450,7 +450,7 @@ const web = '<rect x="80" y="30" width="80" height="14" rx="7" fill="#dedcd5"/><
 const PD = [[["Buka halaman ini di Chrome.", hpS(web + kt(120, 37))], ['Tekan menu titik tiga, lalu "Tambahkan ke layar utama".', hpS(web + '<g fill="#161618"><circle cx="154" cy="33" r="1.8"/><circle cx="154" cy="38" r="1.8"/><circle cx="154" cy="43" r="1.8"/></g>' + kt(154, 38))], ["Buka dari ikonnya, lalu nyalakan notifikasi di menu Atur.", hpS(buk)]],
   [["Buka halaman ini di Safari.", hpS(web + kt(120, 37))], ['Tekan tombol Bagikan, lalu "Tambah ke Layar Utama".', hpS(web + '<path d="M120 158v-18m-6 6 6-6 6 6M112 150v12h16v-12" stroke="#161618" stroke-width="2.6" fill="none"/>' + kt(120, 150))], ["Buka dari ikonnya, lalu nyalakan notifikasi di menu Atur. Butuh iOS 16.4 ke atas.", hpS(buk)]]];
 let hpI = iOS ? 1 : 0, lk = 0; const pd = () => { $("gmb").innerHTML = PD[hpI][lk][1]; $("lgk").textContent = `${lk + 1} dari 3. ${PD[hpI][lk][0]}`; $("lanjut").textContent = lk < 2 ? "Langkah berikutnya" : "Ulangi dari awal"; };
-seg("segH", ["Android", "iPhone"], hpI, (i) => { hpI = i; lk = 0; pd(); }); $("lanjut").onclick = () => { lk = (lk + 1) % 3; pd(); }; pd(); if (terpasang()) $("pandu").hidden = true;
+seg("segH", ["Android", "iPhone"], hpI, (i) => { hpI = i; lk = 0; pd(); }); $("lanjut").onclick = () => { lk = (lk + 1) % 3; pd(); }; pd(); if (terpasang() || APK) $("pandu").hidden = true;
 
 /* ---------- mulai dan segarkan ---------- */
 let sibuk = false; const jamD = () => (cap && cap !== "kosong" ? `Data sinyal terakhir ${tgl(det(cap))} WIB` : "");
