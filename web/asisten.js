@@ -114,11 +114,11 @@ async function tanya(t) {
   balon("as-p", (g ? `<img src="${g}" alt="Chart yang Anda kirim">` : "") + esc(t || "Analisis chart ini"));
   tx.value = ""; tinggi(); pasang(""); tx.placeholder = "Tulis pertanyaan";
   const e = balon("as-j", `<span class="as-tg" role="status" aria-label="Sedang menyusun jawaban"><i></i><i></i><i></i></span>`), n = ++sejak;
-  sibuk = new AbortController(); krm.disabled = true; isi.setAttribute("aria-busy", "true"); const jam = setTimeout(() => sibuk?.abort(), 90000); let h = "", gagal = "";
+  sibuk = new AbortController(); krm.disabled = true; isi.setAttribute("aria-busy", "true"); const jam = setTimeout(() => sibuk?.abort(), 90000); let h = "", gagal = "", banding = false;
   try {
     let bc = "", kd = ""; if (g) { [bc, kd] = await ukur(g, bm, sibuk.signal, (x) => { const u = e.querySelector(".as-tg"); if (u) u.insertAdjacentHTML("afterend", `<small class="as-uk">${x}</small>`); }); }
     await window.ASISTEN?.siap?.(t + (kd ? " " + kd : ""));
-    const k = window.ASISTEN?.konteks?.(t + (kd ? " " + kd : ""), kd) || { teks: "" };
+    const k = window.ASISTEN?.konteks?.(t + (kd ? " " + kd : ""), kd) || { teks: "" }; banding = k.teks.includes("Perbandingan yang sudah dihitung");
     const r = await fetch("/api/tanya", { method: "POST", signal: sibuk.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ tanya: t, konteks: k.teks + istilahK(t) + (bc ? "\n\n" + bc : ""), gambar: g || undefined, lalu: lalu.slice(-3).map(({ p, j }) => ({ p, j })) }) });
     if (!r.ok || !(r.headers.get("content-type") || "").includes("event-stream")) { let j = {}; try { j = await r.json(); } catch (x) { /* bukan JSON */ } gagal = j.salah || "Asisten belum tersedia. Coba lagi nanti."; }
     else {
@@ -136,6 +136,8 @@ async function tanya(t) {
   const kk = !g && window.KAMUS ? KAMUS.sebut(t) : [];
   if (kk.length && (gagal && !h.trim() && !/menit/.test(gagal) || h.length < 330 && /hanya (dapat|bisa|akan) (membantu|membahas|menjawab)|di luar (topik|cakupan|bahasan)/i.test(h))) { h = jelas(kk.slice(0, 2)); gagal = ""; }
   clearTimeout(jam); sibuk = null; krm.disabled = false; isi.removeAttribute("aria-busy"); if (n !== sejak) return;
+  /* rangkuman penutup pada perbandingan saham sering tertukar tinggi rendahnya: dibuang, angkanya sudah ada di atasnya */
+  if (banding && !gagal) { const p = h.trim().split(/\n\s*\n/), i = p.findIndex((x, n) => n > 1 && /^[\s#*]*(perbedaan utama|kesimpulan|singkatnya|secara (keseluruhan|ringkas|umum)|ringkasan)/i.test(x)); if (i > 0) h = p.slice(0, i).join("\n\n"); }
   if (gagal) { e.className = "as-j salah"; e.textContent = gagal; if (!tx.value) tx.value = t; if (g && !gambar) { pasang(g); mentah = bm; } tinggi(); }
   else { e.innerHTML = rapi(h); lalu.push({ p: (g ? "[mengirim gambar chart] " : "") + (t || "Analisis chart ini"), j: h, g: !!g }); }
   bawah();
