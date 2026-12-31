@@ -193,6 +193,9 @@ def _kuartal(F, tags, besar=False):
 def as_(F, sub, r, baris):
     """F = facts SEC, sub = daftar laporan SEC, r = hasil sec.hitung_as, baris = baris constituents.csv. -> dict"""
     ni = sec.yrs(sec.pilih(F)[1]); E = sorted(ni)[-10:]; tb = sec.tahun; E = E[max([i for i in range(1, len(E)) if tb(E[i]) - tb(E[i - 1]) != 1] or [0]):]   # hanya tahun yang berurutan
+    if sec.pilih(F)[0] == "ProfitLoss":                                              # laba gabungan: dikurangi bagian pemegang saham nonpengendali lewat laba per kuartal, bila lengkap untuk semua tahun
+        z = {e: sec.empat(F, e) for e in E}
+        if all(v is not None for v in z.values()): ni = {**ni, **{e: [ni[e][0], v, *ni[e][2:]] for e, v in z.items()}}
     g = lambda d: [b4(d.get(e), 1e6) for e in E]
     rev, gp, op = _tahunan(F, PEND, True), _tahunan(F, ["GrossProfit"]), _tahunan(F, ["OperatingIncomeLoss"])
     biaya = _tahunan(F, ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"])
@@ -223,9 +226,18 @@ def as_(F, sub, r, baris):
         jml[m] += 1; it = [ISI8K[a] for a in x["items"][i].split(",") if a in ISI8K] if m == "8-K" else []
         fl.append([m, x["filingDate"][i], x["reportDate"][i], f"{x['accessionNumber'][i].replace('-', '')}/{x['primaryDocument'][i]}", it[0] if it else ""])
     divb, lbr = _tahunan(F, L2["divb"]), {e: v[1] for e, v in sec.yrs(sec.dur(F, ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"], "shares")).items()}; DP = {e: dps[e] * fk(e) for e in E if e in dps}
-    for e in E:                                                                     # dividen per saham harus sebanding dengan dividen yang dibayar (sumber kadang menulis satu kuartal saja, atau mengulang dividen khusus tahun lalu)
-        b, lb = divb.get(e), lbr.get(e) / fk(e) if lbr.get(e) else 0
-        if b and DP.get(e) and lb > 0 and not .45 < DP[e] * lb / abs(b) < 2.2: DP[e] = abs(b) / lb
+    # dividen per saham dicocokkan dengan dividen yang dibayar. Hanya dua kesalahan sumber yang diperbaiki: yang tertulis satu kuartal saja (seperempatnya),
+    # dan yang salah satuan atau mengulang angka tahun lain. Selisih lain (dividen saham preferen, dividen khusus yang dibayar tahun berikutnya) dibiarkan.
+    kini = r["mc"] / r["p"] if r["p"] else 0; asal = dict(DP); calon = {}
+    for e in E:
+        b, lb = abs(divb.get(e) or 0), lbr.get(e) / fk(e) if lbr.get(e) and fk(e) else 0
+        lb = next((lb * k for k in (1, 1e3, 1e6, 1e-3, 1e-6) if kini / 12 < lb * k < kini * 12), 0) if lb > 0 else 0          # sebagian perusahaan menulis jumlah saham dalam ribuan
+        if not (b and lb and DP.get(e)): continue
+        x = asal[e] * lb / b
+        if x > 50 or .2 < x < .32 or x > 2.2 and sum(v == asal[e] for v in asal.values()) > 1: calon[e] = b / lb
+    v = sorted(calon.get(e, DP[e]) for e in DP if calon.get(e, DP[e])); t = v[len(v) // 2] if v else 0
+    for e, c in calon.items():                                                      # dipakai hanya bila lebih dekat ke angka tahun-tahun lain daripada angka asalnya
+        if c and max(c / t, t / c) < max(DP[e] / t, t / DP[e]): DP[e] = c
     return {"th": [tb(e) for e in E], "rev": g(rev), "gp": g(gp), "op": g(op), "ni": [b4(ni[e][1], 1e6) for e in E], "aset": g(aset), "modal": g(modal), "utang": g(ut), "ocf": g(ocf),
             **lain, "capex": g(cx), "fcf": [b4(ocf[e] - cx[e], 1e6) if e in ocf and e in cx else None for e in E], "beli": g(beli), "eps": [eps.get(e) for e in E], "dps": [b4(DP.get(e)) for e in E],
             "kw": [[e, b4(qn[e], 1e6), b4(qr.get(e), 1e6)] for e in Q], "lb": int(r["mc"] / r["p"]), "lp": fl,

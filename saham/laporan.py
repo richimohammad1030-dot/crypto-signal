@@ -224,12 +224,17 @@ def amerika():
 AS = {x["k"] for x in DAFTAR_AS}
 
 
+# perbaikan cara baca laba 31 Des 2026 (sec.py): saham ini memang harus berubah walaupun tanpa laporan baru. Hanya berlaku sampai tanggalnya.
+ULANG = ("2027-01-05", {"FCX", "FOUR", "VNO"})
+
+
 def gabung(lama, baru, m, daftar=None):
     """Pakai baris baru; yang gagal dibaca memakai baris lama. -> (baris, [kode berlaporan baru], alasan batal)"""
     L = {r[0]: r for r in lama}; ie, ia, ip = (5, 18, 4) if m == "id" else (5, 17, 3)
     if len(baru) < .85 * max(1, len(L)): return lama, [], f"hanya {len(baru)} dari {len(L)} saham terbaca"
     B = {r[0]: r for r in baru}
-    aneh = [k for k, r in B.items() if k in L and L[k][ia] == r[ia] and L[k][ie] and abs(r[ie] / L[k][ie] - 1) > .3 and abs((r[ip] * L[k][ie]) / (L[k][ip] * r[ie] or 1) - 1) > .25]
+    ulang = ULANG[1] if m == "us" and dt.date.today().isoformat() < ULANG[0] else set()
+    aneh = [k for k, r in B.items() if k not in ulang and k in L and L[k][ia] == r[ia] and L[k][ie] and abs(r[ie] / L[k][ie] - 1) > .3 and abs((r[ip] * L[k][ie]) / (L[k][ip] * r[ie] or 1) - 1) > .25]
     if len(aneh) > .15 * len(B): return lama, [], f"laba {len(aneh)} saham berubah besar tanpa laporan baru"
     for k in aneh: B[k] = L[k]
     if m == "id":      # modal per saham dihitung dari harga dibagi PBV yang dibulatkan: tanpa laporan baru, selisih kecil hanya pembulatan

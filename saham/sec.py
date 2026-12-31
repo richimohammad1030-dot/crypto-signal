@@ -48,6 +48,19 @@ def pilih(F):
         if r and r[1]>SEGAR: return t,d,r
     d=dur(F,['NetIncomeLoss','NetIncomeLossAvailableToCommonStockholdersBasic','ProfitLoss']);r=ttm(d)
     return ('gabungan',d,r) if r and r[1]>SEGAR else None
+def empat(F,akhir):
+    """Laba empat kuartal yang berakhir pada `akhir` untuk pemegang saham induk, dari laba per kuartal. None bila ada kuartal yang hilang."""
+    K={}
+    for t in ['NetIncomeLossAvailableToCommonStockholdersBasic','NetIncomeLoss']:
+        d=dur(F,[t]);n=lambda k:(D(k[1])-D(k[0])).days;Q={k[1]:v[1] for k,v in d.items() if 75<=n(k)<=105}
+        for (a,b),v in d.items():
+            if 345<=n((a,b))<=380 and (b not in Q or Q[b]==v[1]):
+                m=[x[1] for (c,e),x in d.items() if c==a and 250<=n((c,e))<=290]
+                Q.pop(b,None)
+                if m: Q[b]=v[1]-m[-1]
+        for e,v in Q.items(): K.setdefault(e,v)
+    e=sorted(x for x in K if x<=akhir)[-4:]
+    return sum(K[x] for x in e) if len(e)==4 and e[-1]==akhir and (D(e[3])-D(e[0])).days<285 else None
 SPL=[1.5,2,3,4,5,6,7,8,10,15,20,25,30,50]
 def eps10(F):
     d=dur(F,['EarningsPerShareDiluted','EarningsPerShareBasicAndDiluted','EarningsPerShareBasic','IncomeLossFromContinuingOperationsPerDilutedShare'],'USD/shares');a=yrs(d)
@@ -137,10 +150,11 @@ def hitung_as(U, D_FOLDER):
         if not p: LOG.append((k,'laba tidak ada'));continue
         tag,nd,(ni,akhir,fe)=p
         pref=inst(F,['PreferredStockValue','PreferredStockValueOutstanding']) if fin else {}
-        # laba untuk pemegang saham biasa bagi keuangan
-        if fin:
-            d2=dur(F,['NetIncomeLossAvailableToCommonStockholdersBasic']);r2=ttm(d2) if d2 else None
-            if r2 and r2[1]==akhir: ni=r2[0]
+        # laba untuk pemegang saham biasa: tanpa bagian pemegang saham nonpengendali dan dividen saham preferen
+        d2=dur(F,['NetIncomeLossAvailableToCommonStockholdersBasic']);r2=ttm(d2) if d2 else None
+        if r2 and r2[1]==akhir and (fin or r2[0]<=ni*1.02 if ni>0 else True): ni=r2[0]
+        elif tag=='ProfitLoss':                                                        # hanya laba gabungan yang tersedia setahun penuh
+            z=empat(F,akhir);ni=z if z is not None else ni
         eq=inst(F,['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'])
         if not eq: LOG.append((k,'modal tidak ada'));continue
         be=max(eq);bv=eq[be]-(pref.get(be,0) if fin else 0)
@@ -181,6 +195,8 @@ def hitung_as(U, D_FOLDER):
         if not ep:  # tanpa laba per saham tunggal (mis. beberapa kelas saham)
             ep={z:na[z][1]/sh for z in na};ey=sorted(ep)[-10:]
         ep={z:ep[z] for z in ep if z in ey};rs=(na[fe][1]/sh)/ep[ey[-1]] if ep[ey[-1]] else 1;catat=''
+        if rs>1.33 and tag=='ProfitLoss':
+            z=empat(F,fe);rs=(z/sh)/ep[ey[-1]] if z else rs
         if not .75<=rs<=1.33 and abs(na[fe][1]/sh)>.05:
             c_=min(SPL,key=lambda z:abs(z*rs-1))
             if abs(c_*rs-1)<.1: ep={z:v/c_ for z,v in ep.items()};catat=f'pecah {c_}'
