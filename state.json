@@ -817,7 +817,7 @@
    }
   }
  },
- "last_ts": 1798729200,
+ "last_ts": 1798736400,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -825,59 +825,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-12-21T00:00:00+07:00",
  "day_log": {
-  "date": "2026-12-31",
-  "new": [
-   "NEARUSDT",
-   "WLDUSDT",
-   "BTCUSDT",
-   "ENAUSDT",
-   "AAVEUSDT",
-   "JSTUSDT",
-   "UNIUSDT",
-   "ASTERUSDT",
-   "SKYUSDT",
-   "ALGOUSDT"
-  ],
-  "upd": {
-   "LTCUSDT": [
-    35.49,
-    38.29447534563424
-   ]
-  },
-  "cancel": [
-   [
-    "LINKUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "ASTERUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "HBARUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "SKYUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "LTCUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "ENAUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "WLDUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "JSTUSDT",
-    "trend sudah tidak searah (EMA)"
-   ]
-  ]
+  "date": "2027-01-01",
+  "new": [],
+  "upd": {},
+  "cancel": []
  },
  "hist": [
   [
@@ -1632,7 +1583,7 @@
   "1798032600|Final GDP q/q",
   "1798657200|FOMC Meeting Minutes"
  ],
- "recap_month": "2026-11-01T00:00:00+07:00",
+ "recap_month": "2026-12-01T00:00:00+07:00",
  "web": {
   "ids": {
    "ZEC": {
@@ -1696,15 +1647,13 @@
     "d": 1
    }
   },
-  "t": 1798733046
+  "t": 1798740186
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.26,
   "n": 79,
-  "t": 1798732994
+  "t": 1798740186
  },
- "fund_gagal": [
-  "QNT"
- ]
+ "fund_gagal": []
 }
