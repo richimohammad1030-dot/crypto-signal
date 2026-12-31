@@ -139,5 +139,20 @@ class Berkas(unittest.TestCase):
         for f in ("404.html", "privasi.html", "kalender.html", "ikon.svg"): self.assertTrue(a(f))
 
 
+
+class Asisten(unittest.TestCase):
+    """Pertanyaan istilah harus selalu terjawab (31 Des 2026: "modal bersih itu apa" pernah ditolak)."""
+    def test_kamus(self):
+        import json, pathlib, subprocess
+        akar = pathlib.Path(__file__).resolve().parent.parent
+        T = ["modal bersih itu apa", "Apa arti PER, PBV, dan ROE?", "rsi itu apa", "apa itu right issue", "jelaskan fundamental ELTY", "apakah ELTY bagus"]
+        o = json.loads(subprocess.run(["node", "-e", f"globalThis.window=globalThis;require('{akar}/web/kamus.js');console.log(JSON.stringify([{json.dumps(T)}.map(t=>KAMUS.cari(t).map(x=>x.n)),KAMUS.sebut('dividen per tahun berapa').map(x=>x.n)]))"], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(o, [[["Modal bersih"], ["PER", "PBV", "ROE"], ["RSI"], ["Right issue"], [], []], ["Dividen"]])
+
+    def test_aturan_tidak_menolak_istilah(self):
+        import pathlib
+        a = (pathlib.Path(__file__).resolve().parent.parent / "functions/api/tanya.js").read_text()
+        self.assertIn("modal bersih itu apa", a); self.assertNotIn("Hanya bahas saham", a)
+
 if __name__ == "__main__":
     unittest.main()

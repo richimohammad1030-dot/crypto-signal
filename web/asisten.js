@@ -5,6 +5,8 @@
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SVG = (d, w = 20) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IK = { chat: SVG('<path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 13.5v-2M12.5 13.5V9M16 13.5v-3"/>', 22), tutup: SVG('<path d="M6 6l12 12M18 6 6 18"/>'), gambar: SVG('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m4 16 4.5-4.5 3.5 3.5 2.5-2.5 5.5 5"/><circle cx="15.5" cy="9" r="1.3"/>'), kirim: SVG('<path d="M12 19V5M6 11l6-6 6 6"/>'), ulang: SVG('<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>', 18) };
+/* pertanyaan istilah, atau tren dan volume milik laporan keuangan, bukan permintaan membaca chart */
+const ISTILAH = /\b(apa itu|itu apa|apaan|arti\w*|berarti|maksud\w*|dimaksud|pengertian|definisi|istilah|beda\w*|perbedaan|cara (membaca|baca|kerja|menghitung|hitung)|fundamental)\b|(tren|trend|volume)\s+(laba|pendapatan|penjualan|dividen|utang|arus kas|margin|roe|kinerja|usaha|bisnis|produksi)/i;
 const TEKNIKAL = /teknikal|technical|chart|grafik harga|support|suport|resist|\btren\b|trend|candle|\brsi\b|macd|moving average|\bma ?\d{2,3}\b|breakout|bollinger|volume|pola harga/i;
 
 const gaya = document.createElement("style");
@@ -96,13 +98,19 @@ async function ukur(g, b, sinyal, kabar) {
   } catch (x) { if (x.name === "AbortError") throw x; return ["", kd]; }
 }
 
+/* jawaban dari kamus, ditambah angka saham yang sedang dibuka */
+const jelas = (L) => { const s = S(), a = window.ASISTEN?.angka?.([...new Set(L.flatMap((x) => x.s))]) || ""; return L.map((x) => `**${x.n}**\n${x.t}`).join("\n\n") + (s && a ? `\n\n**Pada ${s.kode}**\n${a}` : ""); };
+const istilahK = (t) => { const L = window.KAMUS ? KAMUS.sebut(t) : []; return L.length ? "\n\nArti istilah di situs ini: " + L.map((x) => `${x.n}: ${x.t}`).join(" ") : ""; };
+
 async function tanya(t) {
   t = (t || "").trim(); if (sibuk || (!t && !gambar)) return;
   const g = gambar, bm = mentah; isi.querySelector(".as-t")?.remove();
-  if (!g && TEKNIKAL.test(t) && !/fundamental|\barti\b|\bapa itu\b|jelaskan istilah|maksud/i.test(t) && !lalu.some((x) => x.g)) {            // hemat jatah: chart memang wajib
+  if (!g && TEKNIKAL.test(t) && !ISTILAH.test(t) && !lalu.some((x) => x.g)) {            // hemat jatah: chart memang wajib
     balon("as-p", esc(t)); tx.value = ""; tinggi();
     const e = balon("as-j", "<p>Untuk analisis teknikal, saya perlu melihat chart-nya. Unggah tangkapan layar dari aplikasi sekuritas atau TradingView, dengan harga di sumbu kanan dan jangka waktunya terlihat.</p>"), b = document.createElement("div"); b.className = "as-t"; b.innerHTML = `<button type="button">Unggah tangkapan layar chart</button>`; b.onclick = () => fl.click(); e.append(b); bawah(true); return;
   }
+  const ist = !g && window.KAMUS ? KAMUS.cari(t) : [];
+  if (ist.length) { balon("as-p", esc(t)); tx.value = ""; tinggi(); const h = jelas(ist); balon("as-j", rapi(h)); lalu.push({ p: t, j: h }); sejak++; bawah(true); return; }
   balon("as-p", (g ? `<img src="${g}" alt="Chart yang Anda kirim">` : "") + esc(t || "Analisis chart ini"));
   tx.value = ""; tinggi(); pasang(""); tx.placeholder = "Tulis pertanyaan";
   const e = balon("as-j", `<span class="as-tg" role="status" aria-label="Sedang menyusun jawaban"><i></i><i></i><i></i></span>`), n = ++sejak;
@@ -110,7 +118,7 @@ async function tanya(t) {
   try {
     let bc = "", kd = ""; if (g) { [bc, kd] = await ukur(g, bm, sibuk.signal, (x) => { const u = e.querySelector(".as-tg"); if (u) u.insertAdjacentHTML("afterend", `<small class="as-uk">${x}</small>`); }); }
     const k = window.ASISTEN?.konteks?.(t + (kd ? " " + kd : ""), kd) || { teks: "" };
-    const r = await fetch("/api/tanya", { method: "POST", signal: sibuk.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ tanya: t, konteks: k.teks + (bc ? "\n\n" + bc : ""), gambar: g || undefined, lalu: lalu.slice(-3).map(({ p, j }) => ({ p, j })) }) });
+    const r = await fetch("/api/tanya", { method: "POST", signal: sibuk.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ tanya: t, konteks: k.teks + istilahK(t) + (bc ? "\n\n" + bc : ""), gambar: g || undefined, lalu: lalu.slice(-3).map(({ p, j }) => ({ p, j })) }) });
     if (!r.ok || !(r.headers.get("content-type") || "").includes("event-stream")) { let j = {}; try { j = await r.json(); } catch (x) { /* bukan JSON */ } gagal = j.salah || "Asisten belum tersedia. Coba lagi nanti."; }
     else {
       const baca = r.body.getReader(), td = new TextDecoder(); let sisa = "", tunda = 0;
@@ -123,6 +131,9 @@ async function tanya(t) {
       if (!h.trim()) gagal = "Jawaban kosong. Coba tulis pertanyaannya dengan cara lain.";
     }
   } catch (x) { gagal = h.trim() ? "" : x.name === "AbortError" ? "Jawaban terlalu lama. Coba lagi sebentar lagi." : "Tidak dapat terhubung. Periksa koneksi internet Anda, lalu coba lagi."; }
+  /* AI kadang menolak pertanyaan istilah, atau jatahnya habis: penjelasan dari kamus dipakai sebagai gantinya */
+  const kk = !g && window.KAMUS ? KAMUS.sebut(t) : [];
+  if (kk.length && (gagal && !h.trim() && !/menit/.test(gagal) || h.length < 330 && /hanya (dapat|bisa|akan) (membantu|membahas|menjawab)|di luar (topik|cakupan|bahasan)/i.test(h))) { h = jelas(kk.slice(0, 2)); gagal = ""; }
   clearTimeout(jam); sibuk = null; krm.disabled = false; isi.removeAttribute("aria-busy"); if (n !== sejak) return;
   if (gagal) { e.className = "as-j salah"; e.textContent = gagal; if (!tx.value) tx.value = t; if (g && !gambar) { pasang(g); mentah = bm; } tinggi(); }
   else { e.innerHTML = rapi(h); lalu.push({ p: (g ? "[mengirim gambar chart] " : "") + (t || "Analisis chart ini"), j: h, g: !!g }); }
@@ -130,7 +141,8 @@ async function tanya(t) {
 }
 
 const tinggi = () => { tx.style.height = "auto"; tx.style.height = Math.min(120, tx.scrollHeight) + "px"; };
-const tampil = (v) => { P.hidden = !v; buka.hidden = v; if (v) { if (!lalu.length && !sibuk) sambut(); if (matchMedia("(min-width:601px)").matches) tx.focus(); } else buka.focus({ preventScroll: true }); };
+let muatK = 0; const kamus = () => { if (muatK) return; muatK = 1; const e = document.createElement("script"); e.src = "kamus.js"; document.head.append(e); };
+const tampil = (v) => { if (v) kamus(); P.hidden = !v; buka.hidden = v; if (v) { if (!lalu.length && !sibuk) sambut(); if (matchMedia("(min-width:601px)").matches) tx.focus(); } else buka.focus({ preventScroll: true }); };
 buka.onclick = () => tampil(true); q(".tt").onclick = () => tampil(false);
 q(".ul").onclick = () => { sibuk?.abort(); lalu = []; sejak++; pasang(""); sambut(); tx.focus(); };
 q(".gb").onclick = () => fl.click(); q(".hpg").onclick = () => pasang(""); fl.onchange = () => { if (fl.files[0]) muat(fl.files[0]); };
