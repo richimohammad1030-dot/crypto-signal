@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("arh").innerHTML = B.map(([k, p]) => { const [a, b, c] = p.arah; return `<b>${k}</b><div class="arus" role="img" aria-label="${a} naik, ${b} tetap, ${c} turun"><i style="flex:${a};background:var(--untung)"></i><i style="flex:${b};background:var(--garis)"></i><i style="flex:${c};background:var(--rugi)"></i></div><span>${n(a)} naik, ${n(c)} turun</span>`; }).join("");
     $("rS").textContent = `${n(T)} saham, dinilai dengan ${j.model} model`;
     $("gS").innerHTML = "<small>Lolos model Nilai Wajar</small>" + B.map(([k, p]) => `<span>${k}</span><u><i style="width:${(p.lolos / p.dinilai) * 100}%"></i></u><span>${n(p.lolos)} dari ${n(p.dinilai)}</span>`).join("");
-    $("dS").innerHTML = dl([["Calon IPO dipantau", n(j.ipo.n)], ...(j.ipo.dekat[0] ? [["IPO terdekat", `${esc(j.ipo.dekat[0].k)}, ${esc(j.ipo.dekat[0].tg)}`]] : [])]);
+    $("dS").innerHTML = dl([["Calon IPO", `${n(j.ipo.id)} Indonesia, ${n(j.ipo.us)} Amerika`], ...(j.ipo.dekat[0] ? [["IPO Indonesia terdekat", `${esc(j.ipo.dekat[0].k)}, ${esc(j.ipo.dekat[0].tg.replace(/ \d{4}$/, ""))}`]] : [])]);
   }).catch(gagal);
   ulang(() => { terbukaR().then((x) => { S = x; gambarS(); }).catch(gagal); hasil().then((x) => { if (!x.length || x.length === H.length) return; H = x; gambarK(); }).catch(gagal); });
   supa(`bot_changelog?select=judul,tanggal&tanggal=lte.${new Date(Date.now() + 252e5).toISOString().slice(0, 10)}&order=tanggal.desc,id.desc&limit=1`).then((r) => { if (r[0]) $("dT").insertAdjacentHTML("beforeend", dl([["Pembaruan terakhir", hr(Date.parse(r[0].tanggal) / 1e3)]])); }).catch(() => {});

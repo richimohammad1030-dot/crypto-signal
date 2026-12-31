@@ -17,7 +17,7 @@ const pasar = (p) => {                                                        //
   return { tgl: TG(p), n: A.length, arah: [H.filter((s) => s.ch > 0).length, H.filter((s) => s.ch === 0).length, H.filter((s) => s.ch < 0).length], lolos: w.filter((x) => x.o.v === 1).length, dinilai: w.length };
 };
 const buka = I.filter((o) => !LW[o.k] || Date.now() < Date.parse(LW[o.k] + "T23:59:00+07:00"));
-tulis("data/ringkas.json", { pasar: PT, id: pasar("id"), us: pasar("us"), model: KM.length, ipo: { n: buka.length, dekat: buka.filter((o) => o.tg).slice(0, 2).map((o) => ({ id: "ipo-" + o.k.toLowerCase(), k: o.k, tg: o.tg })) } });
+tulis("data/ringkas.json", { pasar: PT, id: pasar("id"), us: pasar("us"), model: KM.length, ipo: { id: buka.filter((o) => !o.us).length, us: buka.filter((o) => o.us).length, dekat: buka.filter((o) => o.tg).slice(0, 2).map((o) => ({ id: "ipo-" + o.k.toLowerCase(), k: o.k, tg: o.tg })) } });
 tulis("data/cari.json", D.map((s) => [s.id, s.k, s.n, s.us ? 1 : 0]));
 
 /* ---- aplikasi HP: [kode, nama, sektor, harga, perubahan, PER, PBV, ROE, dividen %, nilai wajar, model lolos, model dihitung, nilai pasar (miliar), tertinggi, terendah, laba 12 bulan terhadap tahun buku %] ---- */
