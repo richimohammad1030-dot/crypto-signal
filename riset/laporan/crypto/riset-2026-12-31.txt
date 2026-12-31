@@ -60,3 +60,19 @@ FX: T1 belum</pre>
 4. FX M4: tetap bayangan</pre>
 Target tidak dilonggarkan.
 Bot live tidak diubah dari riset.
+
+════════════════════
+<b>PENUTUP (31 Des sore)</b>
+────────────────────
+<pre>Cek ulang main 31 Des:
+ status semua bot sama
+ dengan laporan pagi.
+Uji maju K4: 28/40 trade
+ +0,27R (juara -2,99R)
+FX: tugas lain belum
+ ketemu (R44/R45 gagal)
+Routine riset harian Duet
+ selesai hari ini. Routine
+ riset lama per bot
+ menunggu keputusan
+ pemilik untuk dilanjutkan.</pre>
