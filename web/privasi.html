@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privasi dan ketentuan | MyTradePro</title>
+<meta name="description" content="Data yang dipakai MyTradePro, layanan pihak ketiga, dan ketentuan pemakaian.">
+<meta name="theme-color" content="#F6F5F0">
+<link rel="preload" href="/font/plex-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/font/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t='terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='terang'}})()</script>
+<link rel="stylesheet" href="situs.css">
+<script src="situs.js"></script>
+<style>.prv td:first-child{width:23%}.prv td{vertical-align:top}.prv b{font-weight:600}@media(max-width:720px){.prv tr{grid-template-columns:minmax(0,1fr)!important}.prv td.lebar{grid-row:auto!important}.prv td:last-child{grid-column:1!important;grid-row:auto!important;color:var(--ink3);font-size:13px}.prv td:first-child{width:auto}}</style>
+</head>
+<body data-hal="privasi">
+<main>
+<section class="buka1"><div><h1>Privasi dan ketentuan</h1><p>Situs ini tidak punya pendaftaran, iklan, atau pelacak pengunjung. Halaman ini menjelaskan data yang tetap dipakai supaya fiturnya berjalan.</p></div></section>
+<div class="meja">
+<section class="pnl k7"><header><h2>Data yang dipakai</h2><small>Berlaku 1 Januari 2027</small></header><table class="tb lip prv"><thead><tr><th>Fitur</th><th>Yang dipakai</th><th>Disimpan di mana</th></tr></thead><tbody>
+<tr><td><b>Pilihan Anda</b></td><td class="lebar">Tema, saham pantauan, perbandingan saham, saldo dan risiko pada kalkulator</td><td>Hanya di perangkat Anda. Hilang bila data browser dihapus</td></tr>
+<tr><td><b>Asisten saham</b></td><td class="lebar">Pertanyaan, gambar chart yang Anda kirim, dan data saham yang sedang dibuka</td><td>Diproses oleh Cloudflare Workers AI. Kami tidak menyimpan pertanyaan maupun gambarnya</td></tr>
+<tr><td><b>Batas pemakaian asisten</b></td><td class="lebar">Alamat internet Anda yang sudah disamarkan, untuk menghitung 20 pertanyaan per hari</td><td>Sementara di Cloudflare, dan kodenya berganti setiap hari</td></tr>
+<tr><td><b>Notifikasi aplikasi</b></td><td class="lebar">Alamat kirim dari browser dan pilihan sistem sinyal. Tanpa nama, nomor HP, atau email</td><td>Database kami di Supabase, sampai notifikasi dimatikan atau alamatnya tidak berlaku lagi</td></tr>
+</tbody></table></section>
+<section class="pnl k5"><header><h2>Layanan pihak ketiga</h2></header><div style="padding:12px 16px 16px"><p style="color:var(--ink2)">Saat halaman dibuka, browser Anda mengambil data langsung dari layanan ini. Mereka dapat melihat alamat internet Anda dan punya kebijakan sendiri.</p><ul class="lgk" style="margin-top:10px"><li><b>Cloudflare</b> menayangkan situs dan menjalankan asisten.</li><li><b>Supabase</b> dan <b>GitHub</b> menyimpan data sinyal dan hasilnya.</li><li><b>TradingView</b> menampilkan chart, ringkasan teknikal, dan berita di halaman saham.</li><li><b>unpkg</b> menyediakan program chart di halaman Sinyal.</li><li><b>Binance</b> menyediakan aturan jumlah koin di aplikasi HP.</li></ul></div></section>
+<section class="pnl k7"><header><h2>Ketentuan pemakaian</h2></header><div style="padding:12px 16px 16px"><ul class="lgk">
+<li><b>Informasi, bukan nasihat.</b> Analisis, peringkat model, dan sinyal adalah bahan belajar, bukan ajakan membeli atau menjual. Keputusan dan risikonya ada pada Anda.</li>
+<li><b>Kami tidak mengelola dana.</b> Kami tidak menerima titipan uang, tidak memegang akun, dan tidak membuka posisi untuk siapa pun. Abaikan siapa pun yang meminta uang atau kata sandi atas nama MyTradePro.</li>
+<li><b>Data bisa keliru atau terlambat.</b> Angkanya berasal dari pihak ketiga. Cocokkan dengan laporan resmi perusahaan dan harga di broker Anda.</li>
+<li><b>Asisten bisa salah.</b> Jawabannya dibuat oleh AI. Periksa kembali angka yang penting.</li>
+<li><b>Hasil masa lalu tidak menjamin hasil berikutnya.</b></li></ul></div></section>
+<section class="pnl k5"><header><h2>Kendali Anda</h2></header><div style="padding:12px 16px 16px"><ul class="lgk"><li>Notifikasi bisa dimatikan kapan saja di menu Atur pada aplikasi.</li><li>Pilihan yang tersimpan di perangkat bisa dihapus dengan tombol ini.</li></ul><p style="margin:12px 0 0"><button type="button" class="btn" id="hps">Hapus data di perangkat ini</button> <span id="hpsK" role="status" class="k"></span></p><p class="k" style="margin-top:14px">Pertanyaan bisa dikirim lewat <a href="https://t.me/callmyxau" target="_blank" rel="noopener">@callmyxau</a> atau <a href="https://t.me/callcoinbybot" target="_blank" rel="noopener">@callcoinbybot</a>.</p></div></section>
+</div>
+</main>
+<script>
+"use strict";
+document.addEventListener("DOMContentLoaded", () => { let yakin = 0; $("hps").onclick = () => { if (!yakin) { yakin = 1; $("hps").textContent = "Tekan sekali lagi untuk menghapus"; $("hpsK").textContent = "Saham pantauan dan pengaturan akan hilang."; return; } try { Object.keys(localStorage).filter((k) => (k.startsWith("mtp-") && k !== "mtp-on" && k !== "mtp-sinkron") || k === "tema" || k === "pita").forEach((k) => localStorage.removeItem(k)); $("hpsK").textContent = "Data di perangkat ini sudah dihapus."; } catch (e) { $("hpsK").textContent = "Browser menolak penghapusan."; } $("hps").hidden = true; }; });
+</script>
+</body>
+</html>

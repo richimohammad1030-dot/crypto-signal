@@ -124,6 +124,20 @@ class Berkas(unittest.TestCase):
         L = json.load(open(os.path.join(AKAR, "saham/daftar_as.json"), encoding="utf8")); L = L.get("saham", L) if isinstance(L, dict) else L
         k = [x["k"] for x in L]; self.assertEqual(len(k), len(set(k))); self.assertEqual(len(k), 1000)
 
+    def test_kalender_tetap(self):
+        k = json.load(open(os.path.join(AKAR, "saham/kalender.json"), encoding="utf8")); T = dt.date.fromisoformat
+        libur = {T(x[0]) for x in k["libur_id"]}; d, n = dt.date(2027, 1, 1), 0
+        while d.year == 2027: n += d.weekday() < 5 and d not in libur; d += dt.timedelta(1)
+        self.assertEqual(n, 241)                                            # jumlah hari bursa 2027 menurut pengumuman BEI
+        self.assertEqual([len(k[x]) for x in ("fomc", "cpi", "nfp", "pce", "rdg")], [7, 12, 12, 12, 12])
+        for x in ("fomc", "cpi", "nfp", "pce", "rdg"): self.assertTrue(all(T(y).weekday() < 5 for y in k[x]) and k[x] == sorted(k[x]))
+        self.assertFalse({T(x) for x in k["rdg"]} & libur)
+
+    def test_pantauan_bersama_aplikasi(self):
+        a = lambda f: open(os.path.join(AKAR, "web", f), encoding="utf8").read()
+        for f in ("situs.js", "app/saham.js"): self.assertIn('ambil("pantau", [])', a(f))   # kunci simpanan harus sama supaya daftarnya tersambung
+        for f in ("404.html", "privasi.html", "kalender.html", "ikon.svg"): self.assertTrue(a(f))
+
 
 if __name__ == "__main__":
     unittest.main()

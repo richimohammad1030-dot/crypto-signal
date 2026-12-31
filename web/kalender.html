@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalender pasar | MyTradePro</title>
+<meta name="description" content="Jadwal dividen, laporan keuangan, IPO, data ekonomi, dan libur bursa Indonesia dan Amerika Serikat.">
+<meta name="theme-color" content="#F6F5F0">
+<link rel="preload" href="/font/plex-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/font/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t='terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='terang'}})()</script>
+<link rel="stylesheet" href="situs.css">
+<style>
+main{padding-top:18px}.kph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 30px}.kph h1{font-size:clamp(24px,2.6vw,32px)}.kph p{color:var(--ink2);max-width:90ch}
+.tabh{margin:12px 0 14px}.alk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}.alk .seg button{min-height:34px;padding:4px 11px}.alk label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;min-height:34px}.alk input{width:17px;height:17px;accent-color:var(--ink)}
+.kld{display:grid;gap:14px}@media(min-width:940px){.kld{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.agd{height:clamp(420px,calc(100dvh - 330px),720px)}}
+.bln{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 16px!important}.bln h2{margin-right:auto}.bln button{width:36px;height:34px;border:1px solid var(--garis);border-radius:6px;background:none;display:grid;place-items:center;padding:0}.bln button:disabled{opacity:.35}.bln svg{width:17px;height:17px}.bln .hi{width:auto;padding:0 12px;font-weight:600;font-size:13.5px}
+.grd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:1}.grd span{font-size:12.5px;color:var(--ink3);text-align:center;padding:7px 0 5px;border-bottom:1px solid var(--garis)}
+.grd button{border:0;border-top:1px solid var(--garis);border-left:1px solid var(--garis);background:none;min-height:clamp(46px,8.2vh,84px);padding:5px 6px;text-align:left;display:flex;flex-direction:column;gap:2px;font-size:14px;min-width:0;color:var(--ink)}.grd button:nth-child(7n+1){border-left:0}.grd button:hover{background:var(--isi)}.grd b{font-weight:500}.grd .lb b{color:var(--ink3)}.grd .lw{opacity:.5}.grd .hr b{background:var(--ink);color:var(--bg);border-radius:4px;padding:0 5px;margin-left:-3px;align-self:flex-start}.grd [aria-pressed=true]{background:var(--isi);box-shadow:inset 0 0 0 2px var(--ink)}
+.grd i{font-style:normal;font-size:11.5px;line-height:1.3;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grd em{display:none;font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.agd .isi{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--garis) transparent}.hrA{display:grid;grid-template-columns:74px minmax(0,1fr);border-top:1px solid var(--garis)}.hrA:first-child{border-top:0}.hrA>div:first-child{padding:10px 0 10px 16px}.hrA>div:first-child b{display:block;font:600 21px/1.1 var(--judul)}.hrA.lw{opacity:.6}
+.acr{padding:9px 16px 9px 0;border-top:1px solid var(--garis);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;text-decoration:none}.acr:first-child{border-top:0}.acr b{font-weight:600;font-size:14.5px}.acr p{font-size:13.5px;color:var(--ink2);grid-column:1/-1}a.acr:hover b{text-decoration:underline}
+details.acr{display:block}details.acr summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}details.acr summary::-webkit-details-marker{display:none}.dfl{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.dfl a{border:1px solid var(--garis);border-radius:5px;padding:2px 8px;font-size:13px;text-decoration:none;font-weight:500}.dfl a:hover{border-color:var(--ink3)}
+@media(max-width:939px){.agd{height:min(520px,70dvh)}}.hrA>div:first-child small{white-space:nowrap;font-size:12.5px}@media(max-width:600px){.alk .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;max-width:100vw}.alk .seg button{flex:none}.grd button{min-height:46px;align-items:center;padding:5px 0}.grd i{display:none}.grd em{display:block}.grd .hr b{margin:0;align-self:center}.kph p{font-size:14px}.hrA{grid-template-columns:58px minmax(0,1fr)}.hrA>div:first-child{padding-left:12px}.acr{padding-right:12px}}
+</style>
+<link rel="preload" href="data/kalender.json" as="fetch" crossorigin>
+<script src="situs.js"></script>
+</head>
+<body data-hal="kalender" data-menu="saham">
+<main>
+<div class="kph"><div><h1>Kalender pasar</h1><p>Dividen, laporan keuangan, IPO, data ekonomi, dan hari libur bursa. Semua jam dalam WIB.</p></div></div>
+<nav class="tabh" aria-label="Isi halaman Saham"><a href="saham.html#saham">Peta pasar</a><a href="saham.html#peringkat">Peringkat</a><a href="saham.html#semua-saham">Semua saham</a><a href="saham.html#pantauan">Pantauan</a><a href="saham.html#banding">Bandingkan</a><a href="kalender.html" aria-current="page">Kalender</a><a href="saham.html#ipo">Akan melantai</a><a href="saham.html#model">Cara hitung</a></nav>
+<p class="galat" id="galat" hidden>Kalender belum bisa dimuat. Muat ulang halaman ini.</p>
+<div class="alk"><div id="jns" role="group" aria-label="Pilih jenis jadwal"></div><div id="brs" role="group" aria-label="Pilih bursa"></div><label><input type="checkbox" id="ptn"> Hanya saham pantauan</label></div>
+<div class="kld"><section class="pnl"><header class="bln"><h2 id="bJ"></h2><button class="hi" id="bH" type="button">Hari ini</button><button id="bK" type="button" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="bL" type="button" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></header><div class="grd" id="grd"></div></section>
+<section class="pnl agd"><header><h2 id="aJ">Agenda</h2><small id="aK" role="status"></small></header><div class="isi" id="agI" tabindex="0" aria-label="Daftar agenda"></div></section></div>
+<p class="k" style="margin-top:12px;max-width:110ch">Laporan perusahaan Amerika adalah perkiraan, dihitung dari tanggal laporan yang sama tahun lalu. Ringkasan hasilnya biasanya diumumkan beberapa hari sampai beberapa pekan lebih awal. Jadwal dividen Indonesia diperbarui tiap pekan; jadwal dividen Amerika belum tersedia. Jadwal lain mengikuti pengumuman The Fed, BLS, BEA, Bank Indonesia, BEI, dan NYSE, dan bisa berubah.</p>
+</main>
+<script>
+"use strict";
+let K = null, jn = "", br = "", pt = location.hash === "#pantauan", bl, pl = null;
+const HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"], BLN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"], SK = new Date(Date.now() + 252e5).toISOString().slice(0, 10), iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10), hrN = (t) => (new Date(t).getUTCDay() + 6) % 7;
+const PDK = { "Keputusan suku bunga The Fed": "The Fed", "Inflasi Amerika Serikat (CPI)": "Inflasi AS", "Data tenaga kerja Amerika Serikat": "Tenaga kerja AS", "Inflasi PCE Amerika Serikat": "PCE AS", "Keputusan suku bunga Bank Indonesia": "Suku bunga BI", "Inflasi dan neraca perdagangan Indonesia": "Inflasi RI", "Bursa Indonesia libur": "Libur BEI", "Bursa Amerika libur": "Libur AS", "Bursa Amerika tutup lebih awal": "AS tutup awal" };
+const acara = () => {                                                       // {tanggal: {a: [baris], l: [perusahaan Amerika]}} menurut saringan
+  const P = pantau(), O = {}, t = (d) => (O[d] = O[d] || { a: [], l: [] });
+  for (const x of K.a) if ((!jn || x[1] === jn) && (!br || x[2] === br) && (!pt || (x[5] && P.includes("id:" + x[5].toUpperCase())))) t(x[0]).a.push(x);
+  if ((!jn || jn === "laporan") && br !== "id") for (const d in K.lapor) { const A = K.lapor[d].map((i) => K.pt[i]), L = pt ? A.filter((s) => P.includes("us:" + s[1])) : A; if (L.length) t(d).l = L; }
+  return O;
+};
+const gambar = () => {
+  const O = acara(), [y, m] = bl.split("-").map(Number), n1 = new Date(Date.UTC(y, m, 0)).getUTCDate(), kos = hrN(iso(y, m - 1, 1)), D0 = K.a[0][0].slice(0, 7);
+  $("bJ").textContent = `${BLN[m - 1]} ${y}`; $("bK").disabled = bl <= SK.slice(0, 7); $("bL").disabled = bl >= "2027-12";
+  let h = HARI.map((x) => `<span>${x}</span>`).join("");
+  for (let i = 0; i < Math.ceil((kos + n1) / 7) * 7; i++) {
+    const d = i - kos + 1; if (d < 1 || d > n1) { h += '<button disabled aria-hidden="true"></button>'; continue; }
+    const t = iso(y, m - 1, d), o = O[t], N = o ? [...o.a.map((x) => PDK[x[3]] || x[3]), ...(o.l.length ? [`${o.l.length} laporan AS`] : [])] : [], lb = i % 7 > 4 || K.a.some((x) => x[0] === t && x[3] === "Bursa Indonesia libur");
+    h += `<button type="button" data-t="${t}" class="${t === SK ? "hr " : ""}${t < SK ? "lw " : ""}${lb ? "lb" : ""}" aria-pressed="${t === pl}" aria-label="${d} ${BLN[m - 1]}, ${N.length} jadwal"><b>${d}</b>${N.slice(0, 2).map((x) => `<i>${esc(x)}</i>`).join("")}${N.length > 2 ? `<i>+${N.length - 2} lagi</i>` : ""}${N.length ? "<em></em>" : ""}</button>`;
+  }
+  $("grd").innerHTML = h;
+  const T = Object.keys(O).filter((t) => (pl ? t === pl : t.startsWith(bl) && t >= SK)).sort();
+  $("aJ").textContent = pl ? `${+pl.slice(8)} ${BLN[+pl.slice(5, 7) - 1]}` : bl === SK.slice(0, 7) ? "Mulai hari ini" : `Agenda ${BLN[m - 1]}`; $("aK").innerHTML = pl ? '<button type="button" id="smB" style="border:0;background:none;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:13.5px">Tampilkan sebulan</button>' : `${T.length} hari dengan jadwal`; if ($("smB")) $("smB").onclick = () => { pl = null; gambar(); };
+  $("agI").innerHTML = T.map((t) => { const o = O[t]; return `<div class="hrA"><div><b>${+t.slice(8)}</b><small>${HARI[hrN(t)]}</small></div><div>${o.a.map((x) => { const i = `<b>${esc(x[3])}</b><small>${x[6] ? x[6].replace(":", ".") : x[2] === "us" ? "Amerika" : "Indonesia"}</small><p>${esc(x[4])}</p>`; return x[5] ? `<a class="acr" href="saham.html#${x[5]}">${i}</a>` : `<div class="acr">${i}</div>`; }).join("")}${o.l.length ? `<details class="acr"${o.l.length < 9 ? " open" : ""}><summary><b>Perkiraan laporan ${o.l.length} perusahaan Amerika</b><small>${o.l.length < 9 ? "" : "Lihat semua"}</small><p>${o.l.slice(0, 3).map((s) => esc(s[2])).join(", ")}${o.l.length > 3 ? ", dan lainnya" : ""}</p></summary><div class="dfl">${o.l.map((s) => `<a href="saham.html#${s[0]}" title="${esc(s[2])}">${esc(s[1])}</a>`).join("")}</div></details>` : ""}</div></div>`; }).join("") || `<p class="kosong">${pt && !pantau().length ? 'Belum ada saham pantauan. <a href="saham.html#pantauan">Tambahkan dulu</a>.' : "Tidak ada jadwal untuk pilihan ini."}</p>`; $("agI").scrollTop = 0;
+};
+document.addEventListener("DOMContentLoaded", () => {
+  tabTampak(document.querySelector(".tabh")); document.fonts?.ready.then(() => tabTampak(document.querySelector(".tabh"))); bl = SK.slice(0, 7); $("ptn").checked = pt; $("ptn").onchange = (e) => { pt = e.target.checked; pl = null; gambar(); };
+  fetch(document.querySelector("link[as=fetch]").href).then((r) => r.json()).then((j) => {
+    K = j; seg($("jns"), [["", "Semua"], ["ekonomi", "Data ekonomi"], ["dividen", "Dividen"], ["laporan", "Laporan"], ["ipo", "IPO"], ["libur", "Libur bursa"]], jn, (k) => { jn = k; pl = null; gambar(); }); seg($("brs"), [["", "Semua bursa"], ["id", "Indonesia"], ["us", "Amerika"]], br, (k) => { br = k; pl = null; gambar(); });
+    const ge = (a) => { const [y, m] = bl.split("-").map(Number); bl = iso(y, m - 1 + a, 1).slice(0, 7); pl = null; gambar(); }; $("bK").onclick = () => ge(-1); $("bL").onclick = () => ge(1); $("bH").onclick = () => { bl = SK.slice(0, 7); pl = null; gambar(); };
+    $("grd").onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; pl = pl === b.dataset.t ? null : b.dataset.t; gambar(); $("grd").querySelector(`[data-t="${b.dataset.t}"]`)?.focus({ preventScroll: true }); };
+    if (SK >= "2026-12-31" && bl === "2026-12") bl = "2027-01"; gambar();
+  }).catch(gagal);
+});
+</script>
+</body>
+</html>
