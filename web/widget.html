@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Widget layar utama | MyTradePro</title>
+<meta name="description" content="Sinyal dan harga saham pantauan langsung di layar utama Android dan iPhone.">
+<meta name="theme-color" content="#F6F5F0">
+<link rel="preload" href="/font/plex-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/font/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var t=localStorage.getItem('tema');if(!t)t='terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='terang'}})()</script>
+<link rel="stylesheet" href="situs.css">
+<script src="situs.js"></script>
+<style>
+.wgt{display:grid;grid-template-columns:1fr 1.08fr;gap:26px;max-width:372px;min-height:176px;background:#FCFBF8;color:#141416;border:1px solid var(--garis);border-radius:22px;padding:14px;font-size:13px;line-height:1.25;position:relative}
+.wgt.g{background:#17191E;color:#EDECE7;--n:#4FC99B;--t:#F58F86;--h:#A5A7B0;--gr:#363B45}.wgt{--n:#047857;--t:#C81E1E;--h:#66666E;--gr:#DAD7CB}
+.wgt>div{min-width:0;display:flex;flex-direction:column}.wgt>div+div::before{content:"";position:absolute;top:14px;bottom:14px;margin-left:-13px;width:1px;background:var(--gr)}
+.wgt .kp{display:flex;justify-content:space-between;color:var(--h);font-size:12px;margin-bottom:5px}.wgt strong{font-size:17px;line-height:1.15}.wgt .kt{color:var(--h);font-size:12px;margin:2px 0 auto}
+.wgt .br{display:flex;gap:6px;align-items:baseline;margin-top:4px}.wgt .br span{color:var(--h);font-size:12px}.wgt .br b:last-child{margin-left:auto}
+.wgt .hr{display:flex;justify-content:space-between;align-items:center;flex:1}.wgt .hr span{text-align:right}.wgt .hr small{display:block;font-size:11px;font-weight:600}
+.wgt [data-w="1"]{color:var(--n)!important}.wgt [data-w="-1"]{color:var(--t)!important}.wgt [data-w="0"]{color:var(--h);font-weight:400;font-size:12px}
+.wdu{display:flex;flex-wrap:wrap;gap:14px;padding:16px}.wdu .wgt{flex:1 1 300px}
+</style>
+</head>
+<body data-hal="sistem">
+<main>
+<section class="buka1"><div><h1>Widget layar utama</h1><p>Sinyal yang berjalan dan harga saham pilihan Anda terlihat tanpa membuka aplikasi. Isinya diperbarui sekitar tiap 15 sampai 30 menit, mengikuti pengaturan hemat baterai di HP.</p></div></section>
+<div class="meja">
+<section class="pnl k12"><header><h2>Isi widget</h2><small id="wJ" role="status">Memuat</small></header>
+<div class="isian" style="padding:14px 16px 0"><label for="wK">Kode saham, paling banyak enam. Kosongkan untuk menampilkan IHSG, S&amp;P 500, Nasdaq, dan rupiah</label><input type="text" id="wK" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BBCA, BBRI, AAPL" style="margin-top:6px;font-size:16px"></div>
+<div class="wdu"><div class="wgt" id="w1" aria-label="Contoh tampilan terang"></div><div class="wgt g" id="w2" aria-label="Contoh tampilan gelap"></div></div></section>
+<section class="pnl k6"><header><h2>Android</h2><small>Lewat aplikasi MyTradePro</small></header><div style="padding:14px 16px 18px" id="wA"></div></section>
+<section class="pnl k6"><header><h2>iPhone, iOS 17 ke atas</h2><small>Masa uji</small></header><div style="padding:14px 16px 18px"><ol class="lgk"><li>Pasang <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a> dari App Store. Aplikasi ini menjalankan widget kita.</li><li>Isi kode saham di atas, lalu salin naskah widget.</li><li>Di Scriptable, tekan tanda tambah, tempel naskahnya, lalu beri nama MyTradePro.</li><li>Tekan lama layar utama, tambahkan widget Scriptable.</li><li>Tekan lama widgetnya, pilih Edit Widget, lalu pilih naskah MyTradePro.</li></ol><p style="margin-top:14px"><button type="button" class="btn utama" id="wS" disabled>Salin naskah widget</button> <span id="wP" role="status" class="k"></span></p><p class="k" style="margin-top:12px">Widget layar kunci dipasang dengan cara yang sama. Untuk mengganti saham, ubah kolom Parameter di Edit Widget.</p></div></section>
+</div>
+</main>
+<script>
+"use strict";
+const APK = "";   // alamat APK, diisi setelah aplikasi Android dirilis
+document.addEventListener("DOMContentLoaded", () => {
+  const E = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), K = $("wK"), rapi = () => [...new Set(K.value.toUpperCase().split(/[\s,]+/).filter((x) => /^((ID|US):)?[A-Z][A-Z0-9-]{0,7}$/.test(x)))].slice(0, 6).join(",");
+  let naskah = "", w = 0, urut = 0; try { K.value = (JSON.parse(localStorage.getItem("mtp-pantau")) || []).slice(0, 6).map((x) => x.replace(/^id:/, "")).join(", "); } catch (e) { /* tanpa pantauan */ }
+  const lihat = async () => {
+    const n = ++urut, minta = rapi().split(",").filter(Boolean);
+    try {
+      const j = await fetch("/api/widget?s=" + encodeURIComponent(minta.join(","))).then((r) => { if (!r.ok) throw 0; return r.json(); }); if (n !== urut) return; const p = j.saham.length ? ["Pantauan", j.saham] : ["Pasar", j.pasar];
+      $("w1").innerHTML = $("w2").innerHTML = `<div><div class="kp"><span>Sinyal</span><span>${E(j.jam)}</span></div><strong>${E(j.judul).replace(", ", ",<br>")}</strong><div class="kt">${E(j.ket)}</div>${j.sinyal.slice(0, 2).map((x) => `<div class="br"><b>${E(x.k)}</b><span>${E(x.v)}</span><b data-w="${+x.w}">${E(x.r)}</b></div>`).join("")}</div><div><div class="kp"><span>${p[0]}</span></div>${p[1].slice(0, 3).map((x) => `<div class="hr"><b>${E(x.k)}</b><span>${E(x.v)}<small data-w="${+x.w}">${E(x.r)}</small></span></div>`).join("")}</div>`;
+      const hilang = minta.filter((k) => !j.saham.some((x) => x.k === k.replace(/^(ID|US):/, ""))); $("wJ").textContent = hilang.length ? "Tidak ditemukan: " + hilang.join(", ") : "Contoh dengan data terbaru";
+    } catch (e) { if (n === urut) $("wJ").textContent = "Contoh belum bisa dimuat. Periksa koneksi internet."; }
+  };
+  K.oninput = () => { $("wP").textContent = ""; clearTimeout(w); w = setTimeout(lihat, 450); }; lihat();
+  fetch("/unduh/widget-iphone.js").then((r) => (r.ok ? r.text() : Promise.reject())).then((t) => { naskah = t.replace('"https://mytradepro.pages.dev"', JSON.stringify(location.origin)); $("wS").disabled = false; }).catch(() => { $("wP").textContent = "Naskah belum bisa dimuat. Muat ulang halaman ini."; });
+  $("wS").onclick = async () => { try { await navigator.clipboard.writeText(naskah.replace('const KODE = ""', "const KODE = " + JSON.stringify(rapi()))); $("wP").textContent = "Tersalin. Tempel di Scriptable."; } catch (e) { $("wP").textContent = "Browser menolak menyalin. Buka halaman ini di Safari."; } };
+  $("wA").innerHTML = APK ? `<ol class="lgk"><li>Unduh aplikasinya, lalu buka berkasnya dan setujui pemasangan.</li><li>Tekan lama layar utama, pilih Widget, lalu cari MyTradePro.</li><li>Pilih ukuran kecil atau lebar.</li><li>Saham pantauan dikirim ke widget dari menu Atur di aplikasi.</li></ol><p style="margin-top:14px"><a class="btn utama" href="${APK}" download>Unduh aplikasi Android</a></p>` : `<p style="color:var(--ink2)">Aplikasi Android dengan widget sedang diuji dan belum dibagikan. Aplikasi yang dipasang dari Chrome tetap berjalan seperti biasa, tetapi Android tidak memberi tempat untuk widget pada aplikasi jenis itu.</p>`;
+});
+</script>
+</body>
+</html>

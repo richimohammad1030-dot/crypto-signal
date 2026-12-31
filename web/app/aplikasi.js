@@ -157,7 +157,7 @@ let hal = "beranda";
 const pergi = (h) => {
   hal = h; const i = NAV.findIndex((x) => x[0] === h);
   NAV.forEach((x, j) => { $(x[0]).className = "hal " + (j === i ? "on" : j < i ? "kiri" : "kanan"); const b = $("nav").children[j]; if (j === i) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-  $("nav").style.setProperty("--i", i); if (h === "kinerja") kin(); if (h === "sinyal") daf(); if (h === "atur") izin(); if (h === "saham") sahamnya().then((x) => x.buka()).catch(() => {});
+  $("nav").style.setProperty("--i", i); if (h === "kinerja") kin(); if (h === "sinyal") daf(); if (h === "atur") { izin(); wid(); } if (h === "saham") sahamnya().then((x) => x.buka()).catch(() => {});
 };
 $("nav").onclick = (e) => { const b = e.target.closest("button"); if (b) { if (b.dataset.h === hal) $(hal).scrollTo({ top: 0, behavior: diam ? "auto" : "smooth" }); else pergi(b.dataset.h); } };
 
@@ -434,6 +434,14 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("message", (e) => { const m = e.data || {}; if (m.kabar) { banner(m.kabar.j, m.kabar.i, m.kabar.id); segar(true); } if (m.buka) buka(m.buka); });
   navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(async (r) => { reg = r; if (r.pushManager) sub = await r.pushManager.getSubscription(); if (sub && Notification.permission !== "granted") sub = null; if (sub && Date.now() - ambil("sinkron", 0) > 864e5) daftarkan().catch(() => {}); izin(); }).catch(() => izin());
 }
+
+/* ---------- widget: tombolnya hanya ada di aplikasi Android (dibuka dengan ?apk=1) ---------- */
+const APK = (() => { try { if (/[?&]apk=1/.test(location.search)) sessionStorage.setItem("mtp-apk", 1); return !!sessionStorage.getItem("mtp-apk"); } catch (e) { return /[?&]apk=1/.test(location.search); } })();
+const wid = () => {
+  if (!APK) return; const L = ambil("pantau", []).slice(0, 6), s = encodeURIComponent(L.join(",")); $("wid").hidden = false; $("widW").hidden = true; $("widS").hidden = !L.length;
+  $("widT").textContent = L.length ? `Berisi sinyal dan ${L.length} saham pantauan: ${L.map((x) => x.slice(3)).join(", ")}.` : "Berisi sinyal dan indeks pasar. Tambahkan saham pantauan di menu Saham untuk menampilkannya."; $("widL").textContent = "Tambah widget lebar";
+  $("widL").href = "mytradepro://widget?u=lebar&s=" + s; $("widK").href = "mytradepro://widget?u=kecil&s=" + s; $("widS").href = "mytradepro://pantauan?s=" + s;
+};
 
 /* ---------- panduan pasang ---------- */
 const hpS = (x) => `<svg viewBox="0 0 240 176" aria-hidden="true"><rect x="70" y="14" width="100" height="190" rx="16" fill="#fff"/><rect x="70" y="14" width="100" height="190" rx="16" fill="none" stroke="#161618" stroke-width="5"/>${x}</svg>`, kt = (x, y) => `<circle class="ketuk" cx="${x}" cy="${y}" r="7" fill="#bf3a2b"/>`;

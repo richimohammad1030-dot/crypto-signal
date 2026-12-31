@@ -17,7 +17,7 @@ public class Perintah extends Activity {
             Widget.segarkanSemua(this);
             Toast.makeText(this, "Pantauan di widget sudah diperbarui", Toast.LENGTH_SHORT).show();
         } else if (u != null && "widget".equals(u.getHost())) {
-            if ("1".equals(u.getQueryParameter("ada")) || u.getQueryParameter("s") != null) Widget.simpan(this).edit().putString("kode", Widget.saring(u.getQueryParameter("s"))).apply();
+            if (u.getQueryParameter("s") != null) Widget.simpan(this).edit().putString("kode", Widget.saring(u.getQueryParameter("s"))).apply();
             AppWidgetManager m = AppWidgetManager.getInstance(this);
             Class<?> k = "kecil".equals(u.getQueryParameter("u")) ? WidgetKecil.class : WidgetLebar.class;
             if (!m.isRequestPinAppWidgetSupported() || !m.requestPinAppWidget(new ComponentName(this, k), null, null))
