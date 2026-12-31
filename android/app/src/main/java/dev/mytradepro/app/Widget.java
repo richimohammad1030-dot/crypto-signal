@@ -58,7 +58,16 @@ public abstract class Widget extends AppWidgetProvider {
         }).start();
     }
 
-    private void tampilkan(Context c, String json) { AppWidgetManager.getInstance(c).updateAppWidget(new ComponentName(c, getClass()), susun(c, json, lebar())); }
+    /** Tiap widget digambar menurut tingginya sendiri, supaya tidak ada baris yang terpotong. */
+    private void tampilkan(Context c, String json) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c); boolean tegak = c.getResources().getConfiguration().orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        for (int id : m.getAppWidgetIds(new ComponentName(c, getClass()))) {
+            int t = m.getAppWidgetOptions(id).getInt(tegak ? AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
+            m.updateAppWidget(id, susun(c, json, lebar(), t > 0 ? t : 150));
+        }
+    }
+
+    @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, android.os.Bundle o) { tampilkan(c, simpan(c).getString("json", null)); }
 
     private static String ambil(String u) throws Exception {
         HttpURLConnection h = (HttpURLConnection) new URL(u).openConnection(); h.setConnectTimeout(7000); h.setReadTimeout(7000);
@@ -68,14 +77,16 @@ public abstract class Widget extends AppWidgetProvider {
     }
 
     /** Susunan tampilan; dipisah supaya bisa diuji tanpa HP. */
-    static RemoteViews susun(Context c, String json, boolean lebar) {
+    static RemoteViews susun(Context c, String json, boolean lebar, int tinggi) {
         RemoteViews v = new RemoteViews(c.getPackageName(), lebar ? R.layout.widget_lebar : R.layout.widget_kecil);
         JSONObject j; try { j = new JSONObject(json == null ? "{}" : json); } catch (Exception e) { j = new JSONObject(); }
-        v.setTextViewText(R.id.judul, j.optString("judul", "Memuat sinyal")); v.setTextViewText(R.id.ket, j.optString("ket", "Butuh koneksi internet")); v.setTextViewText(R.id.jam, j.optString("jam", ""));
-        baris(c, v, R.id.sinyal, j.optJSONArray("sinyal"), lebar ? 3 : 2, true);
+        v.setTextViewText(R.id.judul, j.optString("judul", "Memuat sinyal").replace(", ", ",\n")); v.setTextViewText(R.id.ket, j.optString("ket", "Butuh koneksi internet")); v.setTextViewText(R.id.jam, j.optString("jam", ""));
+        int sisa = tinggi - 26 - 22 - 44 - 18;                                    // bantalan, kepala, judul dua baris, keterangan
+        boolean sempit = sisa < 21; v.setViewVisibility(R.id.ket, sempit ? View.GONE : View.VISIBLE);
+        baris(c, v, R.id.sinyal, j.optJSONArray("sinyal"), Math.max(0, Math.min(6, (sempit ? sisa + 18 : sisa) / 21)), true);
         if (lebar) {
             JSONArray s = j.optJSONArray("saham"); boolean ada = s != null && s.length() > 0;
-            v.setTextViewText(R.id.judul2, ada ? "Pantauan" : "Pasar"); baris(c, v, R.id.saham, ada ? s : j.optJSONArray("pasar"), 4, false);
+            v.setTextViewText(R.id.judul2, ada ? "Pantauan" : "Pasar"); baris(c, v, R.id.saham, ada ? s : j.optJSONArray("pasar"), Math.max(1, Math.min(6, (tinggi - 26 - 22) / 35)), false);
         }
         int f = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         v.setOnClickPendingIntent(R.id.wadah, PendingIntent.getActivity(c, 0, new Intent(c, Utama.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), f));

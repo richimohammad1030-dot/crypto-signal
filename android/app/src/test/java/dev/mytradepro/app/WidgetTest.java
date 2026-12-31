@@ -29,7 +29,7 @@ public class WidgetTest {
 
     private void gambar(String nama, String json, boolean lebar, int w, int h) throws Exception {
         Context c = RuntimeEnvironment.getApplication(); float d = c.getResources().getDisplayMetrics().density; int W = Math.round(w * d), H = Math.round(h * d);
-        FrameLayout f = new FrameLayout(c); View v = Widget.susun(c, json, lebar).apply(c, f); f.addView(v, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout f = new FrameLayout(c); View v = Widget.susun(c, json, lebar, h).apply(c, f); f.addView(v, new FrameLayout.LayoutParams(-1, -1));
         f.measure(View.MeasureSpec.makeMeasureSpec(W, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(H, View.MeasureSpec.EXACTLY)); f.layout(0, 0, W, H);
         Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); f.draw(new Canvas(b)); File o = new File("build/gambar"); o.mkdirs();
         try (FileOutputStream s = new FileOutputStream(new File(o, nama + ".png"))) { b.compress(Bitmap.CompressFormat.PNG, 100, s); } assertTrue(W > 0);
@@ -37,7 +37,7 @@ public class WidgetTest {
 
     private void semua(String t) throws Exception {
         String pantau = baca("pantauan.json"), pasar = baca("pasar.json");
-        gambar("kecil-" + t, pasar, false, 165, 165); gambar("kecil-rendah-" + t, pasar, false, 150, 120); gambar("lebar-pasar-" + t, pasar, true, 345, 165); gambar("lebar-pantauan-" + t, pantau, true, 345, 165); gambar("lebar-rendah-" + t, pantau, true, 300, 120); gambar("kosong-" + t, null, true, 345, 165);
+        gambar("kecil-" + t, pasar, false, 165, 165); gambar("kecil-rendah-" + t, pasar, false, 150, 120); gambar("lebar-pasar-" + t, pasar, true, 345, 165); gambar("lebar-pantauan-" + t, pantau, true, 345, 165); gambar("lebar-rendah-" + t, pantau, true, 300, 120); gambar("lebar-tinggi-" + t, pantau, true, 345, 260); gambar("kosong-" + t, null, true, 345, 165);
     }
 
     @Test public void terang() throws Exception { semua("terang"); }
