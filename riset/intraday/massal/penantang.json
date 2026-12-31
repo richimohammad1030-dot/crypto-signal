@@ -1405,5 +1405,26 @@
   "oos": 2.449355757152164,
   "minus": [],
   "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 b1.0 k0.2 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 5.037373729267141,
+  "oos": 2.410235345291508,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A swing n3 u120 bNone k0.05 pNone buf0.25 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 4.909051519914339,
+  "oos": 2.1322357922629704,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A dua n3 u60 bNone k0.2 pNone buf0.1 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 4.901185854752722,
+  "oos": 2.3818797152123143,
+  "minus": [],
+  "status": "penantang"
  }
 }
