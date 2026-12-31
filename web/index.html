@@ -8,43 +8,82 @@
 <link rel="preload" href="/font/plex-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/font/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('tema');if(!t)t='terang';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='terang'}})()</script>
 <link rel="stylesheet" href="situs.css">
+<style>
+/* Beranda: satu layar kerja. Enam panel, dua baris; tinggi baris mengikuti layar supaya di monitor besar pun tidak perlu digulir. */
+main{padding:10px 20px 10px}
+.kpl{display:grid;gap:8px 28px;align-items:center;margin-bottom:8px}.kpl h1{font-size:25px;white-space:nowrap}.kpl p{font-size:13px;line-height:1.4;color:var(--ink2);text-wrap:pretty}.kpl .carib{min-height:40px;font-size:14.5px;padding:0 12px}
+.angkap{margin-bottom:8px;border-radius:8px}.angkap>div{padding:4px 11px;line-height:1.35}.angkap small{font-size:12px;line-height:1.35}
+.mj{display:grid;gap:8px}.mj>*{min-width:0}
+.mj .pnl{border-radius:8px}.mj .pnl>header{flex-wrap:nowrap;gap:8px;min-height:37px;padding:3px 6px 3px 12px}
+.mj h2{font-size:17px;white-space:nowrap;margin-right:auto}.mj h2 a{text-decoration:none}.mj h2 a::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 6px;border:solid var(--ink3);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}.mj h2 a:hover{text-decoration:underline}
+.mj .tbs{gap:2px}.mj .tbs button{min-height:29px;padding:2px 8px;font-size:13px}.mj .pilm1{min-height:29px;font-size:13px;padding:2px 24px 2px 8px;background-position:right 8px center;min-width:0;flex:0 1 auto;text-overflow:ellipsis}.mj .tbs{flex:0 1 auto}.pilm1+.tbs{flex:none!important}
+.isi{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--garis) transparent;display:flex;flex-direction:column}
+.ps{padding:6px 12px 4px}.ps .rgk{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.35}.ps .rgk b{font-weight:600}.ps .rgk small{font-size:12px;white-space:nowrap}.ps .arus{height:7px;margin:4px 0;flex:none}
+.mj .lbar{flex:1;max-height:32px;font-size:13px;line-height:1.3;padding:1px 0}.mj .lbar u{height:9px}
+.mj .brk{flex:1;max-height:42px;font-size:13px;line-height:1.35;padding:2px 12px;border-top:1px solid var(--garis)}.mj .brk:first-child{border-top:0}.mj .brk small,.mj .sbr{font-size:12.5px}.mj .brk:hover{background:var(--isi)}
+.mj .tb{height:100%;font-size:13px}.mj .tb td{padding:1px 6px;line-height:1.35}.mj .tb th{padding:4px 6px 3px;font-size:12px;height:1px}.mj .tb :is(th,td):first-child{padding-left:12px}.mj .tb :is(th,td):last-child{padding-right:12px}.mj .rk td:first-child{width:auto;max-width:none}.mj tr[data-u]{cursor:pointer}.mj tr[data-u]:hover{background:var(--isi)}
+.mj .snl{flex:1;max-height:64px;min-height:44px;padding:3px 12px;font-size:13px;line-height:1.35;grid-template-columns:minmax(0,6.4em) minmax(0,1fr) 3.6em;gap:0 12px}.mj .snl small,.mj .jlk{font-size:12px;line-height:1.3}.mj .jl{height:17px}.mj .jl::before,.mj .jl i{top:7px}.mj .jl u{top:3px;height:12px}.mj .jl b{top:3px}
+.mj .jdw{flex:1;display:flex;flex-direction:column}.mj .jdw a{flex:1;align-content:center;padding:4px 12px;font-size:13.5px}
+.mj .kv{padding:4px 12px 0}.mj .tip{font-size:13px;min-height:19px}.hsb{flex:none}.hsb .tb td{height:21px}.mj .lbl{font-size:11px;padding:0 5px}
+.mj .kab{flex:1;padding:4px 12px;display:flex;flex-direction:column;justify-content:center}.mj .kab h3{font-size:13.5px;line-height:1.35}.mj .kab h3 small{font-size:12px}.mj .kab p{font-size:12.5px;line-height:1.35;margin:0;-webkit-line-clamp:1}.mj .kab.p2 p{-webkit-line-clamp:2}
+.mj .kosong{margin:auto}
+.crt{display:none}.kaki p{text-wrap:balance}
+.kaki{margin-top:0;padding:8px 20px;font-size:12px;line-height:1.4;border-top:0;gap:6px 24px;align-items:center}
+@media(min-width:900px){.kaki{padding-bottom:10px;column-gap:20px}.kaki nav{gap:4px 14px}}
+@media(min-width:761px){.mj .kab{padding-block:2px}.mj{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:290px}}
+@media(min-width:1000px){.kpl{grid-template-columns:auto minmax(0,1fr) 330px}}
+@media(min-width:1140px){.mj{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:clamp(286px,calc((100dvh - 236px)/2),420px)}}
+@media(min-width:761px) and (max-width:999px){.kpl p{display:none}.kpl{grid-template-columns:auto minmax(0,1fr)}}
+@media(max-width:760px){
+main{padding:8px 14px 6px}.kpl{gap:7px;margin-bottom:7px}.kpl h1{font-size:clamp(15.5px,4.75vw,20px)}.kpl p{display:none}.kpl .carib{min-height:42px}
+.angkap{margin-bottom:0}.hpn{margin:0 -14px;padding:7px 14px;gap:6px}.hpn button{min-height:36px;padding:0 12px;font-size:14px}
+.mj h2{font-size:18px}.mj [data-g=model] h2{display:none}.mj [data-g=model] .pilm1{margin-right:auto;flex:1}.mj .tbs button{min-height:34px;padding:2px 9px}.mj .pilm1{min-height:34px}
+.mj .lbar{flex:none;padding:4.5px 0;font-size:14px}.mj .brk{flex:none;max-height:none;min-height:38px;font-size:14px}.mj .tb{font-size:14px}.mj .rk td{height:35px}.hsb .tb td{height:32px!important}.mj .snl{flex:none;max-height:none;min-height:54px;font-size:14px}.mj .kab{flex:none;padding:7px 12px}.mj .kab h3{font-size:14px}.mj .kab p{font-size:13px;-webkit-line-clamp:2}.mj .jdw a{padding:9px 12px}
+.kaki{padding:10px 14px calc(72px + env(safe-area-inset-bottom));font-size:12px}.kaki nav{gap:4px 14px}}
+</style>
 <link rel="preconnect" href="https://nhbyarsjourxjxtigmrb.supabase.co" crossorigin><link rel="preload" href="data/ringkas.json" as="fetch" crossorigin>
 <script src="situs.js"></script>
 </head>
 <body data-hal="beranda">
 <main>
-<section class="buka1"><div><h1>Riset saham dan sinyal trading di satu tempat</h1><p id="lead">Periksa laporan, valuasi, dan nilai wajar sebuah saham sebelum membuka aplikasi broker, dan ikuti sinyal emas, forex, dan kripto yang seluruh hasilnya terbuka.</p></div>
+<section class="kpl"><h1>Riset saham dan sinyal trading di satu tempat</h1><p>Periksa laporan dan nilai wajar saham sebelum membuka broker, dan ikuti sinyal emas, forex, dan kripto yang hasilnya terbuka.</p>
 <button class="carib" data-cari type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span id="cariT">Cari saham, misalnya BBCA</span><kbd>/</kbd></button></section>
 <p class="galat" id="galat" hidden>Sebagian data belum bisa dimuat. Muat ulang halaman ini.</p>
 <div class="angkap" id="angkap" role="region" aria-label="Harga pasar" tabindex="0"><div><small>Memuat harga pasar</small><b>–</b></div></div>
 <div class="hpn" id="hpn" role="group" aria-label="Pilih isi beranda"></div>
-<div class="meja">
-<section class="pnl k7 on" data-g="pasar" style="min-height:392px"><header><h2>Pasar saham</h2><small id="psT"></small><div class="tbs" id="psB" role="group" aria-label="Pilih bursa"></div></header><div class="psb" id="psr"></div><footer><span id="psK"></span><a href="saham.html">Buka peta pasar</a></footer></section>
-<section class="pnl k5" data-g="sinyal"><header><h2>Sinyal</h2><div class="tbs" id="snB" role="group" aria-label="Pilih status sinyal"></div></header><div id="snr" class="gulirp" style="max-height:352px"><p class="kosong">Memuat sinyal…</p></div><footer><span id="snK"></span><a href="sinyal.html">Semua sinyal</a></footer></section>
-<section class="pnl k7" data-g="model" style="min-height:420px"><header><h2>Peringkat saham</h2><select class="pilm1" id="mdS" aria-label="Model analisis"></select><div class="tbs" id="mdB" role="group" aria-label="Pilih bursa"></div></header><div class="gulir"><table class="tb rk" id="mdr"></table></div><footer><span id="mdK"></span><a id="mdL" href="saham.html#semua-saham">Semua saham</a></footer></section>
-<section class="pnl k5" data-g="hasil"><header><h2>Hasil sinyal</h2><div class="tbs" id="hsB" role="group" aria-label="Pilih rentang waktu"></div></header><div class="kv" id="kurva" style="min-height:210px"></div><div class="gulir"><table class="tb" id="perbot"></table></div><footer><span>1R = risiko satu transaksi</span><a href="kinerja.html">Rekam jejak lengkap</a></footer></section>
-<section class="pnl k4" data-g="ipo"><header><h2>Akan melantai di bursa</h2></header><div id="ipr"></div><footer><span id="ipK"></span><a href="saham.html#ipo">Semua IPO</a></footer></section>
-<section class="pnl k4" data-g="hasil"><header><h2>Baru selesai</h2></header><table class="tb rk" id="baru"></table><footer><span></span><a href="kinerja.html#transaksi">Semua transaksi</a></footer></section>
-<section class="pnl k4" data-g="kabar"><header><h2>Yang berubah</h2></header><div id="log"><p class="kosong">Memuat…</p></div><footer><span></span><a href="sistem.html#pembaruan">Semua pembaruan</a></footer></section>
+<div class="mj">
+<section class="pnl on" data-g="pasar"><header><h2><a href="saham.html">Pasar saham</a></h2><div class="tbs" data-b role="group" aria-label="Pilih bursa"></div></header><div class="isi ps" id="psr"></div></section>
+<section class="pnl" data-g="gerak" aria-label="Saham naik dan turun"><header><div class="tbs" id="gr" role="group" aria-label="Pilih daftar" style="margin-right:auto"></div><div class="tbs" data-b role="group" aria-label="Pilih bursa"></div></header><div class="isi" id="grI"></div></section>
+<section class="pnl" data-g="sinyal"><header><h2><a href="sinyal.html">Sinyal</a></h2><div class="tbs" id="snB" role="group" aria-label="Pilih status sinyal"></div></header><div id="snr" class="isi"><p class="kosong">Memuat sinyal…</p></div></section>
+<section class="pnl" data-g="model"><header><h2><a id="mdL" href="saham.html#semua-saham">Peringkat</a></h2><select class="pilm1" id="mdS" aria-label="Model analisis"></select><div class="tbs" data-b role="group" aria-label="Pilih bursa"></div></header><div class="isi"><table class="tb rk" id="mdr"></table></div></section>
+<section class="pnl" data-g="lain" aria-label="IPO, sinyal selesai, dan pembaruan"><header><div class="tbs" id="lnB" role="group" aria-label="Pilih isi" style="margin-right:auto"></div><a id="lnL" href="saham.html#ipo" style="font-size:13px;font-weight:600;white-space:nowrap;padding:5px 6px">Semua</a></header><div class="isi" id="lnr"><p class="kosong">Memuat…</p></div></section>
+<section class="pnl" data-g="hasil"><header><h2><a href="kinerja.html">Hasil sinyal</a></h2><div class="tbs" id="hsB" role="group" aria-label="Pilih rentang waktu"></div></header><div class="isi" id="hsI"><div class="kv" id="kurva"></div><div class="hsb"><table class="tb" id="perbot"></table></div></div></section>
 </div>
 </main>
 <script>
 "use strict";
-let Q = null, H = [], S = [], bursa = ambil("bursa", "id"), mdl = "wajar", mdP = bursa, sn = "", masa = "30";
+let Q = null, H = [], S = [], bursa = ambil("bursa", "id"), mdl = "wajar", sn = "", masa = "30", grk = "naik", ln = "ipo", LOG = null;
 const pc = (x) => (x == null ? "" : `<em class="${x > 0 ? "naik" : x < 0 ? "turun" : ""}">${x > 0 ? "+" : x < 0 ? "−" : ""}${n(Math.abs(x), 2)}%</em>`), sp = (h) => h.replace("<em", "<span").replace("</em>", "</span>");
-/* ---- pasar ---- */
-const gambarP = () => {
-  const p = Q[bursa], [a, b, c] = p.arah, mx = Math.max(0.5, ...p.sektor.map((x) => Math.abs(x[1]))), brk = (x) => `<a class="brk" href="saham.html#${x[0]}"><span><b>${x[1]}</b><small>${esc(x[2])}</small></span><span>${x[3]}</span>${sp(pc(x[4]))}</a>`;
-  $("psT").textContent = `Penutupan ${p.tgl}`; $("psK").textContent = `${n(p.n)} saham dipantau`;
-  $("psr").innerHTML = `<div><h3>${n(a)} naik, ${n(b)} tetap, ${n(c)} turun</h3><div class="arus" role="img" aria-label="${a} naik, ${b} tetap, ${c} turun"><i style="flex:${a};background:var(--untung)"></i><i style="flex:${b};background:var(--garis)"></i><i style="flex:${c};background:var(--rugi)"></i></div><h3 style="margin:12px 0 4px">Per sektor</h3>${p.sektor.map(([k, v]) => { const w = (Math.abs(v) / mx) * 50; return `<div class="lbar"><span>${k}</span><u><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:var(--${v >= 0 ? "untung" : "rugi"})"></i></u>${sp(pc(v)).replace(",", ",")}</div>`; }).join("")}</div><div><div class="tbs" id="gr" role="group" aria-label="Pilih daftar" style="margin:-4px 0 6px -4px"></div><div id="grI"></div></div>`;
-  let g = "naik"; const isi = () => { $("grI").innerHTML = p[g].map(brk).join(""); }; tbs($("gr"), [["naik", "Naik terbesar"], ["turun", "Turun terbesar"], ["besar", "Terbesar"]], g, (k) => { g = k; isi(); }); isi();
-};
+/* ---- saham: satu pilihan bursa untuk tiga panel ---- */
 const tbs = (el, d, i, f) => { seg(el, d, i, f); el.className = "tbs"; };
-/* ---- peringkat model ---- */
+const pilihB = () => document.querySelectorAll("[data-b]").forEach((el) => tbs(el, [["id", "Indonesia"], ["us", "Amerika"]], bursa, (k) => { bursa = k; simpan("bursa", k); pilihB(); gambarP(); gambarM(); }));
+const gambarP = () => {
+  const p = Q[bursa], [a, b, c] = p.arah, mx = Math.max(0.5, ...p.sektor.map((x) => Math.abs(x[1])));
+  $("psr").innerHTML = `<div class="rgk" title="${n(p.n)} saham dipantau"><b>${n(a)} naik, ${n(b)} tetap, ${n(c)} turun</b><small>${p.tgl}</small></div><div class="arus" role="img" aria-label="${a} naik, ${b} tetap, ${c} turun"><i style="flex:${a};background:var(--untung)"></i><i style="flex:${b};background:var(--garis)"></i><i style="flex:${c};background:var(--rugi)"></i></div>${p.sektor.map(([k, v]) => { const w = (Math.abs(v) / mx) * 50; return `<div class="lbar"><span>${k}</span><u><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:var(--${v >= 0 ? "untung" : "rugi"})"></i></u>${sp(pc(v))}</div>`; }).join("")}`;
+  tbs($("gr"), [["naik", "Naik"], ["turun", "Turun"], ["besar", "Terbesar"]], grk, (k) => { grk = k; gambarP(); });
+  $("grI").innerHTML = p[grk].map((x) => `<a class="brk" href="saham.html#${x[0]}"><span><b>${x[1]}</b><small>${esc(x[2])}</small></span><span>${x[3]}</span>${sp(pc(x[4]))}</a>`).join("");
+};
 const gambarM = () => {
-  const L = Q.model[mdl][mdP], nm = Q.kel.flatMap((x) => x[1]).find((x) => x[0] === mdl);
-  $("mdr").innerHTML = L.length ? `<thead><tr><th>Saham</th><th class="kanan">Harga</th><th class="kanan">${esc(nm[1])}</th><th class="kanan sbn">PER</th><th class="kanan sbn">ROE</th><th class="kanan sbn">Dividen</th></tr></thead><tbody>${L.map((x) => `<tr data-u="${x[0]}"><td><a class="nm" href="saham.html#${x[0]}">${x[1]}</a><small class="sbr">${esc(x[2])}</small></td><td class="kanan">${x[3]}</td><td class="kanan h">${esc(x[5])}</td><td class="kanan sbn">${x[8]}</td><td class="kanan sbn">${x[9]}</td><td class="kanan sbn">${x[10]}</td></tr>`).join("")}</tbody>` : `<tbody><tr><td class="kosong">Model ini baru tersedia untuk saham Amerika Serikat.</td></tr></tbody>`;
-  $("mdK").textContent = nm[2]; $("mdL").href = `saham.html#semua-saham${mdP === "us" ? "-as" : ""}`; $("mdL").textContent = `Semua ${n(Q[mdP].n)} saham`;
+  const L = Q.model[mdl][bursa], nm = Q.kel.flatMap((x) => x[1]).find((x) => x[0] === mdl);
+  $("mdr").innerHTML = L.length ? `<thead><tr><th>Saham</th><th class="kanan">Harga</th><th class="kanan">${esc(nm[1])}</th><th class="kanan">PER</th><th class="kanan sbn">ROE</th><th class="kanan sbn">Dividen</th></tr></thead><tbody>${L.map((x) => `<tr data-u="${x[0]}" title="${esc(x[2])}"><td><a class="nm" href="saham.html#${x[0]}">${x[1]}</a></td><td class="kanan">${x[3]}</td><td class="kanan h">${esc(x[5])}</td><td class="kanan">${x[8]}</td><td class="kanan sbn">${x[9]}</td><td class="kanan sbn">${x[10]}</td></tr>`).join("")}</tbody>` : `<tbody><tr><td class="kosong">Model ini baru tersedia untuk saham Amerika Serikat.</td></tr></tbody>`;
+  $("mdS").title = nm[2]; $("mdL").href = `saham.html#semua-saham${bursa === "us" ? "-as" : ""}`; $("mdL").title = `Semua ${n(Q[bursa].n)} saham`;
+};
+/* ---- IPO, baru selesai, pembaruan ---- */
+const gambarL = () => {
+  tbs($("lnB"), [["ipo", "IPO"], ["baru", "Baru selesai"], ["log", "Yang berubah"]], ln, (k) => { ln = k; gambarL(); }); $("lnL").href = { ipo: "saham.html#ipo", baru: "kinerja.html#transaksi", log: "sistem.html#pembaruan" }[ln];
+  $("lnr").innerHTML = (ln === "ipo" ? (Q ? Q.ipo.map((o) => `<a class="kab" href="saham.html#${o.id}"><h3><span>${esc(o.k)} <span style="font-weight:400">${esc(o.n)}</span></span><small>${o.h ? "Rp" + o.h.map((v) => n(v)).join("–") : esc(o.bursa)}</small></h3><p title="${esc(o.z)}">${o.tg ? `Dicatat ${esc(o.tg)}. ` : ""}${esc(o.z)}</p></a>`).join("") : "")
+    : ln === "baru" ? (H.length ? `<table class="tb rk"><tbody>${H.slice(-10).reverse().map((h) => `<tr><td><b>${esc(h.k)}</b><small class="sbr">${arah(h.d)}</small></td><td class="kanan k">${tgl(h.t1)}</td><td class="kanan h">${RH(h.R, 2)}</td></tr>`).join("")}</tbody></table>` : "")
+    : LOG ? LOG.map((x) => `<a class="kab p2" href="sistem.html#pembaruan"><h3><span>${esc(x.judul)}</span><small>${hr(Date.parse(x.tanggal) / 1e3)}</small></h3><p title="${esc(x.isi)}">${esc(x.isi)}</p></a>`).join("") : "") || '<p class="kosong">Memuat…</p>';
 };
 /* ---- sinyal ---- */
 const gambarS = () => {
@@ -52,30 +91,27 @@ const gambarS = () => {
   tbs($("snB"), [["aktif", `Berjalan ${A.length}`], ["pending", `Menunggu ${P.length}`], ["jadwal", "Jadwal"]], sn, (k) => { sn = k; gambarS(); });
   const url = (s) => `sinyal.html?bot=${s.b}&id=${encodeURIComponent(s.id)}`;
   $("snr").innerHTML = sn === "jadwal" ? `<div class="jdw" id="jdw">${URUT.map((b) => `<a href="sinyal.html?bot=${b}"><b>${BOT[b]}${lbl(b)}</b><span></span><small></small><small></small></a>`).join("")}</div>` : (sn === "aktif" ? A : P).map((s) => { const p = akhir(s); return sn === "aktif" ? `<a class="snl" href="${url(s)}"><span><b>${esc(s.k)}</b><small>${arah(s.d)}, ${lama(Date.now() / 1e3 - s.t)}</small></span><span>${jalur(s)}<span class="jlk"><span>${hrg(s, s.sl)}</span><span>${s.tp == null ? "tutup 23:00" : hrg(s, s.tp)}</span></span></span><span>${RH(rn(s, p))}</span></a>` : `<a class="snl" href="${url(s)}"><span><b>${esc(s.k)}</b><small>${esc(s.side)}</small></span><span>Entry ${hrg(s, s.e)}<small>Stop loss ${hrg(s, s.sl)}, target ${s.tp == null ? "tutup 23:00" : hrg(s, s.tp)}</small></span><span>${pct(p, s.e)}<small style="font-weight:400">ke entry</small></span></a>`; }).join("") || `<p class="kosong">${sn === "aktif" ? "Tidak ada posisi berjalan saat ini." : "Tidak ada order menunggu saat ini."}</p>`;
-  $("snK").textContent = { aktif: "Titik = harga terakhir, dari stop loss ke target", pending: "Batal otomatis bila entry tidak tersentuh", jadwal: "Waktu Indonesia Barat" }[sn]; gerak($("snr")); detak(); if (S.length) segar(Math.max(...S.map((s) => s.u)));
+  $("snr").title = { aktif: "Titik = harga terakhir, dari stop loss ke target", pending: "Batal otomatis bila entry tidak tersentuh", jadwal: "Waktu Indonesia Barat" }[sn]; gerak($("snr")); detak(); if (S.length) segar(Math.max(...S.map((s) => s.u)));
 };
 const detak = () => { const J = $("jdw"); if (J) URUT.forEach((b, i) => { const [t, q] = jadwal(b, Date.now()), e = J.children[i].children, L = S.filter((s) => s.b === b); e[1].textContent = mundur(t - Date.now()); e[2].textContent = q; e[3].textContent = L.length ? `${L.length} sinyal terbuka` : ""; }); };
 /* ---- hasil ---- */
 const gambarH = () => {
-  const L = masa === "semua" ? H : H.filter((h) => h.t1 > Date.now() / 1e3 - masa * 86400); kurva($("kurva"), L, 178);
+  const L = masa === "semua" ? H : H.filter((h) => h.t1 > Date.now() / 1e3 - masa * 86400); $("kurva").innerHTML = ""; kurva($("kurva"), L, innerWidth > 760 ? Math.max(84, $("hsI").clientHeight - 152) : 150);
   $("perbot").innerHTML = `<thead><tr><th>Sistem</th><th class="kanan">Transaksi</th><th class="kanan">Win rate</th><th class="kanan">Hasil</th></tr></thead><tbody>${URUT.map((b) => { const s = stat(L.filter((h) => h.b === b)); return `<tr><td><a class="nm" href="kinerja.html?bot=${b}">${BOT[b]}</a>${lbl(b)}</td><td class="kanan">${s.n}</td><td class="kanan">${wrT(s)}</td><td class="kanan h">${s.n ? RH(s.tot) : "–"}</td></tr>`; }).join("")}</tbody>`;
 };
 document.addEventListener("click", (e) => { const t = e.target.closest("tr[data-u]"); if (t && !e.target.closest("a")) location.href = "saham.html#" + t.dataset.u; });
 document.addEventListener("DOMContentLoaded", () => {
-  const G = [["pasar", "Pasar"], ["model", "Peringkat"], ["sinyal", "Sinyal"], ["hasil", "Hasil"], ["ipo", "IPO"], ["kabar", "Pembaruan"]]; seg($("hpn"), G, "pasar", (k) => { document.querySelectorAll("[data-g]").forEach((x) => x.classList.toggle("on", x.dataset.g === k)); if (k === "hasil" && H.length) gambarH(); }); $("hpn").className = "hpn";
+  const G = [["pasar", "Pasar"], ["gerak", "Naik turun"], ["model", "Peringkat"], ["sinyal", "Sinyal"], ["hasil", "Hasil"], ["lain", "IPO dan kabar"]]; seg($("hpn"), G, "pasar", (k) => { document.querySelectorAll("[data-g]").forEach((x) => x.classList.toggle("on", x.dataset.g === k)); if (k === "hasil" && H.length) gambarH(); }); $("hpn").className = "hpn";
   tbs($("hsB"), [["7", "7 hari"], ["30", "30 hari"], ["semua", "Sejak live"]], masa, (k) => { masa = k; gambarH(); }); setInterval(detak, 1000);
   fetch(document.querySelector("link[as=fetch]").href).then((r) => r.json()).then((j) => {
     Q = j; $("cariT").textContent = `Cari ${n(j.id.n + j.us.n)} saham, misalnya BBCA`;
     $("angkap").innerHTML = j.pasar.map((x) => `<div><small>${x[0]}</small><b>${x[1]}</b>${pc(x[2])}</div>`).join("");
-    const B = [["id", "Indonesia"], ["us", "Amerika Serikat"]]; tbs($("psB"), B, bursa, (k) => { bursa = k; simpan("bursa", k); gambarP(); }); tbs($("mdB"), B, mdP, (k) => { mdP = k; gambarM(); });
-    $("mdS").innerHTML = j.kel.map(([g, a]) => `<optgroup label="${g}">${a.map((m) => `<option value="${m[0]}">${m[1]}</option>`).join("")}</optgroup>`).join(""); $("mdS").value = mdl; $("mdS").onchange = (e) => { mdl = e.target.value; if (!Q.model[mdl][mdP].length) { mdP = "us"; tbs($("mdB"), B, mdP, (k) => { mdP = k; gambarM(); }); } gambarM(); };
-    gambarP(); gambarM(); $("ipK").textContent = `${j.ipo.length} calon emiten`;
-    $("ipr").innerHTML = j.ipo.slice(0, 4).map((o) => `<a class="kab" href="saham.html#${o.id}"><h3><span>${esc(o.k)} <span style="font-weight:400">${esc(o.n)}</span></span><small>${o.h ? "Rp" + o.h.map((v) => n(v)).join("–") : esc(o.bursa)}</small></h3><p>${o.tg ? `Dicatat ${esc(o.tg)}. ` : ""}${esc(o.z)}</p></a>`).join("");
+    $("mdS").innerHTML = j.kel.map(([g, a]) => `<optgroup label="${g}">${a.map((m) => `<option value="${m[0]}">${m[1]}</option>`).join("")}</optgroup>`).join(""); $("mdS").value = mdl; $("mdS").onchange = (e) => { mdl = e.target.value; if (!Q.model[mdl][bursa].length) { bursa = "us"; pilihB(); gambarP(); } gambarM(); };
+    pilihB(); gambarP(); gambarM(); gambarL();
   }).catch(gagal);
-  ulang(() => { terbukaR().then((x) => { S = x; gambarS(); }).catch(gagal); hasil().then((x) => { if (x.length === H.length) return; H = x; gambarH();
-    $("baru").innerHTML = `<tbody>${H.slice(-10).reverse().map((h) => `<tr><td><b class="h">${esc(h.k)}</b><small class="sbr">${arah(h.d)}</small></td><td class="kanan k">${tgl(h.t1)}</td><td class="kanan h">${RH(h.R, 2)}</td></tr>`).join("")}</tbody>`; }).catch(gagal); });
-  supa(`bot_changelog?select=bot,tanggal,judul,isi&tanggal=lte.${new Date(Date.now() + 252e5).toISOString().slice(0, 10)}&order=tanggal.desc,id.desc&limit=4`).then((r) => { $("log").innerHTML = r.map((x) => `<a class="kab" href="sistem.html#pembaruan"><h3><span>${esc(x.judul)}</span><small>${hr(Date.parse(x.tanggal) / 1e3)}</small></h3><p>${esc(x.isi)}</p></a>`).join(""); }).catch(() => {});
-  let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; if (H.length) gambarH(); } });
+  ulang(() => { terbukaR().then((x) => { S = x; gambarS(); }).catch(gagal); hasil().then((x) => { if (x.length === H.length) return; H = x; gambarH(); if (ln === "baru") gambarL(); }).catch(gagal); });
+  supa(`bot_changelog?select=bot,tanggal,judul,isi&tanggal=lte.${new Date(Date.now() + 252e5).toISOString().slice(0, 10)}&order=tanggal.desc,id.desc&limit=4`).then((r) => { LOG = r; if (ln === "log") gambarL(); }).catch(() => {});
+  let w = innerWidth, t = innerHeight, jd; addEventListener("resize", () => { if (innerWidth === w && (w <= 760 || innerHeight === t)) return; w = innerWidth; t = innerHeight; clearTimeout(jd); jd = setTimeout(() => { if (H.length) gambarH(); }, 120); });
 });
 </script>
 </body>
