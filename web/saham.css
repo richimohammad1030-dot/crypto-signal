@@ -167,3 +167,15 @@ main .btn{display:inline-flex;align-items:center;justify-content:center;min-heig
 @media(max-width:600px){.plh2{flex:1 1 100%}.bdt{font-size:13.5px;min-width:calc(96px + var(--n)*128px)}.bdt :is(th,td):first-child{width:100px;padding-left:12px}.bdt :is(th,td){padding-inline:9px}.bdt td>small{display:block;margin-left:0}}
 #depan[data-dp]:not([data-dp=saham]) .bks :is(p,.carib){display:none}#depan[data-dp]:not([data-dp=saham]) .bks{margin:2px 0 0}#depan[data-dp]:not([data-dp=saham]) .bks h1{font-size:clamp(21px,2.4vw,28px)}
 .ujt td,.ujt th{padding:5px 8px!important;white-space:normal!important}.ujt :is(td,th):first-child{padding-left:0!important}.ujt{margin:2px 0 12px;font-size:14px}
+
+/* hasil 20 model per kelompok */
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}.mg>div:empty{display:none}
+.mgk>summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0 5px;font-weight:600;font-size:14px;list-style:none;cursor:pointer;border-bottom:1px solid var(--ink)}.mgk>summary::-webkit-details-marker{display:none}.mgk>summary small{font-weight:400;color:var(--ink2)}.mgk>summary span::after{content:'';display:inline-block;width:6px;height:6px;margin:0 0 2px 9px;border:solid var(--ink3);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.mgk[open]>summary span::after{transform:rotate(-135deg);margin-bottom:-2px}
+.mgk .md>a:first-child{border-top:0!important}#det .mgk .md>*{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 5.8em}
+/* daftar model di Cara hitung */
+.dml{display:grid;grid-template-columns:210px minmax(0,1fr);border-top:1px solid var(--garis)}.dml:first-child{border-top:0}.dml>h3{font-size:14px;padding:11px 16px;background:var(--isi)}.dml>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}:is(.dml,.dm) .kab{border-top:0;padding:9px 16px}:is(.dml,.dm) .kab h3{font-size:15px}:is(.dml,.dm) .kab p{font-size:13.5px}.mgk.dm>summary{padding:10px 16px;background:var(--isi);border-bottom:1px solid var(--garis)}.mgk.dm .kab{border-bottom:1px solid var(--garis)}
+.ptj{font-size:19px;margin:22px 0 8px}@media(min-width:900px){.tnyk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}}
+#mdh .dft a small{display:none}#mdh .dft a{padding:8px 16px}
+.pnl .bdb{margin:12px 16px;background:none;color:var(--ink);border:1px solid var(--garis)}@media(min-width:900px){.bdt :is(th,td):first-child{width:238px}}
+@media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}.mgk>summary{padding:10px 0 9px}.dml>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#det .mgk .md>*{grid-template-columns:minmax(0,1fr) auto}}

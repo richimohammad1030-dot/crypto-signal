@@ -2,7 +2,7 @@
    Model: Workers AI, tanpa kunci API dan tanpa token Claude. Jatah gratis akun 10.000 neuron per hari, pulih 07:00 WIB.
    Tidak menyimpan pertanyaan maupun gambar. Pembatas per pengunjung memakai Cache API (alamat IP disamarkan). */
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const PER_HARI = 20, PER_MENIT = 5, MAKS_TANYA = 600, MAKS_KONTEKS = 11000, MAKS_GAMBAR = 1_400_000;
+const PER_HARI = 20, PER_MENIT = 5, MAKS_TANYA = 600, MAKS_KONTEKS = 15000, MAKS_GAMBAR = 1_400_000;
 
 export const ATURAN = `Anda adalah asisten saham di situs MyTradePro. Pembaca Anda orang awam di Indonesia.
 

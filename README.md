@@ -67,7 +67,9 @@ Perubahan ke bot live ─> hanya setelah pemilik setuju ─> uji kesetaraan ─>
 | `saham/`, `web/data/` | pengambil data halaman Saham dan hasilnya; daftar saham Indonesia di `saham/daftar.json` (disusun `saham/pilih.py`) dan Amerika di `saham/daftar_as.json` (disusun `saham/pilih_as.py`), ditinjau tiap tiga bulan, lalu kodenya ditambahkan ke Google Sheets Harga Pasar MyTradePro |
 | `alat/bangun_web.js` | dijalankan saat situs dibangun: menyusun data ringkas untuk beranda, pencarian, dan aplikasi HP, lalu memberi nama versi pada berkas supaya bisa disimpan lama oleh peramban |
 | `functions/api/tanya.js`, `web/asisten.js`, `wrangler.toml` | asisten AI di halaman Saham: tombol di pojok, server Cloudflare Workers AI (tanpa kunci, jatah gratis harian), 20 pertanyaan per pengunjung per hari |
-| `web/saham-inti.js`, `web/saham.js` | hitungan sepuluh model (dipakai situs dan saat membangun data), dan tampilan halaman Saham |
+| `web/saham-inti.js`, `web/saham.js` | hitungan dua puluh model (dipakai situs dan saat membangun data), dan tampilan halaman Saham |
+| `alat/bahan_model.js` | meringkas bahan model dari berkas rincian menjadi `data/saham-model.js` saat situs dibangun |
+| `alat/uji_model.js` | uji delapan model terhadap harga saham Indonesia 3 dan 5 tahun lalu |
 | `saham/kalender.json` | jadwal tetap 2027 (The Fed, BLS, BEA, BI, BEI, NYSE), ditulis tangan. Perlu diisi ulang tiap Desember, dan diubah bila sumbernya mengubah jadwal |
 | `web/app/` | aplikasi HP: sinyal, saham pantauan, kinerja. Datanya versi ringan; analisis lengkap dibuka di situs |
 | `web/`, `owner/`, `docs/` | situs MyTradePro, Ruang Owner, data dashboard |

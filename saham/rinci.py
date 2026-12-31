@@ -245,6 +245,41 @@ def as_(F, sub, r, baris):
                    "sp": bersih(baris.get("Date added")), "tb": sub.get("fiscalYearEnd") or "", "cik": int(r["cik"])}}
 
 
+def laba_wajar(E, p):
+    """Laba (atau dividen) per saham yang satuannya salah di sumber dikosongkan. E urut dari tahun terlama; p harga saham. Rugi besar yang nyata tetap ada."""
+    asal = E = list(E); E = list(E)
+    for i, x in enumerate(asal):
+        l = [abs(y) for j, y in enumerate(E) if y and j != i]
+        if x and (abs(x) > 100 * p or (len(l) >= 3 and abs(x) > p and abs(x) > 100 * max(l))): E[i] = None
+    if any(x is None and y and abs(y) > 100 * p for x, y in zip(E, asal)): E = [None if x and abs(x) > 5 * p else x for x in E]   # satu tahun salah satuan: tahun lain yang jauh di atas harga ikut diragukan
+    ada = [i for i, x in enumerate(E) if x]                                   # tahun-tahun awal dalam satuan lain: semuanya di bawah seperlimaratus angka berikutnya
+    for n in range(3, len(ada)):
+        a, b = ada[:n], ada[n:]
+        if max(abs(E[i]) for i in a) < min(p / 1e4, min(abs(E[i]) for i in b) / 500):
+            for i in range(b[0]): E[i] = None
+            break
+    return E
+
+
+UANG = ("rev", "gp", "op", "ni", "aset", "modal", "utang", "ocf", "capex", "fcf", "beli", "eb", "kas", "sedia", "piut", "al", "kl", "liab", "rl", "dna", "sga", "rnd", "bunga", "pajak", "divb", "gw", "ivs", "ivl", "inv", "dana")
+
+
+def satuan(j, p):
+    """Tahun yang satuannya salah di sumber (aset, atau penjualan bila aset tidak ada, berbeda lebih dari seribu kali dengan tahun terakhir) dikosongkan."""
+    akhir = next((i for i in range(len(j["th"]) - 1, -1, -1) if j["aset"][i]), None)
+    for i in range(len(j["th"]) - 1):
+        a = j["aset"][i] / j["aset"][akhir] if akhir is not None and j["aset"][i] else j["rev"][i] / j["rev"][-1] if j["rev"][i] and j["rev"][-1] else 1
+        if a > 1000 or 0 < a < 1e-5:
+            aset = bool(j["aset"][i])
+            for k in (*UANG, "eps") if aset else UANG:
+                v = j.get(k)
+                if isinstance(v, list) and len(v) == len(j["th"]) and v[i] is not None and not (not aset and v[-1] and 1e-3 < abs(v[i] / v[-1]) < 1000): v[i] = None
+    for i, v in enumerate(j["modal"][:-1]):
+        if v and j["modal"][-1] and abs(v / j["modal"][-1]) < 1e-5: j["modal"][i] = None
+    j["eps"] = laba_wajar(j["eps"], p); j["dps"] = [None if v and v > 100 * p else v for v in j["dps"]]
+    return j
+
+
 def simpan(folder, isi, semua=None):
     """Tulis berkas yang isinya berubah saja; hrt (tanggal perubahan harga) tidak dihitung sebagai perubahan sendiri. -> jumlah ditulis"""
     os.makedirs(folder, exist_ok=True); n = 0

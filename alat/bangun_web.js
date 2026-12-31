@@ -6,7 +6,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), S = process.argv[2] || "_site", baca = (f) => fs.readFileSync(path.join(S, f), "utf8");
 globalThis.window = globalThis;
-for (const f of ["data/saham-laporan.js", "data/saham-harga.js", "saham-inti.js"]) (0, eval)(baca(f));
+for (const f of ["data/saham-laporan.js", "data/saham-harga.js", "data/saham-model.js", "saham-inti.js"]) (0, eval)(baca(f));
 const Q = MESIN_SAHAM(globalThis.SAHAM_HARGA, globalThis.SAHAM_LAPORAN), { D, DS, M, KM, KEL, I, LW, PT, TG, urut, lulus, kata, rp, f, per, roe, ok, pr, ro } = Q, st = Q.S;
 const tulis = (n, x) => { const t = JSON.stringify(x); fs.writeFileSync(path.join(S, n), t); console.log(n, Math.round(t.length / 1024) + " KB"); };
 const b2 = (v, n = 2) => (v == null || !isFinite(v) ? null : +v.toFixed(n));

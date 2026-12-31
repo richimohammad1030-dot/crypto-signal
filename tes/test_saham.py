@@ -1,5 +1,5 @@
 """Uji data halaman Saham: jam bursa, penahan harga melompat, laba 12 bulan, penggabungan laporan, dan keutuhan berkas."""
-import datetime as dt, json, os, sys, unittest
+import datetime as dt, json, os, subprocess, sys, tempfile, unittest
 from unittest import mock
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(AKAR, "saham"))
@@ -167,6 +167,55 @@ for(const s of D){const T=[...kuat(s),...risiko(s),...GK(s).map(String),...(s.o?
 if(rpk(-.5,{})!=='−Rp0,5'||rpk(-.01,{})!=='Rp0,0')B.push('tanda minus '+rpk(-.5,{})+' '+rpk(-.01,{}));console.log(B.slice(0,12).join('\n'))"""
         o = subprocess.run(["node", "-e", f"const A='{akar}';" + js], capture_output=True, text=True, check=True).stdout.strip()
         self.assertEqual(o, "")
+
+class Model20(unittest.TestCase):
+    """Dua puluh model: susunan, sumber, dan bahan hitungannya."""
+    @classmethod
+    def setUpClass(c):
+        c.d = tempfile.mkdtemp(); subprocess.run(["cp", "-r", os.path.join(AKAR, "web", "data"), c.d], check=True)
+        subprocess.run(["node", os.path.join(AKAR, "alat", "bahan_model.js"), c.d], check=True, capture_output=True)
+        kode = """const fs=require('fs');globalThis.window=globalThis;for(const f of [%r+'/data/saham-laporan.js',%r+'/data/saham-harga.js',%r+'/data/saham-model.js',%r+'/web/saham-inti.js'])(0,eval)(fs.readFileSync(f,'utf8'));
+const Q=MESIN_SAHAM(SAHAM_HARGA,SAHAM_LAPORAN),{D,M,KM,KEL,USK,kata}=Q,h={};for(const k of KM)for(const u of [0,1]){const A=D.filter(s=>!!s.us===!!u).map(s=>M[k].x(s));h[k+u]=[1,0,-1,null].map(v=>A.filter(o=>o.v===v).length).concat(A.filter(o=>o.v!==null&&(/NaN|undefined|Infinity/.test(o.a+o.b+kata(k,o)))).length)}
+console.log(JSON.stringify({km:KM,kel:KEL.flatMap(x=>x[1]),usk:[...USK],h,l:Object.fromEntries(KM.map(k=>[k,[M[k].k.length,M[k].c.length,M[k].l]]))}))""" % (c.d, c.d, c.d, AKAR)
+        c.o = json.loads(subprocess.run(["node", "-e", kode], capture_output=True, text=True, check=True).stdout)
+
+    def test_susunan_dan_sumber(self):
+        o = self.o; self.assertEqual(len(o["km"]), 20); self.assertEqual(sorted(o["km"]), sorted(o["kel"]))
+        for k, (a, b, l) in o["l"].items():
+            self.assertGreaterEqual(min(a, b), 2, k); self.assertGreaterEqual(len(l), 1, k)
+            for x in l: self.assertRegex(x[3], r"^https?://", k)
+
+    def test_hasil_wajar(self):
+        for k in self.o["km"]:
+            for u in "01":
+                lolos, tengah, tidak, kosong, rusak = self.o["h"][k + u]; self.assertEqual(rusak, 0, k)
+                if u == "0" and k in self.o["usk"]: self.assertEqual(lolos + tengah + tidak, 0, k)
+                else: self.assertGreater(lolos + tengah + tidak, 150, k); self.assertGreater(lolos, 0, k)
+
+    def test_hitungan_bahan(self):
+        kw = [["2024-03-31", 10, 100], ["2024-06-30", 11, 100], ["2024-09-30", 12, 100], ["2024-12-31", 13, 100], ["2025-03-31", 11, 110], ["2025-06-30", 13, 110], ["2025-09-30", 13, 110], ["2025-12-31", 15, 110], ["2026-03-31", 21, 120]]
+        j = dict(th=[2024, 2025], rev=[400, 440], ni=[46, 52], ocf=[50, 72], aset=[500, 600], al=[200, 210], kl=[100, 110], rl=[90, 120], op=[60, 70], liab=[300, 300], divb=[None, 20], beli=[None, 30], kw=kw)
+        kode = "console.log(JSON.stringify(require(%r).hitung({us:1,bank:0,sek:'Industri',mc:1000,d:1,lb:10},%s)))" % (os.path.join(AKAR, "alat", "bahan_model.js"), json.dumps(j))
+        a = json.loads(subprocess.run(["node", "-e", kode], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(a[0], 450); self.assertAlmostEqual(a[1], -20 / 600, 4); self.assertAlmostEqual(a[2], .2, 4); self.assertAlmostEqual(a[3], round(10 / .57735, 1), 1)
+        self.assertAlmostEqual(a[4], (1.2 * 100 + 1.4 * 120 + 3.3 * 70 + 440) / 600, 3); self.assertEqual(a[5:], [300, 50])
+
+
+class Satuan(unittest.TestCase):
+    """Angka yang satuannya salah di sumber dikosongkan; rugi besar yang nyata tetap ada."""
+    def test_laba(self):
+        f = rinci.laba_wajar
+        self.assertEqual(f([7.5, 11, 107010, 13.8, 21.7, 39], 2840), [7.5, 11, None, 13.8, 21.7, 39])
+        self.assertEqual(f([-97962, 13560, 6216, 115408, 9.6], 77), [None] * 4 + [9.6])
+        self.assertEqual(f([.01, .05, .1, .16, 241.4], 2280), [None] * 4 + [241.4])
+        for tetap in ([30.75, 21.4, -45.56, -136.4, -32.86, 1.1, 410.3, 6.62], [-5.26, -139.32, 29.26, -49.97, -998.26, None, 33.36, 7.57], [20.9, 19.6, 28, -.87, -335.9, 20.1]): self.assertEqual(f(tetap, 44), tetap)
+
+    def test_data_tersimpan(self):
+        T = umum.baca(umum.F_LAPORAN, "SAHAM_LAPORAN")
+        for m, ip in (("id", 4), ("us", 3)):
+            for r in T[m]:
+                for v in r[10]: self.assertFalse(v and abs(v) > 100 * r[ip], (r[0], v))
+
 
 if __name__ == "__main__":
     unittest.main()

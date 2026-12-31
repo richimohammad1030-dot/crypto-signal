@@ -118,19 +118,19 @@ def satu_id(k):
     # laba per saham sebagian tahun di sumber belum disesuaikan pecah saham (saham/rinci.py): disamakan dengan jumlah saham sekarang
     N, M = baris(u, "Laba bersih", n), baris(u, "Modal (Equity)", n); it = [i for i, (_, a) in enumerate(kol) if not a]
     pk = rinci.pecah([int(kol[i][0]) for i in it], [E[i] for i in it], [N[i] for i in it], [M[i] for i in it], d["marketCap"] / p, next((M[i] for i, (_, a) in enumerate(kol) if a), None))
-    fy = {t: v / pk.get(t, 1) for t, v in fy.items()}
+    fy = {t: v / pk.get(t, 1) for t, v in fy.items()}; fy0 = fy[lab]; fy = {t: v for t, v in zip(sorted(fy), rinci.laba_wajar([fy[t] for t in sorted(fy)], p)) if v is not None}
     dps = q.get("dividendPerShare") or 0; jd = jadwal(c); dps = jd if jd > 1.1 * dps else dps                 # Makmur kadang belum memasukkan dividen terakhir
     F_ = max([1, *pk.values()]); F_ = round(F_) if abs(F_ / round(F_) - 1) < .06 else F_
     if F_ > 1.8 and e > 0 and dps > e and .1 <= dps / e / F_ <= 1: dps /= F_                                   # dividen sebelum pecah saham
     if k in DIVIDEN and dt.date.today().isoformat() < DIVIDEN[k][1]: dps = DIVIDEN[k][0]
-    y = [fy.get(t) for t in range(lab - 9, lab + 1)]; t3 = [v for v in y[-3:] if v is not None]; a3 = sum(t3) / len(t3)
+    y = [fy.get(t) for t in range(lab - 9, lab + 1)]; t3 = [v for v in y[-3:] if v is not None]; a3 = sum(t3) / len(t3) if t3 else e
     r1, r2 = e / b * 100, q.get("returnOnEquity") or 0; Y, qq = max(Q); ganti = (Y - 1, 4) not in Q and qq < 4
     cat = "rugi" if e <= 0 else "beda" if not ganti and abs(r1 - r2) > 3 and not (r2 and .67 <= r1 / r2 <= 1.5) else "puncak" if a3 <= 0 or e > 1.5 * a3 else ""
     w = re.search(r"\|Situs web\|([^|]+)\|", c); w = re.sub(r"^https?://", "", w[1].strip()).strip("/ ").lower() if w else ""
-    try: RINCI["id"][k] = rinci.id_(c, d, lab, pk, k)
+    try: RINCI["id"][k] = rinci.satuan(rinci.id_(c, d, lab, pk, k), p)
     except Exception as x: print("rincian", k, "dilewati:", type(x).__name__, str(x)[:80])
     return [k, bersih(NAMA.get(k) or re.sub(r"\s*\(Persero\)|\s*Tbk\.?|^PT\.?\s+", "", d["name"])), next(v for a, v in SEKTOR if a in d["sector"]), bersih(d.get("subIndustry") or d.get("subSector")),
-            p, bulat(e), bulat(b, 1 if b < 1000 else 0), bulat(dps), bulat(tumbuh(e, b, dps, fy[lab], G_ID), 4), None if "Keuangan" in d["sector"] else q.get("currentRatio"),
+            p, bulat(e), bulat(b, 1 if b < 1000 else 0), bulat(dps), bulat(tumbuh(e, b, dps, fy0, G_ID), 4), None if "Keuangan" in d["sector"] else q.get("currentRatio"),
             [None if v is None else bulat(v, 1 if abs(v) < 100 else 0) for v in y], sum(1 for t in range(lab - 9, lab + 1) if (dv.get(t) or 0) > 0), int(k in DAFTAR["lq45"]), cat,
             w if re.fullmatch(r"[a-z0-9.\-]+\.[a-z]{2,}(/[\w\-/]*)?", w) and k != "ISAT" else "", bulat(d["marketCap"] / 1e12, 1), int(k in KOM), int(d["subSector"] == "Bank"), f"{BULAN[qq * 3 - 1]} {Y}", lab, *tambahan_id(u, kol, n, q, "Keuangan" in d["sector"], lab, (d["marketCap"], p), pk)]
 
@@ -201,10 +201,11 @@ def amerika():
                 r, log = sec.hitung_as([x], T); gagal += [f"{a} ({b})" for a, b in log]
                 if not r: continue
                 if r[0]["catat"] == "beda" or not r[0]["ey"]: gagal.append(f"{x['k']} (laba per saham tidak cocok)"); continue
+                ey = r[0]["ey"]; rapi = rinci.laba_wajar([v for _, v in ey], x["p"]); r[0]["ey"] = [a for a, v in zip(ey, rapi) if v is not None or a is ey[-1]]
                 R += r; c = C[x["k"]]; r[0]["s"] = x["s"]
                 try:
                     F = json.load(open(os.path.join(T, x["k"] + ".json"), encoding="utf8"))["facts"]; sec.gabung(F, x["k"], T)
-                    RINCI["us"][x["k"]] = rinci.as_(F, daftar_laporan(x["cik"]), r[0], {"Exchange": BURSA.get(c["bursa"], c["bursa"]), "GICS Sub-Industry": x["sub"], "Headquarters Location": c["hq"], "Founded": c["berdiri"], "Date added": c["masuk"]}); time.sleep(0 if os.environ.get("SAHAM_SEC") else .2)
+                    RINCI["us"][x["k"]] = rinci.satuan(rinci.as_(F, daftar_laporan(x["cik"]), r[0], {"Exchange": BURSA.get(c["bursa"], c["bursa"]), "GICS Sub-Industry": x["sub"], "Headquarters Location": c["hq"], "Founded": c["berdiri"], "Date added": c["masuk"]}), x["p"]); time.sleep(0 if os.environ.get("SAHAM_SEC") else .2)
                 except Exception as e: print("rincian", x["k"], "dilewati:", type(e).__name__, str(e)[:80])
             except Exception as e: gagal.append(f"{x['k']} ({type(e).__name__}: {str(e)[:50]})")
             finally:
