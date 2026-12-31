@@ -1,18 +1,22 @@
 {
  "coins": {
   "BTC": {
-   "pend": null,
+   "pend": [
+    1,
+    51691.63,
+    47485.412206481116
+   ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 6.118,
-    "ext": 0.962,
-    "trend": 1.941,
-    "dist": 6.406,
-    "mom20": 3.264,
+    "slpct": 8.137,
+    "ext": 5.024,
+    "trend": 0.7,
+    "dist": 1.072,
+    "mom20": 9.608,
     "rank": 0,
     "btc": 1,
-    "skor": 4
+    "skor": 2
    }
   },
   "ETH": {
@@ -165,12 +169,14 @@
    }
   },
   "NEAR": {
-   "pend": [
+   "pend": null,
+   "pos": [
     1,
     2.663,
-    2.2262797240535384
+    2.2262797240535384,
+    1798686000,
+    0.43672027594646146
    ],
-   "pos": null,
    "conv": "MEDIUM",
    "feat": {
     "slpct": 16.4,
@@ -188,7 +194,7 @@
    "pos": [
     -1,
     0.11,
-    0.1137,
+    0.1124,
     1798455600,
     0.0075255430150903135
    ],
@@ -223,21 +229,21 @@
   "LTC": {
    "pend": [
     -1,
-    35.88,
-    39.01729310812896
+    36.06,
+    39.39530165715512
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.744,
-    "ext": 1.844,
-    "trend": 1.287,
-    "dist": 10.99,
-    "mom20": -11.639,
+    "slpct": 9.249,
+    "ext": 0.178,
+    "trend": 1.116,
+    "dist": 11.465,
+    "mom20": -11.921,
     "rank": 14,
     "btc": -1,
     "skor": 0,
-    "fund": 9.257204166666668e-06
+    "fund": 1.1202041666666667e-05
    }
   },
   "UNI": {
@@ -288,11 +294,7 @@
    }
   },
   "HBAR": {
-   "pend": [
-    -1,
-    0.04378,
-    0.048164477905103024
-   ],
+   "pend": null,
    "pos": null,
    "conv": "LOW",
    "feat": {
@@ -324,13 +326,7 @@
   },
   "SHIB": {
    "pend": null,
-   "pos": [
-    -1,
-    3.02e-06,
-    3.15e-06,
-    1798488000,
-    2.4246060568610806e-07
-   ],
+   "pos": null,
    "conv": "LOW",
    "feat": {
     "slpct": 8.028,
@@ -345,18 +341,22 @@
    }
   },
   "ENA": {
-   "pend": null,
+   "pend": [
+    1,
+    0.139,
+    0.12038981629556783
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.659,
-    "ext": 0.558,
-    "trend": 1.633,
-    "dist": 6.417,
-    "mom20": 42.695,
+    "slpct": 13.389,
+    "ext": 3.107,
+    "trend": 0.182,
+    "dist": 3.439,
+    "mom20": 39.957,
     "rank": 22,
     "btc": 1,
-    "skor": 1
+    "skor": 0
    }
   },
   "QNT": {
@@ -375,18 +375,22 @@
    }
   },
   "AAVE": {
-   "pend": null,
+   "pend": [
+    1,
+    100.21,
+    88.34050802325258
+   ],
    "pos": null,
-   "conv": "HIGH",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 7.574,
-    "ext": 0.663,
-    "trend": 0.778,
-    "dist": 6.03,
-    "mom20": 9.676,
+    "slpct": 11.845,
+    "ext": 2.998,
+    "trend": 0.18,
+    "dist": 1.388,
+    "mom20": 9.432,
     "rank": 23,
     "btc": 1,
-    "skor": 2
+    "skor": 1
    }
   },
   "ONDO": {
@@ -493,16 +497,16 @@
    "pend": [
     1,
     0.2734,
-    0.23830368627981935
+    0.23683518804242815
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 12.837,
-    "ext": 2.814,
-    "trend": 0.178,
-    "dist": 3.214,
-    "mom20": 29.391,
+    "slpct": 13.374,
+    "ext": 3.131,
+    "trend": 0.27,
+    "dist": 2.538,
+    "mom20": 30.249,
     "rank": 29,
     "btc": 1,
     "skor": 0
@@ -525,11 +529,7 @@
    }
   },
   "SKY": {
-   "pend": [
-    -1,
-    0.03926,
-    0.04344524106643638
-   ],
+   "pend": null,
    "pos": null,
    "conv": "LOW",
    "feat": {
@@ -623,18 +623,22 @@
    }
   },
   "JST": {
-   "pend": null,
+   "pend": [
+    1,
+    0.19527,
+    0.17663537011414276
+   ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 5.761,
-    "ext": 1.48,
-    "trend": 2.275,
-    "dist": 13.659,
-    "mom20": 2.205,
+    "slpct": 9.543,
+    "ext": 4.757,
+    "trend": 2.21,
+    "dist": 4.362,
+    "mom20": 29.068,
     "rank": 37,
-    "btc": 0,
-    "skor": 1
+    "btc": 1,
+    "skor": 0
    }
   },
   "ALGO": {
@@ -813,7 +817,7 @@
    }
   }
  },
- "last_ts": 1798678800,
+ "last_ts": 1798686000,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -824,7 +828,11 @@
   "date": "2026-12-31",
   "new": [
    "NEARUSDT",
-   "WLDUSDT"
+   "WLDUSDT",
+   "BTCUSDT",
+   "ENAUSDT",
+   "AAVEUSDT",
+   "JSTUSDT"
   ],
   "upd": {
    "LTCUSDT": [
@@ -839,6 +847,14 @@
    ],
    [
     "ASTERUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "HBARUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "SKYUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1545,6 +1561,15 @@
    0.54,
    0.595,
    -0.623
+  ],
+  [
+   "SHIB",
+   -1,
+   1798488000,
+   1798686000,
+   3.02e-06,
+   3.1e-06,
+   -0.33
   ]
  ],
  "digest_key": "2026-12-31-1",
@@ -1608,28 +1633,10 @@
     "sym": "XLMUSDT",
     "d": -1
    },
-   "SHIB": {
-    "id": "swing-819b714a9cbb",
-    "t": 1798488247,
-    "sym": "SHIBUSDT",
-    "d": -1
-   },
    "LTC": {
     "id": "swing-84c1e52dfa5e",
     "t": 1798545833,
     "sym": "LTCUSDT",
-    "d": -1
-   },
-   "HBAR": {
-    "id": "swing-8da7d78d4473",
-    "t": 1798574641,
-    "sym": "HBARUSDT",
-    "d": -1
-   },
-   "SKY": {
-    "id": "swing-9fdf01688917",
-    "t": 1798574641,
-    "sym": "SKYUSDT",
     "d": -1
    },
    "NEAR": {
@@ -1643,15 +1650,41 @@
     "t": 1798675450,
     "sym": "WLDUSDT",
     "d": 1
+   },
+   "BTC": {
+    "id": "swing-f5115ac0abdf",
+    "t": 1798689835,
+    "sym": "BTCUSDT",
+    "d": 1
+   },
+   "ENA": {
+    "id": "swing-d1be1710b362",
+    "t": 1798689835,
+    "sym": "ENAUSDT",
+    "d": 1
+   },
+   "AAVE": {
+    "id": "swing-f2ffdbaca0e6",
+    "t": 1798689835,
+    "sym": "AAVEUSDT",
+    "d": 1
+   },
+   "JST": {
+    "id": "swing-f23c54e6eb43",
+    "t": 1798689835,
+    "sym": "JSTUSDT",
+    "d": 1
    }
   },
-  "t": 1798682586
+  "t": 1798689835
  },
  "monitor": {
   "faktor": 1.0,
-  "pf": 1.313,
-  "n": 77,
-  "t": 1798682586
+  "pf": 1.278,
+  "n": 78,
+  "t": 1798689788
  },
- "fund_gagal": []
+ "fund_gagal": [
+  "QNT"
+ ]
 }
