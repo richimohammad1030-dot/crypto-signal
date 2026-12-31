@@ -50,7 +50,7 @@ let gambar = "", mentah = null, lalu = [], sibuk = null, sejak = 0;
 
 /* teks model -> HTML aman: paragraf, daftar, tebal */
 const rapi = (t) => {
-  const tb = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, ""), o = []; let L = [], G = [];
+  const tb = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, "").replace(/(^|[\s(])\*(\S(?:[^*]*\S)?)\*(?=$|[\s).,;:])/g, "$1$2"), o = []; let L = [], G = [];
   const tuang = () => { if (L.length) { o.push(`<ul>${L.map((x) => `<li${x[0] ? ' class="d"' : ""}>${tb(x[1])}</li>`).join("")}</ul>`); L = []; } if (G.length) { o.push(`<p>${G.map(tb).join("<br>")}</p>`); G = []; } };
   for (const b of t.replace(/\r/g, "").split("\n")) {
     const l = b.match(/^(\s*)(?:[-*•]|\d+[.)])\s+(.*)/);

@@ -154,5 +154,19 @@ class Asisten(unittest.TestCase):
         a = (pathlib.Path(__file__).resolve().parent.parent / "functions/api/tanya.js").read_text()
         self.assertIn("modal bersih itu apa", a); self.assertNotIn("Hanya bahas saham", a)
 
+
+class Kalimat(unittest.TestCase):
+    """Kalimat dan angka untuk semua saham harus masuk akal, apa pun datanya."""
+    def test_semua_saham(self):
+        import pathlib, subprocess
+        akar = pathlib.Path(__file__).resolve().parent.parent
+        js = r"""const fs=require('fs');globalThis.window=globalThis;for(const f of['data/saham-laporan.js','data/saham-harga.js','saham-inti.js'])(0,eval)(fs.readFileSync(A+'/web/'+f,'utf8'));
+const{D,M,KM,kuat,risiko,ringkas,GK,roe,rpk}=MESIN_SAHAM(SAHAM_HARGA,SAHAM_LAPORAN),B=[],P=/(Rp|\$|[\s(])-\d|Rp−|\$−|NaN|undefined|Infinity|\bnull\b|\s,|,,|\.\.|\b[1-9]\d{2,}% di bawah|−0(,0+)?%/;
+for(const s of D){const T=[...kuat(s),...risiko(s),...GK(s).map(String),...(s.o?ringkas(s,kuat(s),risiko(s)):[]),...KM.flatMap(k=>{const o=M[k].x(s);return[String(o.a),String(o.b)]})];for(const t of T)if(P.test(t))B.push(s.k+': '+t);
+ if(s.e<0&&M.wajar.x(s).v!==null)B.push(s.k+': rugi tetapi punya nilai wajar');if(M.wajar.x(s).v===1&&roe(s)>60)B.push(s.k+': lolos dengan ROE '+roe(s));if(new Set(risiko(s)).size!==risiko(s).length)B.push(s.k+': risiko ganda')}
+if(rpk(-.5,{})!=='−Rp0,5'||rpk(-.01,{})!=='Rp0,0')B.push('tanda minus '+rpk(-.5,{})+' '+rpk(-.01,{}));console.log(B.slice(0,12).join('\n'))"""
+        o = subprocess.run(["node", "-e", f"const A='{akar}';" + js], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(o, "")
+
 if __name__ == "__main__":
     unittest.main()

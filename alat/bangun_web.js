@@ -41,7 +41,7 @@ tulis("data/cari.json", D.map((s) => [s.id, s.k, s.n, s.us ? 1 : 0]));
 /* ---- aplikasi HP: [kode, nama, sektor, harga, perubahan, PER, PBV, ROE, dividen %, nilai wajar, model lolos, model dihitung, nilai pasar (miliar), tertinggi, terendah, laba 12 bulan terhadap tahun buku %] ---- */
 for (const p of ["id", "us"]) {
   const A = [...DS(p)].sort((a, b) => b.mc - a.mc), sek = [...new Set(A.map((s) => s.sek))].sort();
-  tulis(`data/hp-${p}.json`, { tgl: TG(p), sek, s: A.map((s) => { const l = lulus(s), w = M.wajar.x(s); return [s.k, s.n, sek.indexOf(s.sek), s.p, b2(s.ch), s.cat !== "beda" && s.e > 0 ? b2(per(s), 1) : null, s.b > 0 ? b2(s.p / s.b) : null, ok(s) ? b2(roe(s), 1) : null, b2((s.d / s.p) * 100, 1), w.n ? b2(w.n, s.us ? 2 : 0) : null, l[0], l[1], b2(s.mc * 1000, 0), s.hi || null, s.lo || null, s.e0 > 0 && s.cat !== "beda" ? b2((s.e / s.e0 - 1) * 100, 0) : null]; }) });
+  tulis(`data/hp-${p}.json`, { tgl: TG(p), sek, s: A.map((s) => { const l = lulus(s), w = M.wajar.x(s); return [s.k, s.n, sek.indexOf(s.sek), s.p, b2(s.ch), s.cat !== "beda" && s.e > 0 ? b2(per(s), 1) : null, s.b > 0 ? b2(s.p / s.b) : null, ok(s) ? b2(roe(s), 1) : null, b2((s.d / s.p) * 100, 1), w.n ? b2(w.n, s.us ? 2 : 0) : null, l[0], l[1], b2(s.mc * 1000, 0), s.hi || null, s.lo || null, s.e0 > 0 && s.cat !== "beda" ? b2((s.e / s.e0 - 1) * 100, 0) : null, w.v === null ? w.b : w.pk === 2 ? "modal bersihnya sangat kecil" : w.pk ? "labanya sedang jauh di atas biasanya" : null]; }) });
 }
 
 /* ---- kepala semua halaman: ikon, alamat resmi, dan pratinjau saat tautannya dibagikan; peta situs untuk mesin pencari ---- */
