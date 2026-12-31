@@ -1,0 +1,36 @@
+🔬 CARI MESIN FX BARU · PENUTUP · Kamis 31 Des, sesi 19:23
+
+Putusan: BELUM KETEMU. Dari 42 ide yang diuji sejak 24 Des, tidak ada yang lolos T1-T8. Target "ketemu sebelum 31 Des" tidak tercapai.
+
+1️⃣ Dua ide terakhir malam ini, dua-duanya gagal
+• R46 · Laporan persediaan minyak AS → dolar Kanada: 6 versi. Versi utama Sharpe +0,11 (syarat +0,70), PF 1,04 (syarat 1,15), untung 2 dari 6 tahun. Arahnya benar, tetapi untung kotor 0,036R habis oleh biaya 0,029R.
+• R47 · Bursa saham Tiongkok tutup → dolar Australia & Selandia Baru: 8 versi, semua rugi. Versi utama Sharpe −0,38, untung 4 dari 11 tahun.
+
+2️⃣ Hasil seluruh pencarian
+• Hanya 2 ide yang cukup kuat untuk dibuka di data uji, dan keduanya gagal di sana: mesin belajar (+1,01 jadi −0,40) dan ikut saham unggul (+0,93 jadi +0,28).
+• Pola yang berulang: hasil sebelum biaya sekitar nol, atau arahnya benar tetapi untungnya habis oleh biaya.
+• Data uji dibuka 1 dari 6 kali. Susunan TRIO + pelengkap 0 dari 2, karena tidak ada pelengkap yang sah.
+
+3️⃣ Mesin terbaik tetap TRIO (2015 - Nov 2026, risiko 0,75%)
+❌ T1 tahun minus: 2023 −12,5%
+🟡 T2 adaptif: monitor ada, walk-forward khusus TRIO belum
+✅ T3 profit factor: 1,31
+✅ T4 win rate: 57%
+✅ T5 pertumbuhan: +11,1% per tahun
+✅ T6 drawdown: 16,9%
+❌ T7 rugi beruntun: 11 (batas 10)
+✅ T8 frekuensi: 4,3 trade per minggu
+Kelemahan besar: bila biaya naik 0,05R per trade, PF turun ke 1,09, untung tinggal +3,4% per tahun, dan drawdown 26%.
+
+4️⃣ Uji maju Kuartal 1 2027
+Hanya TRIO, sudah jalan di bayangan sejak 24 Des (baru 1 trade tutup, −0,13%; belum bisa dinilai). Dinilai setelah 30 trade dan 8 minggu, sekitar 18 Februari. Kalau lulus pun, tahun 2023 tetap minus di sejarah, jadi T1 tetap gagal.
+
+5️⃣ Usulan Januari
+• Pencarian lanjut di sesi Riset Bot FX (Rabu & Minggu). Berikutnya R48: beli bersih investor asing di bursa Taiwan. Cadangan: R49 simpanan bank sentral asing di Fed, R50 persediaan obligasi dealer AS.
+• Biaya nyata TRIO dicatat per trade di bayangan, karena biaya paling menentukan nasibnya.
+• Mesin baru harus lolos paling lambat 27 Januari supaya uji majunya selesai sebelum 31 Maret.
+• Syarat tidak dilonggarkan.
+
+⚠️ Yang perlu Anda tahu: peluang FX lolos T1-T9 pada 31 Maret kecil. Aturan Anda tetap berlaku: belum lolos → bot FX live berhenti dan modal pindah ke bot yang lolos. Belum ada yang perlu diputuskan sekarang, dan bot live tidak diubah.
+
+Tugas pencarian 2x sehari ini dimatikan setelah laporan ini, sesuai rencana.

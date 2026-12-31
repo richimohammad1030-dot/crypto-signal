@@ -57,7 +57,11 @@ Permintaan pemilik (24 Des 2026): mesin FX baru dicari dulu dan ditargetkan kete
 | R43 | Bayaran gejolak mata uang (tambahan 30 Des) | FRED EVZCLS (gejolak tersirat opsi EUR/USD, harian Nov 2007 - 11 Mar 2025; akses dicek. **Data berhenti Mar 2025, jadi mesinnya tidak bisa dipasang** kecuali ada pengganti; BPVIX/JYVIX di CBOE ditolak 403) | Mata uang yang perlindungannya murah dibanding gejolak nyatanya cenderung menguat [Della Corte, Ramadorai & Sarno 2016, JFE]. Hanya satu pasangan. Prioritas rendah |
 | R44 | SELESAI, gagal. Hari Bank Jepang (BOJ) membeli obligasi (tambahan 30 Des malam) | boj.or.jp/en/statistics/boj/fm/ope/m_release/YYYY/ (berkas bulanan; daftar dicek: lengkap 2003 - Nov 2026, jadi ada di kesepuluh tahun UJI). Format berganti: htm 2002-2009, pdf 2010 - Mei 2013, zip Jun 2013-2016, xlsx sesudahnya. Hanya satu berkas xlsx yang sudah dibuka: tabel pembelian obligasi ada; **htm, pdf, zip BELUM dicoba dibaca** | BOJ mengumumkan pembelian obligasi pemerintah sekitar 10:10 Tokyo (08:10 WIB) di hari tertentu: uang baru masuk dan yield tertahan -> JPY melemah; jumlah dipotong dari pembelian sebelumnya -> JPY menguat. Harian, bisa ditutup 23:00 WIB. Beda dari R40 (Fed, tahun UJI kurang) dan R11/R11B (keputusan suku bunga). Awas: jam pengumuman belum dicek ke sumber; hampir tiap hari sejak 2013 sehingga perlu pembanding hari tanpa pembelian; uji PEMBACA berkas dulu, hitung jumlah hari per tahun, baru tulis pra-daftar |
 | R45 | SELESAI, gagal. Posisi dealer, manajer aset, dan dana spekulatif terpisah (tambahan 30 Des malam) | CFTC Traders in Financial Futures: fin_fut_txt_2006_2016.zip (akses dicek, terbuka) + fut_fin_txt_YYYY.zip | Laporan lama (R12, F5) mencampur manajer aset dengan dana spekulatif. Manajer aset pelan dan searah berminggu-minggu; dana spekulatif mudah dipaksa keluar. Mingguan dan serumpun R12/R36: harapan rendah |
-| R46 | Laporan persediaan minyak AS, Rabu 10:30 New York (tambahan 30 Des malam) | EIA (akses BELUM dicek) + m5 WTI, USDCAD, CADJPY | Kabar persediaan mengubah harga minyak dalam menit; CAD lebih lambat karena tidak semua pedagang mata uang memantaunya. Beda dari R13 (gerak minyak tanpa jadwal). Awas: ±52 kejadian/tahun, WTI baru mulai Nov 2010 sehingga PILIH pendek; reaksi rilis data (R31) dan minyak -> CAD (R13) sama-sama gagal: harapan rendah |
+| R46 | SELESAI, gagal. Laporan persediaan minyak AS, Rabu 10:30 New York (tambahan 30 Des malam) | EIA (akses BELUM dicek) + m5 WTI, USDCAD, CADJPY | Kabar persediaan mengubah harga minyak dalam menit; CAD lebih lambat karena tidak semua pedagang mata uang memantaunya. Beda dari R13 (gerak minyak tanpa jadwal). Awas: ±52 kejadian/tahun, WTI baru mulai Nov 2010 sehingga PILIH pendek; reaksi rilis data (R31) dan minyak -> CAD (R13) sama-sama gagal: harapan rendah |
+| R47 | SELESAI, gagal. Bursa saham Tiongkok tutup -> AUD/NZD (31 Des malam) | Yahoo 000001.SS, ^HSI | Lihat Status |
+| R48 | Arus asing harian di bursa Taiwan (tambahan 31 Des malam) — **berikutnya** | twse.com.tw rwd/en/fund/BFI82U?type=day&dayDate=YYYYMMDD&response=json: beli bersih investor asing per hari. Akses dicek: 2006 dan 2026 menjawab; satu dari empat permintaan berjeda 3 detik mendapat halaman blokir, jadi unduh jauh lebih pelan dan ulangi yang gagal. Kelengkapan BELUM dicek | Investor asing masuk dan keluar dari saham Asia berhari-hari berturut-turut; arus masuk = selera risiko naik -> AUD/NZD menguat, JPY melemah. Angka terbit sore waktu Taipei (jam persis BELUM dicek), jadi trade D+1 07:00-23:00 WIB. Harian dan bisa ditutup 23:00. Beda dari R18 (arus investor Jepang, mingguan) dan R38 (ritel) |
+| R49 | Simpanan obligasi bank sentral asing di Fed (tambahan 31 Des malam) | FRED WSEFINTL1 dan WMTSECL1, mingguan sejak Des 2002 s.d. sekarang (akses dicek) | Simpanan naik = bank sentral asing baru membeli dolar untuk menahan mata uangnya, lalu menukar sebagian ke EUR/AUD/JPY; simpanan turun = dolar dijual. Belum pernah dipakai. Mingguan, jadi satu rumpun dengan R21/R23: harapan rendah |
+| R50 | Persediaan obligasi dealer utama AS (tambahan 31 Des malam) | markets.newyorkfed.org/api/pd (daftar seri terbuka, 1.539 seri; definisi seri berganti beberapa kali, sambungannya BELUM dicek) | Persediaan dealer penuh = kemampuan menanggung risiko habis -> dolar lebih mahal dipinjam -> USD menguat. Pengganti R39 karena datanya masih terbit. Mingguan: harapan rendah |
 | R15 | Gabungan | pelengkap yang lolos | TRIO + pelengkap, risiko rata, `trio.mesin_akhir()` |
 
 Boleh mengganti urutan atau menambah keluarga bila ada alasan ekonomi tertulis di pra-daftar.
@@ -100,7 +104,9 @@ Catatan data (25 Des): AUDJPY HistData 2012 hanya berisi 7-22 Okt; WTIUSD jarang
 | R27 | 30 Des 19:23 | GAGAL di PILIH: 8 varian, semua minus −0,06..−1,44 (utama −1,16, 2/11 tahun); sebelum biaya ±0. UJI tersegel |
 | R44 | 31 Des 13:23 | GAGAL di PILIH: berkas BOJ 2006-2016 terbaca lengkap (45-121 hari pembelian/tahun), 4 varian, semua minus −0,39..−1,41 (utama −0,39, 4/11 tahun); sebelum biaya pun minus dan tidak lebih baik daripada hari tanpa pembelian. UJI tersegel |
 | R45 | 31 Des 13:23 | GAGAL di PILIH (2008-2016): 8 varian, utama Sharpe −0,23, PF 0,96, 4/9 tahun; terbaik "manajer aset melawan dana spekulatif, 13 minggu, menginap" +0,48, PF 1,19, 7/9 tahun, tetangganya rugi. Varian harian +0,005..+0,010R lawan biaya 0,013R. UJI tersegel |
-| Penutup | berikutnya (31 Des 19:23) | Tulis putusan sesuai bagian Penutup. Sisa antrean untuk Januari: R46 (akses EIA belum dicek), R23 (prioritas rendah), R39 & R43 (data berhenti, tidak bisa dipasang) -> antrean hampir habis, tulis 3 ide baru |
+| R46 | 31 Des 19:23 | GAGAL di PILIH (2011-2016): 6 varian, utama (sesudah laporan API) Sharpe +0,11, PF 1,04, 2/6 tahun; lainnya −0,03..−0,67. Arah benar (+0,036R sebelum biaya, hari biasa +0,004R) tetapi biaya 0,029R. UJI tersegel |
+| R47 | 31 Des 19:23 | GAGAL di PILIH: 8 varian, semua minus −0,38..−1,05 (utama −0,38, 4/11 tahun); sebelum biaya ±0. UJI tersegel |
+| Penutup | 31 Des 19:23 | **BELUM KETEMU**, lihat bagian Penutup. Sisa antrean: R48 (berikutnya), R49, R50, R23; R39 & R43 tidak bisa dipasang karena datanya berhenti |
 
 ## Sesudah 31 Desember (pemilik, 28 Des 2026: cari terus sampai ketemu yang paling bagus)
 1. Pencarian tidak punya batas tanggal. Sejak 1 Januari dikerjakan sesi Riset Bot FX (Rab & Min dini hari), satu keluarga per sesi. Sesi tambahan harian menunggu izin pemilik.
@@ -111,5 +117,33 @@ Catatan data (25 Des): AUDJPY HistData 2012 hanya berisi 7-22 Okt; WTIUSD jarang
 6. Ide habis = tulis 3 ide baru beserta alasan ekonominya, jangan mengulang yang gagal dengan nama lain.
 7. Aturan 31 Maret untuk bot live tetap: belum lolos -> bot live berhenti. Pencarian mesin tidak ikut berhenti.
 
-## Penutup 31 Desember
-Sesi terakhir menulis putusan: **KETEMU** (nama mesin, tabel T1–T8, mulai uji maju 1 Jan) atau **BELUM KETEMU** (kandidat terbaik yang tetap diuji di Q1, kekurangannya, dan apa yang akan dicoba berikutnya). Aturan 31 Maret tetap berlaku: belum lolos → FX stop dan modal pindah ke bot yang lolos.
+## Penutup 31 Desember 2026: BELUM KETEMU
+Tidak ada mesin, sendiri maupun sebagai pelengkap TRIO, yang lolos T1-T8 pada 2015-2026.
+
+**Yang diuji.** 42 keluarga: R1-R9 (24 Des pagi) dan 33 keluarga R10-R47 (24-31 Des). R34 (data tidak cukup) dan R40 (tidak layak) tidak dijalankan.
+- Lolos PILIH lalu dibuka di UJI: 2 (R8 mesin belajar +1,01; R22 ikut saham unggul +0,93). R9 (R8 + data makro, +0,93) tidak dibuka karena tidak menambah apa pun pada R8. R8 dan R22 gagal di UJI (−0,40 dan +0,28).
+- Paling dekat di antara yang gagal di PILIH: R11 reaksi bank sentral +1,00 (hanya 14,5 kejadian per tahun; gagal diulang di bank lain, R11B), R18 arus modal Jepang +0,60, R45 manajer aset +0,48 (menginap), R25 komoditas +0,42, R21 pendanaan dolar +0,41, R10 yield 2 tahun +0,40.
+- Pembukaan UJI: **1 dari 6** dalam agenda ini (R22), ditambah R8 sebelum agenda. Susunan TRIO + pelengkap: **0 dari 2**, karena tidak pernah ada pelengkap yang sah.
+- Pola yang berulang: sebelum biaya hasilnya umumnya sekitar nol, atau arahnya benar tetapi untungnya (±0,01-0,04R per trade) tidak lebih besar daripada biaya (±0,01-0,06R). Dugaan sebabnya: data umum sudah masuk harga sebelum kita bisa masuk.
+
+**Mesin terbaik: TRIO + monitor** (0,75% per trade; dihitung ulang 31 Des dengan `trio.py nilai`, 2015 - Nov 2026)
+| Target | Syarat | Biaya normal | Stres (+0,05R per trade) |
+|---|---|---|---|
+| T1 tahun minus | 0 | GAGAL: 2023 −12,5% | GAGAL: 2019, 2021, 2023, 2025 |
+| T2 adaptif | walk-forward + monitor | SEBAGIAN: monitor ada; aturan tetap, belum ada walk-forward khusus TRIO | – |
+| T3 PF | > 1,1 | lolos 1,31 | GAGAL 1,09 |
+| T4 win rate | >= 40% | lolos 57% | lolos 53% |
+| T5 pertumbuhan | >= 10%/tahun | lolos +11,1% | GAGAL +3,4% |
+| T6 drawdown | <= 20% | lolos 16,9% | GAGAL 26,2% |
+| T7 rugi beruntun | <= 10 | GAGAL 11 | GAGAL 11 |
+| T8 frekuensi + susulan | >= 3/minggu | lolos 4,3/minggu, ada susulan | lolos |
+
+Standar 2027: win rate 57% dan pertumbuhan 11,1% terpenuhi, PF 1,31 belum (syarat 1,5).
+
+**Uji maju Kuartal 1 2027**: hanya TRIO, sudah berjalan di bayangan sejak 24 Des (per data 30 Des: 1 trade tutup, −0,13%; belum bisa dinilai). Syarat terkunci di PRADAFTAR.md: >= 30 trade dan >= 8 minggu, total > 0, PF > 1,1, DD <= 10%, rugi beruntun <= 10, lebih baik daripada bot FX live. Lulus uji maju **tidak** menghapus gagal T1: 2023 tetap minus di sejarah.
+
+**Usulan Januari**
+1. R48 lebih dulu (harian, bisa tutup 23:00 WIB, sumber data baru), lalu R49, R50, R23. Satu keluarga per sesi Riset Bot FX.
+2. Catat biaya nyata TRIO per trade di bayangan (spread dan selip saat masuk dan keluar). TRIO rapuh terhadap biaya, jadi ini menentukan nasibnya lebih daripada ide baru. Ini pengukuran, bukan melonggarkan uji stres.
+3. Mesin baru harus lolos paling lambat 27 Januari supaya 8 minggu uji maju selesai sebelum 31 Maret. Lewat dari itu pencarian tetap jalan, tetapi tidak menolong keputusan 31 Maret.
+4. Syarat tidak dilonggarkan: setelah 42 keluarga, peluang lolos karena kebetulan makin besar. Aturan 31 Maret tetap: belum lolos -> bot FX live berhenti dan modal pindah ke bot yang lolos.
