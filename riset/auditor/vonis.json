@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2027-01-01 00:19 WIB",
+ "tanggal": "2027-01-02 00:25 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,7 +23,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru -0.5/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru -0.3/6 mgg, 0/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
@@ -93,8 +93,8 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.2/6 mgg, 5/30 trade (±4.0/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 13 Feb 2027)"
+     "bukti": "uji maju baru 1.4/6 mgg, 5/30 trade (±3.6/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 19 Feb 2027)"
     },
     "B5": {
      "status": "ok",
@@ -139,7 +139,7 @@
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3 ditambal; uji maju paling cepat 13 Feb 2027"
+   "perkiraan": "setelah celah A1, A3 ditambal; uji maju paling cepat 19 Feb 2027"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -162,7 +162,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.0/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.1/6 mgg, 0/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
@@ -233,12 +233,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.5/6 mgg, 8/30 trade (±5.3/mgg)",
+     "bukti": "uji maju baru 1.7/6 mgg, 9/30 trade (±5.5/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 01 Feb 2027)"
     },
     "B5": {
      "status": "ok",
-     "bukti": "live -3.20R vs ekspektasi +0.90R (z -1.66)",
+     "bukti": "live -2.55R vs ekspektasi +1.01R (z -1.33)",
      "tindakan": ""
     },
     "B6": {

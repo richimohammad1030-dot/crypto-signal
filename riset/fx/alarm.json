@@ -1,7 +1,7 @@
 {
- "tanggal": "2026-12-31",
+ "tanggal": "2027-01-01",
  "alarm": [
-  "PENANTANG SIAP (4, P ≥ 0,90): F012 ACAK snr0.75/1.5 B3 er5 atas q0.7 w0.5 monPF pair 730h<1.1 → sesi berikutnya WAJIB walk-forward + bayangan"
+  "PENANTANG SIAP (3, P ≥ 0,90): F028 ACAK NFP w0.5 atas ACAK lintas F012x5 w0.67 + F026 jeda- #2026123 → sesi berikutnya WAJIB walk-forward + bayangan"
  ],
  "info": [
   "live: minggu lalu -0.67R · minggu ini -1.51R",
