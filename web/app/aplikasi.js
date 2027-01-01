@@ -76,7 +76,8 @@ const lukis = (x) => {
     if (k.classList.contains("belum") && !b) { k.classList.remove("letup"); void k.offsetWidth; k.classList.add("letup"); }
     k.classList.toggle("belum", b); el[i].r.textContent = b ? "antre" : R(r); el[i].r.style.color = b ? "var(--ink2)" : r > 0 ? "var(--untung)" : "var(--rugi)";
   });
-  $("jamT").textContent = tgl(t); $("waktu").value = x * 1000; $("waktu").style.setProperty("--p", x * 100 + "%");
+  const kt = x < 1 ? "Putar ulang" : "36 jam terakhir"; if ($("jamK").textContent !== kt) $("jamK").textContent = kt;      // judul di atasnya selalu keadaan sekarang
+  $("jamT").textContent = x < 1 ? "Saat " + tgl(t) : tgl(t); $("waktu").value = x * 1000; $("waktu").style.setProperty("--p", x * 100 + "%");
 };
 const henti = () => { cancelAnimationFrame(jl); jl = 0; $("main").innerHTML = IM; $("main").setAttribute("aria-label", "Putar ulang pergerakan"); };
 const putar = (x0) => { const t0 = performance.now() - x0 * 7000, f = (t) => { const x = Math.min(1, Math.max(0, (t - t0) / 7000)); lukis(x); if (x < 1) jl = requestAnimationFrame(f); else henti(); }; $("main").innerHTML = IP; $("main").setAttribute("aria-label", "Jeda"); jl = requestAnimationFrame(f); };
