@@ -4,16 +4,16 @@
    "pend": [
     1,
     51691.63,
-    48622.49164208006
+    49372.78183542085
    ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 5.937,
-    "ext": 1.049,
-    "trend": 1.23,
-    "dist": 6.431,
-    "mom20": 3.701,
+    "slpct": 4.486,
+    "ext": 2.079,
+    "trend": 1.528,
+    "dist": 7.671,
+    "mom20": 3.776,
     "rank": 0,
     "btc": 1,
     "skor": 4
@@ -105,7 +105,7 @@
    "pos": [
     1,
     845.0,
-    808.6,
+    812.2,
     1798552800,
     81.20672683753571,
     {
@@ -203,7 +203,7 @@
    "pos": [
     -1,
     0.11,
-    0.1123,
+    0.1121,
     1798455600,
     0.0075255430150903135
    ],
@@ -257,19 +257,19 @@
    "pend": [
     1,
     5.059,
-    4.588779545661689
+    4.6576799911718965
    ],
    "pos": null,
-   "conv": "HIGH",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 9.295,
-    "ext": 3.276,
-    "trend": 2.016,
-    "dist": 4.474,
-    "mom20": 25.846,
+    "slpct": 7.933,
+    "ext": 4.442,
+    "trend": 2.322,
+    "dist": 4.306,
+    "mom20": 27.514,
     "rank": 15,
     "btc": 1,
-    "skor": 2
+    "skor": 1
    },
    "rev_pend": false
   },
@@ -477,11 +477,7 @@
    }
   },
   "ASTER": {
-   "pend": [
-    -1,
-    0.3687,
-    0.3919290936446224
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -548,19 +544,15 @@
    "rev_pend": false
   },
   "SKY": {
-   "pend": [
-    -1,
-    0.03996,
-    0.04384150986861243
-   ],
+   "pend": null,
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 9.713,
-    "ext": 0.991,
-    "trend": 0.447,
-    "dist": 6.987,
-    "mom20": -6.511,
+    "slpct": 8.722,
+    "ext": 0.26,
+    "trend": 0.477,
+    "dist": 8.608,
+    "mom20": -5.022,
     "rank": 31,
     "btc": -1,
     "skor": -1,
@@ -585,19 +577,15 @@
    "rev_pend": false
   },
   "ICP": {
-   "pend": [
-    -1,
-    1.311,
-    1.4338930649066048
-   ],
+   "pend": null,
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 9.374,
-    "ext": 2.384,
-    "trend": 0.515,
-    "dist": 5.208,
-    "mom20": 8.607,
+    "slpct": 9.237,
+    "ext": 0.252,
+    "trend": 0.533,
+    "dist": 7.399,
+    "mom20": 6.196,
     "rank": 33,
     "btc": -1,
     "skor": -1,
@@ -606,35 +594,44 @@
    "rev_pend": false
   },
   "ARB": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.0928,
+    0.10153901251611312
+   ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 15.93,
-    "ext": 1.964,
-    "trend": 0.919,
-    "dist": 4.504,
-    "mom20": 13.446,
+    "slpct": 9.417,
+    "ext": 3.041,
+    "trend": 2.087,
+    "dist": 3.296,
+    "mom20": 1.733,
     "rank": 34,
-    "btc": 1,
-    "skor": 0,
-    "fund": 1.8287555555555558e-06
+    "btc": -1,
+    "skor": -1,
+    "fund": 3.456431944444445e-06
    },
    "rev_pend": false
   },
   "MORPHO": {
-   "pend": null,
+   "pend": [
+    -1,
+    1.238,
+    1.362297112355993
+   ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 12.171,
-    "ext": 10.443,
-    "trend": 3.033,
-    "dist": 2.118,
-    "mom20": 12.098,
+    "slpct": 10.04,
+    "ext": 0.849,
+    "trend": 0.726,
+    "dist": 16.798,
+    "mom20": -16.836,
     "rank": 35,
-    "btc": 0,
-    "skor": -2
+    "btc": -1,
+    "skor": -1,
+    "fund": 1.1754143055555555e-05
    },
    "rev_pend": false
   },
@@ -675,16 +672,16 @@
    "pend": [
     1,
     0.1229,
-    0.1086331831214739
+    0.11134073869789216
    ],
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
-    "slpct": 11.608,
-    "ext": 0.33,
-    "trend": 1.328,
-    "dist": 6.729,
-    "mom20": 10.9,
+    "slpct": 9.405,
+    "ext": 0.842,
+    "trend": 1.442,
+    "dist": 7.821,
+    "mom20": 13.415,
     "rank": 38,
     "btc": 1,
     "skor": 1
@@ -692,19 +689,23 @@
    "rev_pend": false
   },
   "POL": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.05326,
+    0.05776872484571045
+   ],
    "pos": null,
-   "conv": "HIGH",
+   "conv": "LOW",
    "feat": {
-    "slpct": 7.518,
-    "ext": 1.754,
-    "trend": 1.066,
-    "dist": 5.463,
-    "mom20": 14.626,
+    "slpct": 8.465,
+    "ext": 1.716,
+    "trend": 0.689,
+    "dist": 3.495,
+    "mom20": 10.414,
     "rank": 39,
-    "btc": 1,
-    "skor": 2,
-    "fund": 7.873986111111112e-06
+    "btc": -1,
+    "skor": -1,
+    "fund": 1.1510365277777777e-05
    },
    "rev_pend": false
   },
@@ -863,7 +864,7 @@
    "rev_pend": false
   }
  },
- "last_ts": 1798783200,
+ "last_ts": 1798801200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -873,7 +874,10 @@
  "day_log": {
   "date": "2027-01-01",
   "new": [
-   "ICPUSDT"
+   "ICPUSDT",
+   "ARBUSDT",
+   "MORPHOUSDT",
+   "POLUSDT"
   ],
   "upd": {
    "SKYUSDT": [
@@ -884,6 +888,18 @@
   "cancel": [
    [
     "AAVEUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ASTERUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "SKYUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ICPUSDT",
     "trend sudah tidak searah (EMA)"
    ]
   ]
@@ -1601,7 +1617,7 @@
    -0.33
   ]
  ],
- "digest_key": "2027-01-01-1",
+ "digest_key": "2027-01-01-2",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1680,38 +1696,40 @@
     "sym": "UNIUSDT",
     "d": 1
    },
-   "ASTER": {
-    "id": "swing-c47024120016",
-    "t": 1798733046,
-    "sym": "ASTERUSDT",
-    "d": -1
-   },
-   "SKY": {
-    "id": "swing-ba2484d6cc2c",
-    "t": 1798733046,
-    "sym": "SKYUSDT",
-    "d": -1
-   },
    "ALGO": {
     "id": "swing-1ed68595df8b",
     "t": 1798733046,
     "sym": "ALGOUSDT",
     "d": 1
    },
-   "ICP": {
-    "id": "swing-e368021bd12c",
-    "t": 1798747438,
-    "sym": "ICPUSDT",
+   "ARB": {
+    "id": "swing-c4cce95a6768",
+    "t": 1798790646,
+    "sym": "ARBUSDT",
+    "d": -1
+   },
+   "MORPHO": {
+    "id": "swing-d84ed74bd7a8",
+    "t": 1798805022,
+    "sym": "MORPHOUSDT",
+    "d": -1
+   },
+   "POL": {
+    "id": "swing-9157cc560a65",
+    "t": 1798805022,
+    "sym": "POLUSDT",
     "d": -1
    }
   },
-  "t": 1798788798
+  "t": 1798805022
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.26,
   "n": 79,
-  "t": 1798788798
+  "t": 1798804973
  },
- "fund_gagal": []
+ "fund_gagal": [
+  "QNT"
+ ]
 }
