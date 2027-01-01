@@ -15,6 +15,9 @@ Bayangan (maks 3 kandidat, ATURAN_BERSAMA E.3): (I-25 GAGAL konfirmasi 2018-2019
        dengan ukuran 0,5x bila biaya/R ex-ante > 1,5 x MED (MED = 0,0204R, median order 2020-21; eksperimen/capex_2026-12-04b.py):
        A cr = (taker+maker) x limit / (A_SL x ATR15m), B cr = (taker+maker) x limit / (B_SL x ATR H1), revenge cr = 2 x taker x close / r0.
        Bobot pasca-trade (slot tidak berubah). Kolom MS = milestone (juara + I51) sejak tanggal sama, kolom SZ = SZ1.5.
+  C6 kandidat (sejak 2 Jan 2027 00 UTC, rencana 2027 01-C6, eksperimen/c6_2027-01-02.py): juara dengan modul B hanya koin
+       peringkat 1-25 (portofolio disimulasikan ulang), B-short bobot 0,5x, keluar WAKTU/RSI lewat limit di close (isi candle
+       berikutnya bila tersentuh = maker, jika tidak market di close berikutnya). Dibanding juara (tanpa I-51/SZ1.5) sejak tanggal sama.
 Penilaian strategi hanya dari akumulasi >= 4-8 minggu (intraday: >= 60 trade sebelum usulan).
 Pemakaian: python riset/intraday/bayangan.py <repo> <data_dir>"""
 import bisect, calendar, collections, datetime as dt, json, os, sys, time
@@ -160,3 +163,25 @@ ms = [o["R"] for o, _ in SZ_J + SZ_R]; sz = [o["R"] * w for o, w in SZ_J + SZ_R]
 print(f"Kandidat SZ1.5 bersyarat (I-56) sejak 4 Des: milestone {len(ms)} trade {sum(ms):+.2f}R · SZ1.5 {sum(sz):+.2f}R "
       f"({sum(1 for _, w in SZ_J + SZ_R if w < 1)} trade 0,5x) · menunggu auditor independen")
 print("Kandidat: naik uji-maju bila >= 6 minggu & lebih baik dari juara; gagal bila 8 minggu tidak lebih baik")
+# ---- C6 (01-C6, sejak 2 Jan 2027): B koin 1-25 + B-short 0,5x + keluar non-SL dengan limit
+try:
+    MULAI_C6 = calendar.timegm((2027, 1, 2, 0, 0, 0)); _sim0 = bi.sim
+    def _sim_c6(D, i0, d, lim, r0, tp, vb, hb, rx, P_):
+        r, nxt = _sim0(D, i0, d, lim, r0, tp, vb, hb, rx, P_)
+        if r.get("filled") and r["why"] in ("WAKTU", "RSI"):
+            T_ = D["T"]; k = int(np.searchsorted(T_, r["t_exit"] - 900)) + 1
+            if k < len(T_):
+                px = r["exit"]; hit = (D["H"][k] >= px) if d == 1 else (D["L"][k] <= px)
+                r["R"] += ((P_["TAKER"] - P_["MAKER"]) / 100 * r["entry"] / r0) if hit else d * (float(D["C"][k]) - px) / r0
+        return r, nxt
+    bi.sim = _sim_c6
+    _rk = {c: i for i, c in enumerate(sb.COINS)}
+    _od = [o for o in bi.orders(H1, M15, P) if not (o["m"] == "B" and _rk.get(o["c"], 999) >= 25)]
+    bi.sim = _sim0
+    _, _tk = bi.portfolio(_od, sb.COINS, P["CAP"], P["PEND"])
+    c6 = [o for o in _tk if o["t"] >= MULAI_C6 and o["t_exit"] < now]
+    c6R = sum(o["R"] * (0.5 if o["m"] == "B" and o["d"] == -1 else 1.0) for o in c6)
+    uj = [o for o in ref if o["t"] >= MULAI_C6 and o["t_exit"] < now]
+    print(f"Kandidat C6 (B koin 1-25, B-short 0,5x, tutup limit) sejak 2 Jan 2027: juara {len(uj)} trade {sum(o['R'] for o in uj):+.2f}R · C6 {len(c6)} trade {c6R:+.2f}R")
+except Exception as e:
+    print(f"Kandidat C6: GAGAL dihitung ({type(e).__name__}: {e})")

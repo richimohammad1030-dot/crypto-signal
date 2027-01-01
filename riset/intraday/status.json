@@ -4,7 +4,7 @@
   "t2": true,
   "t9": true,
   "keyakinan": 85,
-  "fokus": "27 Des: audit kode SZ1.5 riset vs live: aturan sama. Versi live lolos T1-T9 (22 Des, juga dengan funding HL). Uji maju versi live sejak 21 Des.",
+  "fokus": "2 Jan 2027: 01-C6 diuji (pra-daftar baru; PF bot list 1,31 -> 1,39, R/thn -4%, 2024-skrg hanya 1,21 -> 1,24) dan masuk bayangan sejak 2 Jan. Uji maju versi live v3-ms sejak 21 Des (9 trade, -2,5R) tidak diganggu.",
   "skill": {
     "nama": "SNR (skill 1, T10) — satu-satunya skill aktif",
     "tahap": 2,
@@ -143,9 +143,17 @@
       "status": "selesai"
     }
   ],
-  "sesi_terakhir": "2026-12-18",
+  "sesi_terakhir": "2027-01-02",
   "_catatan": "Status intraday untuk dashboard. Diperbarui sesi riset intraday (file ini ikut tersalin ke main). Blocker: menunggu/akan_datang/selesai.",
   "mitigasi_sl": [
+    {
+      "penyebab": "SL live 7 hari (harian 1 Jan 23:46): 4 SL dari 9 trade (-2,55R) — LONJAKAN 3 (PUMP 2x khusus koin, TAO ikut pasar 28 Des), CELAH 1 (UNI B-long searah normal, historis 34% → normal)",
+      "jumlah": 4,
+      "analisis": "CELAH berulang 28 hari: B-short searah/normal 4/4 SL (historis 32%, n 292; binomial ≈ 1% tetapi diuji di banyak kategori dan n 4) dan B-long searah/normal 3/5 (historis 34%; ≈ 0,2). Live = replay beda 0. B-short sudah diuji 12 Des (I-59 WF P 0,53 gagal).",
+      "mitigasi": "C6 (bayangan sejak 2 Jan): B-short 0,5x + B hanya koin 1-25 — mengurangi bobot kelompok yang menyumbang SL klaster; bukan saringan baru",
+      "uji": "eksperimen/c6_2027-01-02.py (pra-daftar c6_2027-01-02_pradaftar.md)",
+      "status": "diuji"
+    },
     {
       "penyebab": "SL live 7 hari (harian 11 Des): 5 SL B-short — 3 LONJAKAN pasar 6 Des 19:45 (BTC/ETH/BNB serentak), 2 CELAH 7 Des (ETH/BTC isi candle sama 09:00, B-short searah BTC, ATR rel rendah)",
       "jumlah": 5,
@@ -387,6 +395,20 @@
       "durasi_menit": 40,
       "token": "tidak terukur",
       "target": "T1-T9 tetap (tidak naik/turun); T10 add-on tetap belum (IM013/IM014 WF gagal); ATURAN H B-short diaudit (tidak ada aksi lolos)"
+    },
+    {
+      "tanggal": "2027-01-02",
+      "jenis": "OPEX",
+      "durasi_menit": 25,
+      "token": "tidak terukur",
+      "target": "T1-T9 tetap; 01-C6 jalan (PF backtest 1,31 -> 1,39, di bayangan); 01-T4/01-C8 belum disentuh"
     }
-  ]
+  ],
+  "rencana": {
+    "01-C6": {
+      "status": "jalan",
+      "hasil": "2 Jan: diuji ulang (sumber 1,42 tak ditemukan, pra-daftar baru): juara bot list PF 1,31 -> C6 1,39 (2020-23 1,39->1,50; 2024-skrg 1,21->1,24), R/thn 38,0->36,3 (2024-skrg 26,6->21,6), stres 1,26->1,34, 0 thn minus. Lolos pra-daftar -> bayangan sejak 2 Jan",
+      "tanggal": "2027-01-02"
+    }
+  }
 }

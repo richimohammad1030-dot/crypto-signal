@@ -1,0 +1,29 @@
+<b>RISET INTRADAY</b>
+Sabtu, 2 Jan 2027 · sesi terjadwal
+────────────────────
+<b>KESEHATAN</b>
+<pre>Harian 1 Jan 23:46  OK
+Live = replay       beda 0
+Uji maju v3-ms      9 trade
+ sejak 21 Des       -2,5R
+ (syarat 6 mgg/30)  belum</pre>
+SL 7 hari: 4 dari 9 (3 lonjakan,
+1 celah normal). Pola B-short
+4/4 SL: n kecil, belum bermakna.
+
+<b>01-C6 (PF intraday)</b>
+────────────────────
+<pre>           PF    R/thn
+juara     1,31   +38,0
+C6        1,39   +36,3
+2024-skrg 1,21 -> 1,24
+ R/thn    26,6 -> 21,6
+stres     1,26 -> 1,34</pre>
+B koin 1-25, B-short 0,5x,
+tutup limit. Pra-daftar baru
+(sumber 1,42 tak ditemukan).
+Lolos -> masuk bayangan 2 Jan.
+Belum capai 1,42 / S1 1,5.
+
+Bot live tidak diubah.
+Belum: 01-T4, 01-C8, SNR baru.
