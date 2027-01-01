@@ -863,7 +863,7 @@
    "rev_pend": false
   }
  },
- "last_ts": 1798786800,
+ "last_ts": 1798794000,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -1710,15 +1710,13 @@
     "d": -1
    }
   },
-  "t": 1798790646
+  "t": 1798797785
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.26,
   "n": 79,
-  "t": 1798790594
+  "t": 1798797785
  },
- "fund_gagal": [
-  "QNT"
- ]
+ "fund_gagal": []
 }
