@@ -136,8 +136,8 @@ const EKO = (() => {
     };
     R.innerHTML && (q(".ek-df").innerHTML = '<p class="ek-ks">Memuat jadwal\u2026</p>');
     const mulai = () => muat().then(() => { if (S.v === "tanggal" && !S.t) S.t = kini(); gambar(); segar().then((n) => n && gambar()); }).catch(() => { q(".ek-df").innerHTML = '<p class="ek-ks">Kalender belum bisa dimuat. Periksa koneksi internet, lalu buka lagi.</p>'; });
-    mulai(); let lalu = Date.now();
-    setInterval(async () => { if (document.hidden || !R.offsetParent || !A.length) return; if (perlu() || Date.now() - lalu > 6e5) { lalu = Date.now(); if (await segar()) { const y = q(".ek-df").scrollTop; gambar(); q(".ek-df").scrollTop = y; } } }, 45e3);
+    mulai(); let lalu = Date.now(), sdh = -1;
+    setInterval(async () => { if (document.hidden || !R.offsetParent || !A.length) return; let u = 0; if (perlu() || Date.now() - lalu > 6e5) { lalu = Date.now(); u = await segar(); } const n = A.filter(lewat).length; if (u || n !== sdh) { sdh = n; const y = q(".ek-df").scrollTop; gambar(); q(".ek-df").scrollTop = y; } }, 30e3);
     return { pasar: (p) => { S.p = p; S.k = S.bur = ""; S.t = S.v === "tanggal" ? kini() : null; S.b = kini().slice(0, 7); S.n = 7; S.l = 0; if (A.length) gambar(); }, segar: () => { if (Date.now() - waktu > 36e5) { J = null; mulai(); } else if (A.length) segar().then((n) => n && gambar()); } };
   };
   const ringkas = (x) => ({ bunga: "Bunga", inflasi: "Inflasi", kerja: "Kerja", tumbuh: "Ekonomi", belanja: "Ritel", opsi: "Opsi", jaringan: "Jaringan" })[x.kel] ? `${x.mu.split(" ")[0]} ${{ bunga: "bunga", inflasi: "inflasi", kerja: "kerja", tumbuh: "ekonomi", belanja: "ritel", opsi: "opsi", jaringan: "jaringan" }[x.kel]}` : x.jd;
