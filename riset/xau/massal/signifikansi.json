@@ -1852,5 +1852,35 @@
   "P_semua": 0.651,
   "P_oos": 0.521,
   "siap": false
+ },
+ "X020 ACAK pdr2 s1.0 tpNone jam10 buf0.5 w0.5 kunci(6, 0.5, 0.1)": {
+  "tanggal": "2027-01-01",
+  "P_semua": 0.588,
+  "P_oos": 0.364,
+  "siap": false
+ },
+ "X019 ACAK kunci-runtun N4 b0.5 k0.05 mon(365, 1.0, 0.25) kombo1.0": {
+  "tanggal": "2027-01-01",
+  "P_semua": 0.552,
+  "P_oos": 0.147,
+  "siap": false
+ },
+ "X021 ACAK modul2 IDw0.75+VCEw1.0 rezim(1, 1) kunci(4, 0.75, 0.2)": {
+  "tanggal": "2027-01-01",
+  "P_semua": 0.775,
+  "P_oos": 0.764,
+  "siap": false
+ },
+ "X021 ACAK modul2 IDw0.75+VCEw0.75 rezim(1, 1) kunci(4, 0.75, 0.1)": {
+  "tanggal": "2027-01-01",
+  "P_semua": 0.764,
+  "P_oos": 0.756,
+  "siap": false
+ },
+ "X021 ACAK modul2 VCEw0.5 rezim(1, 0) kunci(5, 0.5, 0.2)": {
+  "tanggal": "2027-01-01",
+  "P_semua": 0.621,
+  "P_oos": 0.683,
+  "siap": false
  }
 }

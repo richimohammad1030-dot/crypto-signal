@@ -5229,5 +5229,64 @@
    2023
   ],
   "status": "penantang"
+ },
+ "F012 ACAK snr0.5/1.5 N3 rng5 bawah q0.3 w0 jeda7": {
+  "sejak": "2027-01-01",
+  "is_": 1.3463052109300537,
+  "oos": 0.44985414446181393,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2027010105-12": {
+  "sejak": "2027-01-01",
+  "is_": 1.027228752861545,
+  "oos": 0.78409590113758,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K10 #2027010105-1": {
+  "sejak": "2027-01-01",
+  "is_": 0.9919887215688897,
+  "oos": 0.74359291219046,
+  "minus": [],
+  "status": "penantang"
+ },
+ "F027 ACAK lintas F012x3 w0.5 + F026 jeda- #2027010105-8": {
+  "sejak": "2027-01-01",
+  "is_": 0.9185125746169635,
+  "oos": 0.6571734176727632,
+  "minus": [
+   2023
+  ],
+  "status": "penantang"
+ },
+ "F026 ACAK ansambel K5 #2027010105-32": {
+  "sejak": "2027-01-01",
+  "is_": 0.8160117532390954,
+  "oos": 0.6239303312804421,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.0 k0.4 p2.0 f0.5 rng5:w0.5 biaya:w0.5 mon:pair": {
+  "sejak": "2027-01-01",
+  "is_": 0.8018235812021349,
+  "oos": 0.5136342685103729,
+  "minus": [
+   2025
+  ],
+  "status": "penantang"
+ },
+ "F017 ACAK kunci-biaya b1.25 k0.5 p1.0 f0.5 rng5:w0.5 biaya:- mon:modul": {
+  "sejak": "2027-01-01",
+  "is_": 0.7880187579709369,
+  "oos": 0.6859201516528447,
+  "minus": [],
+  "status": "penantang"
  }
 }
