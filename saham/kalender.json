@@ -1,14 +1,7 @@
 {
- "ditinjau": "2026-12-31",
- "keterangan": "Jadwal tetap yang ditulis tangan dari sumber resmi. et = waktu New York, wib = waktu Jakarta. Ditinjau tiap tahun, dan bila sumbernya mengubah jadwal.",
- "sumber": {
-  "fomc": "Federal Reserve, jadwal 2027 hasil revisi 12 November 2026",
-  "bls": "Bureau of Labor Statistics, jadwal rilis 2027",
-  "bea": "Bureau of Economic Analysis, jadwal rilis 2027",
-  "bi": "Bank Indonesia, jadwal RDG Bulanan 2027",
-  "bei": "Bursa Efek Indonesia, Peng-00169/BEI.POP/09-2026",
-  "nyse": "NYSE, hari libur 2027"
- },
+ "ditinjau": "2027-01-01",
+ "keterangan": "Jadwal tetap yang ditulis tangan dari sumber resmi, tanggal menurut waktu setempat bank sentral atau lembaga penerbitnya; alat/bangun_web.js mengubahnya ke WIB. Ditinjau tiap tahun, dan bila sumbernya mengubah jadwal. Jepang dan Australia baru menerbitkan sebagian: lengkapi tiap tiga bulan.",
+ "sumber": {"fomc": "Federal Reserve, jadwal 2027 hasil revisi 12 November 2026", "bls": "Bureau of Labor Statistics, jadwal rilis 2027", "bea": "Bureau of Economic Analysis, jadwal rilis 2027", "bi": "Bank Indonesia, jadwal RDG Bulanan 2027", "bei": "Bursa Efek Indonesia, Peng-00169/BEI.POP/09-2026", "nyse": "NYSE, hari libur 2027", "ecb": "European Central Bank, jadwal Governing Council 2027", "boe": "Bank of England, MPC dates 2027 (confirmed)", "boj": "Bank of Japan, jadwal Monetary Policy Meeting 2027 (31 Jul 2026)", "rba": "Reserve Bank of Australia, Monetary Policy Board 2027", "boc": "Bank of Canada, jadwal 2027", "rbnz": "Reserve Bank of New Zealand, jadwal OCR sampai Feb 2028; tanggal Sep dan Okt dicek lewat Squirrel", "snb": "Swiss National Bank, event schedule 2027", "hicp": "European Central Bank, kalender statistik: hari yang sama dengan kilat HICP Eurostat", "uk": "Office for National Statistics, release calendar", "ca": "Statistics Canada, 2027-2028 release dates", "jp": "e-Stat Jepang, sampai Maret 2027", "au": "Australian Bureau of Statistics, Januari 2027", "eth": "ethereum/consensus-specs, GLOAS_FORK_EPOCH 505600", "opsi": "Deribit, opsi bulanan jatuh tempo Jumat terakhir 08:00 UTC"},
  "fomc": ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-11-17"],
  "cpi": ["2027-01-13", "2027-02-11", "2027-03-10", "2027-04-13", "2027-05-12", "2027-06-10", "2027-07-14", "2027-08-11", "2027-09-14", "2027-10-14", "2027-11-10", "2027-12-10"],
  "nfp": ["2027-01-08", "2027-02-05", "2027-03-05", "2027-04-02", "2027-05-07", "2027-06-04", "2027-07-02", "2027-08-06", "2027-09-03", "2027-10-08", "2027-11-05", "2027-12-03"],
@@ -16,5 +9,26 @@
  "rdg": ["2027-01-20", "2027-02-17", "2027-03-24", "2027-04-21", "2027-05-26", "2027-06-23", "2027-07-21", "2027-08-19", "2027-09-22", "2027-10-20", "2027-11-17", "2027-12-15"],
  "lapor": [["2027-03-31", "Batas laporan keuangan tahunan 2026", "Untuk emiten bertahun buku Desember"], ["2027-04-30", "Batas laporan keuangan kuartal I", "Laporan yang tidak diaudit"], ["2027-08-02", "Batas laporan keuangan semester I", "Laporan yang tidak diaudit; 31 Juli jatuh pada hari Sabtu"], ["2027-11-01", "Batas laporan keuangan kuartal III", "Laporan yang tidak diaudit; 31 Oktober jatuh pada hari Minggu"]],
  "libur_id": [["2026-12-31", "Libur bursa akhir tahun"], ["2027-01-01", "Tahun Baru 2027"], ["2027-01-05", "Isra Mikraj"], ["2027-02-05", "Cuti bersama Imlek"], ["2027-03-08", "Nyepi"], ["2027-03-09", "Cuti bersama Idulfitri"], ["2027-03-10", "Idulfitri"], ["2027-03-11", "Idulfitri"], ["2027-03-12", "Cuti bersama Idulfitri"], ["2027-03-15", "Cuti bersama Idulfitri"], ["2027-03-25", "Cuti bersama Wafat Yesus Kristus"], ["2027-03-26", "Wafat Yesus Kristus"], ["2027-05-06", "Kenaikan Yesus Kristus"], ["2027-05-17", "Iduladha"], ["2027-05-18", "Cuti bersama Iduladha"], ["2027-05-19", "Cuti bersama Waisak"], ["2027-05-20", "Waisak"], ["2027-06-01", "Hari Lahir Pancasila"], ["2027-08-17", "Hari Kemerdekaan"], ["2027-12-24", "Cuti bersama Natal"], ["2027-12-31", "Libur bursa akhir tahun"]],
- "libur_us": [["2027-01-01", "Tahun Baru 2027"], ["2027-01-18", "Hari Martin Luther King Jr."], ["2027-02-15", "Hari Presiden"], ["2027-03-26", "Jumat Agung"], ["2027-05-31", "Memorial Day"], ["2027-06-18", "Juneteenth"], ["2027-07-05", "Hari Kemerdekaan"], ["2027-09-06", "Hari Buruh"], ["2027-11-25", "Thanksgiving"], ["2027-11-26", "Sehari setelah Thanksgiving, tutup lebih awal pukul 13:00 waktu New York"], ["2027-12-24", "Natal"]]
+ "libur_us": [["2027-01-01", "Tahun Baru 2027"], ["2027-01-18", "Hari Martin Luther King Jr."], ["2027-02-15", "Hari Presiden"], ["2027-03-26", "Jumat Agung"], ["2027-05-31", "Memorial Day"], ["2027-06-18", "Juneteenth"], ["2027-07-05", "Hari Kemerdekaan"], ["2027-09-06", "Hari Buruh"], ["2027-11-25", "Thanksgiving"], ["2027-11-26", "Sehari setelah Thanksgiving, tutup lebih awal pukul 13:00 waktu New York"], ["2027-12-24", "Natal"]],
+ "bank": {
+  "ecb": ["2027-02-04", "2027-03-18", "2027-04-29", "2027-06-10", "2027-07-22", "2027-09-09", "2027-10-28", "2027-12-16"],
+  "boe": ["2027-02-04", "2027-03-18", "2027-04-29", "2027-06-17", "2027-07-29", "2027-09-16", "2027-11-04", "2027-12-16"],
+  "boj": ["2027-01-22", "2027-03-18", "2027-04-28", "2027-06-11", "2027-07-22", "2027-09-22", "2027-10-29", "2027-12-17"],
+  "rba": ["2027-02-09", "2027-03-23", "2027-05-04", "2027-06-22", "2027-08-10", "2027-09-28", "2027-11-02", "2027-12-14"],
+  "boc": ["2027-01-27", "2027-03-03", "2027-04-28", "2027-06-02", "2027-07-21", "2027-09-08", "2027-10-27", "2027-12-08"],
+  "rbnz": ["2027-02-10", "2027-03-17", "2027-05-05", "2027-06-16", "2027-08-04", "2027-09-15", "2027-10-27", "2027-12-08"],
+  "snb": ["2027-03-18", "2027-06-24", "2027-09-23", "2027-12-16"]
+ },
+ "data": {
+  "hicp": ["2027-01-06", "2027-02-02", "2027-03-02", "2027-04-01", "2027-05-03", "2027-06-01", "2027-07-01", "2027-08-03", "2027-09-01", "2027-10-01", "2027-11-04", "2027-12-01"],
+  "uk_cpi": ["2027-01-20", "2027-02-17", "2027-03-24", "2027-04-21", "2027-05-19", "2027-06-16", "2027-07-21", "2027-08-18", "2027-09-15", "2027-10-20", "2027-11-17", "2027-12-15"],
+  "uk_kerja": ["2027-01-19", "2027-02-16", "2027-03-16", "2027-04-20", "2027-05-18", "2027-06-15", "2027-07-20", "2027-08-17", "2027-09-14", "2027-10-19", "2027-11-16", "2027-12-14"],
+  "ca_cpi": ["2027-01-18", "2027-02-16", "2027-03-15", "2027-04-19", "2027-05-17", "2027-06-21", "2027-07-19", "2027-08-16", "2027-09-20", "2027-10-18", "2027-11-15", "2027-12-20"],
+  "ca_kerja": ["2027-01-08", "2027-02-05", "2027-03-12", "2027-04-09", "2027-05-07", "2027-06-04", "2027-07-09", "2027-08-06", "2027-09-10", "2027-10-08", "2027-11-05", "2027-12-03"],
+  "jp_cpi": ["2027-01-22", "2027-02-19", "2027-03-19"],
+  "au_cpi": ["2027-01-06"],
+  "au_kerja": ["2027-01-21"]
+ },
+ "jam_sesi": [["2027-03-15", "Sesi New York maju 1 jam", "Amerika mulai memakai jam musim panas, sehingga sesi New York dimulai pukul 19.00 WIB", "USD"], ["2027-03-29", "Sesi London maju 1 jam", "Eropa mulai memakai jam musim panas, sehingga sesi London dimulai pukul 14.00 WIB", "EUR GBP"], ["2027-11-01", "Sesi London mundur 1 jam", "Jam musim panas Eropa berakhir, sehingga sesi London dimulai pukul 15.00 WIB", "EUR GBP"], ["2027-11-08", "Sesi New York mundur 1 jam", "Jam musim panas Amerika berakhir, sehingga sesi New York dimulai pukul 20.00 WIB", "USD"]],
+ "jaringan": [["2027-01-26T14:40Z", "Pembaruan Ethereum: Glamsterdam", "Target tanggal dari pengembang, masih dapat bergeser", "ETH"]]
 }

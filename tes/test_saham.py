@@ -133,6 +133,22 @@ class Berkas(unittest.TestCase):
         for x in ("fomc", "cpi", "nfp", "pce", "rdg"): self.assertTrue(all(T(y).weekday() < 5 for y in k[x]) and k[x] == sorted(k[x]))
         self.assertFalse({T(x) for x in k["rdg"]} & libur)
 
+    def test_kalender_forex_kripto(self):
+        k = json.load(open(os.path.join(AKAR, "saham/kalender.json"), encoding="utf8")); T = dt.date.fromisoformat
+        self.assertEqual({x: len(v) for x, v in k["bank"].items()}, dict(ecb=8, boe=8, boj=8, rba=8, boc=8, rbnz=8, snb=4))
+        for v in [*k["bank"].values(), *k["data"].values()]: self.assertTrue(all(T(y).weekday() < 5 and T(y).year == 2027 for y in v) and v == sorted(set(v)))
+        for x, h in dict(ecb=3, boe=3, rba=1, boc=2, rbnz=2, snb=3).items(): self.assertEqual({T(y).weekday() for y in k["bank"][x]}, {h}, x)   # hari tetap tiap bank sentral
+        d = tempfile.mkdtemp(); subprocess.run(["cp", "-r", *[os.path.join(AKAR, x) for x in ("web", "alat", "saham")], d], check=True); S = os.path.join(d, "web")
+        for x in ("bahan_model.js", "bangun_web.js"): subprocess.run(["node", os.path.join(d, "alat", x), S], check=True, capture_output=True)
+        j = json.load(open(os.path.join(S, "data/kalender.json"), encoding="utf8")); hp = json.load(open(os.path.join(S, "data/hp-kalender.json"), encoding="utf8"))["a"]
+        cari = lambda t, mu, sub: [x[6] for x in j["a"] if x[0] == t and mu in x[8:9] and sub in x[9:10]] if T(t) >= dt.date.today() else None
+        for t, mu, sub, jam in (("2027-03-18", "EUR", "bunga", "20:15"), ("2027-04-29", "EUR", "bunga", "19:15"), ("2027-02-09", "AUD", "bunga", "10:30"), ("2027-06-22", "AUD", "bunga", "11:30"), ("2027-06-16", "NZD", "bunga", "09:00"), ("2027-12-16", "CHF", "bunga", "15:30"), ("2027-03-18", "USD", "bunga", "01:00"), ("2027-07-16", "x", "x", None)):
+            a = cari(t, mu, sub)
+            if a is not None and jam: self.assertEqual(a, [jam], (t, mu))   # jam WIB, termasuk jam musim panas tiap negara
+        for x in j["a"]: self.assertTrue(x[7] and set(x[7]) <= set("sfk"), x); self.assertNotIn("..", x[4])
+        opsi = [x for x in j["a"] if x[1] == "opsi"]; self.assertTrue(all(T(x[0]).weekday() == 4 and x[6] == "15:00" and (T(x[0]) + dt.timedelta(7)).month != T(x[0]).month for x in opsi))
+        self.assertEqual(hp, sorted(hp, key=lambda x: x[0] + x[1])); self.assertEqual(len(hp), len(j["a"]) + len(j["lapor"]))
+
     def test_pantauan_bersama_aplikasi(self):
         a = lambda f: open(os.path.join(AKAR, "web", f), encoding="utf8").read()
         for f in ("situs.js", "app/saham.js"): self.assertIn('ambil("pantau", [])', a(f))   # kunci simpanan harus sama supaya daftarnya tersambung
