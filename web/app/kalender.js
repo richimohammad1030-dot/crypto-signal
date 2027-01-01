@@ -1,4 +1,4 @@
-/* Kalender di aplikasi: kartu "Jadwal berikutnya" di Beranda dan daftar lengkap di lembar bawah.
+/* Kalender di aplikasi: kartu "Jadwal berikutnya" di Beranda dan tab Kalender.
    Data: ../data/hp-kalender.json (disusun saat situs dibangun oleh alat/bangun_web.js): [tanggal, jam WIB, pasar (s, f, k), judul, keterangan, mata uang, tautan, kelompok]. */
 "use strict";
 const KAL = (() => {
@@ -17,15 +17,13 @@ const KAL = (() => {
       if (T.length > N) { E.insertAdjacentHTML("beforeend", '<button class="lain">Tampilkan berikutnya</button>'); E.lastChild.onclick = () => { N += 14; daftar(); }; }
     } catch (e) { E.innerHTML = '<div class="bid kosong"><h2>Kalender belum bisa dimuat</h2><p class="k">Periksa koneksi internet, lalu buka lagi.</p></div>'; }
   };
-  const buka = () => {
-    N = 14; tampil('<h2 class="klj">Kalender</h2><div class="seg" id="kalS" style="--n:3;--i:0"></div><div id="kalL"><div class="tulang"></div><div class="tulang"></div></div><p class="k">Semua jam dalam WIB. Jadwal bisa berubah mengikuti sumbernya, dan pembaruan jaringan kripto masih berupa target.</p>');
-    seg("kalS", PS.map((x) => x[1]), pasar, (i) => { pasar = i; N = 14; $("lIsi").scrollTop = 0; daftar(); }); daftar();
-  };
+  seg("kalS", PS.map((x) => x[1]), pasar, (i) => { pasar = i; N = 14; $("kalender").scrollTop = 0; daftar(); });
+  const buka = () => { daftar(); };
   /* Beranda: tiga jadwal forex dan kripto berikutnya */
   const beranda = async () => {
     const E = $("kalB"); if (!E) return;
-    try { const L = (await muat()).a.filter((x) => /[fk]/.test(x[2]) && x[1] && !lewat(x)).slice(0, 3); E.hidden = !L.length; E.innerHTML = `<h2>Jadwal berikutnya</h2><div>${L.map((x) => `<div class="klb"><span><b>${esc(x[3])}</b><small>${hari(x[0])}</small></span><span><b>${x[1].replace(":", ".")}</b><small>${esc(x[5])}</small></span></div>`).join("")}</div><button class="lain" id="kalO">Lihat kalender</button>`; $("kalO").onclick = buka; } catch (e) { E.hidden = true; }
+    try { const L = (await muat()).a.filter((x) => /[fk]/.test(x[2]) && x[1] && !lewat(x)).slice(0, 3); E.hidden = !L.length; E.innerHTML = `<h2>Jadwal berikutnya</h2><div>${L.map((x) => `<div class="klb"><span><b>${esc(x[3])}</b><small>${hari(x[0])}</small></span><span><b>${x[1].replace(":", ".")}</b><small>${esc(x[5])}</small></span></div>`).join("")}</div><button class="lain" id="kalO">Lihat kalender</button>`; $("kalO").onclick = () => pergi("kalender"); } catch (e) { E.hidden = true; }
   };
-  beranda(); document.addEventListener("visibilitychange", () => { if (!document.hidden) beranda(); });
+  beranda(); document.addEventListener("visibilitychange", () => { if (!document.hidden) { beranda(); if (hal === "kalender") daftar(); } });
   return { buka, beranda };
 })();

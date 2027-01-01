@@ -148,7 +148,7 @@ detak(); setInterval(() => { if (!document.hidden) detak(); }, 1000);
 $("jdw").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; bot = b.dataset.b; const L = S.filter((s) => s.b === bot); st = L.some((s) => s.st === "aktif") ? 0 : L.some((s) => s.st === "pending") ? 1 : 2; cip(); seg("segS", STT, st, pilST); pergi("sinyal"); };
 
 /* ---------- navigasi ---------- */
-const NAV = [["beranda", "Beranda", '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>'], ["sinyal", "Sinyal", '<path d="M3 16l5-6 4 3 5-8 4 5M3 21h18"/>'], ["saham", "Saham", '<path d="M4 20.500h16M7 16.500v-5M12 16.500v-10M17 16.500v-7.500"/>'], ["kinerja", "Kinerja", '<path d="M5 20v-8M12 20V4M19 20v-5"/>'], ["atur", "Atur", '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>']];
+const NAV = [["beranda", "Beranda", '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>'], ["sinyal", "Sinyal", '<path d="M3 16l5-6 4 3 5-8 4 5M3 21h18"/>'], ["saham", "Saham", '<path d="M4 20.500h16M7 16.500v-5M12 16.500v-10M17 16.500v-7.500"/>'], ["kalender", "Kalender", '<path d="M4 9.500h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>'], ["kinerja", "Kinerja", '<path d="M5 20v-8M12 20V4M19 20v-5"/>'], ["atur", "Atur", '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>']];
 $("nav").innerHTML = NAV.map((x) => `<button data-h="${x[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${x[2]}</svg>${x[1]}</button>`).join("");
 /* bagian saham dimuat terpisah supaya aplikasi tetap ringan bagi yang hanya memakai sinyal */
 let _shm = null; const sahamnya = () => (_shm ||= new Promise((a, z) => { const x = document.createElement("script"); x.src = "saham.js"; x.onload = () => a(SHM); x.onerror = () => { _shm = null; z(new Error("saham.js")); }; document.body.append(x); }));
@@ -157,7 +157,7 @@ let hal = "beranda";
 const pergi = (h) => {
   hal = h; const i = NAV.findIndex((x) => x[0] === h);
   NAV.forEach((x, j) => { $(x[0]).className = "hal " + (j === i ? "on" : j < i ? "kiri" : "kanan"); const b = $("nav").children[j]; if (j === i) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-  $("nav").style.setProperty("--i", i); if (h === "kinerja") kin(); if (h === "sinyal") daf(); if (h === "atur") izin(); if (h === "saham") sahamnya().then((x) => x.buka()).catch(() => {});
+  $("nav").style.setProperty("--i", i); if (h === "kinerja") kin(); if (h === "sinyal") daf(); if (h === "atur") izin(); if (h === "kalender" && typeof KAL !== "undefined") KAL.buka(); if (h === "saham") sahamnya().then((x) => x.buka()).catch(() => {});
 };
 $("nav").onclick = (e) => { const b = e.target.closest("button"); if (b) { if (b.dataset.h === hal) $(hal).scrollTo({ top: 0, behavior: diam ? "auto" : "smooth" }); else pergi(b.dataset.h); } };
 
