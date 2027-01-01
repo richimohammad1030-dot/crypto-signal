@@ -732,5 +732,49 @@
    "pf": 1.3183092112117103,
    "rasio": 3.2971446318767885
   }
+ },
+ {
+  "tanggal": "2026-12-30",
+  "n_varian": 571,
+  "n_penantang": 32,
+  "terbaik": {
+   "nama": "IM010 ACAK revenge lanjut AB sl2 tp0.75 h4",
+   "minus": 0,
+   "pf": 1.3183092112117103,
+   "rasio": 3.2971446318767885
+  }
+ },
+ {
+  "tanggal": "2026-12-31",
+  "n_varian": 789,
+  "n_penantang": 27,
+  "terbaik": {
+   "nama": "IM010 ACAK revenge lanjut AB sl2 tp1 h4",
+   "minus": 0,
+   "pf": 1.3092981821966825,
+   "rasio": 3.326645950616993
+  }
+ },
+ {
+  "tanggal": "2026-12-31",
+  "n_varian": 571,
+  "n_penantang": 28,
+  "terbaik": {
+   "nama": "IM013 ACAK snr-keluar F bNone k0.1 p0.5 buf0.25 +I51",
+   "minus": 0,
+   "pf": 1.3412129214671333,
+   "rasio": 3.1675244801580975
+  }
+ },
+ {
+  "tanggal": "2027-01-01",
+  "n_varian": 575,
+  "n_penantang": 33,
+  "terbaik": {
+   "nama": "IM013 ACAK snr-keluar L dua n2 u30 bNone k0.2 p0.5 buf0.1 +I51",
+   "minus": 0,
+   "pf": 1.3452675079636807,
+   "rasio": 3.1703566002976005
+  }
  }
 ]

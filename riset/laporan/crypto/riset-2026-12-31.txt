@@ -1,0 +1,78 @@
+<b>LAPORAN AKHIR RISET 2026</b>
+Kamis, 31 Des 2026 · sesi direktur
+(status T1-T9 dari walk-forward + uji stres)
+────────────────────
+
+<b>🟢 INTRADAY (versi LIVE)</b>
+<pre>T1-T9 V semua (22 Des, juga
+ stres & funding HL)
++34R/thn, runtun 9,
+ DD MTM 17,4R (stres 19,7R)
+Audit kode SZ1.5 27 Des: SAMA</pre>
+
+<b>🟡 XAU (XAU-T8 @1,0%)</b>
+<pre>T1 V 0 minus 2015+ (2 sumber)
+T2 V T3 V 1,28 T4 V 47%
+T5 V 12,7% (stres X 9,6%)
+T6 V 11,3% T7 V (2 sumber,
+ per 28 Des) T8 V 5,6
+T9 X (uji maju dari 4 Jan)
+Live 1 sinyal mulai 4 Jan
+ (perintah pemilik)</pre>
+
+<b>🟡 CRYPTO SWING (K4 @0,54%)</b>
+<pre>T1 V normal, X stres 2025 PIT
+T2 V T3 V 1,48 T4 V 67%
+T5 V 20,6% T6 V 15,5% MTM
+ (tipis) T7 V PIT 10
+ (X stres daftar bot 11)
+T8 V 11,4/mgg
+T9 X PIT 32,4 < 44,1
+Uji maju 30 Des: 28/40 tr
+ +0,27R vs juara -2,99R
+ -> terlalu dini (±Feb 2027)
+Ide 26-29 Des #119-#124
+ gagal; #125 (maks 4 SELL
+ terbuka) usulan uji maju 2027</pre>
+
+<b>🔴 FX (M4 @0,75%)</b>
+<pre>T1 X 2023 -2,5% 2025 -3,1%
+T2-T8 V (T5 stres X)
+T9 X (uji maju ±Apr 2027)
+Pencarian lanjut di tugas lain:
+ belum ketemu per 30 Des</pre>
+
+<b>RINGKAS</b>
+<pre>Lolos T1-T9: 1 dari 4
+ (intraday)
+XAU & crypto: T1-T8 dekat,
+ T9 butuh uji maju
+FX: T1 belum</pre>
+
+<b>STRATEGI UNTUK LIVE</b>
+<pre>1. Intraday v3+SZ1.5:
+ sudah live, pertahankan
+2. Crypto K4 @0,54%:
+ disetujui 18 Des, belum
+ dipasang (sesi project);
+ catat stres 2025 & T7
+3. XAU-T8: live 4 Jan
+4. FX M4: tetap bayangan</pre>
+Target tidak dilonggarkan.
+Bot live tidak diubah dari riset.
+
+════════════════════
+<b>PENUTUP (31 Des sore)</b>
+────────────────────
+<pre>Cek ulang main 31 Des:
+ status semua bot sama
+ dengan laporan pagi.
+Uji maju K4: 28/40 trade
+ +0,27R (juara -2,99R)
+FX: tugas lain belum
+ ketemu (R44/R45 gagal)
+Routine riset harian Duet
+ selesai hari ini. Routine
+ riset lama per bot
+ menunggu keputusan
+ pemilik untuk dilanjutkan.</pre>

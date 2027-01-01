@@ -726,5 +726,49 @@
    "pf": 1.6395452510561672,
    "rasio": 2.2347522031872735
   }
+ },
+ {
+  "tanggal": "2026-12-30",
+  "n_varian": 169,
+  "n_penantang": 12,
+  "terbaik": {
+   "nama": "CM013 ACAK t7-keluar b0.6 k0.2 p0.5 f0.33 jeda3",
+   "minus": 0,
+   "pf": 1.697998900088887,
+   "rasio": 2.0630210864475775
+  }
+ },
+ {
+  "tanggal": "2026-12-31",
+  "n_varian": 311,
+  "n_penantang": 15,
+  "terbaik": {
+   "nama": "CM013 ACAK t7-keluar b0.6 k0.3 p0.5 f0.33 jeda4",
+   "minus": 0,
+   "pf": 1.6212671148981954,
+   "rasio": 2.1267698794308565
+  }
+ },
+ {
+  "tanggal": "2026-12-31",
+  "n_varian": 169,
+  "n_penantang": 8,
+  "terbaik": {
+   "nama": "CM013 ACAK t7-keluar b1.0 k0.05 p0.5 f0.33 jeda4",
+   "minus": 0,
+   "pf": 1.7582362377317085,
+   "rasio": 2.6872240776608622
+  }
+ },
+ {
+  "tanggal": "2027-01-01",
+  "n_varian": 257,
+  "n_penantang": 21,
+  "terbaik": {
+   "nama": "CM014 ACAK snr-keluar A PW b0.5 k0.1 p1.5 d0.0 buf0.1 jeda3",
+   "minus": 1,
+   "pf": 1.7171505900431299,
+   "rasio": 1.86166715927608
+  }
  }
 ]

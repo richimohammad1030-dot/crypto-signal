@@ -1012,5 +1012,77 @@
   "P_semua": 0.425,
   "P_oos": 0.324,
   "siap": false
+ },
+ "IM013 ACAK snr-keluar L dua n3 u60 b0.5 k0.2 p1.0 buf0.25 +I51": {
+  "tanggal": "2026-12-30",
+  "P_semua": 0.43,
+  "P_oos": 0.251,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar B swing n3 u60 b0.5 k0.2 p0.5 buf0.1 +I51": {
+  "tanggal": "2026-12-30",
+  "P_semua": 0.383,
+  "P_oos": 0.214,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar L dua n2 u60 b0.5 k0.05 p1.0 buf0.25 +I51": {
+  "tanggal": "2026-12-30",
+  "P_semua": 0.596,
+  "P_oos": 0.529,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar B dua n2 u30 b0.5 k0.05 p1.0 buf0.1 +I51": {
+  "tanggal": "2026-12-31",
+  "P_semua": 0.719,
+  "P_oos": 0.634,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 bNone k0.05 p0.5 buf0.25 +I51": {
+  "tanggal": "2026-12-31",
+  "P_semua": 0.821,
+  "P_oos": 0.591,
+  "siap": false
+ },
+ "IM014 ACAK snr-rezim hari pad0 AB lawan1 searah1.5 +I51": {
+  "tanggal": "2026-12-31",
+  "P_semua": 0.819,
+  "P_oos": 0.851,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 b1.0 k0.2 p0.5 buf0.25 +I51": {
+  "tanggal": "2026-12-31",
+  "P_semua": 0.806,
+  "P_oos": 0.492,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar A swing n3 u120 bNone k0.05 pNone buf0.25 +I51": {
+  "tanggal": "2026-12-31",
+  "P_semua": 0.791,
+  "P_oos": 0.605,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar A dua n3 u60 bNone k0.2 pNone buf0.1 +I51": {
+  "tanggal": "2026-12-31",
+  "P_semua": 0.929,
+  "P_oos": 0.876,
+  "siap": true
+ },
+ "IM013 ACAK snr-keluar L dua n2 u30 bNone k0.2 p0.5 buf0.1 +I51": {
+  "tanggal": "2027-01-01",
+  "P_semua": 0.771,
+  "P_oos": 0.403,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 b1.0 k0.05 p0.5 buf0.1 +I51": {
+  "tanggal": "2027-01-01",
+  "P_semua": 0.82,
+  "P_oos": 0.591,
+  "siap": false
+ },
+ "IM013 ACAK snr-keluar F b1.0 k0.05 p0.5 buf0.25 +I51": {
+  "tanggal": "2027-01-01",
+  "P_semua": 0.693,
+  "P_oos": 0.477,
+  "siap": false
  }
 }

@@ -1363,5 +1363,89 @@
   "oos": 2.24154674734141,
   "minus": [],
   "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n3 u60 b0.5 k0.2 p1.0 buf0.25 +I51": {
+  "sejak": "2026-12-30",
+  "is_": 5.2400213961829225,
+  "oos": 1.9458993188656464,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B swing n3 u60 b0.5 k0.2 p0.5 buf0.1 +I51": {
+  "sejak": "2026-12-30",
+  "is_": 4.989438500271338,
+  "oos": 1.8526679364678866,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n2 u60 b0.5 k0.05 p1.0 buf0.25 +I51": {
+  "sejak": "2026-12-30",
+  "is_": 4.968872448145943,
+  "oos": 2.457542004938219,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar B dua n2 u30 b0.5 k0.05 p1.0 buf0.1 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 5.227282766247121,
+  "oos": 2.942253729320514,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 bNone k0.05 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 5.036602330781959,
+  "oos": 2.4650065169354565,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM014 ACAK snr-rezim hari pad0 AB lawan1 searah1.5 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 4.843846032931187,
+  "oos": 2.449355757152164,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 b1.0 k0.2 p0.5 buf0.25 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 5.037373729267141,
+  "oos": 2.410235345291508,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A swing n3 u120 bNone k0.05 pNone buf0.25 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 4.909051519914339,
+  "oos": 2.1322357922629704,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar A dua n3 u60 bNone k0.2 pNone buf0.1 +I51": {
+  "sejak": "2026-12-31",
+  "is_": 4.901185854752722,
+  "oos": 2.3818797152123143,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n2 u30 bNone k0.2 p0.5 buf0.1 +I51": {
+  "sejak": "2027-01-01",
+  "is_": 5.129589234413259,
+  "oos": 2.006783114030096,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar L dua n3 u30 b1.0 k0.05 p0.5 buf0.1 +I51": {
+  "sejak": "2027-01-01",
+  "is_": 5.026565159314725,
+  "oos": 2.4650065169354565,
+  "minus": [],
+  "status": "penantang"
+ },
+ "IM013 ACAK snr-keluar F b1.0 k0.05 p0.5 buf0.25 +I51": {
+  "sejak": "2027-01-01",
+  "is_": 4.985304667128798,
+  "oos": 2.140961416563559,
+  "minus": [],
+  "status": "penantang"
  }
 }

@@ -1,9 +1,11 @@
 {
- "tanggal": "2026-12-29",
- "alarm": [],
+ "tanggal": "2026-12-31",
+ "alarm": [
+  "PENANTANG SIAP (1, P ≥ 0,90): IM013 ACAK snr-keluar A dua n3 u60 bNone k0.2 pNone buf0.1 +I51 → sesi berikutnya WAJIB walk-forward + bayangan"
+ ],
  "info": [
   "live: minggu lalu -0.09R · minggu ini -3.11R",
-  "saringan malam: 572 varian",
+  "saringan malam: 571 varian",
   "sesi riset terakhir 2026-12-27"
  ]
 }

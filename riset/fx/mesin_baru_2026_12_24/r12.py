@@ -10,7 +10,7 @@ def cot():
         g = lambda a: pd.to_numeric(x[k(a)].str.replace(",", ""), errors="coerce")
         L.append(pd.DataFrame(dict(d=pd.to_datetime(x[k("As of Date in Form YYYY-MM-DD")].str.strip()), kode=x[k("CFTC Contract Market Code")].str.strip(), oi=g("Open Interest (All)"), nl=g("Noncommercial Positions-Long (All)"), ns=g("Noncommercial Positions-Short (All)"), kl=g("Nonreportable Positions-Long (All)"), ks=g("Nonreportable Positions-Short (All)"))))
     x = pd.concat(L); O = {}
-    for m, c in KODE.items(): q = x[x.kode == c].drop_duplicates("d").set_index("d").sort_index(); O[m] = pd.DataFrame(dict(non=(q.nl - q.ns) / q.oi, kecil=(q.kl - q.ks) / q.oi)).dropna()
+    for m, c in KODE.items(): q = x[x.kode == c].drop_duplicates("d").set_index("d").sort_index(); O[m] = pd.DataFrame(dict(non=(q.nl - q.ns) / q.oi, kecil=(q.kl - q.ks) / q.oi, oi=q.oi)).dropna()
     return O
 def dagang(kel, W, H, u, jd, a, b, C):
     T = []

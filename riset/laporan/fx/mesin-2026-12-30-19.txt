@@ -1,0 +1,29 @@
+🔬 CARI MESIN FX BARU · Rabu 30 Des, sesi 19:23
+
+Putusan: BELUM KETEMU. Dua keluarga diuji di masa pilih 2006-2016, dua-duanya gagal. Masa uji tidak dibuka.
+
+1️⃣ R36 · Uang baru masuk ke pasar berjangka: GAGAL
+• Idenya: jumlah kontrak terbuka naik berarti ada uang baru. Harga mungkin belum sepenuhnya mengikuti.
+• Caranya: data mingguan CFTC untuk 6 mata uang, 8 versi. Separuh trade harian 07:00-23:00 WIB, separuh menahan seminggu.
+• Versi utama (harian): Sharpe −0,09 (syarat +0,70), PF 0,99 (syarat 1,15), untung 5 dari 11 tahun.
+• Terbaik (tahan seminggu): Sharpe +0,24, PF 1,08, untung 7 dari 11 tahun. Masih sepertiga syarat, dan versi tetangganya rugi.
+• Artinya: arahnya benar tetapi terlalu kecil. Untung kotor 0,011R per hari, biaya trading 0,014R.
+
+2️⃣ R27 · Mata uang yang sedang murah: GAGAL
+• Idenya: mata uang yang nilainya jauh di bawah kebiasaan 5 tahun, setelah dikoreksi harga barang, akan kembali naik.
+• Caranya: beli yang termurah, jual yang termahal, 8 versi, data bank BIS.
+• Hasil: 8 dari 8 versi rugi. Versi utama Sharpe −1,16, untung 2 dari 11 tahun.
+• Artinya: sebelum biaya hasilnya nol. Murah tidak berarti segera naik dalam hitungan hari atau minggu, jadi biaya menjadi kerugian murni. Ide ini ditutup.
+
+📊 Rekap 24-30 Des (di luar babak awal R1-R9)
+Dua puluh sembilan uji, belum ada yang lolos sampai akhir. Yang paling dekat masih sama:
+• R11 ikut reaksi bank sentral: pilih +1,00, jumlah kejadian kurang, gagal saat diulang di bank lain
+• R22 ikut saham unggul: pilih +0,93, uji +0,28
+• R18 arus modal Jepang: pilih +0,60
+
+📌 Jatah masa UJI: terpakai 1, sisa 5 dari 6. Susunan TRIO + pelengkap: sisa 2 dari 2.
+
+➡️ Sesi berikutnya (31 Des 13:23)
+R44: hari Bank Jepang membeli obligasi. Uang baru masuk ke pasar Jepang, mungkin yen melemah hari itu. Sinyalnya harian dan arsipnya ada sejak 2002 sampai sekarang. Yang belum pasti: apakah berkas lama 2006-2016 bisa dibaca program. Bila tidak, ditulis "data tidak cukup".
+
+Jujur soal peluang: sisa satu sesi uji, lalu sesi penutup 31 Des malam. "Belum ketemu" adalah hasil yang paling mungkin. TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.

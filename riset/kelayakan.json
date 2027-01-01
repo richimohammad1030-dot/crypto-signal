@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-30 00:22 WIB",
+ "diperbarui": "2027-01-01 00:19 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -7,7 +7,7 @@
    "syarat": {
     "milestone T1-T9": false,
     "uji maju >= 6 mgg & >= 30 trade": false,
-    "uji maju sehat (R >= 0, PF >= 1)": true,
+    "uji maju sehat (R >= 0, PF >= 1)": false,
     "replay IDENTIK": true
    },
    "gagal_T": [
@@ -18,12 +18,12 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 1.1,
-   "trade": 7,
-   "R": 0.29,
-   "pf": 1.12,
+   "minggu": 0,
+   "trade": 0,
+   "R": 0,
+   "pf": null,
    "tujuan": "MT5 EA (Exness)",
-   "mulai": "22 Dec 2026"
+   "mulai": "04 Jan 2027"
   },
   "fx": {
    "nama": "FX major",
@@ -42,10 +42,10 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 1.0,
-   "trade": 1,
-   "R": -1.07,
-   "pf": 0.0,
+   "minggu": 1.2,
+   "trade": 5,
+   "R": -1.51,
+   "pf": 0.56,
    "tujuan": "MT5 EA (Exness)",
    "mulai": "23 Dec 2026"
   },
@@ -54,8 +54,8 @@
    "layak": false,
    "syarat": {
     "milestone T1-T9": false,
-    "uji maju >= 6 mgg & >= 30 trade": true,
-    "uji maju sehat (R >= 0, PF >= 1)": true,
+    "uji maju >= 6 mgg & >= 30 trade": false,
+    "uji maju sehat (R >= 0, PF >= 1)": false,
     "replay IDENTIK": true
    },
    "gagal_T": [
@@ -63,12 +63,12 @@
     "T9"
    ],
    "T10": false,
-   "minggu": 9.6,
-   "trade": 69,
-   "R": 12.48,
-   "pf": 1.71,
+   "minggu": 0.0,
+   "trade": 0,
+   "R": 0,
+   "pf": null,
    "tujuan": "eksekutor Binance",
-   "mulai": "24 Oct 2026"
+   "mulai": "01 Jan 2027"
   },
   "intraday": {
    "nama": "Crypto intraday",
@@ -81,7 +81,7 @@
    },
    "gagal_T": [],
    "T10": false,
-   "minggu": 1.2,
+   "minggu": 1.5,
    "trade": 8,
    "R": -3.2,
    "pf": 0.38,

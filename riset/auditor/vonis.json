@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2026-12-30 00:22 WIB",
+ "tanggal": "2027-01-01 00:19 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,13 +23,13 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.1/6 mgg, 7/30 trade (±6.3/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 02 Feb 2027)"
+     "bukti": "uji maju baru -0.5/6 mgg, 0/30 trade (±0.0/mgg)",
+     "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
-     "status": "ok",
-     "bukti": "live +0.29R vs ekspektasi +0.38R (z -0.04)",
-     "tindakan": ""
+     "status": "belum",
+     "bukti": "baru 0 trade live sejak versi ini",
+     "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
      "status": "ok",
@@ -66,10 +66,11 @@
     "A1",
     "A3",
     "B4",
+    "B5",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3 ditambal; uji maju paling cepat 02 Feb 2027"
+   "perkiraan": "setelah celah A1, A3, B5 ditambal"
   },
   "fx": {
    "nama": "FX major",
@@ -92,13 +93,13 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.0/6 mgg, 1/30 trade (±1.0/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 13 Jul 2027)"
+     "bukti": "uji maju baru 1.2/6 mgg, 5/30 trade (±4.0/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 13 Feb 2027)"
     },
     "B5": {
-     "status": "belum",
-     "bukti": "baru 1 trade live sejak versi ini",
-     "tindakan": "tunggu ≥ 5 trade"
+     "status": "ok",
+     "bukti": "live -1.51R vs ekspektasi +0.58R (z -0.72)",
+     "tindakan": ""
     },
     "B6": {
      "status": "ok",
@@ -135,11 +136,10 @@
     "A1",
     "A3",
     "B4",
-    "B5",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3, B5 ditambal; uji maju paling cepat 13 Jul 2027"
+   "perkiraan": "setelah celah A1, A3 ditambal; uji maju paling cepat 13 Feb 2027"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -161,14 +161,14 @@
      "tindakan": "manajer: laporkan stres −0,03R versi live/milestone + audit independen"
     },
     "B4": {
-     "status": "ok",
-     "bukti": "9.6 mgg, 69 trade sejak 24 Oct",
-     "tindakan": ""
+     "status": "gagal",
+     "bukti": "uji maju baru 0.0/6 mgg, 0/30 trade (±0.0/mgg)",
+     "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
-     "status": "ok",
-     "bukti": "live +12.48R vs ekspektasi +19.67R (z -0.95)",
-     "tindakan": ""
+     "status": "belum",
+     "bukti": "baru 0 trade live sejak versi ini",
+     "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
      "status": "ok",
@@ -205,10 +205,12 @@
     "A1",
     "A2",
     "A3",
+    "B4",
+    "B5",
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A2, A3 ditambal"
+   "perkiraan": "setelah celah A1, A2, A3, B5 ditambal"
   },
   "intraday": {
    "nama": "Crypto intraday",
@@ -231,7 +233,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.2/6 mgg, 8/30 trade (±6.5/mgg)",
+     "bukti": "uji maju baru 1.5/6 mgg, 8/30 trade (±5.3/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 01 Feb 2027)"
     },
     "B5": {

@@ -732,5 +732,49 @@
    "pf": 1.226874684802817,
    "rasio": 0.6515230730858812
   }
+ },
+ {
+  "tanggal": "2026-12-30",
+  "n_varian": 486,
+  "n_penantang": 109,
+  "terbaik": {
+   "nama": "X011 ACAK kombo_sl1.75 mr_q0.5 k6_q0.8 w_rez0.5 mon_hari540 mon_amb1.1 mon_w0.25 mon_n15 oco_hari180 oco_amb1.5 oco_n12",
+   "minus": 0,
+   "pf": 1.2484552892083485,
+   "rasio": 0.6572595388412594
+  }
+ },
+ {
+  "tanggal": "2026-12-31",
+  "n_varian": 2111,
+  "n_penantang": 123,
+  "terbaik": {
+   "nama": "X021 ACAK modul2 IDw1.0 rezim(1, 0) kunci(4, 0.75, 0.2)",
+   "minus": 0,
+   "pf": 1.2535548379444217,
+   "rasio": 0.7264995412719393
+  }
+ },
+ {
+  "tanggal": "2026-12-31",
+  "n_varian": 486,
+  "n_penantang": 114,
+  "terbaik": {
+   "nama": "X019 ACAK kunci-runtun N7 b0.4 k0.15 mon(540, 0.8, 0.25) kombo1.5",
+   "minus": 0,
+   "pf": 1.2557319992438687,
+   "rasio": 0.6847013969763883
+  }
+ },
+ {
+  "tanggal": "2027-01-01",
+  "n_varian": 735,
+  "n_penantang": 115,
+  "terbaik": {
+   "nama": "X019 ACAK kunci-runtun NNone bNone kNone mon(540, 1.1, 0.5) kombo1.5",
+   "minus": 0,
+   "pf": 1.2497312811797814,
+   "rasio": 0.635945189702368
+  }
  }
 ]

@@ -1,0 +1,30 @@
+🔬 CARI MESIN FX BARU · Kamis 31 Des, sesi 13:23
+
+Putusan: BELUM KETEMU. Dua keluarga terakhir diuji di masa pilih, dua-duanya gagal. Masa uji tidak dibuka.
+
+1️⃣ R44 · Hari Bank Jepang membeli obligasi: GAGAL
+• Idenya: saat Bank Jepang membeli obligasi, uang baru masuk ke pasar, jadi yen mungkin melemah hari itu.
+• Datanya ternyata bisa dibaca lengkap untuk 2006-2016: 45 sampai 121 hari pembelian per tahun.
+• Caranya: jual yen jam 08:15 WIB, tutup jam 13:00 atau 23:00 WIB, 4 versi.
+• Hasil: 4 dari 4 versi rugi. Versi utama Sharpe −0,39 (syarat +0,70), PF 0,89 (syarat 1,15), untung 4 dari 11 tahun.
+• Artinya: sebelum biaya pun sudah rugi, dan tidak lebih baik daripada hari tanpa pembelian. Pembelian itu tidak meninggalkan jejak yang bisa dipakai.
+
+2️⃣ R45 · Manajer aset dan dana spekulatif dipisah: GAGAL
+• Idenya: dana pensiun dan reksa dana memindahkan uang pelan-pelan, jadi arahnya mungkin berlanjut berminggu-minggu.
+• Caranya: data mingguan CFTC untuk 6 mata uang, masa pilih 2008-2016, 8 versi.
+• Versi utama (harian, tutup 23:00 WIB): Sharpe −0,23, PF 0,96, untung 4 dari 9 tahun.
+• Terbaik (tahan seminggu): Sharpe +0,48, PF 1,19, untung 7 dari 9 tahun. Sharpe masih kurang dan versi tetangganya rugi. Versi ini juga menginap, jadi tidak sesuai aturan tutup 23:00.
+• Artinya: untuk trade harian arahnya benar tetapi terlalu kecil. Untung kotor versi utama 0,009R per hari, biaya 0,013R.
+
+📊 Rekap 24-31 Des (di luar babak awal R1-R9)
+Tiga puluh satu uji, belum ada yang lolos sampai akhir. Yang paling dekat masih sama:
+• R11 ikut reaksi bank sentral: pilih +1,00, jumlah kejadian kurang, gagal saat diulang di bank lain
+• R22 ikut saham unggul: pilih +0,93, uji +0,28
+• R18 arus modal Jepang: pilih +0,60
+
+📌 Jatah masa UJI: terpakai 1, sisa 5 dari 6. Susunan TRIO + pelengkap: sisa 2 dari 2. Sisa jatah tidak dipakai hanya karena tenggat.
+
+➡️ Sesi berikutnya (31 Des 19:23) = PENUTUP
+Tidak ada kandidat pelengkap yang sah, jadi putusan yang akan ditulis hampir pasti "belum ketemu". Isinya: tabel T1-T8 TRIO, semua keluarga yang sudah diuji, kandidat uji maju Kuartal 1 2027, dan usulan Januari. Antrean ide hampir habis, jadi 3 ide baru ikut ditulis di sana.
+
+TRIO tetap kandidat terkuat dan tetap uji maju, dengan kekurangan yang sama: 2023 minus 12,5% dan rugi beruntun 11 (batas 10). Bot live tidak diubah.
