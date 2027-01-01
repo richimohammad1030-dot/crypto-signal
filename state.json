@@ -594,12 +594,14 @@
    "rev_pend": false
   },
   "ARB": {
-   "pend": [
+   "pend": null,
+   "pos": [
     -1,
     0.0928,
-    0.10187073368336252
+    0.10187073368336252,
+    1798837200,
+    0.00907073368336253
    ],
-   "pos": null,
    "conv": "LOW",
    "feat": {
     "slpct": 9.774,
@@ -612,7 +614,8 @@
     "skor": -1,
     "fund": 4.194193055555556e-06
    },
-   "rev_pend": false
+   "rev_pend": false,
+   "rev": null
   },
   "MORPHO": {
    "pend": [
@@ -864,7 +867,7 @@
    "rev_pend": false
   }
  },
- "last_ts": 1798830000,
+ "last_ts": 1798837200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -1694,13 +1697,13 @@
     "d": -1
    }
   },
-  "t": 1798833792
+  "t": 1798840984
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.26,
   "n": 79,
-  "t": 1798833788
+  "t": 1798840984
  },
  "fund_gagal": []
 }
