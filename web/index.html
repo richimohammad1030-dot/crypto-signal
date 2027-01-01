@@ -76,7 +76,7 @@ const gambarK = () => {
 document.addEventListener("DOMContentLoaded", () => {
   detak(); setInterval(() => detak(), 1000);
   fetch(document.querySelector("link[as=fetch]").href).then((r) => r.json()).then((j) => {
-    const T = j.id.n + j.us.n, B = [["Indonesia", j.id], ["Amerika", j.us]]; $("cariT").textContent = `Cari ${n(T)} saham, misalnya BBCA`; $("psT").textContent = `Penutupan ${j.id.tgl}`;
+    const T = j.id.n + j.us.n, B = [["Indonesia", j.id], ["Amerika", j.us]]; $("cariT").textContent = `Cari ${n(T)} saham, misalnya BBCA`; { const a = j.id.tgl.replace(/ \d{4}$/, ""), b = j.us.tgl.replace(/ \d{4}$/, ""); $("psT").textContent = j.id.tgl === j.us.tgl ? `Penutupan ${j.id.tgl}` : `Penutupan: Indonesia ${a}, Amerika ${b}`; }
     $("hrg").innerHTML = ["IHSG", "S&P 500", "Nasdaq", "USD/IDR", "Emas", "Bitcoin"].map((k) => j.pasar.find((x) => x[0] === k)).filter(Boolean).map((x) => `<div><small>${esc(x[0])}</small><b>${x[1]}</b>${pc(x[2])}</div>`).join("");
     $("arh").innerHTML = B.map(([k, p]) => { const [a, b, c] = p.arah; return `<b>${k}</b><div class="arus" role="img" aria-label="${a} naik, ${b} tetap, ${c} turun"><i style="flex:${a};background:var(--untung)"></i><i style="flex:${b};background:var(--garis)"></i><i style="flex:${c};background:var(--rugi)"></i></div><span>${n(a)} naik, ${n(c)} turun</span>`; }).join("");
     $("rS").textContent = `${n(T)} saham, dinilai dengan ${j.model} model`;
