@@ -71,6 +71,7 @@ Perubahan ke bot live ─> hanya setelah pemilik setuju ─> uji kesetaraan ─>
 | `alat/bahan_model.js` | meringkas bahan model dari berkas rincian menjadi `data/saham-model.js` saat situs dibangun |
 | `alat/uji_model.js` | uji delapan model terhadap harga saham Indonesia 3 dan 5 tahun lalu |
 | `saham/kalender.json` | jadwal tetap 2027 untuk saham, forex, dan kripto (bank sentral, badan statistik, BEI, NYSE, Ethereum), ditulis tangan. Perlu diisi ulang tiap Desember; Jepang dan Australia dilengkapi tiap tiga bulan, dan diubah bila sumbernya mengubah jadwal |
+| `alat/kalender_ekonomi.py` | dampak, perkiraan, hasil, dan arah rilis ekonomi untuk Kalender (`kalender.yml`, empat kali sehari) ke `web/data/hp-ekonomi.json`; hasil yang baru keluar lewat `functions/api/rilis.js`; tampilannya `web/app/ekonomi.js`; uji arahnya di `riset/kalender_arah` |
 | `web/app/` | aplikasi HP: sinyal, saham pantauan, kinerja. Datanya versi ringan; analisis lengkap dibuka di situs |
 | `web/`, `owner/`, `docs/` | situs MyTradePro, Ruang Owner, data dashboard |
 
