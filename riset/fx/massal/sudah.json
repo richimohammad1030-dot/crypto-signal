@@ -14,13 +14,13 @@
  "F013_sus_be": "2026-12-27",
  "F014_sus_kadaluarsa": "2026-12-27",
  "F015_nilai_relatif": "2026-12-27",
- "F012_ACAK": "2027-01-01",
- "F016_ACAK_t7_keluar": "2027-01-01",
- "F017_ACAK_kunci_biaya": "2027-01-01",
- "F018_ACAK_saklar_rezim": "2027-01-01",
- "F019_ACAK_pair_tambah": "2027-01-01",
+ "F012_ACAK": "2027-01-02",
+ "F016_ACAK_t7_keluar": "2027-01-02",
+ "F017_ACAK_kunci_biaya": "2027-01-02",
+ "F018_ACAK_saklar_rezim": "2027-01-02",
+ "F019_ACAK_pair_tambah": "2027-01-02",
  "F020_fix_usd": "2026-12-27",
- "F026_ACAK_ansambel": "2027-01-01",
- "F027_ACAK_lintas": "2027-01-01",
- "F028_ACAK_nfp": "2027-01-01"
+ "F026_ACAK_ansambel": "2027-01-02",
+ "F027_ACAK_lintas": "2027-01-02",
+ "F028_ACAK_nfp": "2027-01-02"
 }

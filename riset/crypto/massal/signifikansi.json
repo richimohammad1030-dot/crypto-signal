@@ -1084,5 +1084,35 @@
   "P_semua": 0.17,
   "P_oos": 0.271,
   "siap": false
+ },
+ "CM010 ACAK rev balik PW k6 W5 fund +stag searah<=8": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.541,
+  "P_oos": 0.455,
+  "siap": false
+ },
+ "CM013 ACAK t7-keluar bNone k0.1 p0.5 f0.5 jeda4": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.587,
+  "P_oos": 0.73,
+  "siap": false
+ },
+ "CM014 ACAK snr-keluar AB ALL b0.5 k0.2 p1 d0.25 buf0.25 jeda3": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.263,
+  "P_oos": 0.223,
+  "siap": false
+ },
+ "CM009 ACAK TP0.33@0.75R stag3h<-0.35 impas+0.1 kunci0.5@2": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.165,
+  "P_oos": 0.157,
+  "siap": false
+ },
+ "CM014 ACAK snr-keluar C PD b0.5 k0.2 p0.75 d0.25 buf0.1 jeda3": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.394,
+  "P_oos": 0.523,
+  "siap": false
  }
 }
