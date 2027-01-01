@@ -1,5 +1,5 @@
 // Service worker aplikasi MyTradePro: menerima notifikasi dan menyimpan tampilan. VERSI diisi sidik isi oleh alat/bangun_web.js saat situs dibangun.
-const SIMPAN = "mtp-app-VERSI", ISI = ["./", "gaya.css", "aplikasi.js", "saham.js", "kalender.js", "insight.js", "/font/onest.woff2", "manifest.webmanifest", "ikon-192.png", "lambang.png"];
+const SIMPAN = "mtp-app-VERSI", ISI = ["./", "gaya.css", "aplikasi.js", "saham.js", "kalender.js", "ekonomi.js", "ekonomi.css", "insight.js", "/font/onest.woff2", "manifest.webmanifest", "ikon-192.png", "lambang.png"];
 
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(SIMPAN).then((c) => c.addAll(ISI.map((x) => new Request(x, { cache: "reload" }))))); });
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("mtp-app-") && x !== SIMPAN).map((x) => caches.delete(x)))).then(() => self.clients.claim())));

@@ -1,0 +1,20 @@
+mata uang                          dampak 3  15 mnt: 23/38 = 61% (45%-74%), rata-rata +4.6 bps, |gerak| 7.9, campuran 5
+mata uang                          dampak 3  60 mnt: 25/38 = 66% (50%-79%), rata-rata +6.8 bps, |gerak| 12.5, campuran 5
+mata uang                          dampak 3 240 mnt: 19/37 = 51% (36%-67%), rata-rata +2.9 bps, |gerak| 20.0, campuran 5
+mata uang                          dampak 2  15 mnt: 41/87 = 47% (37%-58%), rata-rata +0.0 bps, |gerak| 3.8, campuran 28
+mata uang                          dampak 2  60 mnt: 46/91 = 51% (40%-61%), rata-rata -0.2 bps, |gerak| 6.3, campuran 27
+mata uang                          dampak 2 240 mnt: 48/89 = 54% (44%-64%), rata-rata -0.7 bps, |gerak| 13.5, campuran 27
+mata uang                          dampak 1  15 mnt: 50/102 = 49% (40%-59%), rata-rata +0.3 bps, |gerak| 5.4, campuran 28
+mata uang                          dampak 1  60 mnt: 52/105 = 50% (40%-59%), rata-rata +0.5 bps, |gerak| 8.7, campuran 30
+mata uang                          dampak 1 240 mnt: 50/103 = 49% (39%-58%), rata-rata +0.0 bps, |gerak| 14.8, campuran 30
+emas, data USD                     dampak 3  60 mnt: 14/23 = 61% (41%-78%), rata-rata +22.7 bps, |gerak| 42.3, campuran 4
+bitcoin, data USD                  dampak 3  60 mnt: 12/23 = 52% (33%-71%), rata-rata -5.2 bps, |gerak| 68.4, campuran 4
+USD saja                           dampak 3  60 mnt: 13/23 = 57% (37%-74%), rata-rata +3.1 bps, |gerak| 11.8, campuran 4
+perkiraan dibanding sebelumnya     dampak 3  60 mnt: 17/33 = 52% (35%-67%), rata-rata -1.4 bps, |gerak| 9.5, campuran 7
+emas, data USD                     dampak 2  60 mnt: 15/33 = 45% (30%-62%), rata-rata -4.5 bps, |gerak| 27.9, campuran 22
+bitcoin, data USD                  dampak 2  60 mnt: 15/33 = 45% (30%-62%), rata-rata +3.8 bps, |gerak| 48.3, campuran 22
+USD saja                           dampak 2  60 mnt: 13/32 = 41% (26%-58%), rata-rata -2.0 bps, |gerak| 6.5, campuran 20
+perkiraan dibanding sebelumnya     dampak 2  60 mnt: 27/74 = 36% (26%-48%), rata-rata -2.5 bps, |gerak| 6.3, campuran 27
+EUR/USD: sesudah rilis tinggi rata-rata 0.12% median 0.08% (n 40); jam biasa 0.05% median 0.04% (n 367)
+emas: sesudah rilis tinggi rata-rata 0.44% median 0.24% (n 41); jam biasa 0.20% median 0.14% (n 377)
+Bitcoin: sesudah rilis tinggi rata-rata 0.65% median 0.40% (n 41); jam biasa 0.44% median 0.25% (n 377)

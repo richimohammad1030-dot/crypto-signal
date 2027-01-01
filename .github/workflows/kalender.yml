@@ -1,0 +1,34 @@
+name: Kalender Ekonomi
+
+# Jadwal rilis ekonomi, perkiraan, dan hasilnya untuk Kalender di situs dan aplikasi (alat/kalender_ekonomi.py -> web/data/hp-ekonomi.json).
+# Penyala utama: alat/penjadwal.py (05:10, 11:10, 17:10, 22:40 WIB); jadwal di bawah hanya cadangan. Hasil yang baru keluar diambil halaman lewat functions/api/rilis.js.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "25 23 * * *"
+  push:
+    branches: [desain-baru]
+    paths: ["alat/kalender_ekonomi.py", ".github/workflows/kalender.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kalender-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  kalender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Ambil jadwal
+        run: python -u alat/kalender_ekonomi.py
+      - name: Simpan
+        env:
+          SIMPAN_CABANG: ${{ github.ref_name }}
+        run: bash alat/simpan.sh "kalender ekonomi $(date -u +%Y-%m-%dT%H:%M)" web/data/hp-ekonomi.json

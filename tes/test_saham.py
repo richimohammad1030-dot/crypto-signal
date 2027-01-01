@@ -1,5 +1,5 @@
 """Uji data halaman Saham: jam bursa, penahan harga melompat, laba 12 bulan, penggabungan laporan, dan keutuhan berkas."""
-import datetime as dt, json, os, subprocess, sys, tempfile, unittest
+import re, datetime as dt, json, os, subprocess, sys, tempfile, unittest
 from unittest import mock
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(AKAR, "saham"))
@@ -148,6 +148,18 @@ class Berkas(unittest.TestCase):
         for x in j["a"]: self.assertTrue(x[7] and set(x[7]) <= set("sfk"), x); self.assertNotIn("..", x[4])
         opsi = [x for x in j["a"] if x[1] == "opsi"]; self.assertTrue(all(T(x[0]).weekday() == 4 and x[6] == "15:00" and (T(x[0]) + dt.timedelta(7)).month != T(x[0]).month for x in opsi))
         self.assertEqual(hp, sorted(hp, key=lambda x: x[0] + x[1])); self.assertEqual(len(hp), len(j["a"]) + len(j["lapor"]))
+
+    def test_kalender_ekonomi(self):
+        sys.path.insert(0, os.path.join(AKAR, "alat")); import kalender_ekonomi as ke
+        j = json.load(open(os.path.join(AKAR, "web/data/hp-ekonomi.json"), encoding="utf8")); self.assertGreater(len(j["a"]), 800)
+        self.assertEqual(j["a"], sorted(j["a"], key=lambda x: x[0])); self.assertTrue({x[2] for x in j["a"]} <= {"USD", "EUR", "GBP", "JPY", "AUD", "CAD", "NZD", "CHF"}); self.assertTrue({x[3] for x in j["a"]} <= {0, 1, 2, 3})
+        for k, v in j["j"].items(): self.assertIn(v[2], (-1, 0, 1)); self.assertLess(v[3], len(j["k"])); self.assertFalse(re.search(r"Speech|Index|Rate |Change| m/m| y/y", v[0]), v[0])   # nama harus sudah Indonesia
+        arah = lambda cc, n: ke.arti(cc, n)[2]
+        for cc, n, a in (("US", "Nonfarm Payrolls", 1), ("US", "Unemployment Rate", -1), ("US", "Initial Jobless Claims", -1), ("DE", "Unemployment Change", -1), ("GB", "Claimant Count Change", -1), ("US", "CPI y/y", 1), ("EU", "ECB Deposit Facility Rate Decision", 1), ("US", "EIA Crude Oil Stocks Change", 0), ("JP", "Imports y/y", 0)): self.assertEqual(arah(cc, n), a, n)
+        self.assertIsNone(ke.arti("US", "10-Year Note Auction")); self.assertIsNone(ke.arti("GB", "BoE MPC Vote Hike"))
+        for cc, n, d in (("US", "Core CPI y/y", 3), ("AU", "Employment Change", 3), ("US", "EIA Crude Oil Stocks Change", 2), ("EU", "Consumer Price Expectations", 1)): self.assertEqual(ke.dampak(cc, n, "high" if d != 3 else "medium"), d, n)
+        js = subprocess.run(["node", "--input-type=module", "-e", f"import {{ kode }} from '{AKAR}/functions/api/rilis.js'; console.log(kode('US','Nonfarm Payrolls'), kode('GB','GDP MoM'))"], capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual(js, [ke.kode("US", "Nonfarm Payrolls"), ke.kode("GB", "GDP MoM")])                # kode harus sama di Python dan di server situs
 
     def test_pantauan_bersama_aplikasi(self):
         a = lambda f: open(os.path.join(AKAR, "web", f), encoding="utf8").read()

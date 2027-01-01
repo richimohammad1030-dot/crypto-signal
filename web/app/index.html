@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="preload" href="/font/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css">
+<link rel="stylesheet" href="gaya.css"><link rel="stylesheet" href="ekonomi.css">
 </head>
 <body>
 <script>try{var t=JSON.parse(localStorage.getItem('mtp-mode'))}catch(e){}document.body.dataset.tema=t||(matchMedia('(prefers-color-scheme:dark)').matches?'gelap':'terang')</script>
@@ -41,7 +41,7 @@
 
 <section class="hal kanan" id="saham"><div class="badan"></div></section>
 
-<section class="hal kanan" id="kalender"><div class="badan"><h1>Kalender</h1><div class="seg" id="kalS" style="--n:3;--i:0"></div><div id="kalL"><div class="tulang"></div><div class="tulang"></div></div><p class="k">Semua jam dalam WIB. Jadwal bisa berubah mengikuti sumbernya, dan pembaruan jaringan kripto masih berupa target.</p></div></section>
+<section class="hal kanan" id="kalender"><div class="badan"><h1>Kalender</h1><div class="seg" id="kalS" style="--n:3;--i:0"></div><div id="kalE"></div><p class="k">Semua jam dalam WIB. Bullish dan bearish di sini adalah kecenderungan menurut jenis datanya, bukan ajakan membeli atau menjual. Angka ekonomi dari <a href="https://biquote.io" target="_blank" rel="noopener" style="color:inherit">biquote</a>; tingkat dampak dari sumber yang sama dan kami sesuaikan. Jadwal bisa berubah.</p></div></section>
 
 <section class="hal kanan" id="kinerja"><div class="badan"><h1>Kinerja</h1><div class="cip" data-cip></div><div id="ujiK"></div>
 <div><div id="kBesar"></div><p class="k" id="kKet"></p></div><svg id="kurva" role="img" aria-label="Kurva hasil kumulatif, geser untuk melihat tiap transaksi"></svg>
@@ -64,6 +64,6 @@
 </div>
 <script src="insight.js"></script>
 <script src="aplikasi.js"></script>
-<script src="kalender.js"></script>
+<script src="ekonomi.js"></script><script src="kalender.js"></script>
 </body>
 </html>

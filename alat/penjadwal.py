@@ -19,6 +19,7 @@ JADWAL = [("riset-harian.yml", 23, 40, lambda d: True, 5),
           ("laporan-bulanan.yml", 8, 0, lambda d: d.day == 1, 12),
           ("saham.yml", 16, 45, lambda d: d.weekday() < 5, 5),                 # sesudah bursa Indonesia tutup
           ("saham.yml", 5, 30, lambda d: 1 <= d.weekday() <= 5, 5),            # sesudah bursa Amerika tutup
+          *[("kalender.yml", j, m, lambda d: True, 3) for j, m in ((5, 10), (11, 10), (17, 10), (22, 40))],   # jadwal dan perkiraan ekonomi
           ("saham-laporan.yml", 9, 0, lambda d: d.weekday() == 6, 12)]
 # bot: (jeda maks menit antar run, aktif?)
 kerja = lambda t: t.weekday() < 5 and (t.hour, t.minute) >= (7, 0) and (t.hour, t.minute) <= (23, 35)
