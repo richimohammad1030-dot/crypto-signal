@@ -1,0 +1,17 @@
+[
+ {
+  "waktu_tutup_wib": "2027-01-01 10:15",
+  "sym": "ZECUSDT",
+  "modul": "B",
+  "d": 1,
+  "t0": 1798766100,
+  "t1": 1798773300,
+  "entry": 988.1512559639713,
+  "exit": 1012.0,
+  "R": 0.656,
+  "R_kotor": 0.667,
+  "alasan": "TP",
+  "versi": "intraday-v3-ms",
+  "bobot": 1.0
+ }
+]
