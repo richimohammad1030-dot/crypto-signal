@@ -1,12 +1,9 @@
-# Rutinitas harian XAU · Fri 01 Jan 2027 23:46 WIB
+# Rutinitas harian XAU · Sat 02 Jan 2027 23:40 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Unduh Dukascopy OK (2.2 mnt)
+### Unduh Dukascopy OK (0.5 mnt)
 ```
-Dukascopy gagal: <urlopen error timed out> afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
-Dukascopy gagal: <urlopen error timed out> afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
-Dukascopy gagal: <urlopen error timed out> afeed/XAUUSD/2026/11/25/BID_candles_min_1.bi5
-XAU (Dukascopy) candle: 70955 mulai 2015-01-01 s.d. 2026-12-31 21:00 · hari gagal 1
+XAU (Dukascopy) candle: 70955 mulai 2015-01-01 s.d. 2026-12-31 21:00 · semua hari lengkap
 ```
 
 ### Susun data XAU OK
@@ -33,7 +30,7 @@ Ringkasan penyebab SL: CELAH 2
 Tindakan: NEWS = aman; LONJAKAN = catat; DATA & CELAH = wajib dianalisa di laporan (pola berulang -> ide baru).
 ```
 
-### Bayangan (live vs menu) OK (0.7 mnt)
+### Bayangan (live vs menu) OK (0.5 mnt)
 ```
 Sejak 02 Nov 2026 (biaya 0,40 USD/trade):
   LIVE v2 (sejak 30 Nov 2026) trade  46 · win   41% · total  +4.77R
@@ -63,8 +60,8 @@ Sejak 02 Nov 2026 (biaya 0,40 USD/trade):
   LIVE (catatan bot) trade  51 · total kotor  -6.51R
 ```
 
-### Bibit XAU-T8 (ukuran sinyal besok) OK (0.2 mnt)
+### Bibit XAU-T8 (ukuran sinyal besok) OK (0.1 mnt)
 ```
 Bibit XAU-T8 s.d. 31 Dec 2026 23:00 WIB · set 2026, 2027 · ukuran besok 2.00 2.00 2.00 2.00 2.00 · rugi beruntun [0, 0, 0, 0, 0]
-30 hari terakhir (mesin T8): 21 trade · +2.57R
+30 hari terakhir (mesin T8): 20 trade · -0.78R
 ```

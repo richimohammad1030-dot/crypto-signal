@@ -1,7 +1,7 @@
 {
- "tanggal": "2027-01-01",
+ "tanggal": "2027-01-02",
  "alarm": [
-  "SESI RISET TERLAMBAT: laporan terakhir 10 hari lalu (jadwal 2x/minggu) → cek scheduled task"
+  "SESI RISET TERLAMBAT: laporan terakhir 11 hari lalu (jadwal 2x/minggu) → cek scheduled task"
  ],
  "info": [
   "data Dukascopy XAU 21 hari: 0 hari bursa < 20 candle",

@@ -1,9 +1,9 @@
-# Audit kelayakan automation trading · 02 Jan 2027 00:25 WIB
+# Audit kelayakan automation trading · 03 Jan 2027 00:13 WIB
 
 | Bot | Vonis | Celah | Perkiraan |
 |---|---|---|---|
 | XAU (emas) | BELUM | A1, A3, B4, B5, D10, D11 | setelah celah A1, A3, B5 ditambal |
-| FX major | BELUM | A1, A3, B4, D10, D11 | setelah celah A1, A3 ditambal; uji maju paling cepat 19 Feb 2027 |
+| FX major | BELUM | A1, A3, B4, D10, D11 | setelah celah A1, A3 ditambal; uji maju paling cepat 25 Feb 2027 |
 | Crypto swing | BELUM | A1, A2, A3, B4, B5, D10, D11 | setelah celah A1, A2, A3, B5 ditambal |
 | Crypto intraday | BELUM | B4, D10, D11 | paling cepat 01 Feb 2027 (uji maju) + infrastruktur |
 
@@ -13,7 +13,7 @@
 | A1 | ❌ | versi live gagal T1, T2, T5, T7, T9 | riset manajer bot: tutup T1, T2, T5, T7, T9 lalu minta audit independen |
 | A2 | ✅ | revenge/susulan aktif di live |  |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ❌ | uji maju baru -0.3/6 mgg, 0/30 trade (±0.0/mgg) | tunggu uji maju (laju trade belum terukur) |
+| B4 | ❌ | uji maju baru -0.2/6 mgg, 0/30 trade (±0.0/mgg) | tunggu uji maju (laju trade belum terukur) |
 | B5 | ⏳ | baru 0 trade live sejak versi ini | tunggu ≥ 5 trade |
 | B6 | ✅ | live = replay |  |
 | C7 | ✅ | data bersih (pengawas) |  |
@@ -28,7 +28,7 @@
 | A1 | ❌ | versi live gagal T1, T2, T6, T7, T9 | riset manajer bot: tutup T1, T2, T6, T7, T9 lalu minta audit independen |
 | A2 | ✅ | revenge/susulan aktif di live |  |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ❌ | uji maju baru 1.4/6 mgg, 5/30 trade (±3.6/mgg) | tunggu uji maju (perkiraan 19 Feb 2027) |
+| B4 | ❌ | uji maju baru 1.5/6 mgg, 5/30 trade (±3.3/mgg) | tunggu uji maju (perkiraan 25 Feb 2027) |
 | B5 | ✅ | live -1.51R vs ekspektasi +0.58R (z -0.72) |  |
 | B6 | ✅ | live = replay |  |
 | C7 | ✅ | data bersih (pengawas) |  |
@@ -40,11 +40,11 @@
 ## Crypto swing — BELUM
 | Butir | Status | Bukti | Tindakan |
 |---|---|---|---|
-| A1 | ❌ | versi live gagal T7, T9 | riset manajer bot: tutup T7, T9 lalu minta audit independen |
+| A1 | ❌ | versi live gagal T1, T7, T9 | riset manajer bot: tutup T1, T7, T9 lalu minta audit independen |
 | A2 | ❌ | live belum punya revenge/susulan (ATURAN J) | pasang revenge/susulan yang lolos uji (lihat kandidat di bayangan) |
 | A3 | ⏳ | belum ada hasil stres −0,03R teraudit untuk versi live | manajer: laporkan stres −0,03R versi live/milestone + audit independen |
-| B4 | ❌ | uji maju baru 0.1/6 mgg, 0/30 trade (±0.0/mgg) | tunggu uji maju (laju trade belum terukur) |
-| B5 | ⏳ | baru 0 trade live sejak versi ini | tunggu ≥ 5 trade |
+| B4 | ❌ | uji maju baru 0.3/6 mgg, 1/30 trade (±0.0/mgg) | tunggu uji maju (laju trade belum terukur) |
+| B5 | ⏳ | baru 1 trade live sejak versi ini | tunggu ≥ 5 trade |
 | B6 | ✅ | live = replay |  |
 | C7 | ✅ | data bersih (pengawas) |  |
 | C8 | ✅ | bot jalan normal |  |
@@ -58,7 +58,7 @@
 | A1 | ✅ | T1-T9 versi live lolos (saringan malam) |  |
 | A2 | ✅ | revenge/susulan aktif di live |  |
 | A3 | ✅ | stres −0,03R tercantum di versi milestone teraudit |  |
-| B4 | ❌ | uji maju baru 1.7/6 mgg, 9/30 trade (±5.5/mgg) | tunggu uji maju (perkiraan 01 Feb 2027) |
+| B4 | ❌ | uji maju baru 1.8/6 mgg, 9/30 trade (±5.0/mgg) | tunggu uji maju (perkiraan 01 Feb 2027) |
 | B5 | ✅ | live -2.55R vs ekspektasi +1.01R (z -1.33) |  |
 | B6 | ✅ | live = replay |  |
 | C7 | ✅ | data bersih (pengawas) |  |

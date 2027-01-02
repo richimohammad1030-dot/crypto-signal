@@ -1,7 +1,7 @@
-# Rutinitas harian FX · Fri 01 Jan 2027 23:46 WIB
+# Rutinitas harian FX · Sat 02 Jan 2027 23:40 WIB
 Dibuat otomatis oleh riset/harian.py (GitHub Actions). Sesi riset: baca ini, JANGAN ulangi langkahnya kecuali ada GAGAL.
 
-### Replay · penyebab SL · kesehatan · bayangan OK (16.2 mnt)
+### Replay · penyebab SL · kesehatan · bayangan OK (14.0 mnt)
 ```
 Live sejak 20 Nov 2026 · 30 hari bursa selesai · trade live tercatat 18
 
@@ -32,7 +32,7 @@ Celah berulang (>= 3 kali kategori sama dalam 7 hari) = kandidat ide riset mingg
 - SUSULAN s/d 22:00 WIB (kandidat 29 Nov): 15 trade · -1.19R · WR 33%
 ```
 
-### Bayangan kandidat M4 (uji maju sejak 23 Des) OK (0.5 mnt)
+### Bayangan kandidat M4 (uji maju sejak 23 Des) OK (0.1 mnt)
 ```
 Uji maju sejak 23 Des 2026 · data s.d. 31 Dec 2026 03:55 WIB · harga & spread akun Exness Cent
 M4 : 7 trade · -0.76% · WR 43% · DD 0.87% · runtun rugi 3 · terbuka 3

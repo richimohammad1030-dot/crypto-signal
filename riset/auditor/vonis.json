@@ -1,6 +1,6 @@
 {
  "_catatan": "Vonis auditor kode (riset/auditor/auditor.py), diperbarui tiap malam.",
- "tanggal": "2027-01-02 00:25 WIB",
+ "tanggal": "2027-01-03 00:13 WIB",
  "bot": {
   "xau": {
    "nama": "XAU (emas)",
@@ -23,7 +23,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru -0.3/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru -0.2/6 mgg, 0/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
@@ -93,8 +93,8 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.4/6 mgg, 5/30 trade (±3.6/mgg)",
-     "tindakan": "tunggu uji maju (perkiraan 19 Feb 2027)"
+     "bukti": "uji maju baru 1.5/6 mgg, 5/30 trade (±3.3/mgg)",
+     "tindakan": "tunggu uji maju (perkiraan 25 Feb 2027)"
     },
     "B5": {
      "status": "ok",
@@ -139,7 +139,7 @@
     "D10",
     "D11"
    ],
-   "perkiraan": "setelah celah A1, A3 ditambal; uji maju paling cepat 19 Feb 2027"
+   "perkiraan": "setelah celah A1, A3 ditambal; uji maju paling cepat 25 Feb 2027"
   },
   "crypto": {
    "nama": "Crypto swing",
@@ -147,8 +147,8 @@
    "butir": {
     "A1": {
      "status": "gagal",
-     "bukti": "versi live gagal T7, T9",
-     "tindakan": "riset manajer bot: tutup T7, T9 lalu minta audit independen"
+     "bukti": "versi live gagal T1, T7, T9",
+     "tindakan": "riset manajer bot: tutup T1, T7, T9 lalu minta audit independen"
     },
     "A2": {
      "status": "gagal",
@@ -162,12 +162,12 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 0.1/6 mgg, 0/30 trade (±0.0/mgg)",
+     "bukti": "uji maju baru 0.3/6 mgg, 1/30 trade (±0.0/mgg)",
      "tindakan": "tunggu uji maju (laju trade belum terukur)"
     },
     "B5": {
      "status": "belum",
-     "bukti": "baru 0 trade live sejak versi ini",
+     "bukti": "baru 1 trade live sejak versi ini",
      "tindakan": "tunggu ≥ 5 trade"
     },
     "B6": {
@@ -233,7 +233,7 @@
     },
     "B4": {
      "status": "gagal",
-     "bukti": "uji maju baru 1.7/6 mgg, 9/30 trade (±5.5/mgg)",
+     "bukti": "uji maju baru 1.8/6 mgg, 9/30 trade (±5.0/mgg)",
      "tindakan": "tunggu uji maju (perkiraan 01 Feb 2027)"
     },
     "B5": {
