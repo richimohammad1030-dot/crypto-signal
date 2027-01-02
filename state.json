@@ -1,11 +1,7 @@
 {
  "coins": {
   "BTC": {
-   "pend": [
-    1,
-    51691.63,
-    49247.59301975872
-   ],
+   "pend": null,
    "pos": null,
    "conv": "HIGH",
    "feat": {
@@ -105,7 +101,7 @@
    "pos": [
     1,
     845.0,
-    841.0,
+    863.2,
     1798552800,
     81.20672683753571,
     {
@@ -257,19 +253,19 @@
    "pend": [
     1,
     5.059,
-    4.6303063842905505
+    4.562134570015681
    ],
    "pos": null,
-   "conv": "HIGH",
+   "conv": "MEDIUM",
    "feat": {
-    "slpct": 8.474,
-    "ext": 3.376,
-    "trend": 2.177,
-    "dist": 4.46,
-    "mom20": 26.443,
+    "slpct": 9.821,
+    "ext": 0.27,
+    "trend": 1.767,
+    "dist": 6.456,
+    "mom20": 23.0,
     "rank": 15,
-    "btc": 1,
-    "skor": 2
+    "btc": 0,
+    "skor": 1
    },
    "rev_pend": false
   },
@@ -423,18 +419,22 @@
    "rev_pend": false
   },
   "HYPE": {
-   "pend": null,
+   "pend": [
+    1,
+    73.94,
+    66.96404620625194
+   ],
    "pos": null,
    "conv": "HIGH",
    "feat": {
-    "slpct": 6.585,
-    "ext": 0.233,
-    "trend": 1.268,
-    "dist": 4.757,
-    "mom20": 12.556,
+    "slpct": 9.435,
+    "ext": 1.756,
+    "trend": 0.947,
+    "dist": 4.312,
+    "mom20": 18.347,
     "rank": 6,
-    "btc": 1,
-    "skor": 4
+    "btc": 0,
+    "skor": 2
    },
    "rev_pend": false
   },
@@ -460,7 +460,7 @@
    "pos": [
     1,
     0.003501,
-    0.003319,
+    0.003345,
     1798491600,
     0.000484811603474316
    ],
@@ -598,9 +598,13 @@
    "pos": [
     -1,
     0.0928,
-    0.10187073368336252,
+    0.09189292663166373,
     1798837200,
-    0.00907073368336253
+    0.00907073368336253,
+    {
+     "mfe": 0.35278292933121935,
+     "lock": 0.09189292663166373
+    }
    ],
    "conv": "LOW",
    "feat": {
@@ -621,19 +625,19 @@
    "pend": [
     -1,
     1.238,
-    1.371634156316966
+    1.409685681449627
    ],
    "pos": null,
    "conv": "LOW",
    "feat": {
-    "slpct": 10.794,
-    "ext": 1.435,
-    "trend": 0.644,
-    "dist": 14.906,
-    "mom20": -14.121,
+    "slpct": 13.868,
+    "ext": 4.398,
+    "trend": 0.579,
+    "dist": 8.201,
+    "mom20": -9.697,
     "rank": 35,
-    "btc": -1,
-    "skor": -1,
+    "btc": 0,
+    "skor": -2,
     "fund": 1.188922638888889e-05
    },
    "rev_pend": false
@@ -672,11 +676,7 @@
    "rev_pend": false
   },
   "ALGO": {
-   "pend": [
-    1,
-    0.1229,
-    0.11058883150886042
-   ],
+   "pend": null,
    "pos": null,
    "conv": "MEDIUM",
    "feat": {
@@ -692,12 +692,17 @@
    "rev_pend": false
   },
   "POL": {
-   "pend": [
+   "pend": null,
+   "pos": [
     -1,
     0.05326,
-    0.05731117935487793
+    0.05731117935487793,
+    1798840800,
+    0.004051179354877928,
+    {
+     "mfe": 0.11354718211775224
+    }
    ],
-   "pos": null,
    "conv": "MEDIUM",
    "feat": {
     "slpct": 7.606,
@@ -710,22 +715,27 @@
     "skor": 0,
     "fund": 1.19431875e-05
    },
-   "rev_pend": false
+   "rev_pend": false,
+   "rev": null
   },
   "JUP": {
-   "pend": null,
+   "pend": [
+    -1,
+    0.1771,
+    0.20199496383661228
+   ],
    "pos": null,
-   "conv": "MEDIUM",
+   "conv": "LOW",
    "feat": {
-    "slpct": 8.877,
-    "ext": 4.659,
-    "trend": 0.24,
-    "dist": 10.294,
-    "mom20": 24.476,
+    "slpct": 14.057,
+    "ext": 2.413,
+    "trend": 0.07,
+    "dist": 2.956,
+    "mom20": 7.129,
     "rank": 40,
-    "btc": 1,
-    "skor": 0,
-    "fund": 1.8468888888888917e-07
+    "btc": 0,
+    "skor": -1,
+    "fund": 1.25e-05
    },
    "rev_pend": false
   },
@@ -867,7 +877,7 @@
    "rev_pend": false
   }
  },
- "last_ts": 1798837200,
+ "last_ts": 1798844400,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -876,9 +886,21 @@
  "recap_week": "2026-12-21T00:00:00+07:00",
  "day_log": {
   "date": "2027-01-02",
-  "new": [],
+  "new": [
+   "HYPEUSDT",
+   "JUPUSDT"
+  ],
   "upd": {},
-  "cancel": []
+  "cancel": [
+   [
+    "BTCUSDT",
+    "trend sudah tidak searah (EMA)"
+   ],
+   [
+    "ALGOUSDT",
+    "trend sudah tidak searah (EMA)"
+   ]
+  ]
  },
  "hist": [
   [
@@ -1593,7 +1615,7 @@
    -0.33
   ]
  ],
- "digest_key": "2027-01-02-0",
+ "digest_key": "2027-01-02-1",
  "news_sent": [
   "1793210400|FOMC Statement",
   "1793210400|Federal Funds Rate",
@@ -1660,22 +1682,10 @@
     "sym": "NEARUSDT",
     "d": 1
    },
-   "BTC": {
-    "id": "swing-f5115ac0abdf",
-    "t": 1798689835,
-    "sym": "BTCUSDT",
-    "d": 1
-   },
    "UNI": {
     "id": "swing-ddc172b16607",
     "t": 1798704174,
     "sym": "UNIUSDT",
-    "d": 1
-   },
-   "ALGO": {
-    "id": "swing-1ed68595df8b",
-    "t": 1798733046,
-    "sym": "ALGOUSDT",
     "d": 1
    },
    "ARB": {
@@ -1695,15 +1705,27 @@
     "t": 1798805022,
     "sym": "POLUSDT",
     "d": -1
+   },
+   "HYPE": {
+    "id": "swing-faba61d51cd2",
+    "t": 1798848176,
+    "sym": "HYPEUSDT",
+    "d": 1
+   },
+   "JUP": {
+    "id": "swing-1d8f4a76eb5d",
+    "t": 1798848176,
+    "sym": "JUPUSDT",
+    "d": -1
    }
   },
-  "t": 1798840984
+  "t": 1798848176
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.26,
   "n": 79,
-  "t": 1798840984
+  "t": 1798848171
  },
  "fund_gagal": []
 }
