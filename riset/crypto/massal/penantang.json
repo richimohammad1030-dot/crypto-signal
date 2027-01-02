@@ -1842,5 +1842,46 @@
    2027
   ],
   "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar C PD b0.3 k0.2 p0.75 d0.25 buf0.25 jeda3": {
+  "sejak": "2027-01-03",
+  "is_": 3.930292177710915,
+  "oos": 1.8269277218251017,
+  "minus": [
+   2027
+  ],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.5@0.75R stag3h<-0.35 impas+0 kunci0.5@2": {
+  "sejak": "2027-01-03",
+  "is_": 3.7725565584322447,
+  "oos": 2.075587653550779,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM009 ACAK TP0.2@0.4R stag3h<-0.1 impas+0.1 kunci0.25@1.5": {
+  "sejak": "2027-01-03",
+  "is_": 3.5136357514474144,
+  "oos": 1.8488153526874682,
+  "minus": [
+   2027
+  ],
+  "status": "penantang"
+ },
+ "CM013 ACAK t7-keluar bNone k0.2 p0.75 f0.5 jeda3": {
+  "sejak": "2027-01-03",
+  "is_": 3.214507751944852,
+  "oos": 2.0814334321776258,
+  "minus": [],
+  "status": "penantang"
+ },
+ "CM014 ACAK snr-keluar B PD b0.3 k0.2 p1.5 d0.25 buf0.1 jeda4": {
+  "sejak": "2027-01-03",
+  "is_": 2.7783078909562215,
+  "oos": 2.075382683848229,
+  "minus": [
+   2027
+  ],
+  "status": "penantang"
  }
 }

@@ -5250,5 +5250,78 @@
    2018
   ],
   "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N8 b1.0 k0.05 mon(540, 0.8, 0.25) kombo1.5": {
+  "sejak": "2027-01-03",
+  "is_": 0.6002968928132468,
+  "oos": 1.779144835716935,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw1.0+IDw1.0 rezim(1, 1) kunciNone": {
+  "sejak": "2027-01-03",
+  "is_": 0.44067401625093056,
+  "oos": 1.9193243632823471,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.8 k6_q0.8 w_rez0.75 mon_hari180 mon_amb1 mon_w0 mon_n20 oco_hari540 oco_amb1.2 oco_n12": {
+  "sejak": "2027-01-03",
+  "is_": 0.419984040120609,
+  "oos": 1.4863658050725113,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2.25 mr_q0.7 k6_q0.7 w_rez0.75 mon_hari180 mon_amb1 mon_w0.5 mon_n20 oco_hari540 oco_amb1.1 oco_n8": {
+  "sejak": "2027-01-03",
+  "is_": 0.3284712933887488,
+  "oos": 1.8151748687976332,
+  "minus": [],
+  "status": "penantang"
+ },
+ "X011 ACAK kombo_sl2 mr_q0.5 k6_q0.7 w_rez0.25 mon_hari180 mon_amb1 mon_w0 mon_n20 oco_hari180 oco_amb9e+09 oco_n20": {
+  "sejak": "2027-01-03",
+  "is_": 0.8397745514262912,
+  "oos": 1.706815568818332,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 IDw0.75+VCEw0.75 rezim(0, 0) kunci(5, 0.5, 0.1)": {
+  "sejak": "2027-01-03",
+  "is_": 0.7065091992090082,
+  "oos": 2.3992375897399016,
+  "minus": [
+   2021
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 DONw0.5+PDR-ikut-1.0-Nonew1.0 rezim(0, 1) kunci(3, 0.75, 0.1)": {
+  "sejak": "2027-01-03",
+  "is_": 0.6337737948938122,
+  "oos": 1.965290407358484,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
+ },
+ "X019 ACAK kunci-runtun N7 b0.4 k0.2 mon(180, 0.9, 0.25) kombo1.5": {
+  "sejak": "2027-01-03",
+  "is_": 0.5442990613225055,
+  "oos": 2.1331603897559965,
+  "minus": [
+   2018
+  ],
+  "status": "penantang"
+ },
+ "X021 ACAK modul2 PDR-ikut-1.0-Nonew0.5 rezim(1, 1) kunci(4, 0.75, 0.2)": {
+  "sejak": "2027-01-03",
+  "is_": 0.5147077013090069,
+  "oos": 1.879744104888089,
+  "minus": [
+   2019
+  ],
+  "status": "penantang"
  }
 }

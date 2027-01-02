@@ -1108,5 +1108,11 @@
   "P_semua": 0.896,
   "P_oos": 0.756,
   "siap": false
+ },
+ "IM013 ACAK snr-keluar L dua n2 u30 b0.5 k0.1 p0.5 buf0.25 +I51": {
+  "tanggal": "2027-01-03",
+  "P_semua": 0.703,
+  "P_oos": 0.521,
+  "siap": false
  }
 }
