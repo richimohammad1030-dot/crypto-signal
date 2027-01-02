@@ -1114,5 +1114,35 @@
   "P_semua": 0.394,
   "P_oos": 0.523,
   "siap": false
+ },
+ "CM009 ACAK TP0.25@0.75R stag4h<-0.35 impas+0.1 kunci-": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.157,
+  "P_oos": 0.101,
+  "siap": false
+ },
+ "CM014 ACAK snr-keluar C PD b0.3 k0.2 p99 d0.1 buf0.1 jeda3": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.143,
+  "P_oos": 0.206,
+  "siap": false
+ },
+ "CM014 ACAK snr-keluar B SW b0.3 k0.1 p99 d0.25 buf0.25 jeda4": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.138,
+  "P_oos": 0.176,
+  "siap": false
+ },
+ "CM009 ACAK TP0.33@0.5R stag3h<-0.2 impas+0.1 kunci0.25@1.5": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.174,
+  "P_oos": 0.279,
+  "siap": false
+ },
+ "CM009 ACAK TP0.5@0.5R stag3h<-0.1 impas+0.1 kunci0.5@2": {
+  "tanggal": "2027-01-02",
+  "P_semua": 0.169,
+  "P_oos": 0.221,
+  "siap": false
  }
 }

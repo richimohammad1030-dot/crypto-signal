@@ -700,16 +700,16 @@
     "sharpe": 2.26,
     "per_bulan": 6.63,
     "dd": 28.6,
-    "per_bulan_dd30": 7.0,
+    "per_bulan_dd30": 6.99,
     "bulan_rugi": 38,
     "kuartal_rugi": 24,
     "bulan_terburuk": -19.7
    },
    "uji": {
     "sharpe": 2.33,
-    "per_bulan": 7.0,
+    "per_bulan": 6.99,
     "dd": 27.9,
-    "per_bulan_dd30": 7.58,
+    "per_bulan_dd30": 7.57,
     "bulan_rugi": 36,
     "kuartal_rugi": 10,
     "bulan_terburuk": -16.1
@@ -727,7 +727,7 @@
     "sharpe": 2.21,
     "per_bulan": 6.12,
     "dd": 24.6,
-    "per_bulan_dd30": 7.6,
+    "per_bulan_dd30": 7.59,
     "bulan_rugi": 28,
     "kuartal_rugi": 14,
     "bulan_terburuk": -16.2
@@ -735,7 +735,7 @@
    "bot": {
     "xau": {
      "sharpe": 1.79,
-     "per_bulan": 1.24,
+     "per_bulan": 1.23,
      "dd": 7.9,
      "per_bulan_dd30": 4.93,
      "bulan_rugi": 34,
@@ -744,7 +744,7 @@
     },
     "fx": {
      "sharpe": 0.78,
-     "per_bulan": 0.84,
+     "per_bulan": 0.83,
      "dd": 24.7,
      "per_bulan_dd30": 1.02,
      "bulan_rugi": 43,
@@ -756,15 +756,15 @@
      "per_bulan": 2.85,
      "dd": 22.4,
      "per_bulan_dd30": 3.85,
-     "bulan_rugi": 41,
-     "kuartal_rugi": 24,
+     "bulan_rugi": 43,
+     "kuartal_rugi": 29,
      "bulan_terburuk": -13.6
     },
     "intraday": {
      "sharpe": 1.18,
      "per_bulan": 1.56,
      "dd": 15.3,
-     "per_bulan_dd30": 2.91,
+     "per_bulan_dd30": 2.9,
      "bulan_rugi": 41,
      "kuartal_rugi": 24,
      "bulan_terburuk": -10.9
