@@ -738,7 +738,10 @@
     0.1771,
     0.1963509391533,
     1798902000,
-    0.019250939153300006
+    0.019250939153300006,
+    {
+     "mfe": 0.0
+    }
    ],
    "conv": "LOW",
    "feat": {
@@ -893,7 +896,7 @@
    "rev_pend": false
   }
  },
- "last_ts": 1798902000,
+ "last_ts": 1798909200,
  "tg_offset": 608781126,
  "channel_id": -1004447663067,
  "channel_title": "Coin Call",
@@ -901,38 +904,10 @@
  "gold_channel_title": "Market Call XAU",
  "recap_week": "2026-12-21T00:00:00+07:00",
  "day_log": {
-  "date": "2027-01-02",
-  "new": [
-   "HYPEUSDT",
-   "JUPUSDT",
-   "BCHUSDT",
-   "SUIUSDT",
-   "LINKUSDT",
-   "LTCUSDT"
-  ],
+  "date": "2027-01-03",
+  "new": [],
   "upd": {},
-  "cancel": [
-   [
-    "BTCUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "ALGOUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "UNIUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "HYPEUSDT",
-    "trend sudah tidak searah (EMA)"
-   ],
-   [
-    "BCHUSDT",
-    "funding rate tidak positif (filter SELL)"
-   ]
-  ]
+  "cancel": []
  },
  "hist": [
   [
@@ -1760,15 +1735,13 @@
     "d": -1
    }
   },
-  "t": 1798905825
+  "t": 1798913005
  },
  "monitor": {
   "faktor": 1.0,
   "pf": 1.249,
   "n": 80,
-  "t": 1798905774
+  "t": 1798913005
  },
- "fund_gagal": [
-  "QNT"
- ]
+ "fund_gagal": []
 }
