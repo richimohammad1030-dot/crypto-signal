@@ -198,3 +198,5 @@ G1-G4 (22 Des siang): gagal; terdekat FX + noise US100 6/7 di IS (T7 runtun 15).
 
 23 Des 01:50 (sesi direktur, tugas Duet; pindah dari XAU yang batasnya 22 Des 23:59): #44 kunci laba tahunan (grid 24, wlo ≥ 0,25, dipilih WF di riwayat stres) di atas P3 H1 → GAGAL: +8,0%/thn, 2019 tetap −2,3%, P 2019+ 0,38 (P3 ulang: 2019 −1,7%, P 0,877 — beda kecil dari 18 Des karena data/cache baru). Setelah itu terbaca hasil sesi 22 Des (P3 runtuh di M5 nyata, M4 terbaik 6/7 di bayangan, pencarian di data yang sama dihentikan). Data M5/HistData/tick Exness tidak ada di sesi Duet → riset FX berikutnya dari sesi ini terbatas pada H1 Dukascopy yang sudah terbukti menyesatkan.
 
+
+3 Jan 2027 03:18 WIB (sesi terjadwal Minggu): R48 arus asing Taiwan -> AUD/NZD GAGAL di PILIH (8 varian, terbaik utama Sharpe +0,36, PF 1,11, 6/11 thn). Data FinMind cocok TWSE di 2 tanggal sampel. UJI tersegel (pembukaan tetap 1 dari 6). Harian fx.md 2 Jan 23:40 OK semua (replay IDENTIK, bayangan M4 & TRIO jalan, penyebab SL tidak ada kategori >= 3). Saringan massal: penantang F012/F017/F026 = keluarga lama ACAK (bias seleksi, 13 Des), tidak dinilai ulang. Berikutnya R49.
