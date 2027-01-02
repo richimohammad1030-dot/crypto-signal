@@ -1,0 +1,27 @@
+[
+ {
+  "waktu_tutup_wib": "2027-01-02 10:00",
+  "sym": "NEARUSDT",
+  "d": 1,
+  "t0": 1798686000,
+  "t1": 1798858800,
+  "entry": 2.663,
+  "exit": 2.566,
+  "R": -0.222,
+  "alasan": "cut-loss stagnan",
+  "label": "MEDIUM",
+  "mfe": 0.185,
+  "mae": -0.449,
+  "tp_sebagian": 0,
+  "R_tp_sebagian": null,
+  "versi": "v2-stagnan-tp25",
+  "slpct": 16.4,
+  "ext": 5.106,
+  "trend": 0.376,
+  "dist": 2.033,
+  "mom20": -2.595,
+  "rank": 11,
+  "btc": 1,
+  "skor": 0
+ }
+]
